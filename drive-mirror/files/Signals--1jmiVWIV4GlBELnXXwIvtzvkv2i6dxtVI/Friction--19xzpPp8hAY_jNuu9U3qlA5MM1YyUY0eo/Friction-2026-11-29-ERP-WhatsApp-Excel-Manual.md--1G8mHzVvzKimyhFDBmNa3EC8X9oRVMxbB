@@ -1,0 +1,24 @@
+Signal ID: Friction-2026-11-29-ERP-WhatsApp-Excel-Manual
+Type: Friction
+What Changed: 印度贸易、批发与制造业企业在已付费购买计费/ERP软件后，日常订单、库存与调拨仍主要依赖WhatsApp与Excel进行，仅在每日傍晚将数据批量录入系统以完成GST与会计处理。观察窗口内（2026-11-22至2026-11-29 Asia/Taipei）相关讨论持续出现。
+Friction: Onboarding / Setup / Configuration / Manual operation —— 已付费ERP的交互设计偏向桌面端会计人员，现场/仓库/销售人员记录简单操作需多次点击与登录，导致实际工作流绕过系统。
+Money: 企业已为ERP/计费软件付费（帖文称“lakhs”，即数十万至数百万INR量级，具体金额未披露），但仍需员工在WhatsApp/Excel上处理日常业务，并在下班后进行数据录入。关联损失类型：labor cost（晚上加班录入）、潜在错误导致的合规/会计延迟、可能的revenue delay（发票/库存不同步）。具体金额未知。
+Evidence:
+1. Reddit r/IndiaBusiness 帖文（约2026-11-25）：“Almost everyone already pays for some billing or ERP software. Yet if you actually stand on their warehouse floor or sit with their dispatch team for two hours, the software is barely touched during the day. Orders come on WhatsApp. Stock availability is checked on a side Excel sheet... Then at 7 PM, one tired operator sits down to punch everything into the system just for GST and accounting.” URL: https://www.reddit.com/r/IndiaBusiness/comments/1y572sk/why_most_indian_businesses_spend_lakhs_on/
+2. 同帖后续说明：传统ERP设计面向安静坐在桌前的会计，而非持手机的仓库或销售人员；若记录一次发货需12次点击与桌面登录，工作人员自然选择WhatsApp与纸质，再晚间补录。
+3. 相关产品存在：Unnati by Aavishkruti（移动优先ERP App），Google Play与App Store有上架，描述强调工厂/仓库/现场团队使用（2026-10前后更新），显示市场已有尝试解决该设计不匹配的产品。
+（转载/二手讨论不作为独立证据；本轮未获取更多原始评论或GitHub Issues。）
+Mechanism: 已付费系统因使用摩擦（高点击、非移动友好）被日常操作绕过，钱流已进入软件供应商，但实际业务流程仍产生额外人力成本与数据滞后，阻断实时库存/订单可见性，增加错误与延迟风险。推断：若系统更贴合实际工作流，部分已付费企业可能升级或切换，减少labor leakage。
+Current Workaround: WhatsApp处理订单与沟通，Excel或口头检查库存，电话处理仓库调拨，晚间由专人批量录入ERP以完成GST与会计。成本：每日1名操作员晚间加班时间（帖文描述为“tired operator”），具体小时数与时薪未知；可能伴随录入错误与库存不同步。
+Payer: 已购买ERP的中小企业主/运营负责人。依据：他们已为现有软件付费，且帖文作者（构建Unnati的一方）观察到该模式普遍存在，并认为更好匹配工作流的软件可在2天内被非技术人员采纳以节省加班。
+Economic Effect: labor / time（主要），潜在 churn（对现有ERP供应商）或 failed transaction / delayed revenue（库存与发票不同步时）。
+Friction Value: 频率 ≈ 每日（工作日）；单次经济影响 ≈ 1–2小时人工 + 潜在错误成本（未知精确值，依据帖文“7 PM punch everything”）；可回收比例 ≈ 高（若移动UX解决，可消除大部分晚间录入），但具体可回收金额未知，不编造。
+Persistence: Structural（依据：帖文描述为反复观察的模式，传统ERP设计与现场工作流长期不匹配，非一次性bug；相关移动ERP产品已存在但渗透仍有限）。
+Next Question: 这些企业实际每年为现有ERP支付的金额是多少？晚间数据录入的具体人力成本（小时×人数×时薪）是多少？他们是否已尝试过移动方案并因何失败？是否存在为“更好移动ERP”或集成WhatsApp的额外付费意愿？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-11-29T09:37:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-11-22 00:00 至 2026-11-29 09:37 Asia/Taipei（本轮实际可核实资料截止时点往前7天）。
+已有Signal索引：无（首次试跑说明），本轮未跨历史去重。
+无法访问或未充分核实的平台：部分Reddit完整评论线程加载受限；无直接GitHub Issues或Support Forum原始帖。

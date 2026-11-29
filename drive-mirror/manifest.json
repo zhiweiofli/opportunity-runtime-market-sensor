@@ -834,6 +834,21 @@
       "source_status": "present"
     },
     {
+      "id": "1AJkb26jEgD6yjlFv2NYZoJEabVRI1usQuMmdU9Od-dI",
+      "title": "Business-20261129-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-11-29T01:51:06.329Z",
+      "drive_url": "https://docs.google.com/document/d/1AJkb26jEgD6yjlFv2NYZoJEabVRI1usQuMmdU9Od-dI/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261129-no-signal.md--1AJkb26jEgD6yjlFv2NYZoJEabVRI1usQuMmdU9Od-dI.txt",
+      "sha256": "9a71028ddb8dc7ecb82d545bad03d8a65c9d714a717cc00304c2afc216c79256",
+      "source_status": "present"
+    },
+    {
       "id": "1AJspjk18N1opvCIB4IaiR7qpM3nenhMqtQE7PtGih88",
       "title": "Execution-Receipt-20261113.md",
       "folder_path": [
@@ -1215,6 +1230,21 @@
       "drive_url": "https://docs.google.com/document/d/1FxkAAgxfWb-8fJjaHpnH_sJ_WONuaikhbBQGNQhI_fw/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-IBF-20261030-WooCommerce-PHP82-LegacyGatewayCheckou--1FxkAAgxfWb-8fJjaHpnH_sJ_WONuaikhbBQGNQhI_fw.txt",
       "sha256": "1f5c3d87c9f6a9d9e05004c78906a714f87f29099ffed9e985ef866a17803126",
+      "source_status": "present"
+    },
+    {
+      "id": "1G8mHzVvzKimyhFDBmNa3EC8X9oRVMxbB",
+      "title": "Friction-2026-11-29-ERP-WhatsApp-Excel-Manual.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-11-29T01:38:16.558Z",
+      "drive_url": "https://drive.google.com/file/d/1G8mHzVvzKimyhFDBmNa3EC8X9oRVMxbB/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-11-29-ERP-WhatsApp-Excel-Manual.md--1G8mHzVvzKimyhFDBmNa3EC8X9oRVMxbB",
+      "sha256": "e2a3cb1e396c6a50f3938c73dc6b82174f77e5500d373295f9a8e3c6b2425c60",
       "source_status": "present"
     },
     {
@@ -4324,5 +4354,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-11-28T12:32:07.600975+00:00"
+  "last_changed_at": "2026-11-29T03:31:26.424895+00:00"
 }

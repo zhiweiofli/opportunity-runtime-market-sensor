@@ -1,0 +1,34 @@
+﻿Business Sensor 观察记录：NO_SIGNAL (2026-11-29)
+* 任务版本：business-sensor@0.2.1
+* 角色规范状态：reviewed
+* 观察窗口 (Asia/Taipei)：2026-11-22 09:49:55 至 2026-11-29 09:49:55 (UTC+08:00)
+* 判定结果：NO_SIGNAL
+* 逻辑存储路径：Opportunity Runtime/Signals/Business/Business-20261129-no-signal.md
+* 实际输出目录：Opportunity Runtime/Signals/Business/
+* 历史去重核对：已核对历史 20 项商业信号（含 11 月 25 日建档的 Business-20261125-google-workspace-mcp-api-toll.md）及此前归档的 NO_SIGNAL 检查点
+1. 检索与核实范围 (Retrieval Scope)
+本轮感知重点覆盖 2026-11-27 至 2026-11-29（Asia/Taipei）周末窗口内全球云部署平台按量构建计费落地、AI 智能体席位与按量定价行业调研、地方租赁透明法案生效、以及既有 SaaS 与推理基础设施费率盘点。重点核实了 Vercel 既有 Pro 团队标准构建自 11 月 25 日起全面转入按量计费、Simon-Kucher 关于"仅 23% 软件厂商将 AI Agent 访问与人类席位分开定价"的行业调查、旧金山《No Hidden Rent Act》于 11 月 29 日生效、以及 Fyxer / Basecamp / Power BI Fabric 既有定价复盘等候选事件。
+2. 候选动态逐项评估与过滤原因 (Evaluated Events & Filtering)
+* 候选事件 1：Vercel 既有 Pro 团队标准构建（Standard Builds）转入按量计费及 CI Beta 费率梳理（2026-11-28 盘点）
+   * 事实摘要：根据 Voroa 11 月 28 日梳理 Vercel 更新日志，既有 Pro 团队的标准构建（Standard Builds）自 11 月 25 日起全面改为按量计费；Vercel CI（Beta）在 Hobby 层包含每月 200 分钟 CPU 时长，Pro 层按 $0.0035/CPU 分钟计费；Observability Plus 事件按 $1.20/百万条收费。
+   * 门槛对照与过滤原因：未通过历史去重与新增独立商业节点门槛。Vercel 将构建、存储与可观测性全面转向细粒度按量计费的底层迁移逻辑已于 10 月 23 日建档于 Business-20261023-vercel-deployment-storage-toll.md，本次仅为存量 Pro 团队保护期结束的既定排期过渡与 CI Beta 参数补充，未新增独立的外部小团队捕获路径，列入 WATCH。
+* 候选事件 2：行业调研显示仅 23% 软件厂商单独向 AI Agent 收费（2026-11-28）
+   * 事实摘要：根据 MarketScale 引用 Simon-Kucher 调研结果，目前仅 23% 的软件供应商对 AI Agent 访问单独定价（与微软 Copilot Credits 及 Google Workspace MCP 收费趋势一致），多数厂商仍在沿用人类席位打包模式。
+   * 门槛对照与过滤原因：属于第三层行业研究综述与宏观趋势印证，缺乏具体单一平台的一手费率表或新收费节点公告，不作为独立信号，执行快速 Kill（IGNORE）。
+* 候选事件 3：旧金山《No Hidden Rent Act》与驱逐通知新规于 11 月 29 日生效
+   * 事实摘要：根据 NAA 报道，旧金山市长签署的两项租赁监管条例于 2026 年 11 月 29 日正式生效（其中租金及附加费强制总价披露要求自 2027 年 1 月 1 日起执行）。
+   * 门槛对照与过滤原因：属于单一城市线下长租物业的合规披露条例，受限于地域窄化与重线下物业合规属性，不符合轻资产软件/情报小团队的利润池筛选条件，执行快速 Kill（IGNORE）。
+* 候选事件 4：Fyxer / Basecamp / Power BI Fabric 既有价格拆解与 Wanabai 推理估算论文（2026-11-28）
+   * 事实摘要：Zentor 复盘 AI 邮件助手 Fyxer 积分消耗规则（标记邮件 0.2 积分、会议每分钟 1 积分）；SuperDupr 与 Datafuji 分别梳理 Basecamp 固定账号定价与 Power BI Fabric 容量费率；Emergent 报道 Wanabai 发布 LLM 解码速度与每秒 Token 成本估算工具。
+   * 门槛对照与过滤原因：均属于第三层第三方博客对既有公开定价页面的常规复盘或免费技术测算工具，近 48 小时内无官方突发调价或商业规则重构，执行快速 Kill（IGNORE）。
+3. 判定依据与准则遵循 (Justification)
+本传感器严格遵循"宁缺毋滥，证据不足不凑数"的核心准则。周末窗口内未出现突破"一手资金凭证、非单点偶发、结构性变化、持续性、3–5人独立小团队可捕获路径"五项核心门槛的新增商业信号，候选项均属于存量基础设施按量计费的既定排期过渡、宏观行业调研报道、地方物业合规条例或第三方既有定价盘点。因此本轮确认为 NO_SIGNAL。
+4. 持续追踪与忽略清单 (Watch & Ignore List)
+持续追踪 (Watch List)
+* 11 月 30 日 / 12 月 1 日多模型与云服务定价切换窗口：明日即进入月末切换节点，重点追踪 Google Gemini 4 Carbon / Argon 促销结束翻倍至 $4/$20、OpenAI GPT-5.6 Sol 促销到期，以及 Cloudflare Search for Agents（12 月 1 日起按 AI Search 计费）生效后的真实企业路由分流与账单反馈。
+* Google Workspace MCP 生态应对进展：持续追踪 Business-20261125-google-workspace-mcp-api-toll 公布后，主流 Agent 编排框架对 Scaled Tier 零免费额度规则的架构调整与 Docs/Sheets/Slides MCP 单价公布动态。
+* Canva Developer Portal API 定价页上线动态：继续等待 Canva REST API 与 Canva Craft 模型的具体调用单价表。
+明确忽略 (Ignore List)
+* 缺乏具体平台一手费率变更的宏观 SaaS 定价调研综述。
+* 地方城市针对线下长租物业的合规披露法规。
+* 仅汇总既有 SaaS 公开价格表的第三方对比博客。
