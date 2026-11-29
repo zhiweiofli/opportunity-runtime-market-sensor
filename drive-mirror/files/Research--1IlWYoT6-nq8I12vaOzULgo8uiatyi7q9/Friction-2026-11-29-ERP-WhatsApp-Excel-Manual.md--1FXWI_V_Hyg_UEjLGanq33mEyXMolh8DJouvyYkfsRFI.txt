@@ -1,0 +1,38 @@
+﻿Research Record: Friction-2026-11-29-ERP-WhatsApp-Excel-Manual
+* Source Signal IDs: Friction-2026-11-29-ERP-WhatsApp-Excel-Manual
+* Source Signal References:
+   * Signal ID: Friction-2026-11-29-ERP-WhatsApp-Excel-Manual | Generated At: 2026-11-29T09:37:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-11-29-ERP-WhatsApp-Excel-Manual.md | Source File Modified At: 2026-11-29T01:38:16.558Z
+|---|---|---|
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-11-29T17:33:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Indian SMEs pay for billing/ERP software (e.g., Zoho Billing/Books at ₹1,249–₹2,999/month, TallyPrime with WhatsApp at ₹1,300/year + wallet top-ups, or Unnati ERP at ₹300/user/month with 10-user min), yet many warehouse/dispatch teams still run daily orders on WhatsApp + Excel and batch-enter at 7 PM (r/IndiaBusiness). Notably, the Reddit post's author is the builder of Unnati ERP, which already targets this exact gap across web, desktop, and mobile (Google Play).
+   * Unknown: Exact net switching rate of Tally/Busy/Marg SMEs from evening batch entry to mobile-first ERPs.
+   * Decision-Critical Unknown: Whether a 3–5 person external team can profitably capture value in a market anchored by ₹1,300–₹36,000/year pricing, entrenched local Tally TDL/WhatsApp vendors, and high-touch GST/on-ground onboarding requirements.
+Gate Checks
+   * Money: 通過 (PASS) — Indian SMEs pay for Tally/Zoho/ERP subscriptions and absorb daily evening data-entry labor.
+   * Mechanism: 通過 (PASS) — Desktop-first accounting UIs create field/warehouse friction (many clicks, desktop login), pushing daily operations onto WhatsApp and Excel (r/IndiaBusiness).
+   * Persistence: 未通過 (FAIL — 多層原生與競品覆蓋) — TallyPrime ships official WhatsApp integration (TallyHelp), third-party TDL add-ons exist at ₹2,999–₹4,500/year (TDLSTORE, SBA Soft Solutions), Zoho offers native mobile + WhatsApp connectors (Integrately), and mobile-first Indian ERPs like Unnati already target this exact workflow.
+   * Capture: 未通過 (FAIL) — Three structural blockers violate the user's small-team, low-support, light-ops constraints:
+   1. Ultra-Low ARPU Ceiling: Official Tally WhatsApp costs ₹1,300/year (~$15/year) (TallyHelp Price List), QR add-ons cost ₹2,999/year (~$35/year) (TDLSTORE), and full mobile ERP (Unnati) is ₹300/user/month (~$3.50/user/month).
+   2. Heavy Incumbent & Local Ecosystem Saturation: Tally, Zoho (Zoho ERP), Busy, Marg, Unnati, and thousands of local IndiaMART Tally-WhatsApp integrators (IndiaMART) already compete on price and local on-site support.
+   3. High-Touch Support & GST Complexity: Indian SME ERP adoption requires local GST/e-way bill/Tally TDL customization and hands-on support, which is unsustainable for a 3–5 person remote team at sub-$400/year ARPU.
+Evidence
+   1. Reddit r/IndiaBusiness (2026-11-25): Describes Indian SMEs paying lakhs for ERP/billing software while running daytime dispatch on WhatsApp + Excel and punching data at 7 PM (r/IndiaBusiness).
+   2. TallyPrime Official WhatsApp Pricing (2025-07 / 2026-11): Official TallyPrime WhatsApp module costs ₹1,300/year plus message wallet top-ups (TallyHelp Price List, TallyHelp).
+   3. Unnati ERP by Aavishkruti (2026-10 / 2026-11): Built specifically from this exact insight (r/IndiaBusiness), offering 15 modules across web/desktop/mobile at ~₹300/user/month (10-user min) (Unnati ERP).
+Counter Evidence
+   1. Ultra-Low Price Anchor: Official TallyPrime WhatsApp (₹1,300/year) and TDLSTORE (₹2,999/year) leave virtually no margin for an external small team.
+   2. Direct Founder-Built Competitor: The source observation originates from the builder of Unnati ERP, which already ships mobile-first GST/inventory/WhatsApp-replacement workflows on Google Play.
+   3. High-Touch Local Support Requirement: Competing against local IndiaMART Tally integrators and Zoho India requires heavy customer support and local GST compliance work.
+Stop Reason
+Condition 1 & 2 met: Strong counter-evidence proves the Capture and Persistence gates fail due to ultra-low Indian SME ARPU (₹1,300–₹36,000/year), direct incumbent/competitor saturation (Tally, Zoho, Unnati), and high-touch support requirements.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Indian SME WhatsApp-to-ERP friction is a low-ARPU, high-support local service/incumbent market dominated by Tally partners, Zoho, and domestic mobile ERPs like Unnati.
+   * What became less likely: A 3–5 person external software team profitably capturing Indian SME ERP/WhatsApp workflows without local on-ground sales and support.
+   * What did we rule out: Indian SME mobile ERP / WhatsApp-to-Tally connector SaaS as a viable target for a lean remote team.

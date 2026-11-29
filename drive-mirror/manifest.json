@@ -1146,6 +1146,20 @@
       "source_status": "present"
     },
     {
+      "id": "1FXWI_V_Hyg_UEjLGanq33mEyXMolh8DJouvyYkfsRFI",
+      "title": "Friction-2026-11-29-ERP-WhatsApp-Excel-Manual.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-11-29T09:32:45.011Z",
+      "drive_url": "https://docs.google.com/document/d/1FXWI_V_Hyg_UEjLGanq33mEyXMolh8DJouvyYkfsRFI/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-11-29-ERP-WhatsApp-Excel-Manual.md--1FXWI_V_Hyg_UEjLGanq33mEyXMolh8DJouvyYkfsRFI.txt",
+      "sha256": "11197ba972034d364d797e85016286be5cae499e0f8ecae31167c908b880fcf3",
+      "source_status": "present"
+    },
+    {
       "id": "1F_Iio7E3662bWLUXzYXxRFH_TjWFxoPyXLyK7fmvQ28",
       "title": "Business-20261128-no-signal.md",
       "folder_path": [
@@ -3668,6 +3682,20 @@
       "source_status": "present"
     },
     {
+      "id": "1pgyZKWKzROKIVsjsO-goAzxVHr9ryjV3zcRn3ZfuYc0",
+      "title": "Execution-Receipt-20261129.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-11-29T09:33:06.478Z",
+      "drive_url": "https://docs.google.com/document/d/1pgyZKWKzROKIVsjsO-goAzxVHr9ryjV3zcRn3ZfuYc0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261129.md--1pgyZKWKzROKIVsjsO-goAzxVHr9ryjV3zcRn3ZfuYc0.txt",
+      "sha256": "70fabc8777f37be65738d27bf57cfd3ee84144d509178d996d957992ab77b1c6",
+      "source_status": "present"
+    },
+    {
       "id": "1qLRsuGL4Sql3b46Fyat4d8N8ottVh_rCTInsLdIb9Wg",
       "title": "Research-UW-20261030-AutoTotalLoss-CCCONE-ValuationRebuttalPacket.md",
       "folder_path": [
@@ -4354,5 +4382,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-11-29T03:31:26.424895+00:00"
+  "last_changed_at": "2026-11-29T12:32:09.572156+00:00"
 }
