@@ -248,6 +248,20 @@
       "source_status": "present"
     },
     {
+      "id": "11Z0ZBaf4xQ0xnTMLSTl-Zu5v-h2UEQB8U4LAg06qBT0",
+      "title": "UW-20261130-SmallBusiness-Notice972CGPenaltyWaiver.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-11-29T16:47:57.386Z",
+      "drive_url": "https://docs.google.com/document/d/11Z0ZBaf4xQ0xnTMLSTl-Zu5v-h2UEQB8U4LAg06qBT0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261130-SmallBusiness-Notice972CGPenaltyWaiver.md--11Z0ZBaf4xQ0xnTMLSTl-Zu5v-h2UEQB8U4LAg06qBT0.txt",
+      "sha256": "8e0dad6582701fcfb84facf86ce008f5ab6a3f30e62163e7270427427cd86939",
+      "source_status": "present"
+    },
+    {
       "id": "11d0ckd9hgaFCFIAnXARUO6NPcmuCKfvJ9i-JGGgq5Dk",
       "title": "UW-20261113-RealEstate-ExpiredMechanicsLien-CloudReleaseDemand.md",
       "folder_path": [
@@ -4325,6 +4339,20 @@
       "source_status": "present"
     },
     {
+      "id": "1yf8oct9FrU1eRn4s-Kfsph8eHzvBpCdJP5CpCnpk67s",
+      "title": "UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-11-29T16:47:53.523Z",
+      "drive_url": "https://docs.google.com/document/d/1yf8oct9FrU1eRn4s-Kfsph8eHzvBpCdJP5CpCnpk67s/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md--1yf8oct9FrU1eRn4s-Kfsph8eHzvBpCdJP5CpCnpk67s.txt",
+      "sha256": "e08f35ae2dcbacefc46e0fedfc11570fcef751b90735de8951a7d1f62c258ef3",
+      "source_status": "present"
+    },
+    {
       "id": "1yzZ2GaMwnLgiKDHp2UK1NF-OBKM3yFc2-CqC_d0e-uI",
       "title": "Research-UW-20261028-DentalClinic-Sub50Denial-BatchReconsideration.md",
       "folder_path": [
@@ -4382,5 +4410,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-11-29T12:32:09.572156+00:00"
+  "last_changed_at": "2026-11-29T18:29:58.048249+00:00"
 }

@@ -1,0 +1,96 @@
+﻿signal_id: UW-20261130-SmallFleet-OffRoadFuelTaxCredit
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: 截至2026年11月核实（FuelGo 2026-10、Blue Cloud CPA 2026-11更新及IRS Form 4136/8849最新指引），美国建筑施工、园林绿化、树艺工程及冷藏车（Reefer）个体司机在设备、发电机、辅助动力单元（APU）或独立制冷机组中使用已完税清澈柴油（Clear Diesel）或汽油时，依法可按每加仑$0.243（联邦柴油消费税$0.244减$0.001 LUST税）通过Form 4136或季度Form 8849申请全额可退税抵免（Refundable Credit），且可在3年追诉期内通过修正申报补领往年漏报额（IRC § 6511）。此外，自2024–2025报税季起，IRS新增强制附件“Statement Supporting Fuel Tax Credit (FTC) Computation – 1”，要求按设备型号、EIN、EIA均价对比与实际购油成本逐项填表并按不同业务活动拆分Schedule A，未附该声明将直接驳回抵免。
+money: 涉及全美数百万家使用清澈燃油的园林绿化公司、小型土方/挖掘承包商、树艺服务及冷藏货运个体车主。以Blue Cloud CPA测算为例：一名冷藏车车主每年冷机与APU消耗4,000加仑柴油即可退回$972联邦税（3年追溯约$2,916）；一名在挖掘机/装载机上消耗10,000加仑清澈柴油的小承包商每年可退$2,430联邦税（若叠加加州$0.733/gal或伊利诺伊州$0.817/gal州税退税则更高）（E1, E2）。但Blue Cloud CPA仅一次书面诊断报告即收费$250（E2），普通报税CPA嫌逐张核对油卡流水（WEX/Comdata/EFS）、工时表与“非道路 vs 道路里程”分摊太耗时，普遍在报税时直接跳过Form 4136，导致小微车队每年白白放弃数百至数千美元现金退税。
+evidence:
+- id: E1
+  source: https://fuelgo.co/off-road-diesel-tax-refund/
+  source_date: '2026-10-16'
+  accessed_at: '2026-11-30T00:52:00+08:00'
+  fact: 全文核实：详述Form 4136（年度无最低门槛）与Form 8849 Schedule 1（季度最低$750门槛）可退还$0.243/加仑联邦柴油消费税（10,000加仑即$2,430），并列明2025–2026年Form 4136新增Part I设备信息及Column (d)实际油费字段要求；同时对比CA/IL/NY州级非道路退税规则（TX仅限特定PTO/APU）。局限：为燃油配送商FuelGo合规指南。
+- id: E2
+  source: https://bluecloudcpa.com/guides/trucking-fuel-tax-credits-form-4136-ifta
+  source_date: '2026-11-01'
+  accessed_at: '2026-11-30T00:52:00+08:00'
+  fact: 全文核实：指出许多冷藏车个体司机因不了解Form 4136或“没有保留支持记录”而把每年$777–$972+可退抵免留在桌上；明确解释Form 4136（联邦非道路退税）与IFTA（州道路税）互不冲突，并给出3年修正退税窗口（IRC § 6511）；披露该CPA所书面诊断收费$250。局限：为跨境CPA机构文章，示例数字为测算。
+- id: E3
+  source: https://www.ksmcpa.com/insights/new-tax-change-fuel-tax-credit-statement/
+  source_date: '2025-01-28'
+  accessed_at: '2026-11-30T00:50:00+08:00'
+  fact: 仅读取搜索摘要（Search Snippet）：确认IRS新增强制性《Statement Supporting Fuel Tax Credit (FTC) Computation – 1》，要求填写设备品牌型号、EIA年度均价对比及实际油费与加仑数表。局限：未读取全文。
+mechanism: 事实：Form 4136单户年退税额通常在$500–$3,000之间（E1, E2），而人工整理全年油卡CSV/纸质油票、剔除PTO（不合资格）与怠速油耗、按IRS Pub. 510允许的三种合理估算方法（独立油箱/工时表×额定油耗/总油量减公路里程÷MPG）拆出非道路加仑数，并填写2025–2026年新增的FTC Computation Statement-1与各州退税表，需要CPA或财务数小时工作（仅诊断即$250，E2），导致小微园林与冷链车主被人工记账成本劝退。推断：油卡账单（WEX/Comdata/EFS）与ELD里程数据本身高度结构化，AI工作流可一键读取全年油卡PDF/CSV、设备清单与里程/工时表，自动剔除不可抵免的公路/PTO油耗、按Pub. 510合规公式完成分摊计算、对照EIA均价核验异常，并直接生成填好的Form 4136 + FTC Statement-1 + 3年防审计原始凭证归档包，从而把原本需要$250–$500 CPA手工核算的流程压缩至几分钟。
+persistence: Structural
+next_question: 在年燃油支出$15,000–$80,000的美国小型园林绿化、树艺及个体冷藏车队中，有多少比例从未在1040/1120-S中申报过Form 4136或未保留符合FTC Statement-1要求的设备油耗分摊记录？
+task_version: uneconomic-work@0.1
+generated_at: '2026-11-30T00:58:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: 小型园林/土方承包商与冷藏车个体司机整理全年油卡/加油小票、按Pub. 510拆分公路与非道路/冷机油耗、填写2025–2026版Form 4136、Schedule A及新增FTC Computation Statement-1（及州非道路退税表）
+  structure: 规则遵从 / 昂贵信息获取 / 厌恶工作
+  abandoned_value: 每年因未留存分摊台账与嫌CPA核对费高而放弃的$500–$3,000/年联邦及州非道路燃油税退税（3年追溯$1,500–$9,000）（E1, E2）
+  human_failure_reason: 传统CPA书面诊断即收费$250+（E2），人工逐笔分离油卡账单、设备工时与州/联邦不同口径耗时高，小企业主害怕IRS“Dirty Dozen”虚假燃油抵免稽查而不敢自填
+ai_unlock:
+  changed_cost: 将全年油卡账单OCR/CSV解析、Pub. 510三种合法分摊模型自动计算、EIA油价校验及Form 4136 + FTC Statement-1 + 防审计台账生成的人工工时从数小时降至10分钟核对
+  capability_basis: 多源油卡账单抽取 + IRS Pub. 510合规分摊引擎 + 新增FTC Statement-1自动填表与防审计留痕包（E1, E2, E3）
+  limitations: 1）若用户全年全部使用现金加油且未保留任何小票/油卡流水或设备清单，AI无法无中生有创造凭证（E2）；2）部分州（如德州除特定PTO/APU外）不退还非道路柴油州税，须按州严格过滤（E1）；3）Form 4136属于IRS重点盯防虚假申报领域，工具必须严格拦截公路卡车PTO及私家草坪等不合资格油耗（E1）
+unit_economics:
+  unit: 1家小微车队/园林企业年度（或3年追溯）Form 4136燃油税分摊核算及FTC Statement-1防审计包生成
+  currency: USD
+  region_and_date: 美国市场 / 2026年11月
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: AI全流程成本包括油卡PDF/CSV解析、分摊算式执行、EIA均价核验及Form 4136/8849与FTC Statement-1 PDF生成；不含CPA最终签字报税费与获客成本（CAC）
+  excluded_or_unknown_costs: 小型园林/冷藏车队平均实际可退金额分布、因缺少小票被剔除的比例及获客成本（CAC）尚未取得公开大盘统计，严格置为null
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: E1与E2证实了$0.243/gal可退税额、单车/小队$777–$2,430+/年可回收锚点及CPA $250诊断门槛，而AI解析油卡流水与按Pub. 510算式生成FTC Statement-1在技术上成熟，判定为Plausible；因缺乏小企业实测平均退税额大盘数据，数值严格置为null
+value_capture:
+  beneficiary: 年消耗1,500–15,000加仑清澈非道路燃油的美国小型园林绿化公司、土方施工队、树艺公司及冷藏车个体车主（E1, E2）
+  payer: 小企业主/个体司机本人，或服务上述行业的独立记账员（Bookkeeper）/报税CPA（作为报税季前自动化工作底稿工具）
+  payment_evidence: 市场已有车队主愿为CPA诊断支付$250（E2），但对$49–$79自助油卡核算与FTC Statement-1底稿包的付费意愿属待验证商业假设
+  capture_node: 每年1–4月报税季整理油费票据时，或园林/冷链社群讨论“can I write off off-road gas/reefer diesel?”时切入
+  pricing_hypothesis: 假设采用“免费输入年度设备与加油估算可退税额 + $59/税年完整油卡解析与Form 4136/FTC Statement-1审计底稿包（3年追溯打包$99）”；标记为待验证商业假设
+  customer_net_benefit: 无需自己手工翻找一年油卡或向CPA支付数百美元工时费，即可交付完全符合2025–2026 IRS新增FTC Statement-1要求的防审计底稿，净回收数百至数千美元退税
+scale:
+  aggregation_unit: 符合条件的小微企业每个报税年度（及3年未过时效历史年度）
+  repeatability: 联邦Form 4136与FTC Statement-1全美统一，且园林、施工与冷链油卡格式（WEX/Comdata/Fleetcor）高度集中，一次适配即可跨全行业复用
+  reachable_volume: null
+  basis: 尚未统计全美使用清澈燃油而非红油（Dyed Diesel）的小微园林/施工/冷链企业精准数量，reachable_volume置为null
+action_loop:
+  observe: 用户上传全年油卡对账单（CSV/PDF）、设备清单（含品牌型号与额定油耗/工时表）及公路车辆行驶里程（可选ELD导出）
+  judge: 识别各笔油品（剔除已免税红油Dyed Diesel）、剔除公路卡车PTO与怠速油耗、按Pub. 510选定最优合法分摊公式计算非道路加仑数，并与EIA年度均价核对防异常
+  act: 输出填妥的《Form 4136 + Schedule A + Statement Supporting FTC Computation – 1》PDF底稿（含供CPA直接录入的汇总表及3年留存凭证索引包），若达季度$750门槛则提示来年可改走Form 8849按季早退
+  verify: 用户或CPA将底稿并入年度所得税表提交后，核对退税到账或抵扣税额，并保留3年电子归档包备查
+required_access:
+  resources: 用户自有油卡流水CSV/PDF、设备清单与里程表（无需直接接入IRS或油卡官方私有API）
+  availability: Available
+  authorizer: 企业主或授权记账员直接上传文件
+  authorization_status: 用户自有经营数据，无需第三方API或CPA执业授权即可生成工作底稿
+  basis: 仅作为用户/CPA的合规计算与底稿打包工具，不代客签署或提交税表，无持证准入壁垒
+defensibility:
+  basis: 通用报税软件（TurboTax/QuickBooks）只问一个“非道路加仑数”总数框而不会帮用户从混合油卡中算出合规加仑数；壁垒在于沉淀WEX/Comdata/EFS油卡解析器、常见园林/工程机械油耗参数库及防IRS虚假申报风控规则
+  alternatives_and_counterevidence: 1）现有替代：改买提前免税的红油（Dyed Diesel，E1），或手工Excel统计后交给CPA；2）最强反证：大型施工队已直接使用红油储油罐（无需退税），而极小型草坪护理公司可能年均仅用几百加仑、退税额<$150不值得折腾（E1）
+personal_actionability:
+  fit: Good
+  target_customer: 无法设置红油储罐、只能用加油站清澈燃油（Clear Diesel/Gas）的小型园林绿化公司、树艺公司及冷藏车个体车主
+  deliverable: 一套《油卡非道路分摊审计底稿 + 2025/2026 Form 4136 & FTC Statement-1填充包》
+  customer_entry: r/lawncare、r/landscaping、r/Truckers、园林/冷链行业记账员社群及“Form 4136 reefer / lawn care fuel tax credit”长尾SEO
+  prerequisites: 严禁虚构加仑数或替无凭证用户编造记录（规避IRS Dirty Dozen合规红线），必须强提示仅限有油卡/收据支撑的真实商业非道路用油
+  basis: 输入为标准油卡CSV/PDF，联邦规则统一且报税季刚需明确，个人/小团队7天内可做出高价值原型
+seven_day_experiment:
+  critical_unknown: 无法使用红油的小型园林/冷藏车队主中，有多少比例确实保留了油卡或小票流水且每年可退税额>$400，从而愿意为$59底稿打包工具付费
+  test: 调研r/lawncare、r/landscaping与r/Truckers近12个月20个讨论“fuel tax credit / Form 4136 / dyed diesel”的真实帖子，并用3份真实脱敏油卡账单实测Pub. 510分摊与FTC Statement-1自动生成准确度
+  artifact: 1份《20例小微车队燃油退税实况拆解表》及1套Form 4136 + FTC Statement-1工作底稿生成原型
+  time_and_cost_budget: 7天内完成，预算<$20（纯公开检索与表格解析测试）
+  success_signal: 多数受访小车队使用油卡（WEX/EFS/信用卡）在加油站加清澈燃油且年可退税>$500，但因CPA从未主动算过而漏报，对$59底稿包反馈积极
+  kill_signal: 目标小车队普遍已改用红油储罐，或因全部用无明细个人卡加油而根本无法满足IRS凭证留存要求
