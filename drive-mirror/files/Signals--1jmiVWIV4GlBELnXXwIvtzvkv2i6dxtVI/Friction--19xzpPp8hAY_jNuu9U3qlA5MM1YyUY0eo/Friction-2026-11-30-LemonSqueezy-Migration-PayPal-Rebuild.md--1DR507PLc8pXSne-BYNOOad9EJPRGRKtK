@@ -1,0 +1,22 @@
+Signal ID: Friction-2026-11-24-lemonsqueezy-migration (沿用，新增 2026-11-24~30 证据)
+Type: Friction
+What Changed: Lemon Squeezy（数字商品 Merchant of Record）于 2026-11-16 关闭新店注册，宣布 2027-03-31 起停止所有交易处理（含订阅续费）。已有付费商店必须迁移；推荐路径 Stripe Managed Payments 不支持 license key / file delivery，PayPal 订阅完全无法迁移。
+Friction: Migration / Integration / Payment / Authentication（license 验证）。具体：强制切换支付处理器 + 失去内置数字履约；现有客户可能需重新同意或重新输入支付方式；license keys 与文件交付必须重建或迁移至第三方；PayPal 续费在截止日后失败。
+Money: 已使用 Lemon Squeezy MoR 服务（支付、税务、基础许可）并支付费用的独立开发者与 micro-SaaS，现正进行或计划手动迁移工作（数据导出、license key 处理、应用更新、客户沟通、替代履约设置）。关联损失：4–8 周迁移的 labor/time 成本、PayPal 无法迁移或 re-consent 导致的潜在 revenue loss / churn、重新发放 keys 或处理访问丢失的 support cost。
+Evidence:
+1. 官方 Lemon Squeezy migration docs（2026-11-30 访问）：“Lemon Squeezy is winding down and will stop processing transactions on March 31, 2027.” “Managed Payments doesn’t deliver files, license keys, or download links.” “PayPal: Not currently supported on Managed Payments.” “PayPal subscriptions can’t migrate. Customers will need to start a new subscription using a supported payment method.” Key dates: 新注册关闭 2026-11-16；tooling 2026-12-02；建议最晚 mid-January 开始；流程可达 8 周。https://docs.lemonsqueezy.com/migration 与 https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy
+2. Reddit r/SaaS（2026-11-24，原帖）：$63 MRR 的 scrum/kanban 工具创始人（1 个付费组织，7 人）：“Now I get to rebuild billing.” “What I have to rebuild (Laravel app): checkout, 13 webhook handlers, per-seat quantity changes, the monthly/annual switch, trial alignment, and the "update card" button.” “PayPal subscriptions can't migrate at all; those customers have to buy again.” https://www.reddit.com/r/SaaS/comments/1y4efjw/lemon_squeezy_is_shutting_down_heres_my_migration/
+3. 同一帖评论（原话）：建议尽早对唯一付费客户重订阅以避免工具 bug；“the webhook rewrite as the risky part”；导出发票与历史以免日后无法获取；“do any refunds before March 31”。
+4. 官方公告与 docs 确认：Card 订阅多数可迁移无需客户重新输入卡；PayPal 不行；印度卡需重新授权；statement descriptor 变为 LINK.COM*；客户至少 14 天通知。
+Mechanism: 已付费商店失去他们已付费的集成支付 + 履约层。迁移工具覆盖支付但不覆盖数字交付，迫使对 keys/files 进行单独手动或第三方工作。无法迁移的 PayPal 订阅与潜在卡重新输入导致续费失败与支持负载。推断：延迟或不完整迁移直接减少可回收订阅收入并增加创始人劳动。
+Current Workaround: 手动导出 customers/orders/subscriptions/license keys；重建或购买独立 licensing/fulfillment（自建服务器、Polar、Dodo 或第三方 license 服务）；客户通知与 re-consent 流程；应用更新将验证指向新处。成本依据：官方估计 4–8 周端到端；用户报告先前切换 5 周、“budget a weekend”仅 license/file 部分；截止日前未完成则风险访问丢失。
+Payer: 已支付 MoR 服务费用的独立开发者与 micro-SaaS 运营者，他们需要保留现有付费客户并避免自己构建完整 licensing 基础设施。依据：多帖明确寻求无需重度自建代码的 licensing + payments drop-in 替代，以及商业工具已宣传 key import / migration 协助。
+Economic Effect: labor / time + potential revenue / churn / failed transaction (PayPal renewals, re-consent drop-off)
+Friction Value: Frequency = 所有使用 licensing 或 file delivery 和/或有 PayPal 订阅的活跃 Lemon Squeezy 商店（精确数量未知；一帖 trustmrr 样本显示 212 个有真实收入的 LS 启动）。单次经济影响 = 创始人/工程时间数周（官方指南 4–8 周）+ 续费部分流失风险（未知 %；评论指出 re-consent churn “tends to cost more than the integration work”）。可回收比例 = 若在 mid-January 2027 前存在低摩擦 import + validation 工具则高（未知确切付费意愿）。数字未编造；基于官方时间线与用户报告努力。
+Persistence: Structural（平台依赖风险与推荐迁移路径对数字商品的不完整功能对等；类似 MoR 关闭此前发生过）。急性截止日期为 Temporary（至 2027-03-31）。
+Next Question: 活跃 Lemon Squeezy 商店中使用内置 license keys 或 file delivery 的比例是多少，以及其收入中无法迁移的 PayPal 订阅占比是多少？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-11-30T09:37:00+08:00
+Role Spec Status: reviewed
+
+Observation window used: 2026-11-23 to 2026-11-30 (Asia/Taipei), first trial run as specified (though folder contains prior Signals on this theme; no index provided so no cross-history dedup claimed). Sources accessed: Web (official docs, blogs), Reddit (multiple threads including new 2026-11-24 primary post). X searches in window yielded no additional high-signal primary evidence. GitHub not yielding relevant issues. No prior Signal index available.

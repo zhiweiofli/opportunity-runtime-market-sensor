@@ -1032,6 +1032,21 @@
       "source_status": "present"
     },
     {
+      "id": "1DR507PLc8pXSne-BYNOOad9EJPRGRKtK",
+      "title": "Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-11-30T01:38:02.909Z",
+      "drive_url": "https://drive.google.com/file/d/1DR507PLc8pXSne-BYNOOad9EJPRGRKtK/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md--1DR507PLc8pXSne-BYNOOad9EJPRGRKtK",
+      "sha256": "8ad637bdee5c65308143b1d2ed22319943b2a741a5001d77bf8a904f2ce3d699",
+      "source_status": "present"
+    },
+    {
       "id": "1Dseq03oYMTkNNoU_ezX9cSZVX6mCJKhJbMJPZPKFVb8",
       "title": "Research-UW-20261125-STRHost-AirCoverSmallDamagePacket.md",
       "folder_path": [
@@ -3724,6 +3739,21 @@
       "source_status": "present"
     },
     {
+      "id": "1qMBHk6UacW1D59hh-n8VrjMqdYCbk3UfznCYo1q49js",
+      "title": "Business-20261130-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-11-30T01:44:10.728Z",
+      "drive_url": "https://docs.google.com/document/d/1qMBHk6UacW1D59hh-n8VrjMqdYCbk3UfznCYo1q49js/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261130-no-signal.md--1qMBHk6UacW1D59hh-n8VrjMqdYCbk3UfznCYo1q49js.txt",
+      "sha256": "7827cb8f46e6f49e27d1664e6f238b3394364de626df45abdbd011851ffac7de",
+      "source_status": "present"
+    },
+    {
       "id": "1qP8EMLp6tVGatoiCTx9cZx7NyRgqFlLh9aKLMOir1c4",
       "title": "Research-IBF-20261117-MicrosoftPublisher-Oct2026EOL-PubArchiveMigration.md",
       "folder_path": [
@@ -4410,5 +4440,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-11-29T18:29:58.048249+00:00"
+  "last_changed_at": "2026-11-30T03:34:09.332513+00:00"
 }

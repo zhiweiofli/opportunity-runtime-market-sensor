@@ -1,0 +1,46 @@
+﻿Business Sensor 观察记录：NO_SIGNAL (2026-11-30)
+元数据项
+	内容与规格
+	任务版本
+	business-sensor@0.2.1
+	角色规范状态
+	reviewed
+	观察窗口 (Asia/Taipei)
+	2026-11-23 09:42:52 至 2026-11-30 09:42:52 (UTC+08:00)
+	判定结果
+	NO_SIGNAL
+	逻辑存储路径
+	Opportunity Runtime/Signals/Business/Business-20261130-no-signal.md
+	实际输出目录
+	Opportunity Runtime/Signals/Business/
+	历史去重核对
+	已核对历史 20 项商业信号（含 11 月 25 日建档的 Business-20261125-google-workspace-mcp-api-toll.md）及此前归档的 NO_SIGNAL 检查点
+	1. 检索与核实范围 (Retrieval Scope)
+本轮感知重点覆盖 2026-11-28 至 2026-11-30（Asia/Taipei）月末切换窗口内全球云计算应收对账工具发布、主流大模型 11 月 30 日既定促销到期节点、美国联邦法规与移民局（USCIS）费率生效节点、以及消费端动态定价与编程工具市场动态。
+
+
+重点核实了 AWS 发布免费企业应付账款对账工具 AWS Payments Manager、Google Gemini 4 Carbon / Argon 及 OpenAI GPT-5.6 Sol 11 月 30 日促销到期、USCIS EB-5 申请费翻倍及 CMS GLOBE 药品定价模型 11 月 30 日生效、以及 Instacart AI 动态定价测试与 Rocket New 关停等候选事件。
+2. 候选动态逐项评估与过滤原因 (Evaluated Events & Filtering)
+候选事件 1：AWS 发布免费企业级对账应用 AWS Payments Manager（2026-11-29 发布）
+* 事实摘要：根据 AWS 官方公告 AWS announces Payments Manager，AWS 于 11 月 29 日推出 Microsoft Teams 应用 AWS Payments Manager，帮助企业财务团队将 SAP Ariba、Coupa 等采购门户记录与 AWS 应收账款自动对账，不收取任何额外费用（at no additional cost），2027 年将扩展至 Zip、Tradeshift 等系统。
+* 门槛对照与过滤原因：触发快速 Kill（无新增收费 / 平台原生吃掉）。AWS 免费原生提供账单与采购系统对账能力，无新增商业收费或分成节点，反而压缩了外部轻量级云账单对账插件的市场空间，执行快速 Kill（IGNORE）。
+候选事件 2：11 月 30 日既定大模型促销到期与模型退场节点（2026-11-30）
+* 事实摘要：根据 Google AI Studio Pricing、OpenAI API Pricing 与 AI API Price Calendar，Google Gemini 4 Carbon 与 Gemini 4 Argon 的 $2/$10 首发促销价于 2026 年 11 月 30 日截止（12 月 1 日起翻倍至 $4/$20，且 Argon 同日从 Antigravity 移除）；OpenAI GPT-5.6 Sol 的 $4/$20 促销期于 11 月 30 日结束；Anthropic claude-sonnet-4-5-20250929 于 11 月 30 日关停。
+* 门槛对照与过滤原因：未通过门槛 1（新增独立商业事实）。上述价格切换均为数周至数月前即已公布并纳入既有跟踪池的既定排期节点，本轮无突发定价结构变动，继续列入 WATCH 以观察 12 月 1 日生效后的实际预算分流。
+候选事件 3：USCIS EB-5 移民申请费翻倍与 CMS GLOBE 药价模型生效（2026-11-30 生效）
+* 事实摘要：根据 3G Fund 与 Federal Register，USCIS EB-5 新规自 11 月 30 日起将 I-526E 申请费从 $3,675 提高至 $7,850（+114%）、区域中心 I-956F 费从 $17,795 升至 $42,675；同日 CMS 医疗保险 GLOBE 国际药价对标模型正式生效，2028 年谈判药价于 11 月 30 日前公布。
+* 门槛对照与过滤原因：均属于政府行政收费与医疗监管合规规则调整（且早于 9–10 月即已定稿），缺乏 3–5 人轻资产软件或数据情报小团队的可持续切入收费站，执行快速 Kill（IGNORE）。
+候选事件 4：Instacart AI 动态定价测试与 Rocket New 关停（2026-11-29）
+* 事实摘要：Emergent 报道生鲜电商 Instacart 上线 AI 支付意愿动态测试定价；同时报道 AI 编程初创 Rocket New 于 11 月 29 日宣布关停服务。
+* 门槛对照与过滤原因：均属于第三层单一企业商业动态新闻，既无跨行业结构性预算迁移凭证，亦无独立小团队可捕获节点，执行快速 Kill（IGNORE）。
+3. 判定依据与准则遵循 (Justification)
+本传感器严格遵循"宁缺毋滥，证据不足不凑数"的核心准则。本轮检索窗口内未出现同时满足"一手资金凭证、非单点偶发、结构性变化、持续性、3–5人独立小团队可捕获路径"五项核心门槛的新增商业信号，候选项均属于云厂商免费对账工具、既定排期的月末模型促销到期、政府行政/医疗合规生效或单一公司新闻。因此本轮确认为 NO_SIGNAL。
+4. 持续追踪与忽略清单 (Watch & Ignore List)
+持续追踪 (Watch List)
+* 12 月 1 日多模型与云服务调价落地反馈：重点观察明日（12 月 1 日）Gemini 4 Carbon / Argon 翻倍至 $4/$20 及 Cloudflare Search for Agents 启动计费后，是否引发开发者向 Gemini 4 Hydrogen（$1.50/$7.50）、GPT-6.2 Sol（$2/$10）或 Qwen4-Max 的真实生产预算迁移。
+* Google Workspace MCP 生态应对进展：持续追踪 Business-20261125-google-workspace-mcp-api-toll 公布后，主流 Agent 编排框架对 Scaled Tier 零免费额度规则的架构调整与 Docs/Sheets/Slides MCP 单价公布动态。
+* Canva Developer Portal API 定价页上线动态：继续等待 Canva REST API 与 Canva Craft 模型的具体调用单价表。
+明确忽略 (Ignore List)
+* 云厂商免费原生提供的账单对账与采购门户集成应用。
+* 已提前数周预告且按既定日程到期的常规模型促销节点。
+* 政府行政规费、移民局申请费及医疗保险药品监管法规调整。
