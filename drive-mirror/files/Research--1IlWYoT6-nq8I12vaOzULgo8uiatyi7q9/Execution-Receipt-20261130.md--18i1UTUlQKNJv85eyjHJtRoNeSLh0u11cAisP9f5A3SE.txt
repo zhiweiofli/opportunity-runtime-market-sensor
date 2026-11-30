@@ -1,0 +1,31 @@
+﻿Execution Receipt: Batch 2026-11-30 (researcher@0.2.2)
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Timezone: Asia/Taipei (UTC+08:00)
+* Batch Cutoff Timestamp: 2026-11-30T17:12:11+08:00
+* Generated At: 2026-11-30T17:15:30+08:00
+* Queue Status: ALL_PENDING_SIGNALS_PROCESSED (2 new qualified signals + 1 incremental R2 update processed; 0 remaining pending)
+1. Directory Coverage
+* Signals Root (1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI): Full coverage verified (2 new qualified UW-* signals created at 2026-11-29T16:47Z / 2026-11-30T00:47+08:00).
+* Business Input (1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg): Full coverage verified (1 new operational record Business-20261130-no-signal.md found and excluded).
+* Friction Input (19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo): Full coverage verified (1 new Friction observation Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md created at 2026-11-30T01:38:02.909Z / 2026-11-30T09:38:02+08:00).
+* Market Input (12UTQ8sbPG0Ryv3mA0YB7EtWTjH3Ri0G2): Full coverage verified (0 files).
+* Research Output (1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9): Full coverage verified (prior baseline: 119 unique signals through Execution-Receipt-20261129.md).
+2. Batch 2026-11-30 Research Results (3 Processed, 0 Pending)
+1. UW-20261130-SmallBusiness-Notice972CGPenaltyWaiver (2026-11-30T00:58:00+08:00, uneconomic-work@0.1)
+   * Source: UW-20261130-SmallBusiness-Notice972CGPenaltyWaiver.md
+   * Research Output: UW-20261130-SmallBusiness-Notice972CGPenaltyWaiver.md
+   * Result: R2 | HYPOTHESIS_READY
+2. UW-20261130-SmallFleet-OffRoadFuelTaxCredit (2026-11-30T00:58:00+08:00, uneconomic-work@0.1)
+   * Source: UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md
+   * Research Output: UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md
+   * Result: R2 | HYPOTHESIS_READY
+3. Friction-2026-11-24-lemonsqueezy-migration (2026-11-30 Incremental Observation) (2026-11-30T09:37:00+08:00, friction-sensor@0.2.1)
+   * Source: Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md
+   * Research Output: Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md
+   * Result: R2 Incremental Update | HYPOTHESIS_READY
+3. Exclusions, Skips & Cumulative Coverage
+* Excluded Operational Non-Signals: Business-20261130-no-signal.md (business-sensor@0.2.1, NO_SIGNAL checkpoint).
+* Previously Underwritten Skipped: 119 unique historical signals (Batch 20261129 and prior).
+* Waiting for Resume / Pending History Verification / Failed: 0.
+* Cumulative Coverage: 121 unique signals (122 observations including incremental R2 updates; 100% coverage up to 2026-11-30T17:12:11+08:00).

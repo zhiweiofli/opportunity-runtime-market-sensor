@@ -1,0 +1,50 @@
+﻿Incremental Research Record: Friction-2026-11-24-lemonsqueezy-migration (2026-11-30 Update)
+* Source Signal IDs: Friction-2026-11-24-lemonsqueezy-migration
+* Source Signal References:
+   * Signal ID: Friction-2026-11-24-lemonsqueezy-migration | Generated At: 2026-11-30T09:37:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md | Source File Modified At: 2026-11-30T01:38:02.909Z
+|---|---|---|2026-11-24 HYPOTHESIS_READY)
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-11-30T17:15:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: New Nov 24–30 evidence confirms Lemon Squeezy's March 31, 2027 hard shutdown (no extensions) (Lemon Squeezy Migration FAQ), with Stripe Managed Payments (SMP) migration tooling opening Dec 2, 2026 at a 1.5% reduced fee until Dec 1, 2027 (tiun.io, 2026-11-21, ClonePartner, 2026-11-23). SMP excludes license keys, file delivery, affiliates, and PayPal, and only supports 37 countries. A Nov 24 founder post (r/SaaS) documents rebuilding 13 webhook handlers, per-seat billing, and losing PayPal subscriptions entirely. Competing MoRs (Paddle, Polar, Flowdee) are racing to publish migration guides.
+   * Unknown: Exact share of active Lemon Squeezy stores whose revenue depends on PayPal subscriptions or built-in license-key/file delivery.
+   * Decision-Critical Unknown: Whether indie/micro-SaaS founders will pay $99–$299 for a drop-in PayPal win-back/re-consent + license-key/webhook shim rather than migrating directly to Polar/Paddle/Dodo for free.
+Gate Checks
+   * Money: 通過 (PASS) — Active revenue-generating indie SaaS/digital stores face 4–8 weeks of engineering rebuild + direct PayPal subscription churn (r/SaaS, Lemon Squeezy Docs).
+   * Mechanism: 通過 (PASS) — Official SMP path leaves license keys, digital file delivery, affiliates, 13+ webhook schemas, and 100% of PayPal subscriptions unmigrated (tiun.io).
+   * Persistence: 通過 (PASS — 急性遷移窗口至 2027-03-31) — Hard 4-month migration sprint (Dec 2 tooling launch -> mid-January recommended start -> March 31, 2027 cutoff) plus structural MoR vendor-lock-in lessons.
+   * Capture: 通過 (PASS) — Focused data/automation wedge: PayPal subscriber re-consent/win-back workflow + Lemon Squeezy-compatible license-key/webhook drop-in adapter ($99–$299 one-time or migration sprint), avoiding heavy payment-processing licensing.
+Opportunity Hypothesis
+   * Opportunity Hypothesis: Lemon Squeezy PayPal Subscriber Recovery & License-Key/Webhook Drop-In Migration Kit (R2 Incremental Refinement)
+   * Source Signal IDs: Friction-2026-11-24-lemonsqueezy-migration
+   * Source Signal References:
+   * Signal ID: Friction-2026-11-24-lemonsqueezy-migration | Generated At: 2026-11-30T09:37:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md | Source File Modified At: 2026-11-30T01:38:02.909Z
+   * Money: Indie SaaS & digital product stores preserving recurring MRR (especially unmigratable PayPal subscriptions) and saving 4–8 weeks of billing/webhook/licensing rebuild (r/SaaS).
+   * Mechanism: Automated Lemon Squeezy CSV export parser separates card vs. PayPal subscribers, triggers 14-day-compliant re-consent/win-back checkout campaigns for PayPal users, and provides a drop-in license-key verification & webhook translator endpoint.
+   * Capture: Migration kit + lightweight license/webhook shim ($99–$299), zero MoR custody risk.
+   * Durability: Hard March 31, 2027 cutoff with zero extensions (Lemon Squeezy FAQ).
+   * Evidence:
+   1. Lemon Squeezy Migration FAQ — Confirms March 31, 2027 hard cutoff with no extensions.
+   2. tiun.io Alternatives Guide (2026-11-21) — Confirms Dec 2 tooling launch, 1.5% SMP fee, 37-country limit, and no license keys/files/PayPal on SMP.
+   3. r/SaaS Migration Post (2026-11-24) — First-hand Laravel rebuild scope (13 webhooks, per-seat, PayPal repurchase).
+   4. ClonePartner Migration Guide (2026-11-23) — Confirms webhook schema, billing date, and trial alignment traps.
+   * Counter Evidence:
+   1. Competing MoR Free Migration Guides: Polar, Paddle, and Dodo Payments offer free migration tooling/docs to win Lemon Squeezy merchants.
+   2. Temporary Cutoff: Acute demand peaks Dec 2026–March 2027 and ends March 31, 2027.
+   * Critical Unknown: What % of active Lemon Squeezy stores rely on PayPal or license keys and prefer a $99–$299 drop-in kit over Polar/Paddle's free migration paths.
+   * Falsification: If >80% of affected stores have negligible PayPal MRR and migrate cleanly via Polar/Dodo/SMP Dec 2 tooling without external shims.
+   * Next Test: Audit 20 Lemon Squeezy merchants from r/SaaS / trustmrr on PayPal MRR share and license-key dependencies ahead of Dec 2 SMP tooling launch.
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-11-30T17:15:00+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+Condition 2 & 3 met: Incremental R2 update confirms PayPal + license-key/webhook shim wedge ahead of Dec 2, 2026 tooling launch; further progress requires merchant validation.
+Resume Condition
+N/A (HYPOTHESIS_READY).
+Learning Summary
+   * What became more likely: SMP's 37-country limit + lack of PayPal/license keys/files creates concrete migration leakage that Polar/Paddle docs alone don't automate for existing PayPal subscribers.
+   * What became less likely: Competing on generic card-subscription migration after Dec 2 SMP tooling launches.
+   * What did we rule out: Building a new Merchant of Record payment processor.

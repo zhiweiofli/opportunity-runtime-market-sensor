@@ -1,0 +1,50 @@
+﻿Research Record: UW-20261130-SmallFleet-OffRoadFuelTaxCredit
+* Source Signal IDs: UW-20261130-SmallFleet-OffRoadFuelTaxCredit
+* Source Signal References:
+   * Signal ID: UW-20261130-SmallFleet-OffRoadFuelTaxCredit | Generated At: 2026-11-30T00:58:00+08:00 | Task Version: uneconomic-work@0.1 | Source File URL: UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md | Source File Modified At: 2026-11-29T16:47:53.523Z
+|---|---|---|(Economic Underwriting)
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-11-30T17:14:30+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Off-road undyed diesel and gasoline qualify for a $0.243/gal refundable federal excise tax credit via IRS Form 4136 / Form 8849 with a 3-year lookback (IRC § 6511) (FuelGo, 2026-10-16, Blue Cloud CPA, 2026-11-01, IRS Form 4136). A reefer owner-operator (4,000 gal/yr = $972/yr) or small excavation contractor (10,000 gal/yr = $2,430/yr) often leaves $777–$2,430+/yr unclaimed because CPAs charge $250+ just for a written diagnostic (Blue Cloud CPA), and 2025–2026 Form 4136 added mandatory Part I equipment details, Column (d) actual fuel cost (IRS 2025 Instructions), and Statement Supporting Fuel Tax Credit (FTC) Computation – 1 (KSM CPA).
+   * Unknown: Exact share of small landscaping/reefer operators using clear taxed fuel via WEX/Comdata/EFS cards (rather than dyed diesel or unitemized cash) with >$400/yr recoverable credit.
+   * Decision-Critical Unknown: Whether small landscaping/tree-care/reefer operators maintain itemized fuel-card records and will pay $59/year ($99 for 3-year lookback) for automated Pub. 510 allocation + FTC Statement-1 workpaper generation.
+Gate Checks
+   * Money: 通過 (PASS) — $0.243/gal refundable federal credit yielding $777–$2,430+/yr (3-year lookback $2,300–$7,300+); Blue Cloud CPA charges $250 for diagnostic alone (Blue Cloud CPA, FuelGo).
+   * Mechanism: 通過 (PASS) — Mainstream tax software (TurboTax) only asks for a single total off-road gallon number, while 2025–2026 Form 4136 requires equipment-level substantiation and FTC Statement-1 (IRS 2026 Draft Instructions).
+   * Persistence: 通過 (PASS) — Structural federal IRC § 6427 / Form 4136 excise credit + newly tightened IRS substantiation rules (Part I + Column (d) + FTC Statement-1).
+   * Capture: 通過 (PASS) — A 1–3 person team can build a WEX/Comdata/EFS CSV/PDF parser + Pub. 510 allocation engine + Form 4136 & FTC Statement-1 workpaper pack ($59/yr, $99 3-year) with zero CPA licensing needed.
+Opportunity Hypothesis
+   * Opportunity Hypothesis: Fuel-Card Off-Road Allocation Engine & Form 4136 / FTC Statement-1 Workpaper Generator
+   * Source Signal IDs: UW-20261130-SmallFleet-OffRoadFuelTaxCredit
+   * Source Signal References:
+   * Signal ID: UW-20261130-SmallFleet-OffRoadFuelTaxCredit | Generated At: 2026-11-30T00:58:00+08:00 | Task Version: uneconomic-work@0.1 | Source File URL: UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md | Source File Modified At: 2026-11-29T16:47:53.523Z
+   * Money: Small landscaping, excavation, tree-care, and reefer owner-operators buying clear taxed fuel at retail pumps recovering $777–$2,430+/yr ($0.243/gal), replacing $250+ CPA manual diagnostics (Blue Cloud CPA).
+   * Mechanism: Automated WEX/Comdata/EFS fuel-card parsing excludes dyed diesel and ineligible highway PTO/idling, applies IRS Pub. 510 allocation formulas, cross-checks EIA averages, and outputs filled Form 4136 + Schedule A + FTC Statement-1 audit workpapers.
+   * Capture: Self-serve workpaper software ($59/tax year or $99 3-year lookback), zero CPA signing liability, zero hardware.
+   * Durability: Structural federal Form 4136 credit (IRS Fuel Tax Credit) and permanent 2025–2026 substantiation requirements (IRS Form 4136 Instructions).
+   * Evidence:
+   1. FuelGo Off-Road Diesel Guide (2026-10-16) — Confirms $0.243/gal federal rate, 2025–2026 Part I & Column (d) fields, and state-level differences.
+   2. Blue Cloud CPA (2026-11-01) — Verifies $777–$972+ reefer examples, 3-year lookback, IFTA non-conflict, and $250 CPA diagnostic fee.
+   3. IRS 2025 Form 4136 Instructions — Confirms Part II Column (d) actual fuel cost requirement.
+   4. KSM CPA (2025-01-28) — Confirms mandatory Statement Supporting Fuel Tax Credit (FTC) Computation – 1.
+   * Counter Evidence:
+   1. Dyed Diesel Substitution: Larger contractors install on-site dyed diesel tanks (pre-exempt, no Form 4136 needed) (FuelGo).
+   2. Receipt/Threshold Friction: Micro lawn-care operators using <500 gal/yr (<$120 credit) or paying cash without itemized receipts cannot justify or substantiate claims.
+   * Critical Unknown: What share of clear-fuel landscaping/reefer operators retain WEX/EFS/credit-card statements and have >$400/yr eligible off-road gallons to justify a $59 workpaper pack.
+   * Falsification: If >80% of target small fleets either already use dyed diesel tanks or lack itemized fuel records required by FTC Statement-1.
+   * Next Test: Audit 20 recent threads on r/lawncare, r/landscaping, and r/Truckers and test Pub. 510 allocation + FTC Statement-1 generation on 3 sanitized fuel-card CSVs (<$20 budget, 7 days).
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-11-30T17:14:30+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+Condition 2 & 3 met: All four gates are sufficiently answered; remaining critical unknown requires fleet fuel-record validation.
+Resume Condition
+N/A (HYPOTHESIS_READY).
+Learning Summary
+   * What became more likely: Targeting bookkeepers/CPAs serving landscaping & reefer fleets (or direct WEX/Comdata cardholders) solves the FTC Statement-1 bottleneck cleanly.
+   * What became less likely: Serving cash-only micro lawn crews with <$150/yr eligible credit.
+   * What did we rule out: Acting as a tax preparer signing returns on behalf of clients.
