@@ -1,0 +1,114 @@
+﻿---
+signal_id: IBF-20261201-DCloud-UniApp-2027AppEOL-VaporMigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: 2026 年 11 月下旬，DCloud 官方文档及多篇技术媒体确认：继 2024 年停止维护 nvue 与 5+ Runtime 后，官方将于 2027 年初正式停止维护传统 uni-app 的 App 平台以及 uni-app x 的 VDOM 平台，全面转向基于 UTS 与原生渲染的 uni-app x 蒸汽模式（Vapor Mode）。虽然已上线老 App 不会立刻下线，但后续新版 Android/iOS 系统兼容问题、第三方原生插件生态萎缩及应用商店合规适配将逐步暴露；且从传统 uni-app 迁往 uni-app x 蒸汽模式并非简单版本升级——官方《uni-app升uni-app x指南》（2026-11-09 更新）与 2026-11-08 掘金真实 110 页项目迁移复盘均指出：nativeplugins 原生插件与 plus.* API 全部失效不能复用、wxs/renderjs 必须重写，更隐藏着“编译零报错但真机渲染全错”的样式红线（如 gap 被静默丢弃、<view> 文字颜色不继承给 <text>、裸文本按钮塌缩等）。
+money: 涉及中国数以十万计仍在生产运行传统 uni-app（尤其是依赖 Vue2/Vuex、uView-plus 及各类 App 原生插件）的企业移动应用、政务/行业 App 及外包开发团队。2026-11-08 真实 110 页中型项目迁移复盘显示，仅首个迁移提交就改动了 1,560 个文件、涉及 449 处主题调用替换、2,286 处变量与 79 个 .uvue 文件的真机像素级样式返工；一旦组件库缺乏同接口 x 版本或遗漏原生插件评估，迁移工时与真机排坑成本将成倍放大（具体外包市场标准报价因项目差异大，未获取公开均价，置为 null）。
+evidence:
+  - id: E1
+    source: https://www.51cto.com/article/862201.html
+    source_date: '2026-11-26'
+    accessed_at: '2026-12-01'
+    fact: 全文核实：报道 DCloud 官方确认将于 2027 年初停止 uni-app App 平台与 uni-app x VDOM 平台维护，转向蒸汽模式；指出虽不会直接下线，但老项目将面临新版 Android/iOS 兼容、原生插件萎缩及迁移并非简单升级的现实成本。
+  - id: E2
+    source: https://doc.dcloud.net.cn/uni-app-x/uniapptox.html
+    source_date: '2026-11-09'
+    accessed_at: '2026-12-01'
+    fact: 全文核实：DCloud 官方 14 步迁移指南确认 uni-app x 不支持 Vue2/选项式 API/mixin/plus.*/wxs/renderjs 及老式 nativeplugins 原生组件插件；强制要求全部改用 flex 布局、文字包入 <text> 且不继承父样式，并建议先在老工程补齐自动化测试。
+  - id: E3
+    source: https://juejin.cn/post/7705299006126211110
+    source_date: '2026-11-08'
+    accessed_at: '2026-12-01'
+    fact: 全文核实：110 页开源 App（mcode）迁往 uni-app x 蒸汽模式实录（60 次提交、首提交改 1,560 文件），量化揭露核心痛点：组件库是否具备同接口兼容版决定成败；编译器对 gap 仅给警告、父级 color 不继承等导致“编译通过但真机间距为 0、文字变黑”，累计返工 444 条 gap、126 处 color 下沉及 55 处按钮，并靠 AGENTS.md 样式红线与契约测试才收住回归。
+mechanism: 事实：国内大量中小微企业 App 由小型外包公司或兼职前端基于传统 uni-app + 插件市场组件库建成，2027 年初停维已成定局，而迁往蒸汽模式存在“原生插件断层 + 编译不报错但真机错位”的双重陷阱（E1, E2, E3）。推断：许多团队盲目让通用 AI 直接改写代码，结果在无红线约束和真机验收门禁的情况下批量产出表面能编译、真机却面目全非的 .uvue 页面，或者改到一半才发现核心第三方原生插件根本没有 UTS 替代品而被迫推倒重来。
+persistence: Structural
+next_question: 仍在维护传统 uni-app App 的国内中小技术团队与软件外包工作室，是否愿意为“迁移前依赖可行性自动体检 + 蒸汽模式样式红线/契约测试套件”付费，以规避盲目开工返工？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-01T17:48:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 跨平台移动应用开发框架与插件生态
+  brand: DCloud
+  model: 传统 uni-app (App 平台 / Vue2 / nvue / 5+ Runtime) & uni-app x VDOM
+friction:
+  type: 原厂技术路线退场与跨架构兼容性断层
+  symptom: 2027 年初停维后无法跟进新系统与商店合规；迁往蒸汽模式时 nativeplugins/plus/wxs 失效，且 gap/color 继承/min-height 等导致编译通过但真机渲染错乱
+installed_base:
+  estimate: 国内数以十万计采用传统 uni-app 构建并已上架应用商店的企业/政务/行业及外包 App（精确活跃 App 数待核实）
+  basis: uni-app 为国内前端跨端事实主力框架，2026-11 官宣停维 App 端后在 51CTO、CSDN、掘金与阿里云开发者社区引发密集讨论（E1, E3）。
+current_solution:
+  description: 1) 暂不升级赌老包不触及新系统崩溃；2) 由内部前端或外包团队按官方 14 步指南逐页手工摸索改写；3) 彻底推翻改用 Flutter 或原生开发。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: CNY
+  basis: 公开资料中尚未检索到“uni-app 迁 uni-app x”标准化外包单页/整包市场均价，严格置 null。
+alternative:
+  description: 交付“uni-app 迁蒸汽模式只读体检脚本 + AI 改造防错规则/契约测试套件”（本地扫描仓库中的 nativeplugins、plus.*、wxs/renderjs、组件库 x 版兼容状态及 gap/伪元素/min-height 违规点，生成迁移工时风险清单、AGENTS.md uvue 样式红线规则及 Jest 契约测试模板）
+  estimated_solution_cost: 299.0
+  currency: CNY
+  basis: 待验证商业假设：向中小技术团队或软件外包公司销售一次性代码体检工具与工程化红线/测试套件（¥299）。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: DCloud 官方提供 14 步指南与 uni-agent，但偏向指导重度改造，缺乏“开工前 5 分钟一键扫出原生插件死穴 + 固化真机样式红线契约测试”的轻量化工程包。
+signals:
+  recurrence: high
+  urgency: medium
+  diy_activity: high
+  basis: 2026-11 刚官宣 2027 年初停维，社区已出现开发者自写批量替换脚本、架构笔记与契约测试的自救复盘（E3）。
+assessment:
+  installed_base:
+    value: high
+    basis: 国内中小微企业与外包行业存量 uni-app App 基数极高
+  friction_rate:
+    value: high
+    basis: 凡依赖传统 uni-app App 端、Vue2/选项式 API、plus.* 或老组件库的项目迁移均会命中上述兼容性红线
+  failure_cost:
+    value: medium
+    basis: 盲目开工后才发现原生插件无替代或真机像素大面积错乱，极易造成数人周的返工浪费
+  support_gap:
+    value: high
+    basis: 官方明确 2027 年初停止 App 端与 VDOM 维护，且明确原生组件插件不可复用
+  switching_cost:
+    value: high
+    basis: 重写原生插件或整体换用 Flutter/RN 成本高昂
+  vendor_repair_speed:
+    value: low
+    basis: 官方战略已全面押注 uni-app x 蒸汽模式，不会恢复传统 App 端常规演进
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 299.0
+  currency: CNY
+  scope: 因缺乏公开统一的第三方“uni-app 迁前评估/改造”市场报价基准，不强算杠杆倍数
+  basis: 严格遵循不编造未核实基线报价原则，置 null
+opportunity_durability:
+  value: high
+  basis: 从 2026 年底官宣至 2027 年及以后，只要存量 App 面临 Android/iOS 新版本兼容或应用商店新规，迁移评估需求就会持续释放
+economic_value:
+  level: High
+  payer: 维护多款客户 App 的中小型软件外包公司技术负责人、以及缺资深原生工程师的企业内部前端团队（推测）
+  economic_anchor: 中型 110 页项目即涉及 1,560 个文件与数百处真机样式返工（E3），开工前漏判一个原生插件或样式陷阱即可浪费数人周研发人力
+  capture_mechanism: 打包“离线 AST/正则静态风险扫描器 + uvue 样式红线规则库（适配 Cursor/Claude Code/uni-agent）+ 契约测试与真机四门禁验收模板”，按团队/项目复用销售
+  repeatability: Vue/CSS 样式红线、plus.*/wxs 禁用清单与契约测试架构跨所有 uni-app 仓库 100% 通用，开发一次即可无限次交付
+  basis: 相比于外包团队自己踩坑返工几天，两三百元买一套经过实战验证的扫描器与 AI 防错规则库几乎无决策门槛
+personal_actionability:
+  fit: Good
+  route: 开发“uni-app 迁 uni-app x 蒸汽模式静态体检 CLI + AI 样式红线与契约测试套件”（纯本地代码工具与工程规范包，零运维/零售后）
+  target_customer: 承接历史 App 迭代的外包开发工作室、以及正准备在 2027 年前评估迁移成本的中小企业前端主管
+  deliverable: 1）本地静态扫描脚本（输出 plus.*/wxs/nativeplugins/违规 CSS/组件库兼容性报告）；2）即插即用 uvue 样式红线规则文件；3）导入完整性与样式回归契约测试模板
+  pricing_hypothesis: ¥199-¥399/套（开源基础扫描引流，完整红线规则+契约测试+人工 1 小时迁移可行性评估包收费，待验证）
+  customer_entry: 稀土掘金、DCloud Ask 问答社区、GitHub uni-app 生态仓库及微信前端/外包交流群
+  fit_basis: 纯静态代码分析脚本与工程化文档交付，完全在客户本地运行，不接触客户业务服务器，不承担后续业务代码质量责任
+  prerequisites: 熟悉 Vue2/Vue3 语法差异、uni-app x 蒸汽模式 CSS 子集限制及 AST/正则脚本编写
+  first_test: 编写一版轻量 Node/Python 静态扫描脚本，能对任意 uni-app 项目目录一键输出 plus.*/wxs/nativeplugins/gap/:deep() 命中统计表，并在掘金/GitHub 找 2 个开源 uni-app 项目实测验证准确率
+  time_budget: 90分钟
+  success_signal: 在开源项目上准确扫出全部迁移阻塞点，且在掘金/DCloud 社区发布后有 3 名以上开发者索取扫描脚本或询问完整迁移红线包
+  kill_signal: DCloud 官方近期直接把同等级静态审计与自动修复能力完全免费内置进 HBuilderX/uni-agent 且准确率极高，外部工具失去差异化空间
+  key_unknown: DCloud 官方免费 AI 工具（uni-agent）在真实复杂项目上的自动规避真机样式陷阱能力究竟能覆盖多少比例
+---

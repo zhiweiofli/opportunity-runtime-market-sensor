@@ -1,0 +1,109 @@
+﻿---
+signal_id: IBF-20261201-Microsoft-GraphSDK-PS51Retirement-ScriptAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Microsoft 于 2026 年 9 月 16 日正式宣布：Microsoft Graph PowerShell SDK 启动对 Windows PowerShell 5.1 的 12 个月支持退场期（2027 年 9 月起不再提供支持），并于 2026 年 Q4 推出仅支持 PowerShell 7+ 的 SDK V3（同时还叠加强制 WAM 认证代理变更，且 Azure Functions 上的 PowerShell 7.4 也已于 2026 年 11 月 10 日结束支持）。一线企业管理员实测反馈（r/PowerShell 2026-09-17 讨论及 Office365ITPros 2026-09-17 技术拆解）：连最新的 Windows Server 2025 至今仍默认只预装 PowerShell 5.1，大量分布在多站点管理服务器、Windows Task Scheduler 与 Azure Automation Runbook 中的 M365 运维脚本仍依赖 PS 5.1 及旧版 .NET 程序集，且部分团队甚至尚未彻底清理完历史 MSOnline/AzureAD 遗留脚本。
+money: 涉及全球依赖 PowerShell 自动化管理 Entra ID、Exchange Online、Teams 与 Intune 的企业 IT 部门及 MSP 托管服务商。由于多站点服务器混跑 PS 5.1 与 PS 7 缺乏版本治理、以及旧 .NET 程序集与交互式 WAM 认证变更在运行时才暴露报错，未提前盘点将导致 M365 账号开通、离职回收、权限审计等定时任务静默失败（具体外部 MSP 迁移人工报价未获取公开基准，置为 null）。
+evidence:
+  - id: E1
+    source: https://office365itpros.com/2026/09/17/microsoft-graph-powershell-sdkv3/
+    source_date: '2026-09-17'
+    accessed_at: '2026-12-01'
+    fact: 全文核实：确认微软于 2026-09-16 启动 Graph PowerShell SDK 对 PS 5.1 的 12 个月退场期，V3 仅支持 PS 7；指出最大风险并非 Graph Cmdlet 本身，而是脚本中调用的过时 .NET 程序集不兼容 PS 7、以及 Azure Automation Runbook 与 WAM 认证代理变化，并点明 SharePoint Online 模块等仍卡在 PS 5.1。
+  - id: E2
+    source: https://www.reddit.com/r/PowerShell/comments/1wirk99/microsoft_starts_twelvemonth_retirement_of/
+    source_date: '2026-09-17'
+    accessed_at: '2026-12-01'
+    fact: 全文核实：多名企业管理员确认即使在 Windows Server 2025 上默认仍只装有 PS 5.1，多站点管理服务器集群混用 PS5/PS7 缺乏版本控制极其棘手；另有管理员反馈其前东家甚至至今仍困在 MSOnline/AzureAD 遗留脚本未迁完的债务中，通常等到脚本彻底报错才被迫救火。
+mechanism: 事实：Windows 操作系统默认仍绑定 PS 5.1，而 Microsoft 365 云端 SDK 生态已强行切换至 PS 7+ 与 .NET Core，同时 SharePoint Online 等部分模块又尚未完全摆脱 PS 5.1（E1, E2）。推断：企业 IT 部门与 MSP 内部沉淀了数百个无人敢动的计划任务（Task Scheduler）与 Runbook `.ps1` 脚本，管理员不知哪些脚本绑定了 PS 5.1 专属 .NET 程序集、哪些调用了已弃用模块或受 WAM 弹窗阻断，因此迟迟不敢批量升级或切至 PS 7。
+persistence: Structural
+next_question: 在管理 10 个以上定时 M365 运维脚本的中小企业 IT 团队与 MSP 中，有多少比例至今未对现役脚本库做过 PS 7 兼容性与过时 .NET 程序集静态扫描？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-01T17:48:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 企业 M365 自动化运维脚本与运行时环境
+  brand: Microsoft
+  model: Windows PowerShell 5.1 & Microsoft Graph PowerShell SDK V2 -> V3 (PS 7+)
+friction:
+  type: 运行时支持退场与跨 .NET 版本兼容性断层
+  symptom: Graph SDK V3 放弃 PS 5.1 支持；多站点服务器默认仍预装 PS 5.1，直接切换 PS 7 易因旧 .NET 程序集、WAM 认证及 Task Scheduler 环境差异报错中断
+installed_base:
+  estimate: 全球数十万家使用 PowerShell 定时脚本或 Azure Automation 管理 M365/Entra ID 的企业与 MSP 运维团队
+  basis: PowerShell 5.1 为 Windows 10/11 及 Windows Server 2019/2022/2025 默认内置环境，Graph SDK 是微软官方指定替代 AzureAD/MSOnline 的主力工具（E1, E2）。
+current_solution:
+  description: 1) 将 Graph SDK 死锁在 V2 旧版本并拒绝升级（逐渐失去安全与特性维护，且受 WAM 变更挤压）；2) 人工逐个打开几百个 .ps1 脚本在 PS 7 测试环境试跑排错；3) 通过 RMM/SCCM 分发 PS 7 并手工修改计划任务指向 pwsh.exe。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: 公开资料中未披露专门针对“PS 5.1 -> PS 7 迁移扫描”的外部服务定价，严格置 null。
+alternative:
+  description: 交付“M365 PowerShell 5.1 -> 7.x 迁移静态审计与分流脚本包”（只读扫描本地脚本库与导出的 Task Scheduler/Runbook XML：自动标出 PS 5.1 专属 .NET 程序集调用、SharePoint/MSOnline 混用冲突、WAM 交互认证阻断及可直接切至 pwsh.exe 的低风险脚本清单）
+  estimated_solution_cost: 99.0
+  currency: USD
+  basis: 待验证商业假设：面向 MSP 与企业 Sysadmin 销售一次性本地只读扫描工具包（$99/组织或 MSP 无限租户版 $249）。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: 微软提供 12 个月退场通知但未内置面向“Task Scheduler + M365 混合模块 + WAM 静默任务”的一键分流审计包，管理员普遍抱怨迁移繁琐（E2）。
+signals:
+  recurrence: high
+  urgency: medium
+  diy_activity: high
+  basis: 2026-09 公告后 r/PowerShell 社区出现大量关于 Server 2025 仍装 PS 5.1、ISE 退场与手写 Invoke-RestMethod 绕过 SDK 的热议（E2）。
+assessment:
+  installed_base:
+    value: high
+    basis: 几乎所有管理 M365 的 Windows 运维团队均依赖大量本地或 Runbook PowerShell 脚本
+  friction_rate:
+    value: medium
+    basis: 仅使用基础 Graph Cmdlet 的脚本迁移较顺畅，但混用旧 .NET 类库、ISE、非交互定时任务或 SharePoint 模块的脚本极易卡壳
+  failure_cost:
+    value: medium
+    basis: 账号自动开通/离职禁用、许可回收与安全审计脚本静默失效将造成运维人工返工与合规敞口
+  support_gap:
+    value: high
+    basis: 微软明确终止 V3 对 PS 5.1 支持，且下代默认预装 PS 7 需等到 Windows Server vNext（2027）
+  switching_cost:
+    value: medium
+    basis: 需逐台部署 PS 7、改写旧 .NET 调用并将 Task Scheduler 从 powershell.exe 切至 pwsh.exe
+  vendor_repair_speed:
+    value: low
+    basis: 微软战略坚定转向 PowerShell 7+，不会回退支持 PS 5.1
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 99.0
+  currency: USD
+  scope: 缺少同口径外部顾问人工脚本审计报价基准，严格置 null
+  basis: 遵循无公开基线报价时不编造杠杆原则，置 null
+opportunity_durability:
+  value: high
+  basis: 12 个月退场期持续至 2027 年 9 月，且 Windows Server 2025 存量机器仍默认 PS 5.1，长尾脚本清理将持续 1-2 年
+economic_value:
+  level: Medium
+  payer: 管理数十家中小企业 M365 租户的 MSP 运维团队、以及缺乏专职自动化工程师的中型企业 Sysadmin（推测）
+  economic_anchor: 多站点服务器集群混跑 PS 5.1/PS 7 的版本治理人工成本、以及定时任务在 WAM/V3 升级后静默中断引发的运维事故
+  capture_mechanism: 提供本地只读 AST（PowerShell Abstract Syntax Tree）静态扫描脚本与 Task Scheduler 切换包，几分钟内把几百个未知状态的 `.ps1` 分级为“绿灯直切 / 黄灯改认证 / 红灯依赖旧 .NET”
+  repeatability: 基于 PowerShell 原生 AST 解析与已知不兼容模块字典，一次编写即可在所有 Windows 运维团队无限复用
+  basis: 虽有部分资深管理员会自行使用 PSScriptAnalyzer，但针对 M365（Graph V3 + WAM + SPO 5.1 隔离 + Azure Runbook）的专属分流检查包仍有明确省时价值，定为 Medium 待验证付费意愿
+personal_actionability:
+  fit: Good
+  route: 编写基于 PowerShell AST 的“M365 Graph SDK V3 / PS 7.x 迁前只读静态审计器与 Task Scheduler 批量迁移清单工具”（纯本地脚本交付，零云端运维）
+  target_customer: 维护超过 20 个 `.ps1` 定时脚本或管理多个 M365 客户租户的中小型 MSP 与系统管理员
+  deliverable: 1）本地只读 AST 扫描脚本（输出 HTML/CSV 分级审计报告）；2）Task Scheduler `powershell.exe` -> `pwsh.exe` 安全切换检查脚本；3）WAM 交互认证改用证书/托管标识（Managed Identity）自检清单
+  pricing_hypothesis: $49-$99 一次性本地工具包（或开源基础扫描 + $99 MSP 批量版，待验证）
+  customer_entry: Reddit r/PowerShell、r/sysadmin、r/msp 及 MSP 自动化脚本社区
+  fit_basis: 纯本地 PowerShell 脚本，利用系统自带 AST 解析器即可实现高精度只读扫描，无需触碰客户 M365 凭证或生产服务器修改权限
+  prerequisites: 熟悉 PowerShell AST 语法树遍历、PS 5.1 与 PS 7+ 破坏性差异列表及 Graph SDK V2/V3 认证变化
+  first_test: 编写一个 100 行以内的 PowerShell AST 扫描原型，对公开 GitHub M365 脚本库实测检测过时 .NET 程序集、交互式 Connect-MgGraph 及 PS 5.1 专属命令，输出一份可读 HTML 审计报告样本
+  time_budget: 90分钟
+  success_signal: 原型在公开脚本样本上准确检出 3 类以上真实 PS 7 阻塞项，并在 r/PowerShell 分享样本报告后获得 3 名以上管理员反馈需要扫描自己的历史脚本库
+  kill_signal: 绝大多数目标管理员表示现有 PSScriptAnalyzer 或 AI 对话已完全够用，无意为专属 M365 迁移检查包付费
+  key_unknown: 已有免费 PSScriptAnalyzer 与通用 LLM 的前提下，管理员对“即跑即出分级清单+Task Scheduler 校验”的独立付费意愿有多强
+---

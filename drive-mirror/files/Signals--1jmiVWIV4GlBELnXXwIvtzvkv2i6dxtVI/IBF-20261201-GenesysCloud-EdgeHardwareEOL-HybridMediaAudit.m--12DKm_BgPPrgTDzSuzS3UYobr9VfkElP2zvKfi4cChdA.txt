@@ -1,0 +1,109 @@
+﻿---
+signal_id: IBF-20261201-GenesysCloud-EdgeHardwareEOL-HybridMediaAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Genesys 已于 2026 年 12 月 1 日（今日）正式对 BYOC Premises Genesys Hardware Solution 实体语音网关（Edge Standard v1/v2/v3、Edge Micro、Edge Mini v1/v2）结束常规支持（End of Support）：即日起仅提供有限支持、禁止新部署、且硬件故障不再提供备件更换（分销商库存已耗尽且多数设备已过保）；并将于 2027 年 6 月 1 日到达 End of Life，届时所有仍在运行的实体 Edge 设备将在平台上彻底失效（inoperative）。更隐蔽的兼容断层在于：迁往 BYOC Cloud 或 Genesys Cloud Voice 时，原有 AudioCodes 话机、Genesys 品牌话机及 PureCloud Softphone 均不兼容云端媒体，必须替换或迁至浏览器 WebRTC 软电话；且单站点真实迁移跨度常达 4 个月（涉及运营商号码携转、Teams Direct Routing/Operator Connect 改道与防火墙规则），若 10 分钟内并发超 400 通未提前开单预扩容还会触发掉话。
+money: 涉及全球仍在本地机房运行 Genesys Hardware Solution Edge 网关的企业呼叫中心与金融/保险/医疗联络中心。由于 2026 年 12 月 1 日起故障硬件已不再更换，等待至 2027 年 6 月再迁移将直接承受无备件可换的业务停摆风险；而独立第三方认证伙伴（如 Quo Vadis CCS）已将其打包为跨两套维护窗口、覆盖网络/运营商/Teams/话机盘点与 Runbook 编制的专项迁移服务（具体公开服务报价未披露，置为 null）。
+evidence:
+  - id: E1
+    source: https://www.qvccs.com/guides/genesys-cloud-edge-end-of-life-hybrid-media-migration/
+    source_date: '2026-10-16'
+    accessed_at: '2026-12-01'
+    fact: 全文核实（页面标注 2026-11-19 复核）：明确 Genesys Hardware Solution（Edge Standard v1-v3、Edge Micro、Edge Mini v1-v2）于 2026-12-01 结束支持（不替换故障硬件）、2027-06-01 彻底失效；确认 AudioCodes、Genesys 品牌话机与 PureCloud Softphone 不兼容 BYOC Cloud；披露真实金融客户单站点迁移周期为 2025-11 至 2026-03（约 4 个月），且超 400 并发/10 分钟需提前开单预扩容。
+  - id: E2
+    source: https://community.genesys.com/discussion/configuring-edge-devices
+    source_date: '2026-02-05'
+    accessed_at: '2026-12-01'
+    fact: 仅读取搜索摘要（Search Snippet）：Genesys Cloud 官方社区讨论显示本地 Premises Edge 将于 2026 年底停止支持，社区成员建议新老部署尽快转向 BYOC Cloud SIP 方案。局限：未读取完整讨论串。
+mechanism: 事实：企业联络中心在本地机房部署的 Genesys Edge 硬件已于 2026-12-01 失去原厂备件替换保障，2027-06-01 将被平台强行停用，且迁往云端媒体牵涉话机淘汰、载体携号、防火墙开放与 Teams 语音路由联动（E1）。推断：许多中小型联络中心 IT 团队并不缺少 Genesys 控制台操作权限，而是缺乏迁移前对“全网 Edge 清单、不兼容话机替换面、运营商 Trunk/Teams 依赖及分窗口回退 Runbook”的系统性盘点能力，导致迟迟不敢立项或遗漏不兼容终端。
+persistence: Structural
+next_question: 在仍显示 Model 为 "Genesys Hardware Solution" 的现役 Genesys Cloud 租户中，有多少比例因话机兼容性、运营商改道或 Teams 联动复杂而尚未完成迁前盘点与 Runbook 立项？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-01T17:48:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 企业联络中心本地语音网关与通信硬件
+  brand: Genesys
+  model: BYOC Premises Genesys Hardware Solution (Edge Standard v1/v2/v3, Edge Micro, Edge Mini v1/v2)
+friction:
+  type: 原厂硬件停服停产与云端媒体切换不兼容
+  symptom: 2026-12-01 起故障硬件不予更换，2027-06-01 全部停用；迁移至 BYOC Cloud 时原有 AudioCodes/Genesys 话机与 PureCloud Softphone 失效，且易因防火墙、运营商路由或超 400 并发未预扩容掉话
+installed_base:
+  estimate: 全球仍在运行 Genesys Cloud BYOC Premises 原厂硬件 Edge 的企业呼叫中心（精确现役台数待 Researcher 核实）
+  basis: Genesys Cloud 为主流企业云联络中心平台，2022 年前开通的大量本地接入组织仍挂载 Premises Edge 实体设备（E1）。
+current_solution:
+  description: 1) 聘请 Genesys 认证合作伙伴（如 QVCCS 等系统集成商）做全套设计、运营商对接与双窗口割接；2) 按官方 BOM 自采 HPE 服务器自建 BYOC Premises Customer Hardware Solution；3) 内部 IT 团队对照文档手工盘点并尝试切换。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: E1 证实分销商预配置 Edge 库存已耗尽且原厂不再更换故障机，认证集成商提供定制迁移服务但未公开固定标价，故置 null。
+alternative:
+  description: 提供标准化的“Genesys Edge EOL 迁前就绪审计与双窗口 Runbook 交付包”（基于客户只读导出的 Edge/Trunk/Phone/Site 清单，自动标出受影响设备、不兼容话机型号、防火墙端口核验项与带时间/责任人/回退步骤的标准 Runbook）
+  estimated_solution_cost: 499.0
+  currency: USD
+  basis: 待验证商业假设：向中小型联络中心 IT 负责人提供纯离线配置审计与标准化 Runbook 模板交付（不承担现场施工与运营商割接责任）。
+gap:
+  vendor_support: discontinued
+  availability: low
+  competition: medium
+  basis: 原厂于 2026-12-01 停止备件替换支持；大型 Genesys 伙伴倾向承接全包工程或长期托管，缺乏面向内部 IT 团队的轻量级“迁前盘点 + 标准化双窗口 Runbook”产品。
+signals:
+  recurrence: medium
+  urgency: high
+  diy_activity: medium
+  basis: 2026-12-01（今日）为停止备件支持硬节点，2027-06-01 为全网停用死线，而真实迁移前置准备需数月时间（E1）。
+assessment:
+  installed_base:
+    value: medium
+    basis: 属于中大型及中型企业呼叫中心存量硬件，基数小于通用办公软件但单客户停机影响极高
+  friction_rate:
+    value: high
+    basis: 凡 Admin > Telephony > Edges 显示为 Genesys Hardware Solution 的租户 100% 受 12/01 与 06/01 节点冲击
+  failure_cost:
+    value: high
+    basis: 硬件故障无备件可换或 2027-06-01 失效将导致企业客服与外呼热线全面中断
+  support_gap:
+    value: high
+    basis: 分销商已断货、原厂明确终止支持并强制于 2027-06-01 下线
+  switching_cost:
+    value: high
+    basis: 涉及淘汰旧款实体话机、运营商号码携转、防火墙开放与 Teams Direct Routing 联动
+  vendor_repair_speed:
+    value: low
+    basis: 原厂硬件库存清零且路线图明确全面退市，无回调可能
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 499.0
+  currency: USD
+  scope: 因公开渠道未披露 Genesys 认证伙伴“迁前审计与 Runbook 编制”的独立标价，不编造基线报价
+  basis: 遵循无公开同口径基线报价时不强算杠杆原则，置 null
+opportunity_durability:
+  value: medium
+  basis: 2026 年 12 月至 2027 年 6 月 1 日为约 6 个月的高紧迫度抢修窗口期，窗口结束后该硬件迁移需求自然消退
+economic_value:
+  level: High
+  payer: 仍运行 Genesys Hardware Solution Edge 的企业联络中心 IT 经理、语音通信工程师或小型电信集成商（推测）
+  economic_anchor: 2026-12-01 起硬件故障即断网无备件可换的业务停摆风险、单站点长达 4 个月的跨团队协调成本、以及错漏不兼容话机导致的割接回滚代价
+  capture_mechanism: 只读解析客户导出的 Genesys Cloud Edge/Phone/Trunk 配置清单，交付一份可直接在内部 IT 变更委员会（CAB）立项的《不兼容终端替换清单 + Hybrid Media 双窗口标准 Runbook + SIP 抓包测试包》
+  repeatability: Genesys Cloud Hybrid Media 四步配置、防火墙网段要求与话机兼容矩阵全平台通用，审计模板与检查脚本可跨客户高度复用
+  basis: 相比全包外包工程，几百美元的纯前置盘点与标准 Runbook 能帮内部 IT 快速过会并避免低级割接失误
+personal_actionability:
+  fit: Conditional
+  route: 制作“Genesys Edge EOL 迁前配置审计脚本 + Hybrid Media 双窗口标准化 Runbook 工具包”（纯信息与模板服务，零硬件/施工责任）
+  target_customer: 拥有 1-5 个站点、具备基础网络管理员但缺乏专职 Genesys 语音架构师的中型企业联络中心 IT 团队
+  deliverable: 1）Genesys 导出清单分析器（标出 Edge 型号、不兼容 AudioCodes/Genesys 话机数、400 并发风险评估）；2）两阶段维护窗口标准 Runbook（含回退路径）；3）测试号与 Teams 双向验证 Test Pack
+  pricing_hypothesis: $499-$999/租户（按单次只读审计与 Runbook 交付计费，待市场验证）
+  customer_entry: Genesys Cloud Community 论坛、LinkedIn Genesys Cloud 管理员群组及电信语音工程师社群
+  fit_basis: 纯配置只读审计与标准化 Runbook 文档交付，不触碰生产线路与运营商合同，无硬件库存与售后责任
+  prerequisites: 需熟悉 Genesys Cloud Telephony（Edge/Trunk/Site Links/WebRTC）架构及 Export 数据字段；若无现成测试环境需先通过公开文档验证导出格式（故 fit 评为 Conditional）
+  first_test: 基于公开 Hybrid Media 架构与不兼容话机清单，编写一份结构化《Genesys Edge 迁前自查表与双窗口 Runbook 模板》及 JSON/CSV 话机型号扫描脚本，并在 Genesys 社区/Reddit 相关讨论中测试管理员反馈
+  time_budget: 90分钟
+  success_signal: 至少 2 名在职 Genesys 管理员确认其尚未完成话机兼容性或双窗口 Runbook 准备，并索取检查模板试用
+  kill_signal: 绝大多数受影响企业已全权交给 Genesys 原厂或现有电信集成商打包处理，内部 IT 完全不自行评估或立项
+  key_unknown: 仍在运行 Genesys Hardware Solution 的存量租户中，由内部 IT 团队自行主导（而非全包给 Reseller）的比例有多高
+---

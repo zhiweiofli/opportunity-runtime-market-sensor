@@ -1,0 +1,102 @@
+﻿Opportunity Runtime Judge | 2026-12-01T20:09:25+08:00
+Version judge@0.2.2 | Role Spec Status reviewed
+Run type: user-requested run_now of existing automation; executed INLINE in the interactive chat. This is NOT an unattended scheduled-environment replay.
+Source window (Drive modified): 2026-11-24T20:05:00+08:00 -> 2026-12-01T20:09:25+08:00.
+Internal report: confidential Google Drive only. GitHub repository is PUBLIC; no raw copies to GitHub or Pages.
+
+
+A. 本轮结论
+本轮最值得投入下一单位人类注意力的，是 2026-12-02 官方 Lemon Squeezy Migration Hub 上线后的一次 30–60 分钟只读差异核验：确认 PayPal 原订阅重授权、License Key、文件交付与 webhook/结账链接的剩余缺口。NOW 仅限这个“验证是否存在未满足摩擦”的小实验，**不授权开发、接入真实用户账号、联系商家、发布产品或支出**。它胜出不是长期营收已被验证，而是官方工具明天发布、反证可以极低成本获取。Google Workspace MCP 官方 Cost estimator 已上线，使 11-26 提议的独立账单模拟服务商业差异化下降；建议将其从先前待审批 NOW 暂降为 WATCH，不能将原 PR 当作已获批准。
+本轮 Research 在最新七天共有 19 份完整正文（源状态 11 HYPOTHESIS_READY / 8 KILL）和 6 份执行回执，全部成功读取；历史 Judge 11-26、11-15、11-08 已复核。Market paused；PILOT/demo excluded；旧执行实际结果未知。
+
+
+B. 决策看板（读者无需看原 Research 即可理解）
+优先级 | 机会及变化/受影响者 | 钱在哪里与最轻路径 | 最大未知 | 为什么现在 | Judge
+1 | Lemon Squeezy 2027-03-31 退出支付；从 12-02 启用 Managed Payments 官方迁移工具。微型 SaaS、卖授权码的独立开发者要迁移订阅与交付流程。 | 断订带来的存量 MRR 流失；轻路径是迁移缺口扫描/风险清单。Research 提出的 $99–$299 是意愿假设，不是付款证据。 | 官方工具加现成竞品后，剩余缺口是否大到值得独立付费？ | 明天官方工具上线，差异可迅速核验。 | NOW（仅建议只读核验）
+2 | Oracle NetSuite 旧 TBA/SOAP 接口向 OAuth2 M2M 迁移；企业 ERP 集成会因认证变化需要盘点配置、证书轮换和兼容风险。 | 顾问改造成本与停服风险是价格锚，轻路径只读 Saved Search/凭据迁移审计；研究提出 £199–£299 尚非成交证据。 | 企业管理员会为独立审计，而不是免费官方指南/原有顾问付费吗？ | 需要计划迁移，但没有明天的窗口。 | NEXT
+3 | 金蝶 KIS、用友 T3 旧账迁云后历史账簿可能失去便捷访问；小微企业及代账机构受影响。 | 用本地只读导出、试算平衡核对替代高额迁移服务的一部分；199 元为定价猜想。 | 会计机构是否能给真实脱敏样本并愿付费？ | 地域/语言匹配，但验证需客户资源。 | NEXT
+4 | Google Workspace Agent/MCP 从 Standard 配额走向 Scaled 收费，Agent 团队担忧不可控账单。 | 原设想独立账单模拟/审计；但 Google 官方已有 Cost estimator + 项目真实 30 日流量/分桶/折扣估算。 | 原生工具不能解决的客户级优化付费需求是什么？ | 官方实现构成新的强反证；不应继续靠假想账单推进。 | WATCH（从旧提案建议降级，未批准）
+5 | QuickBooks Desktop 历史数据归档需求仍存；迁移企业不愿丢失旧账。 | 离线导出、核对差异服务；旧 Research 有顾问/续订报价锚。 | 先前真实验证是否执行、有无可接触买方？ | 执行未知，不能反复开新实践。 | NEXT（历史）
+
+
+C. 重点一：Lemon Squeezy PayPal 订阅重授权（建议 NOW）
+旧流程：商家用 Lemon Squeezy 扣款、管理订阅、颁发软件授权码、托管下载链接；外部变化是 2026-11-16 官方宣布 2027-03-31 停止处理交易，2026-12-02 提供官方 Migration Hub；新摩擦是并非所有旧能力均自动迁移。
+官方明确：多数银行卡订阅可迁入 Managed Payments；PayPal 订阅不能迁移，持有人须使用支持的支付方式重新购买；Managed Payments 不包含 License Key 管理、数字下载交付；商家仍须处理旧 webhook、结账链接/营销和售后。这是明确的工作流缺口，并非 Research 想象。
+钱：避免原有订阅客户流失和迁移工程返工是真实价值类型，但目前没有明确目标商家 PayPal MRR、转化率或 $99–$299 工具付款凭证。既有 Polar/Paddle/Dodo、授权码迁移工具、官方 Migration Hub 形成竞争性替代。
+新增研究 2026-11-30 复用了 2026-11-24 源 Signal ID Friction-2026-11-24-lemonsqueezy-migration，是对相同机会的增量重估；它把“通用 License Key 搬迁”收敛为“PayPal re-consent + license/webhook shim”，绝不重新计算为一个新 Opportunity。
+唯一 Next action（需 GitHub 同意，建议 ≤60 分钟）：2026-12-02 官方 Migration Hub 实际发布后，按官方帮助、可公开的功能演示/文档、竞品现有功能，做一个表格：卡订阅迁移、PayPal 重授权与历史价格、License Key/文件、webhook/checkout，分别标明 official-covered / incumbent-covered / real-gap / unknown，并给出来源。只读，无注册生产账号、客户触达、付款或开发。
+Decision after：若 PayPal + 旧价重绑已被官方引导或成熟工具充分覆盖，则降 WATCH/DROP；若仍有明确空缺，保留 NEXT 并单独提交真实买家验证授权 PR；不凭一个技术缺口立项。该机会的意义也在于测试“平台退出→存量订阅/授权资产→客户损失→迁移保险/核对”的结构模式。
+Official https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy
+Official https://docs.lemonsqueezy.com/migration
+Official https://docs.lemonsqueezy.com/migration/faq
+
+
+C. 重点二：Google Workspace MCP 新收费（WATCH）
+2026-11-24 Google 官方公布新的 API/MCP billing；Standard 目前限制每个项目每产品 5,000 次每日免费请求，Scaled 的 Gmail/Drive/Calendar MCP 从 2027-04-01 开始按调用计费，且 2027-02-01 起 Agent 直接 REST 被限制为 Standard Tier 配额。Research 原提出防止重复调用、减少 full/raw 读取、预算熔断以节省成本。
+关键新反证：Google 自己的 Cost estimator 用实际 30 天项目调用记录、分桶 billable units 与折扣，给出账户内跨项目 API/MCP 成本估算；无需另购独立计算器。这没有消除“优化具体 Agent 逻辑”的可能价值，但单靠“账单模拟/监视”缺少差异化，原 Research 将未知的购买意愿过度推断。11-26 Judge 曾建议 NOW 做离线成本测试（GitHub PR #14）；PR #14 查无评论或 Review，不能视为人类确认。
+最小后续验证：只有看到真实可优化绝对月度账单且官方 Cost estimator 不能直接解决、企业愿为节省的净额付费，才重新升 NEXT/NOW；否则 WATCH。当前不占人类时间。
+Official https://developers.google.com/workspace/guides/quota-pricing
+Official https://developers.google.com/workspace/guides/quota-cost-estimator
+
+
+D. 二阶模式
+Installed-base Friction：Lemon Squeezy 与金蝶/NetSuite/QuickBooks 表明，平台迁出时用户仍想保留存量资产及长期工作流；最轻切入是只读差异检测、数据可核验归档和风险清单，而不是替代原厂平台。
+Agent-era FinOps：存在新收费站 ≠ 独立收费机会。平台自己的 Cost estimator + quota dashboard 已覆盖账单发现层，需找到真实能安全降低的美元支出与独立捕获节点才值得做。
+
+
+E. 其余队列
+NEXT：NetSuite TBA/OAuth2 迁移只读盘点（官方免费替代/购买证据待确认）；金蝶/用友历史账套离线归档（需脱敏真实样本）；历史 QuickBooks、Dynamics GP 归档（先确认旧验证）；Lemon Squeezy 本轮只读验证后再决定下一阶段。
+WATCH：Google MCP（官方工具阻断独立账单模拟）、VMware 迁前审计（MSP 可能提供免费评估）、Rockwell PLC5 老程序迁移（专业设备/解析及工业现场责任）、小车队非道路用油退税（规则与州/联邦资格、采购证据）、小商户 IRS Notice 972CG、Solo401k Form5500-EZ 减罚（法务税务需辖区审慎复核）、AirCover 索赔证据、商户公用事业费率审计。升级需要可接触买方、真实样本/支付或明显新机制。本次未创建 WATCH 自动监控。
+DROP / 保留 Kill Reason：Shopify 应用退市付费审计（平台原生警告/免费替代）；Shopify Collective 本地自提（API 平台限制）；财务 API 中间件幂等（目标 API 无原生幂等保障，无法外部绝对保证）；GHL agency onboarding（免费模板与成熟白牌商）；印度 ERP/WhatsApp 人工对账（极低客单/高实施与在地售后）；社媒多账号发帖（成熟 $0 模板与低价工具）；Stripe SmartRetries decline code（高度商品化）；Windows DLL 回填（脆弱不安全）。过去历史 Stripe paid-not-provisioned KILL 禁止无新增买方/交易证据复活。
+
+
+F. Runtime 反馈（对用户此次诊断尤其重要）
+- 2026-11-27、11-30 定时轮次曾报告 INCOMPLETE，但平台最后执行标记 completed，缺少业务级成功门槛（缺少 Input-Read-OK、Drive-Verified、PR-Verified 三个 receipt）。
+- 本次通过 Automations.run_now 成功触发相同任务定义，但执行环境是当前交互对话的 INLINE run，不是隔离的无人值守 scheduled-run。它证明当前连接与调用能力正常，**不能证明无人值守执行环境一定修好**；11-27/30 的工具级调用日志未取得，因此根因仍未知。
+- 本次观察到 25 个并行调用塞在同一个 Code Mode step 会被拒绝「exceeded maximum number of tool calls」；将工作切为 9、10、9 个调用的批次后成功读取全部文档。这是可复现的批处理上限，不是 Google Drive 失联，也没有证据表明此前定时轮次就是这个原因。
+- 强烈建议 deterministic Reader 按 8–10 个文档切批、重试且持久化每份 fetched/failed 清单；任何工具失败标记 BLOCKED，不应该把业务状态标 completed。归档与 PR 必须有独立 readback 结果；不得自动提升 Research 的 HYPOTHESIS_READY 为客户已付费。
+- GitHub 公共仓库不允许镜像未脱敏原始 Research。此前历史原文已进入某些公开路径需单独做隐私核查；本轮严格只提交单独撰写的公开摘要，非全量镜像。
+
+
+G. Human Decision Needed（所有决定在 GitHub PR，聊天只回报）
+1. 是否同意 12 月 2 日后只做 Lemon Squeezy 官方迁移工具的只读缺口审计？A 同意≤60分钟、不触达商家；B 暂留 WATCH。
+2. 是否同意把 11-26 仍未获批的 Google MCP 独立成本模拟建议降为 WATCH（因 Google 原生 Cost estimator 已存在）？A 同意；B 维持旧建议并指出实际付费证据。
+3. QuickBooks/Cloudflare 的前期验证是否有已执行证据？有则在 PR 补证据；没有记录继续 UNKNOWN。
+无任何真实执行、客户联系、付款、交易、预算授权。
+
+
+H. 审计
+Generated At (Asia/Taipei): 2026-12-01T20:09:25+08:00
+Task Version: judge@0.2.2
+Role Spec Status: reviewed
+Input Research Folder: https://drive.google.com/drive/folders/1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9
+Historical Judge Folder: https://drive.google.com/drive/folders/1-fRzmIOMtYvZDWljCiyBDvTWmwcmPD69
+Source file count from listing: 25; research/read 19 (11 ready, 8 KILL), receipt/read 6; 0 failed. Signal version researcher@0.2.2; LemonSqueezy Nov30 incremental keeps Nov24 canonical Signal, not new distinct opportunity.
+Historical Judge read: 2026-11-26-1633-judge, 2026-11-15-1901-judge, 2026-11-08-1857-judge; remaining older listed not full reread. Human execution budget unknown. GitHub PR#14 checked, 0 comments / 0 reviews at read time. Repository visibility PUBLIC.
+Per-source audit (source title | Drive id | modified UTC | source final status | reader result):
+Execution-Receipt-20261201.md | id:1ABCCMsck5AYLb_GXNPdNfCJH44LeeUFnr384cOVzcoA | modified:2026-12-01T09:24:25.647Z | Execution Receipt | researcher@0.2.2 | read:verified
+Friction-2026-12-01-MultiClient-Social-Posting-Manual.md | id:1BmIQL5SO7DyIeykm6tkB8fvJYLlNYsESqgKZY34YHYg | modified:2026-12-01T09:24:04.269Z | KILL | researcher@0.2.2 | read:verified
+Execution-Receipt-20261130.md | id:18i1UTUlQKNJv85eyjHJtRoNeSLh0u11cAisP9f5A3SE | modified:2026-11-30T09:14:51.358Z | Execution Receipt | researcher@0.2.2 | read:verified
+Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md | id:1AMcoKS1zSHqm-RbwFnXrUOPCMVmYO55ikdIpqmBFacA | modified:2026-11-30T09:14:24.074Z | HYPOTHESIS_READY (incremental same signal) | researcher@0.2.2 | read:verified
+UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md | id:198fCBf2WSkVQugoK0hgGnQBYuiG-Hr4SAllkmPEHbXU | modified:2026-11-30T09:13:46.706Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+UW-20261130-SmallBusiness-Notice972CGPenaltyWaiver.md | id:12cOkaJ4aJ-DmWVxQs3WVRF4RpT91IAnbbUm0aP_vYSU | modified:2026-11-30T09:13:14.261Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+Execution-Receipt-20261129.md | id:1pgyZKWKzROKIVsjsO-goAzxVHr9ryjV3zcRn3ZfuYc0 | modified:2026-11-29T09:33:06.478Z | Execution Receipt | researcher@0.2.2 | read:verified
+Friction-2026-11-29-ERP-WhatsApp-Excel-Manual.md | id:1FXWI_V_Hyg_UEjLGanq33mEyXMolh8DJouvyYkfsRFI | modified:2026-11-29T09:32:45.011Z | KILL | researcher@0.2.2 | read:verified
+Execution-Receipt-20261128.md | id:1zy7KXC7A2DDm0EZwz2UevNLs0eqx9DL4hRcrpqEJ5_Y | modified:2026-11-28T09:51:24.943Z | Execution Receipt | researcher@0.2.2 | read:verified
+IBF-20261127-OracleNetSuite-TBACutoff2027-OAuth2MigrationAudit.md | id:1nXiRqb6_q7N0uOf9TVx-9Gf4NRSTUA2r-f70RXEqHCc | modified:2026-11-28T09:50:48.717Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+IBF-20261127-Shopify-AppSecurityDelisting-Q12027CutoffAudit.md | id:11yNCrdpNZZ-lDMwam8ZYp_2e_kiMXmRVSJSDf4iHaxI | modified:2026-11-28T09:50:14.646Z | KILL | researcher@0.2.2 | read:verified
+IBF-20261127-Rockwell-RSLogix5EOL-PLC5MigrationAudit.md | id:1RvUlTkjoO0DVvHyvSDW02PJNpA7lKvo_AoU6b3UG0SQ | modified:2026-11-28T09:49:49.470Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+UW-20261127-Solo401k-Form5500EZPenaltyRelief.md | id:1Y5Hc-h90QqMu9Of4NIZJ1DuHp6u-larldgEPRNExDRo | modified:2026-11-28T09:49:18.502Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+Execution-Receipt-20261127.md | id:1BZMwFnuJ5DUgmIMkUxS12D8K8iUxcMjp9OQO5KBPILw | modified:2026-11-28T03:48:59.799Z | Execution Receipt | researcher@0.2.2 | read:verified
+Friction-2026-11-27-Shopify-Collective-LocalPickup.md | id:1sLV9bwl7sbc7qPKJFIO1W4riNQVcdHuM-qB1jCfksCo | modified:2026-11-28T03:48:34.444Z | KILL | researcher@0.2.2 | read:verified
+Friction-2026-11-27-Accounting-API-Idempotency-Gaps.md | id:1WLF-8pEVn29rITuWz-G0RZf3Ad6bcF5qXCgXiYHwgCo | modified:2026-11-28T03:48:13.857Z | KILL | researcher@0.2.2 | read:verified
+Friction-2026-11-27-GHL-Agency-Client-Onboarding-Manual.md | id:1zdLqbG9Uqn1kCpWSWQCgsDanzxpesrbFTKPyLaGTh7Q | modified:2026-11-28T03:47:48.998Z | KILL | researcher@0.2.2 | read:verified
+Execution-Receipt-20261125.md | id:1D4ll7s39oA104LGkEqvJ7ML4ujKlasvCE2SSs1MhbWM | modified:2026-11-25T09:59:15.891Z | Execution Receipt | researcher@0.2.2 | read:verified
+Research-Business-20261125-google-workspace-mcp-api-toll.md | id:1ZNzeeQF0jCwQeSGgeM6NQKppX_eu5vkDHJUFt2V8fSA | modified:2026-11-25T09:58:40.204Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+Research-Friction-2026-11-25-Stripe-SmartRetries-HardDecline-Manual.md | id:17Vu2nPiLO-yXSYFyaU8J-TsdrluRwf-ofkmPawyUifU | modified:2026-11-25T09:57:52.451Z | KILL | researcher@0.2.2 | read:verified
+Research-UW-20261125-STRHost-AirCoverSmallDamagePacket.md | id:1Dseq03oYMTkNNoU_ezX9cSZVX6mCJKhJbMJPZPKFVb8 | modified:2026-11-25T09:57:20.854Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+Research-UW-20261125-SmallBusiness-UtilityBillTariffAudit.md | id:1jxijl2w4f6nrMkeCXkkYPeSeycXz64TGxw3HElVpLyc | modified:2026-11-25T09:56:41.136Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+Research-IBF-20261124-WindowsServer-SeptNov2026CU-Type3PrintDriverBreakage.md | id:1VWKaatwK4CM_HH4YPbUCNDya3tTJ5Dw4Rq2eLp87V5M | modified:2026-11-25T09:56:00.925Z | KILL | researcher@0.2.2 | read:verified
+Research-IBF-20261124-KingdeeKIS-YongyouT3-2026Sunset-LedgerMigrationAudit.md | id:1Cyv5tA5cZEMquK1MS6TtXq1ZLHfYTK-AT8lVYnsZ69Q | modified:2026-11-25T09:55:23.942Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+Research-IBF-20261124-VMware-BroadcomSubscriptionShock-ProxmoxMigrationAudit.md | id:12cRwQdXItg1rPsuA3nwFFtLAmyuShPkTj2V0qovXvWM | modified:2026-11-25T09:54:39.063Z | HYPOTHESIS_READY | researcher@0.2.2 | read:verified
+Archive Status: Must verify Google Docs write-back and correct parent before calling success. GitHub status separately verified after PR. Pages NOT deployed/verified.
