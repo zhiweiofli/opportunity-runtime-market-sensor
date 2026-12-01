@@ -890,6 +890,20 @@
       "source_status": "present"
     },
     {
+      "id": "1ABCCMsck5AYLb_GXNPdNfCJH44LeeUFnr384cOVzcoA",
+      "title": "Execution-Receipt-20261201.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-01T09:24:25.647Z",
+      "drive_url": "https://docs.google.com/document/d/1ABCCMsck5AYLb_GXNPdNfCJH44LeeUFnr384cOVzcoA/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261201.md--1ABCCMsck5AYLb_GXNPdNfCJH44LeeUFnr384cOVzcoA.txt",
+      "sha256": "55885b417337648bb79249452c50284afb5df6b749c6c98c1d21556990366d42",
+      "source_status": "present"
+    },
+    {
       "id": "1AJkb26jEgD6yjlFv2NYZoJEabVRI1usQuMmdU9Od-dI",
       "title": "Business-20261129-no-signal.md",
       "folder_path": [
@@ -1001,6 +1015,20 @@
       "drive_url": "https://docs.google.com/document/d/1BfERSvUN_FZcJmNR_065Soqt_OdyWdW7TnFyFuKLEGY/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-IBF-20261103-LabInstruments-LegacySoftwareLockout-V--1BfERSvUN_FZcJmNR_065Soqt_OdyWdW7TnFyFuKLEGY.txt",
       "sha256": "cd8d98c53475beb9686052128fe9f0c6f4781205fb46fb588e13901a1a48c5b9",
+      "source_status": "present"
+    },
+    {
+      "id": "1BmIQL5SO7DyIeykm6tkB8fvJYLlNYsESqgKZY34YHYg",
+      "title": "Friction-2026-12-01-MultiClient-Social-Posting-Manual.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-01T09:24:04.269Z",
+      "drive_url": "https://docs.google.com/document/d/1BmIQL5SO7DyIeykm6tkB8fvJYLlNYsESqgKZY34YHYg/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-01-MultiClient-Social-Posting-Manual.md--1BmIQL5SO7DyIeykm6tkB8fvJYLlNYsESqgKZY34YHYg.txt",
+      "sha256": "8c831d1d752d3cba0d23be47acde81b858a5216cce7b9709a5ce5c7c709171ad",
       "source_status": "present"
     },
     {
@@ -4526,5 +4554,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-01T03:41:42.172485+00:00"
+  "last_changed_at": "2026-12-01T09:37:05.662072+00:00"
 }

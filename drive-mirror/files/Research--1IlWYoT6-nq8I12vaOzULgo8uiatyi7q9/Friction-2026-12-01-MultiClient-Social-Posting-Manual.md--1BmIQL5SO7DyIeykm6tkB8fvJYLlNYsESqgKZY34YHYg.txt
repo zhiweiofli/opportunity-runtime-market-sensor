@@ -1,0 +1,37 @@
+﻿Research Record: Friction-2026-12-01-MultiClient-Social-Posting-Manual
+* Source Signal IDs: Friction-2026-12-01-MultiClient-Social-Posting-Manual
+* Source Signal References:
+   * Signal ID: Friction-2026-12-01-MultiClient-Social-Posting-Manual | Generated At: 2026-12-01T09:39:52+08:00 | Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-12-01-MultiClient-Social-Posting-Manual.md | Source File Modified At: 2026-12-01T01:40:16.594Z
+|---|---|---|
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-01T17:24:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Content agencies spend $500+/month on manual VAs for multi-client TikTok/Instagram video posting, which can be automated for ~$55/month using n8n + Metricool + OpenAI (X post, 2026-12-01). However, dedicated multi-client posting APIs and SaaS incumbents already exist at $0–$29/month: Upload-Post offers a $0 forever plan with full API access and $16–$24/month unlimited uploads; Metricool starts at $25/month (5 brands, Google Drive integration, MCP) and $67/month (15 brands + API); Blotato starts at $29/month (native n8n/Make nodes + 35 MCP tools). Furthermore, 751+ free social-media templates on n8n.io and 36 free templates on Upload-Post already implement the exact Google Drive -> Google Sheets -> AI caption -> TikTok/IG workflow.
+   * Unknown: Exact agency willingness-to-pay for a hosted wrapper vs. importing free n8n templates.
+   * Decision-Critical Unknown: Whether any defensible software wedge exists between $0 free n8n templates and $16–$29/month multi-platform posting APIs (Upload-Post, Metricool, Blotato).
+Gate Checks
+   * Money: 通過 (PASS) — Verified agency spend on VAs ($500+/month) and social scheduling/API tools (Metricool $25–$210/mo, Blotato $29–$499/mo, Upload-Post $16–$50/mo).
+   * Mechanism: 通過 (PASS) — Multi-client short-video distribution (brand captions, account switching, deduplication) is repetitive and error-prone when done manually.
+   * Persistence: 未通過 (FAIL — 高度商品化) — Completely commoditized across free n8n workflow ecosystems (n8n Workflow 7934, Upload-Post Templates) and low-cost MCP/API posting tools.
+   * Capture: 未通過 (FAIL) — Saturated at every layer:
+   1. Low-Cost API/MCP Incumbents: Upload-Post ($0 free API tier; $16–$24/mo unlimited uploads; $50/mo whitelabel), Metricool ($0–$67/mo with Drive + MCP), and Blotato ($29–$97/mo with native n8n/Make nodes + 35 MCP tools).
+   2. Free Turnkey Templates: Upload-Post n8n Templates and n8n Social Media Workflows already give away the exact Google Drive/Sheets -> AI caption -> client approval -> TikTok/IG auto-publish workflows for $0.
+   3. Zero Technical Moat: A thin wrapper over Metricool/Upload-Post/Blotato APIs has zero defensibility and competes directly with its own upstream API providers.
+Evidence
+   1. X Post (2026-12-01): Documents replacing a $500/mo VA with a $55/mo n8n + Metricool + Google Sheets/Drive + OpenAI workflow (X @mascot75572).
+   2. Upload-Post & Blotato Pricing (2026-09): Verifies $0 free API plan, $16–$24/mo unlimited upload tier, $50/mo whitelabel, and Blotato $29–$97/mo native n8n/MCP plans (Upload-Post, Blotato).
+   3. Metricool Pricing (2026): Starter $25/mo (5 brands, Drive integration), Advanced $67/mo (15 brands, API, post approval) (Metricool).
+Counter Evidence
+   1. Free n8n Workflow Saturation: n8n.io (751+ social templates) and Upload-Post (36 free templates) already solve Google Drive -> Google Sheets -> AI caption -> TikTok/IG auto-publishing for $0.
+   2. Upstream API Incumbent Compression: Metricool, Blotato, and Upload-Post already bundle n8n nodes, MCP servers, and multi-client approval at $0–$67/mo.
+Stop Reason
+Condition 1 & 2 met: Strong counter-evidence confirms extreme commoditization via free n8n templates and $0–$29/mo upstream API/MCP platforms, leaving no defensible Capture wedge.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Multi-client social posting automation is a solved, commoditized commodity dominated by $0–$29/mo APIs (Upload-Post, Blotato, Metricool) and free n8n templates.
+   * What became less likely: A 3–5 person team building a defensible SaaS on top of third-party social posting APIs.
+   * What did we rule out: Multi-client TikTok/Instagram scheduling/posting automation as an underserved software opportunity.
