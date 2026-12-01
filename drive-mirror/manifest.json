@@ -1347,6 +1347,21 @@
       "source_status": "present"
     },
     {
+      "id": "1GZxIrNVEMZLwi7ZCYQkt4SFR0TBVqmjZ",
+      "title": "Friction-2026-12-01-MultiClient-Social-Posting-Manual.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-01T01:40:16.594Z",
+      "drive_url": "https://drive.google.com/file/d/1GZxIrNVEMZLwi7ZCYQkt4SFR0TBVqmjZ/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-01-MultiClient-Social-Posting-Manual.md--1GZxIrNVEMZLwi7ZCYQkt4SFR0TBVqmjZ",
+      "sha256": "2df781d72defa1cde194f18ea5e0b09828c7d059b888c85cebbca63d3c8e03a4",
+      "source_status": "present"
+    },
+    {
       "id": "1GdzA6VMKxJ7-HBg_pNj5CIm68n64jcoG695-dpBM4Jg",
       "title": "Business-20261110-no-signal.md",
       "folder_path": [
@@ -1943,6 +1958,21 @@
       "drive_url": "https://docs.google.com/document/d/1QHut2gobvY6E2tHBMDVJqtxmj6KVLgiq/edit?usp=drivesdk&ouid=107797452431442914276&rtpof=true&sd=true",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-Business-20261014-hubspot-flexible-seats-credits-to--1QHut2gobvY6E2tHBMDVJqtxmj6KVLgiq",
       "sha256": "c61ba27206e6fe0ab5cb00600553bb3b1c633fbcbb29b27df5fdfefce8bf6612",
+      "source_status": "present"
+    },
+    {
+      "id": "1QIhPmxyLo0gB2PgsVbhDO4PHFqkQeD-FfGNQYmWzcM0",
+      "title": "Business-20261201-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-01T01:12:59.200Z",
+      "drive_url": "https://docs.google.com/document/d/1QIhPmxyLo0gB2PgsVbhDO4PHFqkQeD-FfGNQYmWzcM0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261201-no-signal.md--1QIhPmxyLo0gB2PgsVbhDO4PHFqkQeD-FfGNQYmWzcM0.txt",
+      "sha256": "8d353d086f17718533b60ba5f4726cce8ec597cbaf0ac29310598067ed974c62",
       "source_status": "present"
     },
     {
@@ -4496,5 +4526,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-11-30T09:33:01.777822+00:00"
+  "last_changed_at": "2026-12-01T03:41:42.172485+00:00"
 }

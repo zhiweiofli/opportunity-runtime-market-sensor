@@ -1,0 +1,34 @@
+﻿Business Sensor 观察记录：NO_SIGNAL (2026-12-01)
+* 任务版本：business-sensor@0.2.1
+* 角色规范状态：reviewed
+* 观察窗口 (Asia/Taipei)：2026-11-24 09:11:32 至 2026-12-01 09:11:32 (UTC+08:00)
+* 判定结果：NO_SIGNAL
+* 逻辑存储路径：Opportunity Runtime/Signals/Business/Business-20261201-no-signal.md
+* 实际输出目录：Opportunity Runtime/Signals/Business/
+* 历史去重核对：已核对历史 20 项商业信号（含 11 月 25 日建档的 Business-20261125-google-workspace-mcp-api-toll.md）及此前归档的 NO_SIGNAL 检查点
+1. 检索与核实范围 (Retrieval Scope)
+本轮感知重点覆盖 2026-11-29 至 2026-12-01（Asia/Taipei）跨月生效窗口内全球云计算与 AI 基础设施的既定调价生效节点，以及刚刚在拉斯维加斯开幕的 AWS re:Invent 2026（11 月 30 日–12 月 4 日）首批发布动态。重点核实了 Google Gemini 4 Carbon / Argon 于 12 月 1 日起翻倍至 $4/$20 及旧模型自动重路由、Cloudflare Observability 统一按量计费（$0.25/GB）与 Workers AI clairic 调价生效、AWS S3 Metadata 取消实时清单表月费及 re:Invent 开幕前夜更新、以及 GitHub Copilot 废弃 Claude Opus 4.8 (fast) 等候选事件。
+2. 候选动态逐项评估与过滤原因 (Evaluated Events & Filtering)
+候选事件 1：Google Gemini API 12 月 1 日既定调价翻倍与旧模型自动重路由生效
+* 事实摘要：根据 Google AI Studio Pricing 与 Gemini Deprecations，自 2026 年 12 月 1 日起，Gemini 4 Carbon 与 Gemini 4 Argon 正式结束 $2/$10 首发促销价，全面翻倍至 $4.00 输入 / $20.00 输出（缓存读取由 $0.10 升至 $0.20，Batch 由 $1/$5 升至 $2/$10）；同日起，对已弃用模型 gemini-2.5-pro 的请求将自动重路由至 gemini-3.8-flash（$0.75/$3.75），gemini-2.5-flash 自动路由至 3.5 Flash-Lite。
+* 门槛对照与过滤原因：未通过门槛 1（新增独立商业事实）。上述费率翻倍与自动路由排期均早于 10–11 月即已公布并纳入既有跟踪池，12 月 1 日为既定生效执行节点，未出现新的商业收费卡点或超预期结构变动，继续列入 WATCH 以观察涨价生效后的实际开发预算回流。
+候选事件 2：Cloudflare Observability 统一按量计费与 Workers AI clairic 调价生效（2026-12-01）
+* 事实摘要：根据 Cloudflare Observability Docs 与 Workers AI Pricing，自 2026 年 12 月 1 日起，Cloudflare 统一可观测性平台全面执行 $0.25/GB 写入 + $0.10/GB-月存储 的合并按量费率；Search for Agents 按既有 AI Search 规则起扣；类型化抽取模型 @cf/cloudflare/clairic 由 $0.10 升至 $0.24/百万输入 Tokens（无输出费），clairic-flash 维持 $0.10/M。
+* 门槛对照与过滤原因：未通过历史去重与新增独立事实门槛。Cloudflare 可观测性与 AI Search 收费框架分别于 10 月 2 日及 11 月 1 日公布，本轮仅为其既定日程生效，无新增独立小团队捕获路径，列入 WATCH。
+候选事件 3：AWS re:Invent 2026 开幕前夜更新与 S3 Metadata 取消实时表月费（2026-11-29 至 11-30）
+* 事实摘要：AWS 官方公告 Amazon S3 Metadata removes the monthly fee for live inventory tables 取消了 S3 元数据实时清单表的按月固定月费（保留写入更新按量计费），并推出 AWS Quick 主动追踪与 EC2 at the edge 封闭预览；同时 AWS re:Invent 2026 于 11 月 30 日在拉斯维加斯正式拉开帷幕，重磅主题演讲将于美西时间 12 月 1 日起陆续举行。
+* 门槛对照与过滤原因：当前仅属会前常规减费与预览预热，re:Invent 核心商业发布与云市场/AgentCore 新定价尚待未来 24–72 小时主题演讲落地，列入重点 WATCH。
+候选事件 4：GitHub Copilot 废弃 Claude Opus 4.8 (fast) 与 Tripo API 切换美元计价展示（2026-11-30 至 12-01）
+* 事实摘要：GitHub Changelog 于 11 月 30 日下线 Claude Opus 4.8 (fast)，并自 12 月 1 日起在用量报表中增加 user ID 列；Tripo API 自 12 月 1 日起将积分余额改为直接按美元（USD）显示（实际单价与余额价值不变）。
+* 门槛对照与过滤原因：属于平台常规模型退场、报表字段微调及纯货币展示单位变更，无实际资金流或利润池重构，执行快速 Kill（IGNORE）。
+3. 判定依据与准则遵循 (Justification)
+本传感器严格遵循"宁缺毋滥，证据不足不凑数"的核心准则。12 月 1 日虽为多个云服务与大模型既定调价的生效日，但相关规则均已在前期窗口评估或建档完毕，近 24–48 小时内未出现新的突破"一手资金凭证、非单点偶发、结构性变化、持续性、3–5人独立小团队可捕获路径"五项核心门槛的突发信号。因此本轮确认为 NO_SIGNAL。
+4. 持续追踪与忽略清单 (Watch & Ignore List)
+持续追踪 (Watch List)
+* AWS re:Invent 2026 主题演讲（12 月 1 日–4 日）：重点监测 Amazon Bedrock、AgentCore、AWS Marketplace 智能体采购（Agentic Purchasing）及新计算实例家族的一手定价与分成规则发布。
+* 12 月 1 日涨价生效后的开发者迁移：观察 Gemini 4 Carbon / Argon 翻倍至 $4/$20 后，生产级智能体工作流向 Gemini 4 Hydrogen（$1.50/$7.50）、GPT-6.2 Sol（$2/$10）或 Qwen4-Max 的真实路由迁移。
+* Google Workspace MCP 生态应对进展：持续追踪 Business-20261125-google-workspace-mcp-api-toll 公布后，主流 Agent 编排框架对 Scaled Tier 零免费额度规则的架构调整与 Docs/Sheets/Slides MCP 单价公布动态。
+明确忽略 (Ignore List)
+* 仅改变前端货币/积分展示形式而不改变实际调用成本的计费界面调整。
+* 提前数周公告且按既定日程生效的常规模型促销到期与旧版下线。
+* 仅涉及报表单列字段增补或常规存储元数据小额月费取消的功能维护。

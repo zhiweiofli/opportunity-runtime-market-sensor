@@ -1,0 +1,24 @@
+Signal ID: Friction-2026-12-01-MultiClient-Social-Posting-Manual
+Type: Friction
+What Changed: 已付费（或雇佣）进行多客户短视频分发的代理/管理者，在TikTok与Instagram等平台上仍需大量手动操作（下载同一文件多次、按品牌重写caption、反复登录登出、防重复发布）；于2026-11-30至2026-12-01在X上公开分享用自动化替代$500/月VA的做法。
+Friction: Manual operation / Integration / Cross-platform（内容分发与多账号发布环节）
+Money: 内容代理或管理者已为人工VA支付约$500+/月（或内部时间成本），但仍手动处理多品牌视频分发；关联labor cost与time成本。自动化后降至约$55/月（Metricool + OpenAI）。具体客户规模与总支出未知。
+Evidence:
+1. X帖文（2026-12-01 00:07 GMT，作者@mascot75572）：“How I replaced a $500/mo VA for multi-client TikTok & IG posting using a $55/mo n8n workflow... Downloading the same MP4 8 times, rewriting captions to match each client's brand voice, logging in and out of accounts, and praying you don't accidentally double-post.” 描述架构：Google Sheets控制、Drive触发、Supabase去重、OpenAI生成caption、Metricool发布。URL: https://x.com/mascot75572/status/2127555057969250537
+2. 同帖回复确认“The manual distribution grind is exactly where most of the time disappears.”（2026-12-01）
+3. 相关n8n模板与服务存在（如Post-Upload的agency workflows，2026-11附近），表明多客户手动发布是重复痛点。示例：https://post-upload.com/integrations/n8n/social-media-automation （“Stop logging in as your client. Stop manually scheduling the same post on 22 networks.”）
+4. 其他公开n8n workflow模板用于多平台视频发布，进一步印证需求。
+Mechanism: 多客户短视频分发涉及重复文件处理、品牌特定文案、账号切换与防重复，手动操作耗时且易出错，导致依赖VA或内部劳动；自动化可消除大部分步骤，但需集成多个工具（Drive、Sheets、AI、发布平台）。推断：规模化代理更痛。
+Current Workaround: 雇佣VA进行手动下载/登录/发布（成本$500+/月，依据帖文）；或自建n8n + Metricool + OpenAI工作流（约$55/月运行成本 + 初始搭建时间）。部分使用现成模板或服务如Blotato、Post-Upload。依据：帖文与公开模板。
+Payer: 管理多个品牌账号的内容代理、社媒管理者或小团队，为减少劳动成本而付费自动化工具/模板/托管（已有人公开分享并邀请索取JSON，表明需求）。依据：成本对比与现有工作流市场。
+Economic Effect: labor / time（主要）；可能间接影响capacity与revenue（若手动限制客户数量）
+Friction Value: 频率：对管理5+品牌的代理重复发生（每日/多次）；单次经济影响：VA月成本$500+ vs 自动化$55，差额约$445/月/人；可回收比例：帖文显示可接近完全替代手动分发部分（去重、caption、发布自动化）。具体频率与更多客户数据未知。
+Persistence: Structural（多平台账号隔离、品牌差异、防重复需求持续存在；非单点bug）
+Next Question: 除单一案例外，管理多客户短视频分发的代理实际支付VA或内部劳动的中位成本、客户数量分布，以及是否愿意为现成托管工作流或低代码模板付费（而非自建）？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-01T09:39:52+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-11-24 09:37 至 2026-12-01 09:39 Asia/Taipei（本轮可核实资料截止）。主要证据在窗口内。
+无法访问或受限平台：部分Reddit完整页面抓取失败（500），依赖搜索摘要；无历史Signal全文提供，故未做跨历史去重（文件夹中已有其他主题Signal，但本主题未见）。
+待人工保存（若Drive写入未确认）。
