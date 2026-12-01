@@ -3028,6 +3028,20 @@
       "source_status": "present"
     },
     {
+      "id": "1dwvs3MgkeVRx6rWg8OgwW7O0p_oXMIj87ksjrn8UAKc",
+      "title": "UW-20261202-SmallPractice-NoSurprisesIDRCopilot.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-01T17:19:25.531Z",
+      "drive_url": "https://docs.google.com/document/d/1dwvs3MgkeVRx6rWg8OgwW7O0p_oXMIj87ksjrn8UAKc/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261202-SmallPractice-NoSurprisesIDRCopilot.md--1dwvs3MgkeVRx6rWg8OgwW7O0p_oXMIj87ksjrn8UAKc.txt",
+      "sha256": "4eea10cae74ee0fa87431c3aba91e3a3b6d71d1d3706d987b50c9ee0ca35ef2b",
+      "source_status": "present"
+    },
+    {
       "id": "1eB5tsI2rZeNSsBEIPIgF31tjKXc829UlzgYQqsuZjiM",
       "title": "Business-20261021-salesforce-headless-agent-api-toll.md",
       "folder_path": [
@@ -4610,5 +4624,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-01T12:43:36.943107+00:00"
+  "last_changed_at": "2026-12-01T18:40:12.202870+00:00"
 }

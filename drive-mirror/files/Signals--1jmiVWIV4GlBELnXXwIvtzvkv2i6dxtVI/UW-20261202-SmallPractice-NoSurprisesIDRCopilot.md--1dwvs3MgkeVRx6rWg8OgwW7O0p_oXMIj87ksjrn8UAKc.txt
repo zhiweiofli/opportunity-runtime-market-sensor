@@ -1,0 +1,101 @@
+﻿signal_id: UW-20261202-SmallPractice-NoSurprisesIDRCopilot
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: 截至2026年11月核实（CMS 2026-11-18公告、Advantum Health 2026-09-25、Proprius Recovery 2026及AIHC 2026-11-17实务解析），《无惊喜账单法案》（No Surprises Act）联邦独立争议解决（IDR）连续落地两项颠覆小额网外理赔经济性的规则变更：1）自2026年6月11日起，联邦IDR不可退还行政管理费从每方$115骤降87%至$15；2）2026年9月15日联邦集中式IDR Gateway开放注册，且自2026年11月1日起针对开放谈判期的案件强制实施“单批最高50个明细项”打包上限、5个工作日资格补正答复硬窗口，并将在2027年1月1日强制要求保险公司使用标准化CARC/RARC代码披露QPA与计划注册号。
+money: 涉及全美数万家存在网外急诊、影像（放射科）、病理、麻醉或门诊手术欠付的中小型专科医疗执业组（CMS 2025下半年数据显示，20–50人规模执业组是联邦IDR最大申报群体，占已知规模申报的30%、共416,179件，20人以下占10%）（E2）。在旧版$115管理费下，QPA低于$100–$400的小额网外欠付被执业组普遍理性核销放弃（例如$80 QPA即便按CMS Q4 2025中位胜诉倍数5.22×追回约$338差额，也不划算垫付$115沉没成本与人工工时）（E1, E2）。降费至$15且允许按同代码/同赔付方打包（最高50项）后，以200笔平均$180 QPA的放射科读片为例，10个打包批次总行政费仅$150（E2）；且CMS Q4 2025数据表明<$100 QPA获胜中位倍数为5.22×、$100–$500为3.71×，执业组在裁决中胜诉率达85.4%（剔除缺席裁决后仍达84%）（E2）。
+evidence:
+- id: E1
+  source: https://advantumhealth.com/2026/09/25/independent-dispute-resolution-fee-out-of-network-claims/
+  source_date: '2026-09-25'
+  accessed_at: '2026-12-02T01:22:00+08:00'
+  fact: 全文核实：指出在$115管理费下，每家有网外业务的诊所都有一类“不是因为赔付正确、而是算不过账而直接核销”的数百美元欠付理赔；2026年6月11日管理费降至$15后该门槛大幅下移；同时披露2026年认证IDR实体费仍为单案$200–$840、打包$268–$1,173（败诉方承担），且2025年41%争议遭保险公司质疑资格、18%被判不合格。局限：为RCM服务商Advantum Health指南。
+- id: E2
+  source: https://www.proprius-recovery.com/blog/batching-idr-claims
+  source_date: null
+  accessed_at: '2026-12-02T01:22:00+08:00'
+  fact: 全文核实：引用CMS H2 2025官方表13数据证明“小额理赔按比例获赔倍数最高”（<$100 QPA中位胜诉报价达5.22× QPA、$100–$500为3.71×，而≥$10,000仅1.69×）；20–50人诊所占申报主力（416,179件）；但警告若胡乱打包会导致整批因不合格（19%）或50/50平局而自掏$268–$1,173实体费，必须按计划类型（68%为自保ERISA计划）与同编码严格分组并卡死30个工作日开放谈判与4个工作日发起窗口。局限：为IDR代追机构Proprius Recovery文章。
+- id: E3
+  source: https://aihc-assn.org/navigating-the-new-federal-idr-operations-rule/
+  source_date: '2026-11-17'
+  accessed_at: '2026-12-02T01:24:00+08:00'
+  fact: 全文核实：确认2026年11月起实施50项打包上限、5个工作日资格补正答复死线及IDR Gateway统一门户；同时引用《纽约时报》2026-11-03调查披露重大现实风险——约30%（约40万笔）联邦IDR裁决赔款至今遭保险公司拒付拖欠（Anthem高达74%），且三家联邦上诉法院已裁定执业组无权直接联邦起诉追讨，只能走CMS投诉渠道。局限：为医疗合规协会AIHC综述。
+- id: E4
+  source: https://www.cms.gov/initiatives/no-surprise-billing/overview/notices
+  source_date: '2026-11-18'
+  accessed_at: '2026-12-02T01:23:00+08:00'
+  fact: 仅读取搜索摘要（Search Snippet）：CMS官方公告页确认2026年6月11日起联邦IDR行政费正式定为$15/方/争议（此前自2024-01-22起为$115），并引用Federal IDR Operations Final Rule。局限：未读取公告页全文及附件PDF。
+mechanism: 事实：过去导致小额网外理赔（$80–$500 QPA）被直接核销的原因有二——$115高昂沉没门槛，以及“州法 vs 联邦NSA资格判定、30+4工作日窗口追踪、防踩雷同编码/同计划打包与5日资格补正”的极高人工合规成本（E1, E2, E3）。2026年6月费率降至$15后，第一重现金门槛已坍塌87%（E1, E4），但第二重人工核查与打包风险反而因11月1日“50项上限+5天补正死线”而变得更陡峭（E2, E3）。推断：区别于牙科小额拒赔（UW-20261028-DentalClinic-Sub50Denial）和既往授权P2P申诉（UW-20261111-MedicalClinic-P2PAppeal），本机会聚焦急诊/影像/麻醉/病理等小额网外NSA欠付。AI代理通过读取诊所835 ERA电子回执与837账单，自动筛出“联邦NSA适用 vs 州法管辖”案件、提取QPA与计划类型（剔除信息不全项）、按Nov 1新规自动聚类为<=50项的同编码/同赔付方高质量批次（剔除低胜率项以防拖累批次多数胜诉规则），并在30日/4日/5日倒计时内生成IDR Gateway提交包与QPA对标报价说明，从而让20–50人中小专科诊所首次能够低成本批量回收过去直接核销的<$500 QPA欠付池。
+persistence: Structural
+next_question: 在20–50人规模的放射科、麻醉科或急诊独立医师组中，过去12个月因旧$115门槛直接核销、但尚在30个工作日开放谈判期内或即将新增的<$500 QPA网外理赔月均笔数是多少，且“30%保险公司拒付裁决款”对实际净回款的影响有多大？
+task_version: uneconomic-work@0.1
+generated_at: '2026-12-02T01:28:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: 20–50人规模专科诊所（放射/病理/麻醉/急诊）从835回执中筛出原本核销的<$500 QPA网外欠付、核验联邦NSA适用性与州法管辖边界、按11月50项上限规则聚类打包，并赶在30+4工作日及5日资格答复窗口内提交IDR Gateway申诉
+  structure: 规则遵从 / 微价值×海量 / 昂贵信息获取
+  abandoned_value: 小额<$500 QPA网外理赔在降费至$15后释放的可追回医疗欠付差额（CMS Q4 2025显示<$100 QPA中位裁决倍数为5.22×、$100–$500为3.71×）（E1, E2）
+  human_failure_reason: 2026年6月前$115/案管理费使数百美元欠付ROI为负而形成“核销惯例”；降费后，手工排查41%保险公司资格质疑、避开19%整批作废风险及卡死5日补正死线仍超出小诊所RCM人手负荷（E1, E2, E3）
+ai_unlock:
+  changed_cost: 将835/ERA回执NSA资格预检（含2027-01强制CARC/RARC代码识别）、同计划/同CPT聚类打包（<=50项）及5日资格补正与报价证据包起草的人工RCM核查工时降至分钟级
+  capability_basis: EDI 835/837规则引擎与LLM交叉核验（识别场所代码/自保ERISA vs 州管辖计划） + 50项合规聚类算法 + CMS公开基准对标文书生成（E2, E3）
+  limitations: 1）关键结构风险：即使赢得IDR裁决，据《纽约时报》2026-11-03报道仍有约30%裁决赔款遭保险公司拖欠不付（Anthem达74%）且缺乏联邦私诉强制执行权（E3）；2）已超过30个工作日开放谈判窗口的历史核销旧账无法靠新规则追回（E1）
+unit_economics:
+  unit: 1个合规打包批次（含至多50项同编码/同赔付方<$500 QPA网外理赔）的资格预检、打包与IDR文书包生成
+  currency: USD
+  region_and_date: 美国医疗市场 / 2026年12月
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: AI全流程成本包括835/837脱敏解析、联邦vs州法资格筛查、<=50项批次聚类、报价文件生成及异常人工RCM复核；不含$15联邦行政费、潜在败诉$268–$1,173实体费、CMS催款跟踪及获客成本（CAC）
+  excluded_or_unknown_costs: 保险公司“约30%拒付IDR裁决款”对最终实际到账现金的折损率、中小诊所外包RCM实际收费标准及获客成本（CAC）尚未精确量化，严格置为null
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: E1–E4证实了$115降至$15的87%行政费骤降、<$500 QPA高达3.71×–5.22×的获赔倍数及84%–85.4%胜诉率，使原本被核销的小额理赔具备清晰反转机制（Plausible）；但因存在30%裁决拒付风险且缺乏独立SaaS/分包工具同口径实测成本数据，具体数值严格置为null
+value_capture:
+  beneficiary: 20–50人规模及以下的中小型独立放射科、病理科、麻醉科、急诊科医师组与小型ASC中心（E2）
+  payer: 诊所管理员/财务负责人（Practice Administrator），或服务中小专科诊所的第三方RCM外包公司（作为内部提效与防错工具）
+  payment_evidence: 市场上已有Proprius Recovery等IDR代追机构采用“零前置费用+成功回款抽成”模式运行（E2），说明付费生态成熟；但面向<$500 QPA打包预检的固定软件费或低比例分成在2026年6月降费后仍属待验证假设
+  capture_node: 诊所月末核对835 ERA回执准备把<$500网外欠付划入Write-off核销前，拦截并筛选出可打包进联邦IDR Gateway的批次
+  pricing_hypothesis: 假设采用“免费835历史核销池资格体检（估算可追回金额与合格批次数）+ 按合规打包生成的IDR提交包收费$79/批次（或向RCM外包公司按月订阅）”以规避无证风险；标记为待验证商业假设
+  customer_net_benefit: 重新激活原本100%核销归零的<$500 QPA网外欠付池，在$15低行政费下以合规高胜率批次避免$268–$1,173整批作废赔本风险
+scale:
+  aggregation_unit: 专科诊所每周/每月收到的835 ERA网外赔付回执队列
+  repeatability: 全美联邦NSA与IDR Gateway规则统一（州法例外有限且可规则化过滤），EDI 835/837格式全美医疗行业高度标准化
+  reachable_volume: null
+  basis: CMS数据显示2025下半年<$500 QPA裁决已达939,611笔（<$100占260,840笔、$100–$500占678,771笔）（E2），但尚未从公开数据剥离出“尚未被代追机构覆盖的20–50人诊所核销存量”，reachable_volume置为null
+action_loop:
+  observe: 诊所或RCM人员导出脱敏EDI 835/837或清算所CSV（含场所代码、CPT、QPA、计划名称与付款日期）
+  judge: 过滤掉州法管辖计划与过期窗口项，识别自保ERISA计划与2027-01标准CARC/RARC代码；按“同计划+同CPT/服务族+<=50项+30天/4天期限对齐”聚类，并剔除低把握项以保护批次多数胜诉规则
+  act: 输出《待激活小额IDR批次清单》、符合IDR Gateway要求的Open Negotiation通知包与QPA对标报价文件，并在5日资格质询触发时自动生成补正证据索引
+  verify: 诊所RCM专员复核后在IDR Gateway提交，追踪5日资格裁定、最终仲裁结果及30天内保险公司实际付款到账（若超30天未付则触发CMS投诉提醒）
+required_access:
+  resources: 诊所自有EDI 835/837回执导出文件（脱敏去除患者PHI或签BAA），无需直连保险公司后台；提交环节可由诊所自有IDR Gateway账号完成
+  availability: Conditional
+  authorizer: 诊所管理员或签约RCM机构（若处理未脱敏PHI则需签署HIPAA BAA）
+  authorization_status: 公开CMS/EDI标准完全可得，但正式商用涉及HIPAA数据合规边界与BAA签署
+  basis: 脱敏835财务数据在技术上无接口壁垒，但医疗机构对第三方工具的HIPAA BAA审核与IDR Gateway账号操作归属构成中度准入条件
+defensibility:
+  basis: 普通LLM不懂CMS TMA IV诉讼后的现行有效打包路径与批次多数胜诉博弈算式；长期壁垒在于结合CMS公开裁决数据集（By Payer / By CPT胜诉倍数）优化报价锚点与防19%资格淘汰规则引擎
+  alternatives_and_counterevidence: 1）现有替代：Proprius Recovery、Advantum Health等按回款抽成的专业IDR服务商（E1, E2）；2）最强反证：在位抽成制IDR机构已开始向下争夺20–50人诊所市场（E2），且约30%裁决遭保险公司拖欠拒付导致部分小诊所即便赢了仲裁也拿不到钱（E3）
+personal_actionability:
+  fit: Conditional
+  target_customer: 尚未外包给专业IDR抽成机构、内部RCM团队仍在直接核销<$500 QPA网外理赔的20–50人专科诊所，或服务此类诊所的中小型独立RCM代账公司
+  deliverable: 一套《835回执小额NSA资格筛查与50项合规IDR打包提交包（含5日资格补正模板）》
+  customer_entry: 中小型RCM公司社群、医疗账单编码协会（AAPC/AIHC）讨论组及“$15 IDR fee small claims batching”长尾搜索
+  prerequisites: 必须通过“835关键字段脱敏本地预处理”或规范签署HIPAA BAA才能落地，且需向客户如实披露保险公司30%裁决拒付的真实回款折扣风险
+  basis: 2026年6月–11月政策红利窗口极新且数据高度标准化（EDI 835），但因涉及医疗HIPAA合规及在位RCM抽成机构竞争，适配度评为Conditional
+seven_day_experiment:
+  critical_unknown: 中小型专科诊所（或服务它们的独立RCM机构）在已有Proprius/Advantum等零前置抽成代追商的情况下，是否更愿购买固定低价的内部AI筛查打包工具（留住100%回款），以及如何应对30%拒付风险
+  test: 调研医疗账单与RCM论坛（如r/MedicalBilling、AAPC论坛）及访谈3–5名独立RCM代账主管，核实2026年6月$15新规与11月50项上限落地后，他们对<$500 QPA理赔是否仍采取直接核销政策及打包痛点
+  artifact: 1份《5家中小RCM/诊所对$15 IDR小额理赔处理现状访谈简报》及1套基于公开CMS Q4 2025倍数表的脱敏835批次聚类验证脚本
+  time_and_cost_budget: 7天内完成，预算<$20（纯公开检索、脚本原型测试与行业访谈准备）
+  success_signal: 受访RCM主管确认目前仍大量核销<$300–$500 OON理赔，主因是人工核对资格与50项打包太耗时，且愿按$50–$99/批次或月费采购预检打包工具
+  kill_signal: 中小诊所已全部把全部OON库存零门槛交给抽成制IDR代追机构（无内部工具需求），或因Anthem等30%拒付率过高而明确拒绝投入任何人力追讨小额案
