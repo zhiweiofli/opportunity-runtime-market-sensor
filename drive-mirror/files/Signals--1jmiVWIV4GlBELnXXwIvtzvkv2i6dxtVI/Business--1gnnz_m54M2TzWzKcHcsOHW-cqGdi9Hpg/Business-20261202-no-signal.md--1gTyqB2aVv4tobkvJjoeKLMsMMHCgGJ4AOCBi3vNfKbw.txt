@@ -1,0 +1,37 @@
+﻿Business Sensor 观察记录：NO_SIGNAL (2026-12-02)
+* 任务版本：business-sensor@0.2.1
+* 角色规范状态：reviewed
+* 观察窗口 (Asia/Taipei)：2026-11-25 09:38:39 至 2026-12-02 09:38:39 (UTC+08:00)
+* 判定结果：NO_SIGNAL
+* 逻辑存储路径：Opportunity Runtime/Signals/Business/Business-20261202-no-signal.md
+* 实际输出目录：Opportunity Runtime/Signals/Business/
+* 历史去重核对：已核对历史 20 项商业信号（含 11 月 25 日建档的 Business-20261125-google-workspace-mcp-api-toll.md）及此前归档的 NO_SIGNAL 检查点
+1. 检索与核实范围 (Retrieval Scope)
+本轮感知重点覆盖 2026-11-30 至 2026-12-02（Asia/Taipei）窗口内 AWS re:Invent 2026 主题演讲首批重磅发布、云端 Agent 成本治理与沙箱基础设施定价变更、开源推理大模型定价重构、以及 OpenAI 既定旧工具下线节点。重点核实了 Amazon Ergo 1.1T 开源权重编程模型发布（$1/$3 per 1M tokens）、Amazon Bedrock Gateway 与 AgentCore 成本可视性及评估降价 10 倍、AWS Context 免费知识图谱、OpenAI 正式关停 Agent Builder / Evals API / Reusable Prompts、以及美国联邦上诉法院杂项规费调整等候选事件。
+2. 候选动态逐项评估与过滤原因 (Evaluated Events & Filtering)
+* 候选事件 1：AWS re:Invent 2026 发布 Amazon Ergo 开源权重编程模型（$1.00/$3.00，2026-12-01）
+   * 事实摘要：根据 AWS 官方定价页 Open Weight LLM Pricing - Amazon Ergo 与 Amazon Ergo-1.0 模型卡，AWS 于 12 月 1 日发布 1.1T 总参数（55B 激活）MoE 编程与 Agent 推理模型 amazon.ergo-1.0。Global 跨区推理标价为输入 $1.00 / 1M tokens、输出 $3.00 / 1M tokens、缓存读取 $0.03/1M（US Geo 贵 10%，为 $1.10/$3.30），并在 Hugging Face 开放权重下载（年营收超 $2,000 万的 MaaS 商业转售需单独书面许可）。
+   * 门槛对照与过滤原因：未通过门槛 3（底层商业逻辑结构性变化）与门槛 5（小团队捕获路径）。虽然相比 Claude Opus 5.5（$4/$20）价格降低 75%–85%，但与当前主流中坚/开源模型定价梯队（Qwen4-Max $1.50/$4.50、Gemini 4 Hydrogen $1.50/$7.50、Kimi K3.1 Pro $2/$10）处于同一竞争区间，属于云厂商依托自研芯片（Trainium3）进行的常规模型代际竞争降价，未形成独立于云平台之外的 3–5 人小团队可捕获收费站，列入 WATCH。
+* 候选事件 2：Amazon Bedrock Gateway、AgentCore 成本可视性与 Evaluations 降价 10 倍（2026-12-01）
+   * 事实摘要：根据 AWS 官方公告 Amazon Bedrock AgentCore adds cost visibility for every agent and fleet, plus lower-cost evaluations、Strands Box 及 Amazon News，AWS 于 12 月 1 日推出：
+      1. Amazon Bedrock Gateway（受邀预览）：在 Bedrock 控制面原生提供基于 IAM 身份的预算上限拦截与智能模型路由（支持跨云及自托管模型）。
+      2. AgentCore Observability / Agent Registry 成本可视性（预览）及 AgentCore Evaluations 降价：内置评估器降价 10 倍，自定义评估器降价 3 倍。
+      3. AWS Context 免费上下文图谱与 Athena powered by DuckDB（预览，提速 2 倍、降本 50%）。
+   * 门槛对照与过滤原因：触发快速 Kill（平台很快原生吃掉）。继微软 11 月 17 日推出 Azure AI Gateway 与 Agent 365 后，AWS 同样将 AI 模型路由、Token 预算熔断、跨账户 Agent 成本归因及评估流水线原生吸收进云底座并大幅压低评估单价，直接压缩了外部轻量级 AI 网关与基础 FinOps 监控工具的独立利润空间，列入 WATCH。
+* 候选事件 3：OpenAI 按期关停 Agent Builder、Evals API 及 Reusable Prompts（2026-11-30 生效）
+   * 事实摘要：根据 THE DAILY BRIEF 与 Reflekt Lab，OpenAI 已于 2026 年 11 月 30 日正式关停早于 6 月 3 日预告废弃的可视化画布 Agent Builder、Evals 控制台/API 及 v1/prompts 对象，引导开发者迁移至 Agents SDK、Workspace Agents 或开源 Promptfoo（自助微调将于 12 月 15 日截止）。
+   * 门槛对照与过滤原因：属于半年前已公告的产品线整合与工具迁移节点，不涉及新的商业收费模式或可持续第三方收费站，执行快速 Kill（IGNORE）。
+* 候选事件 4：美国联邦上诉法院杂项规费通胀调整生效（2026-12-01）
+   * 事实摘要：根据 Fifth Circuit Fee Schedule 与 Sixth Circuit，美国司法会议批准的法院规费通胀微调于 12 月 1 日生效（如上诉登记费由 $600 调至 $665）。
+   * 门槛对照与过滤原因：属于政府司法系统常规通胀规费调整，无软件或数据情报小团队可介入的利润池，执行快速 Kill（IGNORE）。
+3. 判定依据与准则遵循 (Justification)
+本传感器严格遵循"宁缺毋滥，证据不足不凑数"的核心准则。本轮 AWS re:Invent 2026 首日重磅发布虽然密集，但核心商业动作主要表现为"超大规模云厂商通过自研芯片压低开放权重模型推理价格"以及"原生收编 AI 网关、预算控制与 Agent 评估能力（平台原生吃掉）"，尚未出现同时满足"一手资金凭证、非单点偶发、结构性变化、持续性、3–5人独立小团队可捕获路径"五项核心门槛的新增信号。因此本轮确认为 NO_SIGNAL。
+4. 持续追踪与忽略清单 (Watch & Ignore List)
+持续追踪 (Watch List)
+* AWS re:Invent 2026 后续议程（12 月 2 日–4 日）：重点监测 AWS Marketplace 智能体采购（x402 支付结算）、Amazon Connect Resolutions（按案 $0.40 计费）GA 详情，以及是否有面向第三方 ISV 的新分成/收费卡点公布。
+* 12 月 1 日 Google Gemini 4 翻倍涨价后的实际预算迁移：持续观察 Gemini 4 Carbon / Argon 升至 $4/$20 后，企业代码与智能体流量向 Amazon Ergo（$1/$3）、Gemini 4 Hydrogen（$1.50/$7.50）或 GPT-6.2 Sol（$2/$10）的真实迁移比例。
+* Google Workspace MCP 生态应对进展：持续追踪 Business-20261125-google-workspace-mcp-api-toll 公布后，主流 Agent 编排框架对 Scaled Tier 零免费额度规则的架构调整与 Docs/Sheets/Slides MCP 单价公布动态。
+明确忽略 (Ignore List)
+* 已被超大规模云厂商（AWS / Azure）原生免费或低价吞并的基础 AI 路由网关、预算熔断与评估工具。
+* 已提前半年公告、按期退场的旧开发画布与测试工具迁移。
+* 政府及司法系统的常规年度通胀规费微调。

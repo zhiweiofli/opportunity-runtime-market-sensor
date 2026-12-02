@@ -3298,6 +3298,21 @@
       "source_status": "present"
     },
     {
+      "id": "1gTyqB2aVv4tobkvJjoeKLMsMMHCgGJ4AOCBi3vNfKbw",
+      "title": "Business-20261202-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-02T01:40:33.941Z",
+      "drive_url": "https://docs.google.com/document/d/1gTyqB2aVv4tobkvJjoeKLMsMMHCgGJ4AOCBi3vNfKbw/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261202-no-signal.md--1gTyqB2aVv4tobkvJjoeKLMsMMHCgGJ4AOCBi3vNfKbw.txt",
+      "sha256": "724def8d677f2fa0f86190682a0e08f27e38d40cb9476c30fc4aa733510e888a",
+      "source_status": "present"
+    },
+    {
       "id": "1gahGU1kHKNw0uExOHEA6ous_3071nzm8CPlvf5r7k7g",
       "title": "Research-UW-20261030-Subcontractor-20DayPrelimNotice-LienRightsPacket.md",
       "folder_path": [
@@ -4624,5 +4639,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-01T18:40:12.202870+00:00"
+  "last_changed_at": "2026-12-02T03:38:46.603175+00:00"
 }
