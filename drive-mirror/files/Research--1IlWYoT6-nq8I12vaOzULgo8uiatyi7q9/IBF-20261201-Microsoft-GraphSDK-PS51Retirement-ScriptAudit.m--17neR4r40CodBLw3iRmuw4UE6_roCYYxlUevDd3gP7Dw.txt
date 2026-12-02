@@ -1,0 +1,34 @@
+﻿Research Record: IBF-20261201-Microsoft-GraphSDK-PS51Retirement-ScriptAudit
+* Source Signal IDs: IBF-20261201-Microsoft-GraphSDK-PS51Retirement-ScriptAudit
+* Source Signal References:
+   * Signal ID: IBF-20261201-Microsoft-GraphSDK-PS51Retirement-ScriptAudit | Generated At: 2026-12-01T17:48:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261201-Microsoft-GraphSDK-PS51Retirement-ScriptAudit.md | Source File Modified At: 2026-12-01T09:49:41.549Z
+|---|---|---|R2 (Economic Underwriting)
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-02T17:07:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Microsoft started a 12-month retirement period for Windows PowerShell 5.1 support in the Microsoft Graph PowerShell SDK on Sept 16, 2026, with V3 (Q4 2026) requiring PowerShell 7+ (Microsoft 365 Dev Blog, 2026-09-16, Office365ITPros, 2026-09-17, r/PowerShell, 2026-09-17). However, Microsoft already ships the official, free PSScriptAnalyzer module (also built into the free VS Code PowerShell extension), which includes dedicated cross-version compatibility rules (PSUseCompatibleCommands, PSUseCompatibleSyntax, PSUseCompatibleTypes, PSUseCompatibleCmdlets) that scan .ps1 scripts for PS 5.1 vs PS 7+ command, syntax, and .NET type incompatibilities (Microsoft PowerShell Blog, UseCompatibleCommands Docs).
+   * Unknown: Exact % of MSPs that have not yet run PSScriptAnalyzer on their scheduled M365 scripts.
+   * Decision-Critical Unknown: Whether PowerShell sysadmins and MSPs will pay $49–$99 for a local AST wrapper script when Microsoft's free PSScriptAnalyzer + VS Code already performs PS 5.1 -> PS 7+ command, syntax, and .NET type compatibility scanning.
+Gate Checks
+   * Money: 通過 (PASS) — Enterprise IT & MSPs maintain M365 automation scripts and incur labor/outage costs if scheduled tasks break.
+   * Mechanism: 通過 (PASS) — Windows Server 2025 still defaults to PS 5.1, while Graph SDK V3 + .NET Core + WAM/SharePoint Online module gaps cause runtime failures (Office365ITPros).
+   * Persistence: 未通過 (FAIL — 免費官方標準工具已存在) — Microsoft's free PSScriptAnalyzer (Install-Module PSScriptAnalyzer) natively ships PSUseCompatibleCommands, PSUseCompatibleSyntax, PSUseCompatibleTypes, and PSUseCompatibleCmdlets with downloadable PowerShell 5.1/7 compatibility profiles (Microsoft Learn).
+   * Capture: 未通過 (FAIL) — Target buyers (PowerShell sysadmins and MSP engineers) are technical script writers who routinely use free PSScriptAnalyzer, VS Code, and GitHub/LLM scripts; zero pricing power exists for a $49–$99 local AST script wrapper.
+Evidence
+   1. Microsoft 365 Dev Blog (2026-09-16) — Confirms 12-month PS 5.1 retirement period and Q4 2026 V3 release on PS 7+.
+   2. Microsoft Learn — Using PSScriptAnalyzer (2026-08-24) — Confirms built-in free compatibility rules (PSUseCompatibleCommands, PSUseCompatibleSyntax, PSUseCompatibleTypes, PSUseCompatibleCmdlets).
+   3. Office365ITPros (2026-09-17) & r/PowerShell (2026-09-17) — Confirms Server 2025 PS 5.1 default and .NET/WAM/SPO friction.
+Counter Evidence
+   1. Free Official Compatibility Analyzer (PSScriptAnalyzer): Microsoft already ships free static AST compatibility rules for PS 5.1 vs PS 7+ and .NET types inside PSScriptAnalyzer and VS Code (Microsoft Learn).
+   2. Zero WTP Among Technical Sysadmins: PowerShell administrators expect open-source/free PowerShell Gallery modules and RMM community scripts rather than paying $49–$99 for a static scanner.
+Stop Reason
+Condition 1 & 2 met: Official free PSScriptAnalyzer compatibility rules already solve the static scanning mechanism, eliminating Capture for a paid $49–$99 AST script.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Sysadmins & MSPs rely on free PSScriptAnalyzer + VS Code + existing RMM/LLM workflows to audit PS 5.1 -> PS 7 migrations.
+   * What became less likely: Charging $49–$99 for a standalone PowerShell AST migration scanner.
+   * What did we rule out: Paid PowerShell 5.1 -> 7.x static audit script packages.

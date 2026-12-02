@@ -1,0 +1,51 @@
+﻿Research Record: UW-20261202-SmallPractice-NoSurprisesIDRCopilot
+* Source Signal IDs: UW-20261202-SmallPractice-NoSurprisesIDRCopilot
+* Source Signal References:
+   * Signal ID: UW-20261202-SmallPractice-NoSurprisesIDRCopilot | Generated At: 2026-12-02T01:28:00+08:00 | Task Version: uneconomic-work@0.1 | Source File URL: UW-20261202-SmallPractice-NoSurprisesIDRCopilot.md | Source File Modified At: 2026-12-01T17:19:25.531Z
+|---|---|---|* Research Level: R2 (Economic Underwriting)
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-02T17:08:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Effective June 11, 2026, the federal No Surprises Act (NSA) IDR administrative fee dropped 87% from $115 to $15 per party (CMS Notices, 2026-11-18, Rcmaxis, 2026-10-26). Starting Nov 1, 2026, open-negotiation disputes face a 50-line-item batching cap and a 5-business-day eligibility-deficiency response deadline, with standardized CARC/RARC QPA codes mandatory on Jan 1, 2027 (Holland & Hart, 2026-06-08, AIHC, 2026-11-17). CMS H2 2025 data shows 20–50 provider practices are the #1 IDR filer (416,179 disputes) and <$500 QPA claims win 84%–85.4% at 3.71×–5.22× QPA (Proprius Recovery). Traditional IDR vendors charge 20%–25% contingency fees (Sydra Health). Meanwhile, ~30% of won IDR awards remain unpaid by insurers (Anthem up to 74%) with no federal private right of action (AIHC).
+   * Unknown: Exact share of 20–50 provider specialty practices (and independent RCM firms) that still write off <$500 QPA OON claims internally rather than outsourcing to 20%–25% contingency IDR vendors.
+   * Decision-Critical Unknown: Whether 20–50 provider specialty practices or independent RCM billing firms will pay $79/batch (or a fixed monthly fee) for a de-identified 835 screener + 50-item batching copilot instead of using 20%–25% contingency IDR vendors, despite the 30% payer non-payment rate.
+Gate Checks
+   * Money: 通過 (PASS) — $15 admin fee (down 87% from $115) unlocks <$500 QPA claims winning at 3.71×–5.22× QPA (84%–85.4% win rate), while contingency IDR vendors charge 20%–25% of recovered dollars (Proprius Recovery, Sydra Health).
+   * Mechanism: 通過 (PASS) — 41% of disputes face payer eligibility challenges and 18%–19% are disqualified (Advantum Health, 2026-09-25, Proprius Recovery); Nov 1 rules enforce 50-item batching, 30+4 business-day clocks, and a strict 5-business-day deficiency window, creating a $268–$1,173 IDRE fee loss risk on sloppy batches.
+   * Persistence: 通過 (PASS) — Structural federal No Surprises Act statutory framework (CMS About IDR, 2026-11-18) plus Jan 1, 2027 CARC/RARC mandate.
+   * Capture: 通過 (PASS — 需採前端去識別化或 BAA) — A 1–3 person team can offer a local/de-identified EDI 835/837 NSA eligibility screener + 50-item compliant batching & 5-day deficiency packet generator ($79/batch or fixed SaaS to independent RCM firms), avoiding contingency-fee bloat while transparently disclosing the 30% payer non-payment risk.
+Opportunity Hypothesis
+   * Opportunity Hypothesis: De-Identified EDI 835 Small-Claim (<$500 QPA) NSA Eligibility Screener & 50-Item IDR Batching Copilot
+   * Source Signal IDs: UW-20261202-SmallPractice-NoSurprisesIDRCopilot
+   * Source Signal References:
+   * Signal ID: UW-20261202-SmallPractice-NoSurprisesIDRCopilot | Generated At: 2026-12-02T01:28:00+08:00 | Task Version: uneconomic-work@0.1 | Source File URL: UW-20261202-SmallPractice-NoSurprisesIDRCopilot.md | Source File Modified At: 2026-12-01T17:19:25.531Z
+   * Money: 20–50 provider specialty groups (radiology, pathology, anesthesia, ER) and independent RCM billing firms recovering <$500 QPA OON claims unlocked by the $15 fee cut (CMS Notices) while avoiding 20%–25% contingency IDR fees (Sydra Health).
+   * Mechanism: Local de-identification + EDI 835/837 rule engine separates federal NSA vs. state-law claims, clusters eligible claims into <=50-item same-plan/same-CPT batches, tracks 30+4/5-day clocks, and builds QPA-benchmarked offer packets to avoid 19% disqualification and $268–$1,173 IDRE fee losses (Proprius Recovery).
+   * Capture: Fixed-price software/packet tool ($79/batch or monthly RCM seat), zero PHI custody via client-side de-identification (or formal BAA if scaled).
+   * Durability: Structural federal NSA IDR rules + Jan 1, 2027 CARC/RARC mandate (Sandstone, 2026-09-02).
+   * Evidence:
+   1. CMS About IDR (2026-11-18) & Rcmaxis (2026-10-26) — Confirm $115 -> $15 fee drop (June 11, 2026), 30+4 business-day clocks, and Nov 13 IDR Gateway rollout.
+   2. Proprius Recovery — Cites CMS H2 2025 data: 20–50 provider groups = #1 filer (416,179 disputes); <$500 QPA wins 84%–85.4% at 3.71×–5.22× QPA; 19% batch disqualification risk.
+   3. AIHC (2026-11-17) — Confirms Nov 1 50-item cap, 5-day deficiency deadline, and ~30% insurer non-payment of won awards.
+   4. Sydra Health IDR Glossary — Confirms 20%–25% traditional IDR contingency pricing and BAA requirements.
+   * Counter Evidence:
+   1. 30% Payer Non-Payment of Won Awards: ~30% of won IDR awards (up to 74% at Anthem) go unpaid with no federal private right of action (AIHC).
+   2. Zero-Upfront Contingency Incumbents: Proprius Recovery, Advantum Health, and capped-fee platforms (Sydra Health) already pursue OON claims and handle CMS non-payment escalation.
+   3. HIPAA BAA Compliance Friction: Practices require formal BAA or strict local PHI stripping before touching 835/837 files (Sydra Health).
+   * Critical Unknown: Whether independent RCM billing firms and 20–50 provider practices still write off <$500 QPA claims and prefer a $79/batch internal copilot over 20%–25% contingency vendors.
+   * Falsification: If >80% of target practices already hand 100% of OON claims to contingency IDR vendors or refuse small-claim pursuit due to the 30% payer non-payment rate.
+   * Next Test: Interview 3–5 independent RCM billing managers (or survey r/MedicalBilling / AAPC) on <$500 QPA write-offs post-$15 fee cut and test a de-identified 835 batching script (<$20 budget, 7 days).
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-02T17:08:00+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+Condition 2 & 3 met: All four gates are sufficiently answered; remaining critical unknown requires RCM buyer validation.
+Resume Condition
+N/A (HYPOTHESIS_READY).
+Learning Summary
+   * What became more likely: Selling to independent RCM billing firms (who already have BAAs and IDR Gateway access) is lower-friction than direct-to-clinic sales.
+   * What became less likely: Ignoring the 30% insurer non-payment rate—CMS non-payment complaint generation must be part of the workflow.
+   * What did we rule out: Taking contingency percentages or acting as an uncredentialed IDR representative.

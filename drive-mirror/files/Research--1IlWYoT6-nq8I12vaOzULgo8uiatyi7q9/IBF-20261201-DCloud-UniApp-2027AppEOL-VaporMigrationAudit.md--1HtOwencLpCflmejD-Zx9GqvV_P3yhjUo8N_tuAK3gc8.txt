@@ -1,0 +1,34 @@
+﻿Research Record: IBF-20261201-DCloud-UniApp-2027AppEOL-VaporMigrationAudit
+* Source Signal IDs: IBF-20261201-DCloud-UniApp-2027AppEOL-VaporMigrationAudit
+* Source Signal References:
+   * Signal ID: IBF-20261201-DCloud-UniApp-2027AppEOL-VaporMigrationAudit | Generated At: 2026-12-01T17:48:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261201-DCloud-UniApp-2027AppEOL-VaporMigrationAudit.md | Source File Modified At: 2026-12-01T09:49:40.182Z
+|---|---|---|
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-02T17:06:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: DCloud confirmed early-2027 EOL for legacy uni-app App & uni-app x VDOM platforms in favor of uni-app x Vapor Mode (51CTO, 2026-11-26, DCloud Migration Guide, 2026-11-09), with a 110-page open-source migration requiring 1,560 file edits (Juejin, 2026-11-08). Crucially, DCloud ships its own official AI coding agent, uni-agent, built directly into HBuilderX and connected to DCloud's official docs, issues tracker, Ask forum, plugin marketplace, and UTS source code (GitHub README), with personal/enterprise subscriptions (DCloud AI Pricing).
+   * Unknown: Exact conversion rate of Chinese outsourcing studios for a ¥299 third-party static regex/style-rule pack vs. DCloud's native uni-agent.
+   * Decision-Critical Unknown: Whether an external ¥299 regex scanner + AGENTS.md rule pack can retain defensible willingness-to-pay when DCloud natively owns HBuilderX, uni-agent, the plugin compatibility database, and official migration docs.
+Gate Checks
+   * Money: 通過 (PASS) — Chinese outsourcing studios and enterprise frontend teams face multi-week migration effort (1,560 files in a 110-page app) (Juejin).
+   * Mechanism: 通過 (PASS) — nativeplugins, plus.*, wxs/renderjs break and CSS gap/inheritance differences cause silent visual regressions on devices (DCloud Migration Guide).
+   * Persistence: 未通過 (FAIL — 原廠原生 AI 吸收) — DCloud's official uni-agent is natively integrated into HBuilderX with direct access to DCloud's issues, Ask forum, plugin market, and UTS compiler rules (uni-agent Docs).
+   * Capture: 未通過 (FAIL) — Selling a ¥299 static regex scanner + AGENTS.md template competes directly against: (1) DCloud's native uni-agent inside HBuilderX (DCloud), (2) free open-source AGENTS.md / contract-test writeups already published on Juejin, and (3) a low-price Chinese dev-tools market where static scripts are easily copied or commoditized.
+Evidence
+   1. DCloud uni-app x Overview — Confirms official uni-agent integrates DCloud docs, issues, Ask forum, plugin market, and official source code to auto-fix UTS/uni-app x errors.
+   2. DCloud GitHub README (2026-11-21) — Confirms official positioning of uni-agent for uni-app -> uni-app x Vapor Mode upgrades.
+   3. 51CTO (2026-11-26) & Juejin (2026-11-08) — Documents early-2027 App/VDOM EOL and real 110-page migration patterns.
+Counter Evidence
+   1. Official Native AI Absorption (uni-agent): DCloud owns the IDE (HBuilderX), compiler, plugin market, and uni-agent, leaving zero structural moat for an external ¥299 static scanner (DCloud).
+   2. Free Open-Source Playbooks: Developers already share exact AGENTS.md style rules and contract-test patterns for free (Juejin).
+Stop Reason
+Condition 1 & 2 met: Official vendor absorption via uni-agent inside HBuilderX plus free community playbooks fail the Persistence and Capture gates.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: DCloud captures AI-assisted Vapor Mode migration revenue directly via uni-agent subscriptions inside HBuilderX.
+   * What became less likely: Independent developers sustaining a ¥299 paid static scanner / prompt-rule pack against the IDE vendor's own agent.
+   * What did we rule out: Paid third-party uni-app -> uni-app x static audit CLI & style-rule packs.

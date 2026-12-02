@@ -1,0 +1,36 @@
+﻿Research Record: IBF-20261201-GenesysCloud-EdgeHardwareEOL-HybridMediaAudit
+* Source Signal IDs: IBF-20261201-GenesysCloud-EdgeHardwareEOL-HybridMediaAudit
+* Source Signal References:
+   * Signal ID: IBF-20261201-GenesysCloud-EdgeHardwareEOL-HybridMediaAudit | Generated At: 2026-12-01T17:48:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261201-GenesysCloud-EdgeHardwareEOL-HybridMediaAudit.md | Source File Modified At: 2026-12-01T09:49:39.668Z
+|---|---|---|Level**: R2 (Economic Underwriting)
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-02T17:05:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Genesys ended full support/hardware replacement for BYOC Premises Genesys Hardware Solution (Edge Standard v1–v3, Edge Micro, Edge Mini v1–v2) on Dec 1, 2026 and set End of Life (inoperative) for June 1, 2027 (Genesys Cloud Deprecation, Quo Vadis CCS). Genesys provides an official 1-step admin check (Admin > Telephony > Edges > Model) and Hybrid Media migration docs (Genesys Resource Center).
+   * Unknown: Exact % of remaining Genesys Hardware Solution tenants without an active Genesys Certified Partner / reseller retainer.
+   * Decision-Critical Unknown: Whether mid-to-large enterprise contact centers will buy a $499 uncertified external runbook/CSV audit kit when the actual bottleneck is carrier number porting, physical phone replacement, and live SIP cutover handled by certified Genesys partners.
+Gate Checks
+   * Money: 通過 (PASS) — Enterprise contact centers face unreplaceable hardware failure risk from Dec 1, 2026 and mandatory June 1, 2027 shutdown (Quo Vadis CCS).
+   * Mechanism: 通過 (PASS) — Moving to BYOC Cloud breaks legacy AudioCodes/Genesys phones and PureCloud Softphone, and requires carrier porting, firewall changes, and Teams Direct Routing updates over ~4 months (Quo Vadis CCS).
+   * Persistence: 部分通過 (PARTIAL — 6 個月短窗口) — Acute migration window closes June 1, 2027.
+   * Capture: 未通過 (FAIL) — Two structural blockers prevent an uncertified 3–5 person team from capturing value:
+   1. Native Discovery + Official Hybrid Media Tooling: Genesys already provides a 1-step built-in check (Admin > Telephony > Edges > Model) and native Hybrid Media side-by-side migration (Genesys Deprecation, Genesys Resource Center).
+   2. Enterprise Reseller Bundling & High-Touch Telephony Reality: Affected customers are enterprise contact centers (finance, insurance, healthcare) whose real bottleneck is carrier porting, physical phone procurement, and live cutover—work already bundled by certified Genesys Partners (Quo Vadis CCS). An uncertified $499 static checklist lacks CAB credibility and cannot touch the live telephony cutover.
+Evidence
+   1. Genesys Cloud Deprecation Notice (2026-07-20) — Confirms Dec 1, 2026 EOS, June 1, 2027 EOL, and 1-step Admin Edge model check.
+   2. Quo Vadis CCS Migration Guide (2026-10-16) — Confirms incompatible AudioCodes/Genesys phones, 4-month site timelines, and certified-partner turnkey delivery.
+   3. Genesys Resource Center — About BYOC Premises — Documents official Hybrid Media migration and SIP provider questionnaires.
+Counter Evidence
+   1. Official 1-Step Self-Check & Hybrid Media Docs: Genesys already gives admins the exact check and SIP/Hybrid Media templates for free (Genesys Deprecation).
+   2. Certified Partner Channel Lock-In: Enterprise contact centers procure telephony migrations through certified Genesys partners, not $499 uncertified static runbooks (Quo Vadis CCS).
+Stop Reason
+Condition 1 & 2 met: Enterprise channel lock-in and native Genesys self-check/Hybrid Media documentation fail the Capture gate for an uncertified small team.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Enterprise contact-center hardware EOLs are captured by certified telecom/Genesys partners bundling carrier & live cutover services.
+   * What became less likely: Selling an uncertified $499 static runbook to enterprise Genesys CAB teams.
+   * What did we rule out: Standalone Genesys Edge EOL pre-migration audit kits.
