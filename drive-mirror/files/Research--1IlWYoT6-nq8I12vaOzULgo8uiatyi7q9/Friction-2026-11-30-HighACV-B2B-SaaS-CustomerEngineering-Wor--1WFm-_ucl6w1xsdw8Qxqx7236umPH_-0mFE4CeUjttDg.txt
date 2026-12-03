@@ -1,0 +1,33 @@
+﻿Research Record: Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Workaround
+* Source Signal IDs: Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Workaround
+* Source Signal References:
+   * Signal ID: Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Workaround | Generated At: 2026-12-03T09:37:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Workaround.md | Source File Modified At: 2026-12-03T01:38:18.836Z
+|---|---|---|(Quick Structure)
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-03T17:49:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: A single low-engagement X post (X @hellbetterthnsf, 2026-11-30) complains that $100k/year legacy B2B SaaS requires customers to build workarounds or hire a "PLM engineer." In enterprise $100k+ ACV software (PLM, SAP/NetSuite ERP, CPQ), this gap is structurally served by certified implementation partners (50+ to hundreds of consulting hours) (ERP Research, 2026-01-15, RFP.wiki, 2026-11-01, SmarterWay.AI) and embedded unified APIs (Truto, 2026-08-18).
+   * Unknown: Which specific software vendor, API endpoint, or repeatable workflow was involved in the X post.
+   * Decision-Critical Unknown: Whether this generic complaint points to any specific, repeatable software/data wedge rather than bespoke enterprise implementation services.
+Gate Checks
+   * Money: 未通過 / 無法量化 (FAIL — 泛化敘事) — Only cites an unverified $100k/year software spend in a single X complaint with unknown frequency, unknown engineering cost, and unknown recoverable value.
+   * Mechanism: 未通過 (FAIL — 缺乏具體可複製切入點) — No named product, no concrete API/schema break, and no repeatable mechanism. Bespoke enterprise PLM/ERP customization ($100k+ ACV) is a high-touch implementation-partner / forward-deployed-engineer services market (RFP.wiki, SmarterWay.AI), incompatible with a lean 3–5 person team.
+   * Persistence: 未評估（R1 提前終止）
+   * Capture: 未評估（R1 提前終止）
+Evidence
+   1. X Post (2026-11-30): Single low-engagement complaint about $100k/yr B2B SaaS requiring internal engineering workarounds / PLM engineer (X @hellbetterthnsf).
+   2. Enterprise Implementation Scope (2026-01 / 2026-11): $100k+ ACV ERP/CPQ deployments inherently involve implementation partners and custom integration scopes (ERP Research, RFP.wiki).
+Counter Evidence
+   1. Generic Complaint Without Specific Wedge: Fails the Friction sensor trigger criteria ("仅抱怨、无具体可复制节点"). No specific software product, repeatable bug, or standardized workaround is identified.
+   2. High-Touch Enterprise Services Reality: Addressing bespoke $100k ACV PLM/ERP gaps requires certified enterprise system integrators or forward-deployed engineers (SmarterWay.AI), violating small-team, low-support constraints.
+Stop Reason
+Condition 1 met at R1: Fails early Money specificity & Mechanism repeatability checks; generic complaint about $100k+ ACV enterprise software customization has no productizable small-team wedge.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Generic "enterprise SaaS requires engineers" complaints without a named vendor/API boundary are non-actionable noise.
+   * What became less likely: Finding a repeatable 3–5 person software product from an unnamed $100k ACV B2B SaaS gripe.
+   * What did we rule out: Broad "high-ACV B2B SaaS workaround" themes lacking a concrete product/schema target.
