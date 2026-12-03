@@ -1,0 +1,101 @@
+﻿signal_id: UW-20261204-SmallBusiness-BPPGhostAssetScrub
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: 截至2026年11月核实（Datanet IoT 2026-11-19、Business-Software 2026-10-22及Frederick CPA实务指南），美国多数州县对企业动产（Business Personal Property, BPP，含设备、电脑、家具与机械）按1月1日保有清单的“原始历史采购成本”逐年征收地方财产税；即便企业已在购买当年通过Section 179或100%奖励折旧将联邦账面净值减记为$0，只要已报废、摔坏或丢弃的“幽灵资产（Ghost Assets，行业审计估算常占固定资产台账10%–30%）”未从台账中正式核销，县评估区仍会每年照旧对其征税。与此同时，2025–2026年多州大幅调整BPP免税或强制申报门槛——例如德州Prop 9自2026年1月1日起将BPP免税额从$2,500猛增至$125,000/经营点、印第安纳州升至$2,000,000、加州Form 571-L以$100,000总成本为强制申报线、佛州DR-405对按时申报者给予$25,000免税额——导致未清理幽灵资产的小企业不仅白交地方税，还可能因虚高总成本跨过免税/申报红线而丧失$0税负资格。
+money: 涉及全美数百万家位于非BPP全免州（全美约36个州征收BPP税）的餐饮店、诊所、汽修厂、健身房与小型制造/建筑企业。以Business-Software 2026年10月测算基准为例：若某企业BPP台账中滞留未核销的已报废设备，按当地30%残值折算率及2.5%综合地方税率计算，每$100,000虚高原始成本每年即多缴约$750地方财产税（$500,000即多缴$3,750/年），且每年复利滚存（E2）；对处于加州$100,000（Form 571-L）或德州$125,000（Form 50-144）门槛边缘的小企业，剔除10%–30%幽灵资产更可能直接免除全年BPP税或强制申报义务（E2, E4）；此外，未用179一次性摊销的设备在核销时还可释放联邦Form 4797/Form 3115一次性处置抵扣（E3）。然而普通CPA年报基础报价（$1,200–$2,000+）通常明确不含BPP申报与固定资产盘点，企业级BPP软件（Avalara Property Tax、CSC PTMS、Ryan OPT）均面向多门店大型企业且不公开低价方案，导致小企业主常直接沿用上年旧台账顺延申报。
+evidence:
+- id: E1
+  source: https://www.datanetiot.com/what-are-ghost-assets/
+  source_date: '2026-11-19'
+  accessed_at: '2026-12-04T00:38:00+08:00'
+  fact: 全文核实：行业审计估算典型固定资产台账中10%–30%为已报废、丢失或无法找到的“幽灵资产”（Ghost Assets），列举2026年初Collier县及纽约州学区审计实证（60项抽样中37项异常、18项彻底丢失）；指出幽灵资产会持续推高地方动产税与财产险保费。局限：为IoT资产追踪厂商文章，且作者坦承10%–30%系经验估算而非全行业抽样普查。
+- id: E2
+  source: https://www.business-software.com/blog/property-tax-management-software/
+  source_date: '2026-10-22'
+  accessed_at: '2026-12-04T00:38:00+08:00'
+  fact: 全文核实：系统核对了2026年各州BPP申报死线（1月–5月）、逾期罚金（10%至25%）及最新免税线（TX $125,000/点、CA 571-L $100,000触发、FL $25,000、GA $20,000、MI $180,000）；明确指出Avalara Property Tax、CSC PTMS与Ryan OPT均面向多门店企业且不公开定价，而“未注销的幽灵资产按原始成本继续计税”是头号错误来源。局限：为企业软件导购站，未统计单店小企业使用率。
+- id: E3
+  source: https://frederick-cpa.com/how-does-equipment-depreciation-work-for-assets-frederick-business-owners-throw-away/
+  source_date: null
+  accessed_at: '2026-12-04T00:36:00+08:00'
+  fact: 全文核实：明确解释即使小企业已用Section 179或Bonus Depreciation将设备联邦计税基数归零，地方县评估区仍按“原始历史成本”逐年征收BPP税，且会计软件无法自动感知设备被扔进垃圾箱；同时说明未全额折旧资产可通过Form 4797或Form 3115释放一次性处置抵扣。局限：为马里兰CPA事务所科普文章，未标注发布日期。
+- id: E4
+  source: https://www.fbcad.org/wp-content/uploads/2026/01/New-BPP-Law-2026.pdf
+  source_date: '2026-01-01'
+  accessed_at: '2026-12-04T00:37:00+08:00'
+  fact: 仅读取搜索摘要（Search Snippet，Fort Bend CAD官方2026年1月新法公告）：确认德州Prop 9于2026年1月1日生效，BPP免税额由$2,500增至$125,000，低于$125,000的企业只需提交一次认证声明即可免除后续年度申报与税负。局限：未读取PDF全文，且各地评估区对关联实体合并口径略有差异。
+mechanism: 事实：小微企业每年1–5月面对BPP申报时之所以“直接照抄上年折旧表”，原因有三——1）普通所得税CPA报价不含BPP且不负责现场清点老板扔掉的旧电脑/旧灶台（E3）；2）企业级BPP软件（Avalara/CSC/Ryan）面向数十上百家门店且价格不透明（E2）；3）老板看到长达几十行的会计折旧表（含模糊摘要如“Equipment - Dell / Kitchen”）无从核对哪些已报废、哪些还在用，更不知道即使179已折完仍需为BPP而核销（E1, E3）。推断：AI代理可读取企业QuickBooks/Xero导出的Fixed Asset Depreciation Schedule（CSV/PDF），自动结合企业邮箱/维修单/换新采购发票或IT设备退役日志，识别高概率幽灵资产（如5年以上笔记本/POS机、已被同类新购发票替代的旧厨房/医疗设备、疑似重复入账的配件），生成极简的“10分钟手机端图文确认清单（还在用/已丢弃/已卖掉）”，并在老板点选确认后自动输出两套交付物：1）供CPA直接过账的《资产报废分录+Form 4797/3115汇总底稿》；2）按所在州（TX 50-144/CA 571-L/FL DR-405等）规则汇总的净成本与免税门槛测算包。
+persistence: Structural
+next_question: 在位于征收BPP税州（如CA/TX/FL/NC/GA）且固定资产原始成本在$80,000–$400,000之间的独立餐饮、诊所与汽修小企业中，过去3年从未核销过幽灵资产的比例及平均每年多缴的BPP税额是多少？
+task_version: uneconomic-work@0.1
+generated_at: '2026-12-04T00:42:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: 位于征收BPP税州的小微企业在每年1–5月申报季前，逐项核对固定资产折旧表与实际在用设备、从邮箱/采购单追溯已报废或被替换的幽灵资产、整理CPA资产报废分录并核验是否跨入州级免税线（如CA $100k/TX $125k）
+  structure: 长尾维护 / 昂贵信息获取 / 规则遵从
+  abandoned_value: 因台账滞留10%–30%幽灵资产而每年重复多缴的地方BPP税（每$10万虚高原始成本约$500–$750/年），以及因跨过免税门槛而错失的$0税负资格与Form 4797联邦处置抵扣（E1, E2, E3）
+  human_failure_reason: 普通CPA年报套餐不含BPP盘点，企业主误以为Section 179折完就无需清理台账，企业级BPP软件（Avalara/CSC/Ryan）面向多门店大客户，小企业无人代为对照历史采购/更换记录梳理几十上百条晦涩资产摘要（E2, E3）
+ai_unlock:
+  changed_cost: 将跨多年固定资产折旧表、采购换新发票与IT/设备退役记录的交叉比对，以及生成CPA过账分录与州别BPP申报底稿的人工会计整理工时从数小时降至15分钟老板确认
+  capability_basis: 固定资产台账CSV/PDF解析 + 同类设备迭代替换与高龄退役启发式聚类 + 州级BPP免税门槛与Form 4797/3115底稿生成（E1, E2, E3）
+  limitations: 1）AI只能根据设备年龄、型号迭代采购记录与邮箱关键词标出“高概率幽灵资产”，最终是否仍在仓库角落吃灰必须由企业主或店长10分钟肉眼点选确认，不可擅自核销在用资产（E1）；2）各州各县BPP表格与关联实体合并规则存在地方差异，初期需聚焦CA/TX/FL/NC等主力州（E2）
+unit_economics:
+  unit: 1家小微企业年度固定资产台账幽灵资产AI预筛、老板确认工作流及CPA/BPP底稿包生成
+  currency: USD
+  region_and_date: 美国非BPP全免州（重点CA/TX/FL/NC/GA） / 2026年12月
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: AI全流程成本包括折旧表与采购记录解析、幽灵资产候选聚类、交互确认清单及CPA报废分录/州BPP底稿生成；不含CPA最终签字费与获客成本（CAC）
+  excluded_or_unknown_costs: 小微企业单户实际幽灵资产占比均值、跨过TX $125k/CA $100k门槛的转化比例、实际单户年均节税额及获客成本（CAC）尚未取得公开普查数据，严格置为null
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: E1–E4证实了10%–30%幽灵资产的普遍性、Section 179后仍按原始成本征税的机制盲区、2026年TX $125k等新免税线红利及企业级软件对小企业的覆盖空白，AI从折旧表与采购流水识别退役设备在技术上成熟，判定为Plausible；因缺乏小微企业实测节税均值大盘数据，数值严格置为null
+value_capture:
+  beneficiary: 位于CA、TX、FL、NC、GA等BPP征税州且原始固定资产在$80,000–$500,000之间的独立餐饮、牙科/医美诊所、汽修厂与小型加工厂（E2, E3）
+  payer: 代理数十家小微客户的独立记账事务所（Bookkeepers）/CPA，或受BPP税单困扰的小企业主本人
+  payment_evidence: 市场上小微企业已愿为单纯填写一份马里兰BPP申报表支付$150（Financial Ace公开定价），为高阶企业BPP软件付费亦成常态（E2）；但针对“幽灵资产清理+BPP底稿包”的$79–$149付费意愿属待验证假设
+  capture_node: 每年1–4月所得税与BPP申报重叠季（1/1快照日之后、4/1–4/15死线前），或企业收到高额县级BPP税单时切入
+  pricing_hypothesis: 假设采用“免费上传折旧表测算疑似高龄/可疑幽灵资产占比与节税区间 + $99单店年度幽灵资产清理与BPP/4797底稿包（或向Bookkeeper按$29/客户批量授权）”；标记为待验证商业假设
+  customer_net_benefit: 仅需老板10分钟手机点选确认，即可永久剔除每年重复计税的幽灵资产，部分临界企业甚至可直接压低至州免税线以下实现$0 BPP税负
+scale:
+  aggregation_unit: 非BPP全免州小微企业每年1月1日快照后的年度BPP申报与年报固定资产清理周期
+  repeatability: QuickBooks/Xero固定资产导出格式高度统一，且各州BPP核心申报逻辑（CA 571-L、TX 50-144、FL DR-405）可模块化复用
+  reachable_volume: null
+  basis: 尚未统计全美36个BPP征税州内处于$80k–$500k资产区间的小微企业精确户数，reachable_volume置为null
+action_loop:
+  observe: 记账员或企业主上传QuickBooks/CPA固定资产折旧表（CSV/PDF）及可选的近3年设备采购/维修/IT资产导出记录
+  judge: 识别高龄电子产品（>4–5年电脑/手机/POS）、同品类新旧替换项（如新买商用冰箱替换旧款）、已注销车辆与模糊打包项，按所在州BPP税率与免税线（如TX $125k、CA $100k）测算潜在节税与跨线机会
+  act: 生成极简手机端《10分钟盘点确认清单》交老板勾选“已报废/丢弃/仍在用”，确认后自动生成《CPA资产报废分录表 + Form 4797/3115摘要 + 州别BPP申报调整底稿》
+  verify: 企业主或CPA将清理后清单提交县评估区并入账，核对当年BPP评估通知单税基下降及免税认证是否生效
+required_access:
+  resources: 企业自有固定资产折旧表导出文件与采购/维修发票记录（无需直连县政府税务系统或企业核心银行）
+  availability: Available
+  authorizer: 企业主或授权记账员直接上传文件
+  authorization_status: 完全基于企业内部财务报表，无需第三方API授权或注册会计师牌照即可交付清理工作底稿
+  basis: 定位为“老板盘点确认+CPA工作底稿准备工具”，最终报税签字仍由企业主或现有CPA完成，无执业准入壁垒
+defensibility:
+  basis: 通用ChatGPT虽能看懂单张表格，但缺乏各州36个BPP司法辖区的最新免税线/申报触发规则（如TX 2026 $125k、FL按时申报才享$25k）及与Bookkeeper批量工作流的集成沉淀
+  alternatives_and_counterevidence: 1）现有替代：小企业主按CPA建议自己打印Excel花半小时走一圈店面手勾（E3），或请高价BPP顾问；2）最强反证：在TX 2026年将免税线抬高至$125,000（E2, E4）及印第安纳州抬至$2M后，大量极小型办公室/门店已无需优化直接$0税负，市场重心需明确转向设备较重的餐饮/诊所/汽修/制造业及CA/FL/NC等低免税线州
+personal_actionability:
+  fit: Good
+  target_customer: 位于CA、FL、NC、GA及设备超$125k的TX餐饮店、牙科/医美诊所、汽修厂，以及服务这些客户的独立Bookkeeper
+  deliverable: 一份《疑似幽灵资产清单 + 10分钟老板确认表单 + CPA报废分录与州BPP底稿包》
+  customer_entry: QuickBooks ProAdvisor/Bookkeeper社群、餐饮/牙科业主社群（r/restaurateur, r/smallbusiness）及“business personal property tax ghost assets / Form 571-L”长尾SEO
+  prerequisites: 严禁替用户编造报废日期或强行删减仍在使用的设备，必须经企业主确认后再生成CPA报废底稿
+  basis: 无需任何执业资质与外部API即可交付高确定性价值，且1–4月BPP申报季切入点极清晰，非常适合个人/小团队在7天内验证
+seven_day_experiment:
+  critical_unknown: 位于CA/FL/TX/NC的小型餐饮、诊所或汽修企业固定资产台账中，真实滞留“已报废但仍在交BPP税”的幽灵资产比例是否普遍达到10%+，以及Bookkeeper是否愿将该工具作为1–4月增值服务采购
+  test: 访谈3–5名服务餐饮/诊所/建筑小微企业的美国独立Bookkeeper或本地CPA，并收集3份脱敏固定资产折旧表实测AI标出高龄/疑似替换幽灵资产的命中率
+  artifact: 1份《5位Bookkeeper访谈及3份脱敏折旧表幽灵资产命中实测报告》
+  time_and_cost_budget: 7天内完成，预算<$20（纯LLM解析测试与公开社群访谈准备）
+  success_signal: 受访Bookkeeper确认大多数小微客户台账长期积压10%+死资产且从未做过BPP前清理，认可$29–$79/客户的自动标疑与确认清单能直接省下数小时人工沟通
+  kill_signal: 小微客户资产极少（均在各州最新免税线以下）或Bookkeeper表示客户根本不在意每年几百美元BPP税而拒绝配合10分钟确认
