@@ -1,0 +1,34 @@
+﻿Business Sensor 观察记录：NO_SIGNAL (2026-12-03)
+* 任务版本：business-sensor@0.2.1
+* 角色规范状态：reviewed
+* 观察窗口 (Asia/Taipei)：2026-11-26 09:54:38 至 2026-12-03 09:54:38 (UTC+08:00)
+* 判定结果：NO_SIGNAL
+* 逻辑存储路径：Opportunity Runtime/Signals/Business/Business-20261203-no-signal.md
+* 实际输出目录：Opportunity Runtime/Signals/Business/
+* 历史去重核对：已核对历史 20 项商业信号（含 11 月 25 日建档的 Business-20261125-google-workspace-mcp-api-toll.md）及此前归档的 NO_SIGNAL 检查点
+1. 检索与核实范围 (Retrieval Scope)
+本轮感知重点覆盖 2026-12-01 至 2026-12-03（Asia/Taipei）窗口内全球企业软件按量计费既定生效节点、AWS re:Invent 2026 第三日工程与运维自动化发布、跨国应用商店税率/汇率调整、以及边缘安全并购与电网监管动态。重点核实了 Atlassian 五项按量计费指标（Rovo Credits / 自动化步骤 / CSM AI Agent 解决单）于 12 月 3 日正式生效扣费、AWS Ops Agent 代码变更风险分析全面开放（GA，2027 年 2 月后独立计费）、Apple App Store 五国税率与调价生效、Google Gemini gemini-omni-1.1-flash 自动路由切换、以及 Cloudflare 收购 Varlock 等候选事件。
+2. 候选动态逐项评估与过滤原因 (Evaluated Events & Filtering)
+* 候选事件 1：Atlassian 正式启动五大按量计费指标（2026-12-03 生效）
+   * 事实摘要：根据 Atlassian 官方公告 Atlassian's usage-based pricing、Usage Based Pricing 及 How Rovo credits work，早于 2026 年 9 月 1 日公布的按量计费体系于 12 月 3 日正式起扣：超出套餐内组织共享额度后，默认开启按量计费——Rovo Credits $0.01/Credit（$10/千次）、Automation Steps $0.50/千步（误配置或未命中动作的步骤同样计费）、CSM 外部 AI Agent 解决单 $1.00/单（无免费额度）、Assets 对象 $0.02/对象/月起及 Bitbucket 构建存储计量。
+   * 门槛对照与过滤原因：未通过门槛 1（新增独立商业事实）。该计费规则与单价早在 2026 年 9 月 1 日即已正式发布并开放管理后台监控，12 月 3 日仅为既定排期的账单生效节点；且 Atlassian 原生控制台已提供 80%/100% 预警及月度封顶开关。不过其"自动化空转步骤照常扣费"及"默认开启超额按量"仍可能催生 Atlassian Marketplace 内的步数优化/配额治理需求，列入重点 WATCH。
+* 候选事件 2：AWS Ops Agent 代码变更风险分析正式 GA 并预告 2027 年 2 月分项计费（2026-12-02）
+   * 事实摘要：根据 AWS 官方公告 AWS Ops Agent code change risk analysis is now generally available，AWS Ops Agent（原 DevOps Agent）上线生产环境代码变更风险分析（支持按分支配置静态分析或验证测试深度），2027 年 2 月 2 日前免费，之后将对静态分析与验证测试分别按独立计费项收费。
+   * 门槛对照与过滤原因：触发快速 Kill（平台很快原生吃掉）。AWS 将部署前 IAM/告警/拓扑风险校验原生整合进 AWS Ops Agent 并直接内置 PR 与 MCP 触发入口，压缩了外部独立轻量级代码变更影响分析工具的利润空间，列入 WATCH。
+* 候选事件 3：Apple App Store 五国调价及 Google gemini-omni-1.1-flash 自动路由生效（2026-12-03）
+   * 事实摘要：根据 Apple Developer News（11 月 17 日预告），12 月 3 日起对博茨瓦纳、哥伦比亚、埃及、卢旺达及土耳其的 App Store 应用与内购执行税率及汇率调价；根据 Google AI Studio Pricing，12 月 3 日起 gemini-omni-1.1-flash 请求自动重路由至 gemini-omni-1.2-flash 并按新版费率计费。
+   * 门槛对照与过滤原因：均属于平台常规汇率税率同步或旧模型版本自动迁移，无结构性商业收费站或独立小团队捕获路径，执行快速 Kill（IGNORE）。
+* 候选事件 4：德州公共事业委员会（PUCT）ERCOT 输电分摊投票与 Cloudflare 收购 Varlock（2026-12-02 至 12-03）
+   * 事实摘要：The Texas Dispatch 报道 PUCT 将于 12 月 3 日就 >=75MW 大型负荷（数据中心/矿场）输电费从"夏四峰"改按"全年 12 峰 + 20 年最低容量保底"投票；Cloudflare Blog 于 12 月 2 日宣布收购环境变量校验工具 Varlock。
+   * 门槛对照与过滤原因：前者属于重资产公用事业电网监管规则，后者属于未改变收费结构的第二层并购整合事件，均不符合轻资产小团队利润池筛选条件，执行快速 Kill（IGNORE）。
+3. 判定依据与准则遵循 (Justification)
+本传感器严格遵循"宁缺毋滥，证据不足不凑数"的核心准则。本轮窗口内虽有 Atlassian 按量计费既定生效日及 AWS re:Invent 第三日发布，但相关事件分别为"三个月前已公告的既定计费生效节点"或"云厂商原生吸收代码风险分析与治理能力"，未出现同时满足"一手资金凭证、非单点偶发、结构性变化、持续性、3–5人独立小团队可捕获路径"五项核心门槛的新增信号。因此本轮确认为 NO_SIGNAL。
+4. 持续追踪与忽略清单 (Watch & Ignore List)
+* 持续追踪 (Watch List)：
+   * Atlassian 12 月 3 日起扣后的 Marketplace 降本插件溢出：观察 Rovo Credits（$0.01/Credit）与 Automation Steps（$0.50/千步，空转亦扣费）正式出账后，Jira/Confluence 企业用户对第三方规则审计与替代触发插件的采购增量。
+   * AWS re:Invent 2026 收官阶段（12 月 3 日–4 日）：继续监测大会后半程是否公布 AWS Marketplace x402 智能体结算分成细则或独立第三方收费卡点。
+   * Google Gemini 4 翻倍涨价与 Google Workspace MCP 生态应对：持续追踪 Gemini 4 Carbon / Argon 涨价后向 Amazon Ergo（$1/$3）等的路由迁移，以及 Business-20261125-google-workspace-mcp-api-toll 的框架适配进展。
+* 明确忽略 (Ignore List)：
+   * 已提前数月公告且按既定排期生效的 SaaS 计费切换日期（无新增独立定价变更时）。
+   * 地方电网及重资产公用事业的容量监管分摊规则。
+   * 应用商店针对部分国家的常规 VAT/SEP 税率与外汇平价同步。

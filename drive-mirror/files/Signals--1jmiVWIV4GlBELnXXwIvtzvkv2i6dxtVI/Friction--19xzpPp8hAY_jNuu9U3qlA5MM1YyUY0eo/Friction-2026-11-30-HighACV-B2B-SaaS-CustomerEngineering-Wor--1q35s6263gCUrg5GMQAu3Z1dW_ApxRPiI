@@ -1,0 +1,28 @@
+Signal ID: Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Workaround
+Type: Friction
+What Changed: 高价 B2B SaaS（年付约 $100k）客户在使用已付费产品时仍需自行寻找/开发 workaround，把客户角色变成工程师。证据出现于 2026-11-30。
+Friction: Configuration / Integration / Manual operation。已付费产品无法直接满足实际工作流，用户需自行工程化补丁或额外角色来使系统可用。
+Money: 企业已为软件本身支付高额年费（当事人原话约 $100k/year），仍需内部工程时间或额外聘用专人（回复提及 “PLM engineer”）处理 workaround。关联 labor cost。具体损失金额未知。
+Evidence:
+1. X 帖（2026-11-30）@hellbetterthnsf： “old school b2b saas is so funny. your company pays $100k a year and YOU have to find a workaround to use the product. like bro am i your customer or your engineer?” https://x.com/hellbetterthnsf/status/2127531862096855515
+2. 同帖回复 @Dosapaglu： “And you invent someone called a PLM engineer who can code that for you.”
+3. 同帖回复 @Marcus_Visual： “Exactly If customers need a whole engineering team just to use your product properly, something is clearly broken.”
+（以上为原始帖文与回复，低互动但直接指向已付费+人工工程劳动。）
+Mechanism: 产品功能或集成缺口迫使已付费客户投入额外劳动才能完成核心工作流。高 ACV 并未消除手工/工程补丁，钱流在软件发票后继续以内部人力形式泄漏。（推断：此为结构性产品/实施缺口，而非单次配置错误。）
+Current Workaround: 客户自行寻找或开发 workaround；部分场景创建专门角色（如 PLM engineer）或动用工程团队。成本依据为当事人原话与回复，具体工时/薪资未知。
+Payer: 已支付高 ACV 的企业客户（或为降低内部人力成本而考虑替代方案的同类买家）。依据是已持续支付软件费用且仍承担额外劳动。
+Economic Effect: labor / time（内部工程或专人成本）
+Friction Value: 频率未知（单帖，无量化重复率）；单次经济影响为高薪工程人力时间（未知精确值，但 $100k 年费背景下专人成本可观）；可回收比例未知。不编造数值。
+Persistence: Structural（依据：高价老牌 B2B 工具长期存在“客户变工程师”模式，回复明确指向需要专人编码补丁，非临时 bug。）
+Next Question: 此类高 ACV 产品中，哪些具体模块（例如 PLM、ERP 连接、自定义工作流）最常迫使客户保留内部工程师？客户是否已为消除该摩擦评估过替代产品或专业服务？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-03T09:37:00+08:00
+Role Spec Status: reviewed
+
+---
+
+观察窗口：2026-11-26 至 2026-12-03（Asia/Taipei）。本轮实际可核实资料截止当前时点。首次试跑建议窗口；已有 Signal 索引输入为“无”，未跨历史去重。
+
+来源披露：已检索 X、Web、Reddit。无法确认是否覆盖全部社区或封闭论坛。转帖未作独立证据。
+
+待人工保存（如需写入指定 Drive 文件夹 https://drive.google.com/drive/folders/19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo ，请确认上传结果）。

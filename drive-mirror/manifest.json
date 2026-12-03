@@ -1505,6 +1505,21 @@
       "source_status": "present"
     },
     {
+      "id": "1HGNfAsTb3izCEGGeRk8TdbD7DpZXtgP9Xz4fvcInNyM",
+      "title": "Business-20261203-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-03T01:56:24.269Z",
+      "drive_url": "https://docs.google.com/document/d/1HGNfAsTb3izCEGGeRk8TdbD7DpZXtgP9Xz4fvcInNyM/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261203-no-signal.md--1HGNfAsTb3izCEGGeRk8TdbD7DpZXtgP9Xz4fvcInNyM.txt",
+      "sha256": "b6e734214fc5f190de4d92ec96a42dfabdb07ea34da0fbd2479fdb9a71cf035d",
+      "source_status": "present"
+    },
+    {
       "id": "1HQJL2bKt-prIteJk3ceYHHfuDE_Baor4KB7bRBlZn1o",
       "title": "Research-Friction-2026-11-16-GitHub-Transfer-OIDC-Auth-Break.md",
       "folder_path": [
@@ -3980,6 +3995,21 @@
       "source_status": "present"
     },
     {
+      "id": "1q35s6263gCUrg5GMQAu3Z1dW_ApxRPiI",
+      "title": "Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Workaround.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-03T01:38:18.836Z",
+      "drive_url": "https://drive.google.com/file/d/1q35s6263gCUrg5GMQAu3Z1dW_ApxRPiI/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Wor--1q35s6263gCUrg5GMQAu3Z1dW_ApxRPiI",
+      "sha256": "1ceab81e400e7a409aef69affde958cd31ea8652c84e3119f9638fdf9f6caffa",
+      "source_status": "present"
+    },
+    {
       "id": "1qLRsuGL4Sql3b46Fyat4d8N8ottVh_rCTInsLdIb9Wg",
       "title": "Research-UW-20261030-AutoTotalLoss-CCCONE-ValuationRebuttalPacket.md",
       "folder_path": [
@@ -4709,5 +4739,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-02T09:37:23.275397+00:00"
+  "last_changed_at": "2026-12-03T03:39:39.474690+00:00"
 }
