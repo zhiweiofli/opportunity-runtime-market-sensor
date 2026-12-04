@@ -1,0 +1,97 @@
+﻿---
+signal_id: IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: 阿里云官方已发布原 API 网关（传统版）退市时间表（2026-07-22 更新简介及 2026-08-05 手动迁移指南）：2026 年 8 月 23 日已停止新购；将于 2027 年 3 月 21 日（仅剩约 3.5 个月）正式停止现有客户续订及版本更新；并于 2027 年 9 月 21 日全面停止服务并下线控制台与工单支持。与此同时，官方推荐迁往的“云原生 API 网关（新版）”并非 1:1 平滑升级——官方《迁移至云原生API网关（手动迁移）》明确列出大量不兼容与功能缺失点：1）概念模型变更（原“API 分组”对应新版“API”，原“API”对应新版“接口”），且新版取消了“环境（Test/Pre/Release）”概念，改为按实例隔离；2）新版暂不支持 OCSP / ssl_client_s_dn 透传、泛域名参数、防重放能力、后端签名插件、日志脱敏插件、针对不同用户的流控策略及云市场集成；3）新版暂不支持 EventBridge、Dataphin/DMS、OSS 等后端；4）网络通信切至实例交换机 ENI，后端白名单需全部改配交换机网段，公网后端须额外配公网 NAT 网关，且发布粒度变为整个 API 全量发布（不支持单接口发布）。
+money: 涉及中国大量仍在生产环境使用阿里云传统版 API 网关（专享实例或 Serverless 实例）的政企数字化项目、互联网 SaaS 后端、数据中台（对接 DataWorks/DMS/OSS）及移动 App 网关团队。2027 年 3 月 21 日停续订硬节点近在咫尺，包年实例到期即无法续费，若在迁前未摸清“是否使用了防重放、后端签名、日志脱敏、OCSP 透传、DMS/OSS 后端或特定加密套件”，盲目启动迁移不仅会在配置阶段卡死，还可能因 ENI 白名单未放通、CNAME 灰度权重误配或外部鉴权插件不返回缓存而直接导致线上业务全线 502/403 中断（外部云迁移外包报价未获取公开基准，暂置 null）。
+evidence:
+  - id: E1
+    source: https://help.aliyun.com/zh/api-gateway/traditional-api-gateway/product-overview/what-is-api-gateway
+    source_date: '2026-07-22'
+    accessed_at: '2026-12-04'
+    fact: 全文核实：阿里云官方文档公布原 API 网关（传统版）明确退市时间表——2026-08-23 停止新购、2027-03-21 停止现有客户续订及版本更新、2027-09-21 全面停止服务并下线控制台与工单，建议尽快迁移至云原生 API 网关。
+  - id: E2
+    source: https://help.aliyun.com/zh/api-gateway/traditional-api-gateway/use-cases/migrate-existing-api-gateway-instances-to-cloud-native-api-gateway
+    source_date: '2026-08-05'
+    accessed_at: '2026-12-04'
+    fact: 全文核实：阿里云官方手动迁移文档逐条披露云原生 API 网关的能力断层与阻断点——不支持环境绑定、不支持 OCSP/ssl_client_s_dn 透传与泛域名参数、无防重放、不支持后端签名与日志脱敏插件、外部鉴权插件不支持缓存与 JSON 字段提取、不支持 EventBridge/Dataphin/DMS/OSS 后端、不支持单接口发布与按用户流控，且需改配交换机网段白名单与 1% 初始 CNAME 灰度权重。
+mechanism: 事实：大量早期上云企业在 2018–2025 年间通过阿里云传统 API 网关绑定了 AppCode/AK 授权、后端签名验签、日志脱敏、DataWorks/DMS/OSS 数据服务输出及多环境（测试/预发/线上）流程；2027-03-21 停续订将迫使存量用户在未来几个月内迁出，但官方新版网关在插件、后端类型、环境模型与网络 ENI 白名单上存在大量隐性不兼容（E1, E2）。推断：许多中小研发团队平时极少翻看几年前配置好的网关插件与后端白名单，等到明年 3 月续费失败或临近 9 月下线时才仓促迁移，极易踩中“导入 OAS3.0 才发现后端签名/防重放/OSS 后端根本不被支持”的返工陷阱。一套基于阿里云只读 OpenAPI 导出的《传统版 API 网关退市迁前兼容性体检与灰度切换清单》，能在 10 分钟内把全量分组按“可工具直迁 / 需 Lua 重写插件 / 暂不可迁需换方案”自动分级。
+persistence: Structural
+next_question: 仍在阿里云传统版 API 网关上运行生产流量的中小研发团队与系统集成商，是否已意识到 2027-03-21 停续订节点并愿意使用纯只读配置扫描工具来排查阻断插件与后端依赖？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-04T17:58:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 云基础设施 API 托管网关与企业集成中间件
+  brand: 阿里云 (Alibaba Cloud)
+  model: 原 API 网关（传统版） -> 云原生 API 网关
+friction:
+  type: 云产品退市停续订与新版架构/插件不兼容
+  symptom: 2027-03-21 起无法续订，2027-09-21 彻底下线；迁往云原生 API 网关时环境概念、后端签名、日志脱敏、防重放、OSS/DMS 后端及单接口发布均不兼容，且网络 ENI 白名单需重构
+installed_base:
+  estimate: 国内仍在生产运行阿里云传统版 API 网关的企业后端、政企集成项目与小程序/App 服务（精确存量实例数待核实）
+  basis: API 网关（传统版）为阿里云长期主力应用集成组件，官方于 2026-07 明确退市公告并配套发布了工具迁移与手动迁移两套指南（E1, E2）。
+current_solution:
+  description: 1) 研发运维人员对照官方手动迁移文档，登录控制台逐个分组、逐个插件、逐个后端手工核对兼容性并导出 OAS3.0 文件；2) 发现不支持项（如后端签名/日志脱敏/OSS 后端）后临时改用自建 Nginx/Kong/Higress 或手写 Lua 插件替代；3) 联系阿里云架构师或外部云服务商定制迁移。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: CNY
+  basis: 公开渠道未披露针对“阿里云传统 API 网关迁移评估”的外部云厂商标准报价，严格置 null。
+alternative:
+  description: 交付“阿里云传统版 API 网关只读迁前体检脚本 + 阻断项分级报告与灰度切换 Runbook”（通过客户本地只读 RAM 凭证或导出的 Swagger/OAS 及插件配置 JSON，自动核验所有分组是否命中 E2 中的 12 项红线阻断、映射 AppCode/AK 消费者清单、生成 ENI 交换机白名单核对表与 1% CNAME 灰度回滚手册）
+  estimated_solution_cost: 299.0
+  currency: CNY
+  basis: 待验证商业假设：向国内中小企业运维/研发团队或云集成外包商销售一次性只读扫描脚本与迁移分级/灰度包（¥299）。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: 阿里云提供通用迁移文档与迁移工具，但缺乏在立项前“一键把所有分组按不兼容插件/后端/网络红线自动分流、并附带缺失插件（如后端签名/脱敏）Lua 替代模板”的第三方轻量工具包。
+signals:
+  recurrence: high
+  urgency: high
+  diy_activity: medium
+  basis: 2026-08-23 已停止新购，2027-03-21 停续订仅剩 3.5 个月，大批包年实例即将在 2026 Q4–2027 Q1 面临续费截断。
+assessment:
+  installed_base: {value: high, basis: 国内阿里云生态广泛用于前后台分离、政企数据输出与第三方开放平台}
+  friction_rate: {value: high, basis: 只要使用了环境隔离、后端签名、日志脱敏、防重放、OSS/DMS 后端或自定义外部鉴权均会命中官方阻断清单}
+  failure_cost: {value: high, basis: 停续订导致到期断服或迁移时 ENI 白名单/鉴权漏配，将直接引发线上核心 API 大面积 403/502 故障}
+  support_gap: {value: high, basis: 传统版明确于 2027-03-21 停续订、2027-09-21 彻底关停工单与控制台}
+  switching_cost: {value: medium, basis: 常规 HTTP/VPC API 可导 OAS3.0 迁移，但命中缺失插件或非标后端的项目需代码级或 Nginx/Lua 改造}
+  vendor_repair_speed: {value: low, basis: 产品策略明确全面转向云原生 API 网关，传统版已进入退市倒计时}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 299.0
+  currency: CNY
+  scope: 因缺少同口径第三方云迁移评估独立标价，不强算杠杆倍数
+  basis: 遵循无公开基线报价时不编造杠杆原则，置 null
+opportunity_durability:
+  value: medium
+  basis: 从 2026 年 12 月至 2027 年 9 月 21 日全面停服为约 9.5 个月的集中迁移窗口，高峰期在 2027 年 3 月停续订前后
+economic_value:
+  level: High
+  payer: 运行阿里云传统版 API 网关的中小企业运维/后端负责人、以及交付过政企/SaaS 项目的系统集成商（推测）
+  economic_anchor: 2027-03-21 停续订硬死线带来的到期断服风险、以及手工逐一核对数十上百个 API 分组/插件/ENI 白名单引发的线上割接故障风险
+  capture_mechanism: 提供本地只读 RAM/OAS 配置扫描工具，几分钟内生成《可直迁 vs 需改造 vs 不可迁阻断项报告》+ 高频缺失能力（错误码映射/基础改造）标准化 Lua/插件对照手册 + CNAME 1% 灰度回滚 Runbook
+  repeatability: 阿里云 API 网关 OpenAPI 导出结构与官方 E2 兼容性红线矩阵全平台统一，脚本与审计报告模板可 100% 跨租户复用
+  basis: 相比运维团队花几天翻看几年前的网关分组并冒着线上 502 风险摸索，几百元买一套本地只读体检与灰度包极具性价比
+personal_actionability:
+  fit: Good
+  route: 开发“阿里云传统 API 网关迁前只读兼容体检 CLI + 阻断项替代与灰度 Runbook 包”（纯本地只读脚本，不收集客户 AKSK 与业务流量）
+  target_customer: 尚未启动迁出、在阿里云传统版上托管了 10+ API 分组的中小研发团队或外包集成商
+  deliverable: 1）本地只读扫描脚本（调用 DescribeApiGroups/DescribeApis/DescribePlugins 等只读接口或解析导出 OAS 文件，对照 E2 12 项红线输出分级报告）；2）AppCode/AK 消费者平滑映射检查表；3）含 ENI 白名单与 1% 权重回滚的灰度切换 Runbook
+  pricing_hypothesis: ¥199-¥399/套（纯本地体检脚本与手册包，待市场验证）
+  customer_entry: 阿里云开发者社区、稀土掘金、V2EX、OSCHINA 及国内运维/云原生技术社群
+  fit_basis: 全部逻辑基于阿里云公开 OpenAPI 文档与 E2 官方兼容表，工具在客户本地运行，零云端运维与数据合规风险
+  prerequisites: 熟悉阿里云原 API 网关只读 OpenAPI（或 OAS3.0 导出格式）及云原生 API 网关插件/VPC ENI 差异
+  first_test: 基于阿里云公开 API 文档与 E2 兼容性矩阵，编写一版 Python 只读体检原型（支持离线读取导出的 OAS3.0 + 插件配置 JSON，自动输出红线命中清单），在开发者社区发布样本体检报告并测试 3 名阿里云用户反馈
+  time_budget: 90分钟
+  success_signal: 原型准确识别测试样本中的 5 类以上官方阻断项，且在社区发布后获得 3 名以上在用传统版 API 网关的研发/运维索取脚本或咨询迁移方案
+  kill_signal: 阿里云官方“工具迁移”一键脚本已内置完整阻断预检并自动完成绝大多数差异转换，用户认为无需额外体检包
+  key_unknown: 阿里云官方“工具迁移”在真实复杂插件与非标后端场景下的实际自动覆盖率与报错率究竟如何
+---

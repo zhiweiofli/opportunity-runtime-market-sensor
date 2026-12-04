@@ -1,0 +1,107 @@
+﻿---
+signal_id: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: 工业移动机械（工程机械、农机、特种车辆、AGV）主力控制器品牌 IFM（易福门）已将旗下经典 R360 系列可编程控制器 CR0232（80 路 I/O，CODESYS 2.3）与 CR0032（32 路 I/O，CODESYS 2.3）正式列为“Article to be discontinued（即将停产）”，将于 2027 年底后停止供货（官方页面已提示“Please do not use for new projects”）。2026 年 9 月一线 OEM/设备商在 r/PLC 求助与 Industrial Monitor Direct 2026-09-16 技术指南揭示了致命兼容断层：1）市场上已不存在可支撑未来 10–15 年的 CODESYS 2.3 替代控制器；2）IFM 官方指定的替代型号 CR721S（对应 CR0232）与 CR710S（对应 CR0032）运行 CODESYS 3.5（SP18+）平台，并非插针与程序直接兼容的硬件替换——接插件布局、单脚通道能力、输出电流分组上限均已改变；3）将 CODESYS 2.3 工程直接导入 3.5 会丢弃全部 I/O 配置且无法解析所有 2.3 时代 IFM 设备库与系统库，还潜伏着比例阀 PWM 频率/颤振、模拟量比例定标失真、CANopen/J1939 栈模型变更与掉电保持变量丢失等隐性故障。
+money: 已核验 IFM 官方美国目录标价（2026-12-04 实查）：单台 CR0232 官方目录价为 $4,240.80，单台 CR0032 官方目录价为 $2,518.00（2025-05-01 起还含欧盟/新加坡产进口附加费）。涉及全球使用 IFM R360 控制器并在役运行 10–15 年的工程机械、市政车辆、矿山移动设备及农机 OEM 厂商与售后车队。仅靠囤积 $2,518–$4,240/台的备件无法解决 CODESYS 2.3 工具链老化与硬件接口变动问题；而若误把迁往 CR721S/CR710S 当作简单重编译，一旦比例阀控制或 CAN 总线在现场失效，将引发整车停工、现场返工及法规/安全复验延期（外部 PE/系统集成商完整迁移报价未公开，暂置 null）。
+evidence:
+  - id: E1
+    source: https://www.ifm.com/us/en/product/CR0232
+    source_date: null
+    accessed_at: '2026-12-04'
+    fact: 全文核实：IFM 美国官网确认 CR0232（R360/ExtendedController/32，CODESYS 2.3，80 路 I/O，4 路 CAN）标记为“Article to be discontinued”“Please do not use for new projects”，官方目录价 $4,240.80，指定替代型号 CR721S 并提示技术参数存在差异。
+  - id: E2
+    source: https://www.ifm.com/us/en/product/CR0032
+    source_date: null
+    accessed_at: '2026-12-04'
+    fact: 全文核实：IFM 美国官网确认 CR0032（R360/ClassicController/32，CODESYS 2.3，32 路 I/O）标记为停产产品，官方目录价 $2,518.00，指定替代型号 CR710S 并提示技术参数存在差异。
+  - id: E3
+    source: https://www.reddit.com/r/PLC/comments/1w61f2i/ifm_plc_end_of_life_replacement/
+    source_date: '2026-09-03'
+    accessed_at: '2026-12-04'
+    fact: 全文核实：设备制造商发帖称仍有大量搭载 CR0232 与 CR0032 的设备在现场服役且 2027 年底后将断供，急寻可支撑 10–15 年的替代方案；集成商回复明确指出不可能找到继续支持 CODESYS 2.3 的长期替代品，必须迁往 CR721S + CODESYS 3.5 SP18 并重做全部 I/O 与替换 IFM 库。
+  - id: E4
+    source: https://industrialmonitordirect.com/blogs/knowledgebase/ifm-cr0232-eol-which-controller-replaces-it-in-2027
+    source_date: '2026-09-16'
+    accessed_at: '2026-12-04'
+    fact: 全文核实：深度拆解 CR0232 迁往 CR721S 的四大死胡同与 7 项迁前必测硬指标（通道分组电流上限、比例阀 PWM 频率与抖动参数、CANopen/J1939 波特率与节点 ID、任务周期时间、Retain/Persistent 掉电保持变量、模拟量满量程定标差异及安全等级），指出直接用 CODESYS 转换器导入只能搬移部分 POU 结构，会丢失全部 I/O 映射与旧库引用。
+mechanism: 事实：移动机械 OEM 设备服役周期长达 10–15 年，但核心控制器 CR0232/CR0032 将于 2027 年底后断供，且从 CODESYS 2.3 扁平地址空间（%IX/%QX/%IW + 旧 ifm 功能块）向 CODESYS 3.5 设备树与新硬件平台迁移属于底层架构重构（E1-E4）。推断：许多中小型特种车辆或农机/工程机械 OEM 缺乏同时精通 CODESYS 2.3 与 3.5 SP18 的专职固件工程师，在立项前根本不知自己老工程里调用了多少失效的 2.3 ifm 库、哪些输出组可能超流、哪些 CAN/PWM 参数未显式记录，导致无法准确估算改造成本或贸然采购新硬件后卡在调试台。提供“只读静态工程审计 + CR721S/CR710S 引脚/库差异清单 + 台架验证 Test Pack”，可在不触碰实车安全责任的前提下解决迁前摸底缺口。
+persistence: Structural
+next_question: 仍在维护搭载 IFM CR0232/CR0032 在役车队的中小型移动机械 OEM 或维修集成商，是否愿意采购纯只读的 CODESYS 2.3 工程迁前差距审计报告与台架验收清单？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-04T17:58:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 移动机械工业控制器与嵌入式 PLC 工具链
+  brand: IFM (ifm electronic)
+  model: CR0232 (ExtendedController/32) & CR0032 (ClassicController/32) / CODESYS 2.3 -> CR721S / CR710S (CODESYS 3.5)
+friction:
+  type: 原厂硬件即将停产与跨代运行时不兼容
+  symptom: CR0232/CR0032 将于 2027 年底后停供；替代型号 CR721S/CR710S 切至 CODESYS 3.5 且引脚/通道能力变更，2.3 工程直接导入丢弃全部 I/O 与库引用，且易发模拟量定标、PWM 与 CAN 时序隐性故障
+installed_base:
+  estimate: 全球仍在野外与厂区服役的工程机械、农机、特种车辆与 AGV 所搭载的数万台 IFM CR0232/CR0032 控制器（精确在网台数待 Researcher 核实）
+  basis: CR0232/CR0032 为 IFM 经典移动控制器主力，MTTF 标称 23–47 年，在役机器寿命普遍为 10–15 年（E1, E2, E3）。
+current_solution:
+  description: 1) 高价囤积 CR0232（$4,240.80/台）/CR0032（$2,518/台）备件延寿（仍解决不了 CODESYS 2.3 环境退化）；2) 聘请熟练掌握 2.3->3.5 迁移的系统集成商或注册 PE（按小时或项目定制报价）重写程序与线束映射；3) OEM 内部工程师对照手册摸索移植。
+  oem_part_price: 4240.8
+  technician_repair_price: null
+  currency: USD
+  basis: E1 核实 CR0232 官方目录价 $4,240.80/台（CR0032 为 $2,518.00/台）；外部集成商完整迁移服务无公开统一标价，technician_repair_price 置 null。
+alternative:
+  description: 交付“IFM CR0232/CR0032 迁往 CODESYS 3.5 预审计与台架验证包”（只读解析客户导出的 CODESYS 2.3 文本/XML 工程与 I/O 接线表：自动清点所有 2.3 专属 ifm/系统库调用及 3.5 映射对照、标注 Retain 变量与模拟量/PWM 硬编码常量、输出 CR721S/CR710S I/O 电流分组核验表及台架带载五步验证 Checklist）
+  estimated_solution_cost: 499.0
+  currency: USD
+  basis: 待验证商业假设：面向中小型移动机械 OEM 或区域维修集成商，按单款车型控制程序收取一次性只读预审计与验证包费用 $499。
+gap:
+  vendor_support: discontinued
+  availability: low
+  competition: medium
+  basis: IFM 明确停产并提示技术参数不同；CODESYS 官方转换器仅做语法搬运不解 I/O 与库映射；市场上缺乏面向中小型 OEM 的轻量级、固定低价“迁前静态差距清单 + 台架验收包”。
+signals:
+  recurrence: medium
+  urgency: medium
+  diy_activity: medium
+  basis: 距 2027 年底停供还有约 1 年窗口，考虑台架验证、CAN 显示屏联动与 EMC/安全复验周期，2026 Q4–2027 上半年正是 OEM 立项期（E3, E4）。
+assessment:
+  installed_base: {value: medium, basis: 聚焦移动机械/特种车辆 OEM 存量，总台数少于通用消费硬件，但单台控制器标价 $2,518–$4,241 且绑定整车售后承诺}
+  friction_rate: {value: high, basis: 100% 的 CR0232/CR0032 迁往 CR721S/CR710S 均须经历 CODESYS 2.3->3.5 重构与 I/O 重映射}
+  failure_cost: {value: high, basis: 比例阀 PWM 异常、模拟量定标偏差或组电流超限会直接导致液压失控或现场高温宕机}
+  support_gap: {value: high, basis: 硬件停产且 CODESYS 2.3 已停止官方演进，转换工具不覆盖硬件库与 I/O 树}
+  switching_cost: {value: high, basis: 需改写全部库调用、重配 CANopen/J1939 栈、更新诊断码表并可能涉及安全/EMC 复验}
+  vendor_repair_speed: {value: low, basis: 硬件即将退市且不可能让新控制器退回 CODESYS 2.3}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 499.0
+  currency: USD
+  scope: 因缺乏公开的外部系统集成商“CODESYS 2.3->3.5 迁前盘点”独立报价，不将硬件整机单价与纯软件审计包跨口径比对，置 null
+  basis: 严格遵循同口径对比原则，置 null
+opportunity_durability:
+  value: high
+  basis: 2027 年底停供后，在役 10–15 年车队的售后备件耗尽与改造周期将延续数年
+economic_value:
+  level: High
+  payer: 仍有 CR0232/CR0032 在役车型的中小型移动机械/农机/专用车 OEM 研发或售后主管、以及工业自动化小集成商（推测）
+  economic_anchor: 单台替换控制器本身即达 $2,518.00–$4,240.80（E1, E2），且车型跨平台重构涉及液压比例阀调参、CAN 报文对齐与台架复测，漏判硬件差异即可拖延数周研发工期
+  capture_mechanism: 对只读导出的 CODESYS 2.3 工程导出文本与接线清单进行静态依赖分析，交付结构化《库函数替换对照表 + 引脚/电流分组核查矩阵 + 台架带载五步验收单》
+  repeatability: IFM 2.3 设备库向 3.5 库的函数签名映射表、7 项必测物理量清单与台架验收 SOP 可跨所有 CR0232/CR0032 客户复用
+  basis: 相比于动辄数千美元请外部 PE 从头摸底或自己试错烧毁输出通道，几百美元的纯静态预审计与台架验收包ROI清晰，且无现场责任
+personal_actionability:
+  fit: Conditional
+  route: 开发“CODESYS 2.3 -> 3.5 (IFM CR0232/CR0032 -> CR721S/CR710S) 静态依赖解析器与台架验收工具包”（纯离线工程文档与脚本服务，不承担实车调试与安全认证责任）
+  target_customer: 缺乏 CODESYS 3.5 迁移经验、正在评估 2027 年底断供对策的中小型移动机械 OEM 电气工程师
+  deliverable: 1）CODESYS 2.3 导出文本静态扫描脚本（列出全部旧 ifm 库调用、直接地址 %IX/%QX/%IW、Retain 变量与硬编码 PWM/定时常量）；2）CR0232->CR721S / CR0032->CR710S 通道与电流分组核验表；3）含带载测试与 CAN 抓包比对的台架验证 Test Pack
+  pricing_hypothesis: $399-$599/车型控制程序（按单款工程静态审计与迁移对照包计费，待验证）
+  customer_entry: Reddit r/PLC、CODESYS 官方论坛、PLCS.net 及 LinkedIn 移动机械/液压控制工程师社群
+  fit_basis: 纯离线导出文件解析与参数/引脚比对，不接触实车液压系统、不承担功能安全（Functional Safety）签字责任
+  prerequisites: 需研读 IFM 官方 CR0232/CR721S 器件描述文件与 CODESYS 2.3 导出格式（.exp）；由于本人当前尚未验证真实 IFM 2.3 工程样本解析，fit 评为 Conditional
+  first_test: 下载公开 CODESYS 2.3 导出文件格式规范与 IFM CR0232/CR721S 数据手册，编写一版 `.exp` 文本扫描原型脚本（自动提取 `%IX/%QX/%IW` 地址、外部库调用及 Retain 声明）并对照 E4 7 项指标输出样例审计表
+  time_budget: 120分钟
+  success_signal: 原型脚本能完整解析标准 CODESYS 2.3 `.exp` 测试文件并输出清晰映射表，且在 r/PLC 或 CODESYS 论坛征集到 2 名以上实际使用 IFM 控制器的工程师提供反馈
+  kill_signal: 绝大多数受影响 OEM 均已直接委托 IFM 当地代理商或现有签约集成商包干移植，完全不接受外部只读审计交付
+  key_unknown: 中小型移动机械 OEM 是否愿意将脱敏的 CODESYS 2.3 `.exp` 导出文本交由外部工具做静态审计，以及他们实际自行移植的比例有多高
+---

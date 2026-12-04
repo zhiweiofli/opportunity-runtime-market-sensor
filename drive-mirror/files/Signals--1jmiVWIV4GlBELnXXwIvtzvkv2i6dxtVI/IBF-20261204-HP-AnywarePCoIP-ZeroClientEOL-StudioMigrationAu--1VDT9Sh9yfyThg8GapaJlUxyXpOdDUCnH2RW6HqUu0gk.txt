@@ -1,0 +1,107 @@
+﻿---
+signal_id: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: HP 已宣布全面停产并退市原 Teradici PCoIP 远程工作站产品线（HP Anyware、Trusted Zero Clients 及 Anyware Trust Center）：2026 年 4 月 9 日已停止销售 Trusted Zero Clients 与 Anyware Trust Center；2026 年 5 月 7 日停止向新客户销售 HP Anyware；2026 年 10 月 31 日（约 1 个月前）已正式终止 Trusted Zero Clients 与 Anyware Trust Center 的支持与安全补丁（最后支持固件为 25.10，官方下载亦随同日期关闭）；现有 HP Anyware 年付客户最晚仅可续约至 2027 年 10 月 31 日（最长 1 年期，2028-10-31 停服），多年期客户最晚至 2029-10-31 停服。更关键的兼容断层在于：大量影视后期、动画、VFX、游戏与 CAD/工程工作室部署的 PCoIP 硬件零客户端（Zero Clients）绑定 PCoIP 协议，无法直接运行 Parsec、Citrix HDX 或 Amazon DCV，且 HP 明确不保证 Anyware 兼容后续 Windows 11 系统更新；同时，面向创意团队的替代方案（Parsec Teams、HP Z RGS 转向订阅、Citrix DaaS、Shade 云盘直挂）在 4:4:4 色彩准确度、Wacom 压感/倾斜透传、Linux 主机支持与多屏布局上各有硬性约束。
+money: 涉及全球仍在本地机房或云端运行 HP Anyware 与 PCoIP 硬件零客户端的影视后期、VFX、游戏开发、建筑 BIM 与 CAD 设计工作室。已核验公开替代软件定价（Shade 2026-11-05 实测对比）：Parsec Teams 年付 $30/人/月（月付 $35）、Enterprise 年付 $45/人/月，外加外部协作者 Guest Access $25/邀请（2026 年 9 月新增），且每名远程剪辑师仍需自备主机工作站与存储；云端挂载替代方案 Shade Growth 计划为 $29.75/席位/月（年付，$35 月付，含 500 GB/席位存储）。此外，零客户端硬件淘汰、TPN/MPA 5.2 内容安全合规审计风险（无补丁远程接入软件直接触发审计隐患）以及工作室停产排查周期均构成显著切换成本。
+evidence:
+  - id: E1
+    source: https://www.acecloudhosting.com/blog/hp-anyware-end-of-life/
+    source_date: '2026-10-28'
+    accessed_at: '2026-12-04'
+    fact: 全文核实：确认 Trusted Zero Clients 与 Anyware Trust Center 已于 2026-04 停售、2026-10-31 停止更新与补丁（停在 25.10 版本）；HP Anyware 于 2026-05-07 停止新购，年付续约截止 2027-10-31；明确列出后续 Windows 11 更新可能破坏 Anyware，无补丁远程接入会触及 CISA 风险与 MPA v5.2 / TPN 内容安全合规红线，且列明迁移前必须核查的 7 项创意工作流硬指标（YUV 4:4:4、Lossless、Wacom 压感、Linux vGPU、多屏、数据不出机房、zero client 固件）。
+  - id: E2
+    source: https://shade.inc/blog/hp-anyware-alternative
+    source_date: '2026-11-05'
+    accessed_at: '2026-12-04'
+    fact: 全文核实：汇总完整 EOL 时间表（含 Desktop Access Tera2 Zero Clients 至 2029-12-31），确认 PCoIP zero clients 绑定协议通常无法兼容其他远程桌面工具；拆解 8 人后期工作室的迁移账本与分阶段试点建议（先盘点哪些剪辑师真需要远程 GPU、哪些只需共享素材）。
+  - id: E3
+    source: https://shade.inc/blog/parsec-alternative
+    source_date: '2026-11-05'
+    accessed_at: '2026-12-04'
+    fact: 全文核实：披露 Parsec 2026 年公开定价（Warp $8.33/月年付、Teams $30/人/月年付或 $35 月付、Enterprise $45/人/月年付、Guest Access $25/次）与 Shade Growth 定价（$29.75/席位/月年付），以 10 人团队计仅 Parsec Teams 许可年费即达 $3,600/年（不含主机与存储）。
+  - id: E4
+    source: https://www.reddit.com/r/sysadmin/comments/1sqhxv4/hp_shutting_down_hp_anywhere_and_other_remote/
+    source_date: '2026-04-20'
+    accessed_at: '2026-12-04'
+    fact: 全文核实：一线管理员确认 Teradici PCoIP 曾广泛部署数百席位用于 VFX/剪辑与零客户端，且社区指出 HP 计划将推荐替代品 HP Z RGS 也转为类似订阅制（不再随 Z 工作站免费捆绑），导致老用户失去零成本平滑退路。
+mechanism: 事实：HP 终止了 Teradici PCoIP 生态，Trusted Zero Clients 已于 2026-10-31 断更，且硬件零客户端无法直接切至其他远程协议，工作室必须面对“协议替换 + 硬件清点 + 色彩/Wacom/Linux 回归测试 + TPN 合规”的多维决策（E1, E2, E4）。推断：中小型后期/VFX/CAD 工作室往往没有专职 VDI 架构师，面对 Parsec、HP Z RGS、Amazon DCV、Citrix HDX 与 Shade 等众多选项极易陷入选型瘫痪，或在未验证 Wacom 压感/Linux 兼容/Guest 费用前仓促迁移导致剪辑师停工返工。提供一套客观、无厂商利益绑定的“迁出前席位分级审计 + 4:4:4/Wacom/零客户端兼容测试包 + 3 年 TCO 选型矩阵”，可低成本承接这一过渡断层。
+persistence: Structural
+next_question: 在仍使用 HP Anyware 或 Trusted Zero Clients 的 10–100 人后期、VFX 与工程设计工作室中，有多少比例因零客户端淘汰、Linux/Wacom 兼容顾虑或 TPN 合规压力而尚未敲定替代方案？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-04T17:58:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 专业图形工作站远程接入硬件与协议
+  brand: HP (原 Teradici)
+  model: HP Anyware / Trusted Zero Clients / Anyware Trust Center / Desktop Access (PCoIP)
+friction:
+  type: 原厂停产退市与硬件协议锁定不兼容
+  symptom: Trusted Zero Clients 于 2026-10-31 停止安全更新与固件下载，PCoIP 硬件无法直接兼容他家协议，Anyware 不保证适配新 Win11 更新且停售后触及 TPN/MPA 内容安全审计风险
+installed_base:
+  estimate: 全球仍在运行 HP Anyware / Teradici PCoIP 的影视后期、VFX、游戏与 CAD/BIM 设计工作室（精确活跃席位数待 Researcher 核实）
+  basis: Teradici PCoIP 长期为后期与工程远程工作站行业标准，2026-10 至 2026-11 多家 VDI 服务商与行业媒体集中发布迁移指南（E1, E2, E4）。
+current_solution:
+  description: 1) 续签最后一年 HP Anyware 许可（最晚 2027-10-31）拖延决策；2) 联系 VDI 托管商（如 Ace Cloud Hosting）迁往托管 Citrix DaaS；3) 内部 IT 逐一试用 Parsec Teams、HP Z RGS、Amazon DCV 或 Shade，手工测试色彩、Wacom 与带宽。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: 公开资料披露了替代软件订阅单价（如 Parsec Teams $30-$35/人/月，10 人年费 $3,600），但未披露独立第三方“HP Anyware 迁移审计服务”固定报价，故置 null。
+alternative:
+  description: 交付“HP Anyware / PCoIP 迁出就绪审计与试点验证包”（只读采集工作室席位角色、OS/Linux 比例、Zero Client 型号固件、Wacom/外设需求与家庭带宽，输出：1）可降级淘汰为云盘直挂 vs 必须保留远程 GPU 的席位分级表；2）Parsec/RGS/DCV/HDX/USBridge/Shade 3 年 TCO 与硬指标匹配矩阵；3）10 项标准化色彩 4:4:4/压感/多屏/TPN 试点验收 Test Pack）
+  estimated_solution_cost: 299.0
+  currency: USD
+  basis: 待验证商业假设：向中小型后期/设计工作室销售一次性标准化审计工具与试点验收包（$299/工作室，或含人工 1 小时选型复核 $599）。
+gap:
+  vendor_support: discontinued
+  availability: low
+  competition: medium
+  basis: HP 已停售并逐步停服；市面上现有迁移指南几乎全部由特定替代软件商（Shade、Parsec/Unity、Ace Cloud）撰写，立场明显倾向自家产品，缺乏中立客观、跨协议与硬件兼容的迁前审计工具包。
+signals:
+  recurrence: medium
+  urgency: high
+  diy_activity: medium
+  basis: Trusted Zero Clients 刚刚于 2026-10-31 停止补丁支持，2026 年底至 2027 年 10 月末次续约窗口前正是工作室密集选型期（E1, E2）。
+assessment:
+  installed_base: {value: medium, basis: 聚焦影视后期、VFX、游戏与 CAD 专业工作室，非大众消费市场，但单工作室席位密集且停产损失高}
+  friction_rate: {value: high, basis: 所有部署 Trusted Zero Clients 的工作室已于 2026-10-31 失去补丁，所有 Anyware 客户必须在 2027-10-31 前决定退路}
+  failure_cost: {value: high, basis: 未及时迁出将导致零客户端裸奔、Win11 更新断连、TPN 审计不通过丧失大厂外包资格，或仓促切换后色彩/Wacom 不可用}
+  support_gap: {value: high, basis: 原厂明确停止销售并终止支持，推荐的 HP Z RGS 也传转向付费订阅}
+  switching_cost: {value: high, basis: PCoIP 硬件零客户端几乎不可跨协议复用，需重测色彩、压感、Linux 支持与安全边界}
+  vendor_repair_speed: {value: low, basis: HP 战略明确清退 PCoIP 产品线，绝无回调可能}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 299.0
+  currency: USD
+  scope: 因公开渠道未检索到中立 VDI 咨询机构针对“HP Anyware 迁前审计”的独立固定报价，不强算杠杆倍数
+  basis: 严格遵循无同口径基线报价时不编造杠杆原则，置 null
+opportunity_durability:
+  value: high
+  basis: 从 2026-10-31 零客户端停服到 2027-10-31 最后续约、再到 2028/2029 多年期彻底停服，迁移周期横跨 2–3 年
+economic_value:
+  level: High
+  payer: 10–100 人规模的影视后期、VFX、游戏外包与工程设计工作室 IT 负责人/制片技术主管（推测）
+  economic_anchor: 仅 10 人团队切换 Parsec Teams 年费即达 $3,600/年（Enterprise $5,400/年，外加 $25/次 Guest 费用，E3），若选错方案（如误采购不支持 Linux 主机的方案或遗漏零客户端替换预算）将造成数千至上万美元沉没成本与项目延期
+  capture_mechanism: 提供中立、可量化的席位需求盘点表 + 跨协议 3 年 TCO 计算器 + 色彩/Wacom/TPN 试点验证清单，帮工作室避开厂商软文陷阱并在几小时内定型试点方案
+  repeatability: 7 项创意工作流硬指标（YUV 4:4:4、Wacom、Linux、多屏、TPN、带宽、Zero Client 固件）与主流替代品定价/能力矩阵跨工作室高度通用，可标准化复用
+  basis: 相比于踩坑选错协议或被绑定昂贵托管方案，数百美元的中立前置审计与试点工具包具备清晰避坑价值
+personal_actionability:
+  fit: Good
+  route: 制作“HP Anyware / PCoIP 中立迁出审计模板 + 跨替代方案 TCO 计算器与创意工作流试点验收 Test Pack”（纯信息、表格与测试脚本交付，零硬件/运维责任）
+  target_customer: 仍在使用 HP Anyware 或 Trusted Zero Clients、且缺乏专职 VDI 架构师的中小型影视后期、VFX、游戏与 CAD 工作室 IT 负责人
+  deliverable: 1）席位与零客户端固件盘点及分级模板（区分重度 GPU 远程 vs 可转共享存储席位）；2）Parsec/RGS/DCV/Citrix/USBridge/Shade 能力与 3 年 TCO 动态对比表；3）含 YUV 4:4:4 测试图、Wacom 压感校验与 TPN v5.2 自检项的标准化试点 Test Pack
+  pricing_hypothesis: $199-$299 自助审计与试点验证工具包（或含 1 小时人工选型复核 $499，待市场验证）
+  customer_entry: Reddit r/sysadmin、r/editors、r/vfx、Post-Production IT 社群及 LinkedIn 工作室技术主管
+  fit_basis: 纯调研整合、电子表格模型与标准化试点验收 SOP，无需采购工作站硬件或承担企业网络安全责任
+  prerequisites: 熟悉远程桌面色彩编码（4:4:4 vs 4:2:0）、Wacom 透传、Zero Client 固件与主流替代方案（Parsec/DCV/RGS/Citrix/Shade）限制
+  first_test: 基于已核实的 7 项创意工作流硬指标与主流替代品最新限制，制作一版交互式《HP Anyware 迁出评估表与试点 Test Pack》样本，在 r/editors 或 r/sysadmin 相关迁移讨论帖下征集 3 名工作室 IT 人员测试反馈
+  time_budget: 90分钟
+  success_signal: 至少 2 名正在处理 Anyware 迁移的管理员确认评估表覆盖了其遗漏的选型盲区（如 Guest 费用、Linux 支持或 Zero Client 固件）并索取完整版
+  kill_signal: 绝大多数中小型工作室已直接一刀切迁往 Parsec 或 HP Z RGS，认为根本不需要多方案对比与试点审计
+  key_unknown: 实际使用 HP Anyware 的中小工作室中，有多大比例存在 Linux 主机、Wacom 压感或硬件零客户端等复杂依赖（而非简单 Windows 远程桌面）
+---

@@ -2586,6 +2586,20 @@
       "source_status": "present"
     },
     {
+      "id": "1VDT9Sh9yfyThg8GapaJlUxyXpOdDUCnH2RW6HqUu0gk",
+      "title": "IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-04T10:00:37.893Z",
+      "drive_url": "https://docs.google.com/document/d/1VDT9Sh9yfyThg8GapaJlUxyXpOdDUCnH2RW6HqUu0gk/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAu--1VDT9Sh9yfyThg8GapaJlUxyXpOdDUCnH2RW6HqUu0gk.txt",
+      "sha256": "bd5eda489d85c38171f48fec071f4b2f115a94c42bb44141121dd7cd08658b93",
+      "source_status": "present"
+    },
+    {
       "id": "1VWKaatwK4CM_HH4YPbUCNDya3tTJ5Dw4Rq2eLp87V5M",
       "title": "Research-IBF-20261124-WindowsServer-SeptNov2026CU-Type3PrintDriverBreakage.md",
       "folder_path": [
@@ -4480,6 +4494,20 @@
       "source_status": "present"
     },
     {
+      "id": "1ur-POcXvjD69KJZF2Zsdq20lwB72isVUgGfwgsJsXdQ",
+      "title": "IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-04T10:00:39.210Z",
+      "drive_url": "https://docs.google.com/document/d/1ur-POcXvjD69KJZF2Zsdq20lwB72isVUgGfwgsJsXdQ/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-Migrati--1ur-POcXvjD69KJZF2Zsdq20lwB72isVUgGfwgsJsXdQ.txt",
+      "sha256": "2a08de370ef6e521607372cf076c0b13011364d65110f911197925381689c091",
+      "source_status": "present"
+    },
+    {
       "id": "1uyje4c9zWvgIN1xcSlcUT9wFNihS24Zm",
       "title": "Friction-2026-11-20-AuthFriction-Checkout-AppHandoff-FalseDecline.md",
       "folder_path": [
@@ -4648,6 +4676,20 @@
       "drive_url": "https://docs.google.com/document/d/1wryr1AVIRgMEYJQfL52R7ZczEQG0C6Ql8bELxAs5QKg/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261111-MedicalClinic-P2PAppeal-RescueDossier.md--1wryr1AVIRgMEYJQfL52R7ZczEQG0C6Ql8bELxAs5QKg.txt",
       "sha256": "1ec324f4c7bd114e24e488df1de21db9c27a680e958d9058d3ae2b9c36854120",
+      "source_status": "present"
+    },
+    {
+      "id": "1wyKEybtkT0c3wa_Cqe5AI_7FcZ_chgRF-IqjvQjG2q8",
+      "title": "IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-04T10:00:38.647Z",
+      "drive_url": "https://docs.google.com/document/d/1wyKEybtkT0c3wa_Cqe5AI_7FcZ_chgRF-IqjvQjG2q8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md--1wyKEybtkT0c3wa_Cqe5AI_7FcZ_chgRF-IqjvQjG2q8.txt",
+      "sha256": "a5f1a12d6993a1b558701c621424dddcd4b7f1a1d6131f29619b97b499af0d2e",
       "source_status": "present"
     },
     {
@@ -4867,5 +4909,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-04T09:30:50.200895+00:00"
+  "last_changed_at": "2026-12-04T12:34:09.971671+00:00"
 }
