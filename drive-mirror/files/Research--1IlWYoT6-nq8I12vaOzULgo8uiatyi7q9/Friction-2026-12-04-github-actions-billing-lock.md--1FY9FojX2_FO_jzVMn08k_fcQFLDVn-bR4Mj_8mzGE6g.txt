@@ -1,0 +1,34 @@
+﻿Research Record: Friction-2026-12-04-github-actions-billing-lock
+* Source Signal IDs: Friction-2026-12-04-github-actions-billing-lock
+* Source Signal References:
+   * Signal ID: Friction-2026-12-04-github-actions-billing-lock | Generated At: 2026-12-04T10:00:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File URL: Friction-Signals-2026-12-04.md | Source File Modified At: 2026-12-04T01:38:21.979Z
+|---|---|---|Level**: R2 (Economic Underwriting)
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-04T17:25:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Paying GitHub Team/Enterprise/Pro orgs experience multi-day GitHub Actions CI/CD blocks when GitHub's internal billing authorization cache desynchronizes from successful payment-processor charges (GitHub Discussion #213443, 2026-11-18, #210826, 2026-10-17, #199036). Crucially, GitHub Community Discussion #214279 (2026-11-29) confirms that only a GitHub Billing Support ticket can clear a stuck account-level payment flag, while the only technical bypass is switching workflows to self-hosted runners (already a native GitHub feature) or an alternative CI/CD platform.
+   * Unknown: Exact monthly incidence rate of stale billing-lock flags across paying GitHub organizations.
+   * Decision-Critical Unknown: Whether any external third-party software tool can clear or bypass an internal GitHub account-level billing lock without GitHub Billing Support intervention or standard self-hosted/alternative CI runners.
+Gate Checks
+   * Money: 通過 (PASS) — Paying GitHub orgs suffer blocked production CI/CD pipelines and engineering downtime (GitHub Discussion #213443, #210826).
+   * Mechanism: 通過 (PASS) — Internal runner scheduler authorization cache stays locked despite paid invoices and raised spending limits (GitHub Discussion #210826).
+   * Persistence: 部分通過 (PARTIAL — 平台內部系統缺陷) — Recurring throughout 2026 (Apr–Nov), though resolvable at any time by a GitHub internal cache/billing fix.
+   * Capture: 未通過 (FAIL — 封閉內部狀態，外部無法解鎖) — No third-party tool can read or reset GitHub's closed internal billing authorization cache; only GitHub Billing Support can clear a stuck account-level flag (GitHub Discussion #214279, GitHub Docs). The only technical workaround—switching to self-hosted runners or alternative CI (CircleCI, Buildkite, GitLab)—is already natively supported by GitHub or saturated by mature CI/CD incumbents.
+Evidence
+   1. GitHub Discussion #213443 (2026-11-18) & #210826 (2026-10-17) — Enterprise/Team orgs blocked from Actions despite paid invoices and $1,500–$5,000 budgets.
+   2. GitHub Discussion #214279 (2026-11-29) — Explicitly confirms only GitHub Billing Support can clear a stuck account-level payment flag, and documents native self-hosted runner / backup payment method mitigations.
+   3. GitHub Docs — Unlocking a Locked Account — Confirms billing locks are controlled internally by GitHub Billing Operations.
+Counter Evidence
+   1. Closed Internal Platform State: Third-party apps have zero API or permission to reset GitHub's internal billing authorization flag (GitHub Discussion #214279).
+   2. Native & Saturated Workarounds: runs-on: self-hosted is built into GitHub Actions natively, and alternative CI/CD runners are a saturated commodity market.
+Stop Reason
+Condition 1 & 2 met: Closed internal vendor billing state makes third-party unlocking impossible, failing the Capture gate.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Internal SaaS billing-lock bugs without an external API remediation path cannot be monetized by third-party software.
+   * What became less likely: Building a "GitHub Actions billing-lock recovery" product.
+   * What did we rule out: Third-party SaaS billing-lock unblocking tools for closed vendor control planes.

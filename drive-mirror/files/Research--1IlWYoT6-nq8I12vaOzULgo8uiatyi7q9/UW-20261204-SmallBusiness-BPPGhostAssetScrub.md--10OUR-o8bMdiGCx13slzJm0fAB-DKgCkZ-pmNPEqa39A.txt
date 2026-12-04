@@ -1,0 +1,50 @@
+﻿Research Record: UW-20261204-SmallBusiness-BPPGhostAssetScrub
+* Source Signal IDs: UW-20261204-SmallBusiness-BPPGhostAssetScrub
+* Source Signal References:
+   * Signal ID: UW-20261204-SmallBusiness-BPPGhostAssetScrub | Generated At: 2026-12-04T00:42:00+08:00 | Task Version: uneconomic-work@0.1 | Source File URL: UW-20261204-SmallBusiness-BPPGhostAssetScrub.md | Source File Modified At: 2026-12-03T16:32:28.902Z
+|---|---|---|Underwriting)
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-04T17:24:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: In ~36 US states that levy Business Personal Property (BPP) tax, counties assess Jan 1 equipment rolls at original historical cost even after federal Section 179/Bonus Depreciation zeroes book value (Frederick CPA, Business-Software, 2026-10-22). Unretired "ghost assets" (estimated at 10%–30% of fixed-asset ledgers) cost ~$500–$750/yr per $100k of phantom cost (and can push SMBs over 2026 exemption cliffs like CA Form 571-L $100k or TX Prop 9 $125k) (Datanet IoT, 2026-11-19, Business-Software). Standard monthly bookkeeping packages (e.g., Lighthouse BRS at $750/mo) explicitly exclude annual BPP returns, CPAs charge $150–$400/hr or separate per-return fees (NSKT Global, 2026-11-18, Mitchell & Kuharsky CPA), and enterprise BPP software (Avalara, CSC PTMS, Ryan OPT) targets multi-location enterprises.
+   * Unknown: Exact % of independent restaurants, clinics, and auto shops in CA/FL/NC/GA/TX ($80k–$500k assets) whose fixed-asset schedules carry 10%+ ghost assets and whose bookkeepers will pay $29–$99/client for pre-filing scrubbing.
+   * Decision-Critical Unknown: Whether independent US bookkeepers serving restaurants, clinics, and trades will adopt a $29/client ($99 direct) pre-BPP ghost-asset screener & Form 4797/state-workpaper pack ahead of the Jan–May BPP filing season.
+Gate Checks
+   * Money: 通過 (PASS) — $500–$750/yr recurring tax waste per $100k of ghost assets plus CA $100k / TX $125k exemption-cliff savings (Business-Software); bookkeeping packages exclude BPP returns (Lighthouse BRS) and CPA hourly rates run $150–$400/hr (NSKT Global).
+   * Mechanism: 通過 (PASS) — Section 179 federal write-offs blind owners to ongoing county BPP liability (Frederick CPA), and enterprise tools (Avalara/CSC/Ryan) price out single-site SMBs (Business-Software).
+   * Persistence: 通過 (PASS) — Annual Jan 1 county assessment cycle across ~36 BPP-taxing states and permanent federal Section 179 vs. local BPP divergence.
+   * Capture: 通過 (PASS) — A 1–3 person team can offer a QuickBooks/Xero fixed-asset CSV/PDF ghost-asset screener + 10-minute owner confirmation checklist + CPA disposal journal / state BPP workpaper pack ($99/store or $29/client to bookkeepers) with zero CPA signing liability.
+Opportunity Hypothesis
+   * Opportunity Hypothesis: SMB Fixed-Asset Ghost-Asset Scrubber & State BPP / Form 4797 Pre-Filing Workpaper Pack
+   * Source Signal IDs: UW-20261204-SmallBusiness-BPPGhostAssetScrub
+   * Source Signal References:
+   * Signal ID: UW-20261204-SmallBusiness-BPPGhostAssetScrub | Generated At: 2026-12-04T00:42:00+08:00 | Task Version: uneconomic-work@0.1 | Source File URL: UW-20261204-SmallBusiness-BPPGhostAssetScrub.md | Source File Modified At: 2026-12-03T16:32:28.902Z
+   * Money: Independent restaurants, clinics, auto shops, and contractors in CA, FL, NC, GA, and TX (>$125k equipment) saving $500–$3,750+/yr in phantom BPP taxes (Business-Software) and avoiding $150–$400/hr CPA cleanup fees (NSKT Global).
+   * Mechanism: AI cross-references QuickBooks/Xero fixed-asset schedules against recent replacement invoices/emails to flag aged/replaced equipment, generates a 10-minute owner tap-to-confirm checklist, and outputs CPA disposal entries (Form 4797/3115) plus state-specific BPP threshold summaries (CA 571-L, TX 50-144, FL DR-405).
+   * Capture: Self-serve workpaper tool ($99/store or $29/client for bookkeepers), zero CPA license required, zero county API dependencies.
+   * Durability: Structural annual Jan 1 BPP assessment across ~36 states and ongoing Section 179 vs. local cost-basis divergence (Frederick CPA).
+   * Evidence:
+   1. Business-Software (2026-10-22) — Confirms 2026 state BPP thresholds (TX $125k, CA $100k, FL $25k), $750/$100k annual cost benchmark, and enterprise-only software gap.
+   2. Frederick CPA — Confirms Section 179 federal write-offs do not stop county BPP taxation at original historical cost.
+   3. Datanet IoT (2026-11-19) — Documents 10%–30% industry ghost-asset rate on fixed-asset ledgers.
+   4. Lighthouse BRS Pricing & NSKT Global (2026-11-18) — Confirm bookkeeping packages exclude BPP returns and CPA hourly rates run $150–$400/hr.
+   * Counter Evidence:
+   1. Rising State Exemption Floors: TX ($125,000) and IN ($2,000,000) exemptions eliminate BPP liability for light-equipment offices, narrowing the target to equipment-heavy restaurants/clinics/shops or lower-threshold states (CA, FL, NC, GA).
+   2. Owner Apathy on Small Annual Savings: Some small owners may ignore $300–$750/yr savings rather than spend 10 minutes reviewing a fixed-asset list.
+   * Critical Unknown: Whether independent bookkeepers serving restaurants, clinics, and auto shops see 10%+ ghost assets in client schedules and will pay $29–$79/client during Jan–April BPP season.
+   * Falsification: If >80% of target small-business ledgers fall under new state exemption thresholds or bookkeepers report zero client interest in pre-BPP asset scrubbing.
+   * Next Test: Interview 3–5 US independent bookkeepers/CPAs serving restaurants/clinics/trades and test ghost-asset flagging on 3 de-identified depreciation schedules (<$20 budget, 7 days).
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-04T17:24:00+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+Condition 2 & 3 met: All four gates are sufficiently answered; remaining critical unknown requires bookkeeper & schedule validation.
+Resume Condition
+N/A (HYPOTHESIS_READY).
+Learning Summary
+   * What became more likely: Targeting equipment-heavy SMBs in CA/FL/NC/GA (and >$125k TX) via independent bookkeepers is much sharper than targeting general offices.
+   * What became less likely: Selling BPP optimization to light-equipment Texas/Indiana offices exempt under 2026 threshold hikes.
+   * What did we rule out: Filing or signing state BPP tax returns as a licensed preparer.

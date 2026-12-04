@@ -248,6 +248,20 @@
       "source_status": "present"
     },
     {
+      "id": "10OUR-o8bMdiGCx13slzJm0fAB-DKgCkZ-pmNPEqa39A",
+      "title": "UW-20261204-SmallBusiness-BPPGhostAssetScrub.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-04T09:24:30.947Z",
+      "drive_url": "https://docs.google.com/document/d/10OUR-o8bMdiGCx13slzJm0fAB-DKgCkZ-pmNPEqa39A/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261204-SmallBusiness-BPPGhostAssetScrub.md--10OUR-o8bMdiGCx13slzJm0fAB-DKgCkZ-pmNPEqa39A.txt",
+      "sha256": "5315d7bb69ead16d3465a66e507cd0bc878414a913b79e6a92391360747fc5dd",
+      "source_status": "present"
+    },
+    {
       "id": "11F420ngseJd4Gjf2n773utoQPv5x2Of-",
       "title": "Research-Business-20261014-autodesk-aps-passthrough-billing.md",
       "folder_path": [
@@ -1329,6 +1343,20 @@
       "source_status": "present"
     },
     {
+      "id": "1FY9FojX2_FO_jzVMn08k_fcQFLDVn-bR4Mj_8mzGE6g",
+      "title": "Friction-2026-12-04-github-actions-billing-lock.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-04T09:25:19.977Z",
+      "drive_url": "https://docs.google.com/document/d/1FY9FojX2_FO_jzVMn08k_fcQFLDVn-bR4Mj_8mzGE6g/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-04-github-actions-billing-lock.md--1FY9FojX2_FO_jzVMn08k_fcQFLDVn-bR4Mj_8mzGE6g.txt",
+      "sha256": "c46174c70cc64ff51933d8a6551af48d1f0d4e1ff71656fd4a993c5406c07e61",
+      "source_status": "present"
+    },
+    {
       "id": "1F_Iio7E3662bWLUXzYXxRFH_TjWFxoPyXLyK7fmvQ28",
       "title": "Business-20261128-no-signal.md",
       "folder_path": [
@@ -1356,6 +1384,20 @@
       "drive_url": "https://docs.google.com/document/d/1Fak1HXRDQR8aAFvBPxmEWGvGhtcfuluc/edit?usp=drivesdk&ouid=107797452431442914276&rtpof=true&sd=true",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-20261021-ClaudeCode-SubscriptionAuthHeadless.md--1Fak1HXRDQR8aAFvBPxmEWGvGhtcfuluc",
       "sha256": "582290b7995246db30fcfb4d153c3323c776f3aa177755cd62f9ee8d95b6a324",
+      "source_status": "present"
+    },
+    {
+      "id": "1FcHqttu3wZp-SEoc-izPi5hlXjT7idUHHmq5xOPFf3A",
+      "title": "Execution-Receipt-20261204.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-04T09:26:39.315Z",
+      "drive_url": "https://docs.google.com/document/d/1FcHqttu3wZp-SEoc-izPi5hlXjT7idUHHmq5xOPFf3A/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261204.md--1FcHqttu3wZp-SEoc-izPi5hlXjT7idUHHmq5xOPFf3A.txt",
+      "sha256": "01697703a910c4e5328e0328aaf0c8a79ea55f21b4849af78d7d46c3aa94d819",
       "source_status": "present"
     },
     {
@@ -3939,6 +3981,20 @@
       "source_status": "present"
     },
     {
+      "id": "1mpOmAuV4RwXRQfGHA8bO0S1OhtkKHlazY5D5m02k_1g",
+      "title": "Friction-2026-12-04-involuntary-churn-failed-payments.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-04T09:25:54.315Z",
+      "drive_url": "https://docs.google.com/document/d/1mpOmAuV4RwXRQfGHA8bO0S1OhtkKHlazY5D5m02k_1g/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-04-involuntary-churn-failed-payments.md--1mpOmAuV4RwXRQfGHA8bO0S1OhtkKHlazY5D5m02k_1g.txt",
+      "sha256": "2af1b6ac6d8a8a85bb6a16dd32731c4d734f2fd8099b888b01ae5aecabc3a832",
+      "source_status": "present"
+    },
+    {
       "id": "1nQjhYDQqjBdYPJKlHs9JzboZwDr--R-qpMUZPjYGEho",
       "title": "Research-Business-20261101-cloudflare-ai-search-metered-toll.md",
       "folder_path": [
@@ -4811,5 +4867,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-04T03:32:17.523378+00:00"
+  "last_changed_at": "2026-12-04T09:30:50.200895+00:00"
 }

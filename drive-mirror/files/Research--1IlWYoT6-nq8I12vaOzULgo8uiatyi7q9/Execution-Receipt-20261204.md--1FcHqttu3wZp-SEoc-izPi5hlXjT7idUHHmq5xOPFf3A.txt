@@ -1,0 +1,31 @@
+﻿Execution Receipt: Batch 2026-12-04 (researcher@0.2.2)
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Timezone: Asia/Taipei (UTC+08:00)
+* Batch Cutoff Timestamp: 2026-12-04T17:22:55+08:00
+* Generated At: 2026-12-04T17:27:00+08:00
+* Queue Status: ALL_PENDING_SIGNALS_PROCESSED (3 new qualified signals underwritten; 0 remaining pending)
+1. Directory Coverage
+* Signals Root (1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI): Full coverage verified (1 new qualified UW-* signal created at 2026-12-03T16:32:27.272Z / 2026-12-04T00:32:27+08:00).
+* Business Input (1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg): Full coverage verified (1 new operational record Business-20261204-no-signal.md found and excluded).
+* Friction Input (19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo): Full coverage verified (1 new multi-signal file Friction-Signals-2026-12-04.md created at 2026-12-04T01:38:21.979Z / 2026-12-04T09:38:21+08:00 containing 2 Friction signals).
+* Market Input (12UTQ8sbPG0Ryv3mA0YB7EtWTjH3Ri0G2): Full coverage verified (0 files).
+* Research Output (1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9): Full coverage verified (prior baseline: 127 unique signals / 128 observations through Execution-Receipt-20261203.md).
+2. Batch 2026-12-04 Research Results (3 Underwritten, 0 Pending)
+* 1. UW-20261204-SmallBusiness-BPPGhostAssetScrub (2026-12-04T00:42:00+08:00, uneconomic-work@0.1)
+   * Source: UW-20261204-SmallBusiness-BPPGhostAssetScrub.md
+   * Research Output: UW-20261204-SmallBusiness-BPPGhostAssetScrub.md
+   * Result: R2 | HYPOTHESIS_READY
+* 2. Friction-2026-12-04-github-actions-billing-lock (2026-12-04T10:00:00+08:00, friction-sensor@0.2.1)
+   * Source: Friction-Signals-2026-12-04.md
+   * Research Output: Friction-2026-12-04-github-actions-billing-lock.md
+   * Result: R2 | KILL (Capture fail: closed internal GitHub billing flag; only GitHub Billing Support can unlock, and self-hosted runners are already native).
+* 3. Friction-2026-12-04-involuntary-churn-failed-payments (2026-12-04T10:00:00+08:00, friction-sensor@0.2.1)
+   * Source: Friction-Signals-2026-12-04.md
+   * Research Output: Friction-2026-12-04-involuntary-churn-failed-payments.md
+   * Result: R2 | KILL (Capture & Persistence fail: Stripe Smart Retries enabled by default + Butter Payments acquired due to platform bundling + Churnkey/Gravy saturation).
+3. Exclusions, Skips & Cumulative Coverage
+* Excluded Operational Non-Signals: Business-20261204-no-signal.md (business-sensor@0.2.1, NO_SIGNAL checkpoint).
+* Previously Underwritten Skipped: 127 unique historical signals (Batch 20261203 and prior).
+* Waiting for Resume / Pending History Verification / Failed: 0.
+* Cumulative Coverage: 130 unique signals (131 observations including incremental R2 updates; 100% coverage up to 2026-12-04T17:22:55+08:00).
