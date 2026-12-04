@@ -1,0 +1,34 @@
+﻿Business Sensor 观察记录：NO_SIGNAL (2026-12-04)
+* 任务版本：business-sensor@0.2.1
+* 角色规范状态：reviewed
+* 观察窗口 (Asia/Taipei)：2026-11-27 09:33:25 至 2026-12-04 09:33:25 (UTC+08:00)
+* 判定结果：NO_SIGNAL
+* 逻辑存储路径：Opportunity Runtime/Signals/Business/Business-20261204-no-signal.md
+* 实际输出目录：Opportunity Runtime/Signals/Business/
+* 历史去重核对：已核对历史 20 项商业信号（含 11 月 25 日建档的 Business-20261125-google-workspace-mcp-api-toll.md）及此前归档的 NO_SIGNAL 检查点
+1. 检索与核实范围 (Retrieval Scope)
+本轮感知重点覆盖 2026-12-02 至 2026-12-04（Asia/Taipei）窗口内全球最新发布的开源/闭源大模型 API 费率动态、云基础设施后量子加密强制路线图、美国 232 条款多晶硅与光伏进口最低限价关税生效、内部开发者平台（IDP）商业定价盘点以及 AWS re:Invent 2026 收官阶段动态。重点核实了 MiniMax M4 正式发布并公布 $0.80/$3.10 API 定价、Cloudflare 宣布 Project Quantum Leap 将全栈后量子加密期限提前至 2027 年、美国多晶硅与光伏产品 15% 关税及最低进口限价于 12 月 4 日生效、以及 Control Plane 发布的 2026 年 IDP 定价对比等候选事件。
+2. 候选动态逐项评估与过滤原因 (Evaluated Events & Filtering)
+* 候选事件 1：MiniMax 发布 MiniMax M4 并执行 $0.80/$3.10 API 定价（2026-12-03）
+   * 事实摘要：根据 APIMaster.AI 核实，MiniMax 于 2026 年 12 月 3 日正式发布 MiniMax-M4（2.74T 总参数 / 66B 激活参数，1M 上下文），标准 API 定价为输入 $0.80 / 1M tokens、输出 $3.10 / 1M tokens、缓存读取 $0.05/1M（后续将开放开源权重）。
+   * 门槛对照与过滤原因：未通过门槛 3（底层商业逻辑结构性变化）与门槛 5（小团队捕获路径）。$0.80/$3.10 与两日前 AWS 发布的 Amazon Ergo（$1.00/$3.00）、Qwen4-Max（$1.50/$4.50）及 Gemini 4 Hydrogen（$1.50/$7.50）处于同一主力 MoE 推理竞争梯队，属于大模型的常规竞争性价格对齐，未形成 90% 级别的成本曲线断崖或独立于模型厂商之外的小团队收费节点，列入 WATCH。
+* 候选事件 2：Cloudflare 发布 Project Quantum Leap 并将全栈后量子迁移提前至 2027 年（2026-12-03）
+   * 事实摘要：根据 Cloudflare 官方博客 Project Quantum Leap，Cloudflare 宣布将全产品线与内部基础设施全面完成抗量子加密（PQC）的截止日期从 2029 年提前至 2027 年（Q1 签发后量子 MTC 证书、Q2 接口支持后量子 JWT/TLS/SSH），并宣布将在 2027 年强制要求关键供应商（Critical Vendors）采用后量子加密；所有客户继续免费使用。
+   * 门槛对照与过滤原因：未通过门槛 1（一手收费/预算迁移凭证）。该举措继续向所有 Cloudflare 客户免费提供后量子加密能力，未公布针对企业级 PQC 迁移的独立收费表或外部分成通道，列入 WATCH（作为明年 B2B 安全供应链合规潜在催化剂）。
+* 候选事件 3：美国 232 条款多晶硅与光伏产品 15% 关税及最低进口限价（MIP）于 12 月 4 日生效
+   * 事实摘要：根据 White & Case 法律简报（2026 年 8 月 10 日公告），自 2026 年 12 月 4 日起，美国对多晶硅及其衍生光伏产品征收 15% 从价税，并叠加最低进口限价（MIP：多晶硅 $21/kg、硅片 $100/kg、电池片 $0.22/W、组件 $0.38/W）。
+   * 门槛对照与过滤原因：属于 8 月已定稿生效的重资产实体制造业与大宗商品进口关税政策，不符合轻资产软件/数据情报小团队的经营约束，执行快速 Kill（IGNORE）。
+* 候选事件 4：Control Plane 梳理 2026 年内部开发者平台（IDP）定价及 AWS re:Invent 第 4 日（2026-12-02 至 12-03）
+   * 事实摘要：Control Plane 于 12 月 2–3 日横向核对 Port（$30–$48/席）、Atlassian Compass（$7.67–$23.96/席）、Humanitec（$2,199–$5,499/月）、HCP Terraform（按资源 $0.10–$0.99/月）等既有定价；AWS re:Invent 2026 进入第四日安防主题（re:Inforce 并入日程），未新增突破既有边界的独立商业收费卡点。
+   * 门槛对照与过滤原因：IDP 对比属于第三层第三方博客对既有公开定价的盘点（无突发新调价），执行快速 Kill（IGNORE）。
+3. 判定依据与准则遵循 (Justification)
+本传感器严格遵循"宁缺毋滥，证据不足不凑数"的核心准则。本轮窗口内未出现同时满足"一手资金凭证、非单点偶发、结构性变化、持续性、3–5人独立小团队可捕获路径"五项核心门槛的新增商业信号，候选项均属于 MoE 模型常规同梯队定价、免费安全路线图提前、实体制造业进口关税生效或第三方既有 SaaS 价格盘点。因此本轮确认为 NO_SIGNAL。
+4. 持续追踪与忽略清单 (Watch & Ignore List)
+* 持续追踪 (Watch List)：
+   * 2027 年后量子加密（PQC）供应链强制合规动向：关注 Cloudflare 宣布 2027 年强制关键供应商支持 PQC 后，大型云/SaaS 企业是否衍生出针对第三方 API 与证书兼容性的轻量合规扫描需求。
+   * Atlassian 12 月 3 日起扣后的 Marketplace 降本插件溢出：继续观察 Rovo Credits（$0.01/Credit）与 Automation Steps（$0.50/千步）出账后的企业规则优化需求。
+   * Google Gemini 4 涨价及 Google Workspace MCP 生态应对：持续追踪 Gemini 4 Carbon / Argon 涨价后向 Amazon Ergo（$1/$3）或 MiniMax-M4（$0.80/$3.10）的路由分流，以及 Business-20261125-google-workspace-mcp-api-toll 的框架适配进展。
+* 明确忽略 (Ignore List)：
+   * 重资产实体制造业与大宗商品进出口关税及最低限价政策。
+   * 仅汇总既有 SaaS 公开价格表的第三方对比博客。
+   * 维持免费交付且无独立收费卡点的云基础设施安全升级路线图。

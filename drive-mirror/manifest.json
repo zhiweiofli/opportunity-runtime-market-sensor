@@ -2132,6 +2132,21 @@
       "source_status": "present"
     },
     {
+      "id": "1QoEhze-iqT4y9ANdHKzOV7cAEqWmSKDa",
+      "title": "Friction-Signals-2026-12-04.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-04T01:38:21.979Z",
+      "drive_url": "https://drive.google.com/file/d/1QoEhze-iqT4y9ANdHKzOV7cAEqWmSKDa/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-Signals-2026-12-04.md--1QoEhze-iqT4y9ANdHKzOV7cAEqWmSKDa",
+      "sha256": "6d3c856e04cf4b9e76d1ef34acf55914d36836a6b77fd5c7af3432e93e82d74f",
+      "source_status": "present"
+    },
+    {
       "id": "1QvKuITfhK6ZCpGbQpr5vKMwexDDpAxy0MeYB6Js7m4Q",
       "title": "Research-Friction-20261111-agency-multisass-onboarding.md",
       "folder_path": [
@@ -4452,6 +4467,21 @@
       "source_status": "present"
     },
     {
+      "id": "1vekWjplO7ALdnZf071_FWVMXADB_YtbUjh_g3QlNeUQ",
+      "title": "Business-20261204-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-04T01:35:01.513Z",
+      "drive_url": "https://docs.google.com/document/d/1vekWjplO7ALdnZf071_FWVMXADB_YtbUjh_g3QlNeUQ/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261204-no-signal.md--1vekWjplO7ALdnZf071_FWVMXADB_YtbUjh_g3QlNeUQ.txt",
+      "sha256": "3b53af381fd8bc4386b87f02e31584bb2d1656b5c98a345f0486355058543d46",
+      "source_status": "present"
+    },
+    {
       "id": "1vjpDQO3PSi7HK_-TRMOGwDE_PmN9oBBIrWrBq4Jjhbw",
       "title": "Research-Friction-20261023-SaaS-Failed-Payment-Recovery.md",
       "folder_path": [
@@ -4781,5 +4811,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-03T21:32:59.596209+00:00"
+  "last_changed_at": "2026-12-04T03:32:17.523378+00:00"
 }

@@ -1,0 +1,56 @@
+# Opportunity Runtime Friction Signals
+# Task Version: friction-sensor@0.2.1
+# Generated At: 2026-12-04T10:00:00+08:00
+# Observation Window: 2026-11-27 to 2026-12-04 Asia/Taipei (first trial; key evidence verified as ongoing into late Nov 2026 from accessible sources)
+# Role Spec Status: reviewed
+# Historical Signal Index: none (first trial run)
+# Platforms accessed: Web, GitHub Community Discussions, Payments Dive, Butter site. X/Reddit checked but no stronger primary evidence in window. No access issues blocking.
+
+## Signal 1
+
+Signal ID: Friction-2026-12-04-github-actions-billing-lock
+Type: Friction
+What Changed: Paying GitHub customers (Team, Enterprise Cloud, Pro) have GitHub Actions (CI/CD) blocked for days by billing locks that do not clear after successful payments, budget increases, or card updates. Pattern reported throughout 2026; specific ongoing cases documented mid-to-late November 2026.
+Friction: Payment / Billing verification / Activation of paid usage (Actions hosted runners) after payment method or budget changes.
+Money: Developers and companies already paying for GitHub plans and metered Actions usage still perform manual support escalation, ticket follow-ups, and temporary migration to self-hosted runners. Associated losses: labor cost, failed transactions (blocked production deploys/CI), potential revenue impact from release delays. Exact $ unknown.
+Evidence:
+1. GitHub Community Discussion #213443 (opened Nov 18, 2026): Enterprise Cloud account, all hosted Actions jobs refused since Nov 16 04:44 UTC despite successful payment history, budget raised multiple times (to $1500), payment method re-added. Support automated reply requires manual review; no human reply at time of post. https://github.com/orgs/community/discussions/213443
+2. Comments in Discussion #199036 and related threads (Nov 14–27, 2026): Multiple independent orgs (Team and Enterprise) report identical ~$1,000 usage-cap style locks with successful payments and available budget; support tickets open with delayed/no replies. Example: Enot-Labs (Nov 27), AerSynx (Nov 22). https://github.com/orgs/community/discussions/199036
+3. GitHub official docs on unlocking locked accounts acknowledge locks from declined payments or failed authorization holds that can block Actions even with no outstanding balance. https://help.github.com/articles/unlocking-a-locked-account/
+4. Additional parallel reports in #210972, #210826, #211324 (Oct–Nov 2026) confirming pattern of stale backend flags requiring support intervention.
+Mechanism: Inference: Backend billing authorization state or cache flag desynchronizes from payment processor success; self-service changes do not clear it, requiring manual Billing Operations reset. This blocks already-authorized paid compute (Actions) from running. (Labeled as inference based on user reports and support responses.)
+Current Workaround: Open support tickets (often days with no reply for non-Enterprise), escalate via account manager (Enterprise only), temporarily route critical jobs to self-hosted runners, or mutate budget by $1 to attempt cache invalidation (unreliable). Cost: engineer hours for escalation and workaround setup; delayed production pipelines. Basis: repeated user reports in linked discussions.
+Payer: Paying GitHub customers (especially orgs with production CI dependency) who would pay for faster unblocking, better self-service diagnostics, or third-party monitoring/recovery. Basis: explicit production impact statements and willingness to engage support repeatedly.
+Economic Effect: labor / failed transaction / potential churn / revenue (downtime)
+Friction Value: Frequency: multiple independent reports across Nov 2026 (at least 5–10 distinct accounts in public threads alone; likely higher). Single-event economic impact: hours-to-days of CI blockage (cited as production-impacting; exact $ unknown). Recoverable rate: high if lock cleared promptly (unknown precise %; support-dependent).
+Persistence: Structural (recurring pattern documented from Apr–Nov 2026 across many accounts and plans; not a single transient bug)
+Next Question: What is the distribution of resolution times for these billing locks, and what percentage of paying accounts experience them monthly?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-04T10:00:00+08:00
+Role Spec Status: reviewed
+
+## Signal 2
+
+Signal ID: Friction-2026-12-04-involuntary-churn-failed-payments
+Type: Friction
+What Changed: Subscription businesses continue to lose substantial recurring revenue to involuntary churn from failed payments (customers have not canceled) despite paying for payment processors and billing platforms. Specialist recovery tools remain in demand; Butter Payments (a leading recovery vendor) was acquired in Sep/Oct 2026.
+Friction: Payment recovery / Dunning / Failed transaction retry after initial decline.
+Money: Subscription companies (media, fitness, SaaS, etc.) already paying processors (Stripe, Adyen, etc.) and billing platforms still run internal recovery efforts or pay third-party recovery specialists. Associated loss: revenue (claimed 10%+ ARR, 50% of total churn in some estimates). Exact company-level $ unknown; industry claim $440B annually (Butter).
+Evidence:
+1. Payments Dive Q&A (published Feb 6, 2026; still referenced in Dec 2026 context): Butter claims up to $440B annual lost revenue from involuntary churn; they charge only for incremental recoveries beyond what internal teams achieve. https://www.paymentsdive.com/news/how-to-fix-subscription-pay-friction/811571/
+2. Butter Payments site and related coverage (ongoing 2026): Claims 10%+ ARR lift, 50% of churn from failed payments; customers include Fabletics, MasterClass. https://www.butterpayments.com/
+3. Dealroom / Payments Dive (Oct–Nov 2026): Butter acquired (undisclosed buyer) after raising ~$40M; cited competitive pressure as recovery features get bundled into larger platforms. https://dealroom.co/news/164440-butter-payments-sold-as-billing-specialists-get-swallowed-by-payments-gi/
+4. Supporting industry context from multiple 2025–2026 sources on dunning windows and inability of many billing stacks to decouple product access from payment success.
+Mechanism: Inference: Legitimate payment failures (NSF, suspected fraud from retry timing, expired cards, etc.) interrupt recurring revenue; most companies’ internal processes recover only a fraction before voluntary churn or write-off. (Labeled as inference; supported by vendor data and interview.)
+Current Workaround: Internal finance/ops teams handle limited manual or rule-based retries/dunning; or outsource to specialists (e.g., Butter-style tools that charge on incremental success). Cost: labor for internal recovery + opportunity cost of unrecovered revenue. Basis: Butter’s own positioning of charging only beyond what internal teams save.
+Payer: Subscription businesses already investing in recovery (or willing to for higher rates). Basis: existence and acquisition of specialized vendors; public claims of 10%+ ARR impact.
+Economic Effect: revenue / churn
+Friction Value: Frequency: industry-wide, continuous (every failed recurring charge). Single-event impact: full remaining LTV of the subscriber (unknown exact). Recoverable rate: high for a portion (Butter claims significant lift; internal teams recover some). Precise numbers not independently verified beyond vendor claims.
+Persistence: Structural (long-standing issue; persists despite processor improvements; recovery remains a separate specialized function)
+Next Question: What fraction of failed payments are currently recovered by typical internal teams vs. specialized tools, and what is the average cost per recovered subscriber?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-04T10:00:00+08:00
+Role Spec Status: reviewed
+
+---
+End of Signals. No additional Signals met evidence threshold in this window. Platforms with limited access noted above. All claims distinguish original reports, verifiable facts, and inferences.
