@@ -2401,6 +2401,21 @@
       "source_status": "present"
     },
     {
+      "id": "1TW8DR-6Sfier-GJ_cWg0QOtf1QJ6ACsxxpl7vS6OJy4",
+      "title": "Business-20261205-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-05T01:44:54.590Z",
+      "drive_url": "https://docs.google.com/document/d/1TW8DR-6Sfier-GJ_cWg0QOtf1QJ6ACsxxpl7vS6OJy4/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261205-no-signal.md--1TW8DR-6Sfier-GJ_cWg0QOtf1QJ6ACsxxpl7vS6OJy4.txt",
+      "sha256": "88cf2e464dca93e51c157bc18eb684fd9900d246c8c8633e9d6905590525730e",
+      "source_status": "present"
+    },
+    {
       "id": "1TWk5AZjLyjgXUuRq6zkY_HeojHnj2ABf1kG44Xd9wxs",
       "title": "IBF-20261124-KingdeeKIS-YongyouT3-2026Sunset-LedgerMigrationAudit.md",
       "folder_path": [
@@ -4693,6 +4708,21 @@
       "source_status": "present"
     },
     {
+      "id": "1x4tJXNFgRF4dc8d5Eyz8oWmCyPxqiauC",
+      "title": "Friction-2026-12-05-cross-border-payment-entity-setup.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-05T01:38:32.426Z",
+      "drive_url": "https://drive.google.com/file/d/1x4tJXNFgRF4dc8d5Eyz8oWmCyPxqiauC/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-05-cross-border-payment-entity-setup.md--1x4tJXNFgRF4dc8d5Eyz8oWmCyPxqiauC",
+      "sha256": "4c0110d35e6d65e470f233c76b32f0a71fe49dac8ab789e7e53a7bdcc4c1eda5",
+      "source_status": "present"
+    },
+    {
       "id": "1x7gN2nC8u-PY9pUsjBWiS4viAbleUg72",
       "title": "Friction-2026-10-25-failed-payment-recovery.md",
       "folder_path": [
@@ -4909,5 +4939,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-04T12:34:09.971671+00:00"
+  "last_changed_at": "2026-12-05T03:30:26.029601+00:00"
 }

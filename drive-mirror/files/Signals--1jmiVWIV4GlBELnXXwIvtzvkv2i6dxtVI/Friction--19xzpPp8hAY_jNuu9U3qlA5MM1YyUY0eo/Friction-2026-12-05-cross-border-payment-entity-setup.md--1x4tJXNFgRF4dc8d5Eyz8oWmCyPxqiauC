@@ -1,0 +1,49 @@
+# Opportunity Runtime Signals - Friction
+
+**观察窗口**：2026-11-28 00:00 至 2026-12-05 09:37 Asia/Taipei（首次试跑，基于实际可核实资料截止时点往前约7天）
+**已有 Signal 索引**：无（首次试跑，未跨历史去重）
+**Task Version**: friction-sensor@0.2.1
+**Generated At**: 2026-12-05T09:45:00+08:00
+**Role Spec Status**: reviewed
+
+---
+
+## Signal ID: Friction-2026-12-05-cross-border-payment-entity-setup
+
+**Type**: Friction
+
+**What Changed**: 来自 Stripe 等处理器不支持国家（如孟加拉国、巴基斯坦等）的创始人，为启动可接收国际支付的业务，已付费购买 SaaS 订阅（如 GHL）、第三方商户记录（MoR）集成尝试、以及美国实体成立服务（Stripe Atlas 等），但在支付设置、银行账户开通、资金到账环节持续遭遇合规拒绝与流程摩擦。近期帖子显示此类问题在 2026 年 11-12 月仍活跃。
+
+**Friction**: Payment / Authentication / Compliance / Setup / Cross-platform。具体受阻于：处理器国家限制 → 被迫成立海外实体 → 国际卡支付限额与第三方代付 → 银行（Mercury 等）按居住地拒绝 → MoR（Paddle、Polar 等）按业务模型拒绝 → 即使 Stripe 获批后资金接收仍与接受支付脱节；同时存在账户突然关闭并长期持有已赚资金的情况。
+
+**Money**: 创始人/小团队已为 GHL 等订阅（例：$297）、实体成立（Stripe Atlas $500）、集成开发时间（约3周）、额外文件费用（$10-$50+）、以及可能的高风险处理器切换付费。仍需手动处理实体合规、银行申请、资金追踪、第三方代付协调。关联 revenue loss（无法及时到账或接受支付）、labor/time cost（周级集成与申请）、failed transaction（账户关闭持有资金）、conversion loss（workaround 如加密支付导致用户流失）。精确总损失未知，单案例可核验金额在数百至数千美元级别，另有持有 €8,000 / $11,000 等已赚资金长期冻结案例。
+
+**Evidence**:
+1. Reddit r/stripe 帖「Minutes after paying $500 to start our US GHL business...」（约 2026-12-01）：创始人来自孟加拉国，已付 GHL $297，花约3周配置 Polar metered billing 后被拒；因本地卡限额需意大利友人代付 Stripe Atlas $500；Mercury 按孟加拉居住地拒绝；最终 Stripe 获批但“接受支付与实际收到钱是两回事”，另付额外文件费。URL: https://www.reddit.com/r/stripe/comments/1ya1lu0/minutes_after_paying_500_to_start_our_us_ghl/ （搜索摘要含完整关键段落，原页直接抓取 500）
+2. 同主题较早相关帖（巴基斯坦创始人，2026-09 仍被引用讨论）：已成立 Wyoming LLC + EIN，Mercury/Relay/Wise/Airwallex 全部按居住地/公民身份拒绝，无法获得 Stripe 所需美国银行账户。显示重复模式。
+3. r/PaymentProcessing 多帖（2026-11-23 至 11-27）：Stripe 以 0 chargeback、仅2客户关闭账户并持有约 $11,000；Stripe 后转 Mollie 又被终止并持有约 €8,000 至 2027-05。无争议情况下资金冻结。
+4. Payroc 调研（样本 750 名软件领导者，2026-09-02 至 11 田野，2026-10-27 发布）：73% 因集成成本/复杂度延迟或放弃添加支付能力；97% 称慢/复杂集成直接造成收入损失；80% 因切换成本即使不满也不换。URL: https://blog.payroc.com/cost-of-payments-inertia
+
+**Mechanism**: 处理器合规与风险政策（国家列表、居住地限制、业务模型审查、突然账户关闭）在创始人已付费并投入设置后阻断资金流入与流出。推断：这迫使重复的实体成立、多处理器尝试、人工协调与 workaround，形成结构性锁，即使支付能力“已开通”也无法可靠变现。
+
+**Current Workaround**: 第三方代付实体费用、寻找替代 MoR/高风险处理器、加密货币通道（报告称导致转化率大幅下降）、持续申诉资金释放、多实体（香港/UAE）方案。成本依据：代付协调时间、额外文件费、集成周数、资金机会成本（持有数月至年）、转化损失（未量化精确值）。未知：长期成功率与平均额外花费。
+
+**Payer**: 非支持国家的独立创始人、小 SaaS/代理机构、希望添加国际支付的软件公司。依据：他们已为实体成立、订阅与集成付费，且调研显示软件领导者因集成摩擦损失收入；存在愿意为“可靠支付就绪”付费的现有服务（Atlas、MoR、高风险处理器）。
+
+**Economic Effect**: revenue / failed transaction / labor / conversion / cost（含 time 与 CAC 因重复尝试上升）
+
+**Friction Value**: 频率——重复出现于受限国家创始人社区与支付处理论坛（近7天内多帖 + 调研显示高比例软件公司受影响）；单次经济影响——可核验案例 $500+ 实体费 + 周级劳动 + 持有数千美元资金或收入延迟；可回收比例——未知（部分通过替代方案部分回收，但调研显示惯性高）。不编造精确数值。
+
+**Persistence**: Structural。依据：根源于处理器合规政策、国家制裁/风险列表与居住地审查，非一次性 bug；调研与多国案例显示持续存在，平台（Stripe 等）短期内难以全面放宽。
+
+**Next Question**: 受限国家创始人实际成功完成“可靠 Stripe/银行到账”的比例与平均额外成本是多少？他们为消除此摩擦的付费意愿具体数字（已有哪些付费服务被使用）？
+
+**Task Version**: friction-sensor@0.2.1  
+**Generated At**: 2026-12-05T09:45:00+08:00  
+**Role Spec Status**: reviewed
+
+---
+
+无其他达到交 Research 门槛的独立 Signal。部分相关讨论（AI 工具设置可移植性、HR 切换成本、Webhook 对账）要么缺乏明确已付费+持续经济损失证据，要么用户明确表示痛点小不愿付月费，或属于平台可快速迭代的技术细节，保持观察。
+
+**披露**：无法直接完整抓取部分 Reddit 原页（500 错误），依赖搜索摘要与可访问内容；X 近窗相关原始讨论较少；未访问 GitHub Issues 深度扫描因初步搜索未显示强相关付费摩擦。
