@@ -1,0 +1,50 @@
+﻿Research Record: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit
+* Source Signal IDs: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit
+* Source Signal References:
+   * Signal ID: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit | Generated At: 2026-12-04T17:58:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md | Source File Modified At: 2026-12-04T10:00:38.647Z
+|---|---|---|Underwriting)
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-05T17:43:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: IFM marked its flagship R360 mobile controllers CR0232 ($4,240.80 US list, €3,142.90 DE list) and CR0032 ($2,518.00 US list) as "Article to be discontinued" with end of supply after 2027 (IFM CR0232, IFM CR0032, IFM DE). Successors CR721S/CR710S run CODESYS 3.5 SP18+ and are not pin- or runtime-compatible; direct CODESYS conversion drops all I/O mappings and legacy IFM libraries, risking proportional-valve PWM/dither, CANopen/J1939 timing, Retain variable, and output-group overcurrent failures (Industrial Monitor Direct, 2026-09-16, r/PLC, 2026-09-03).
+   * Unknown: Exact share of small-to-mid mobile-machine OEMs willing to share sanitized CODESYS 2.3 .exp exports (or run an offline CLI) for a $399–$599 pre-migration gap audit.
+   * Decision-Critical Unknown: Whether small mobile-machine OEMs & repair integrators will pay $399–$599 per vehicle program for an offline .exp static dependency parser + CR721S/CR710S I/O & 5-step bench test pack rather than outsourcing turnkey to local IFM integrators.
+Gate Checks
+   * Money: 通過 (PASS) — Hardware alone costs $2,518.00–$4,240.80/unit (IFM CR0232, IFM CR0032); 10–15 year fleets cannot rely on spares due to CODESYS 2.3 toolchain obsolescence (Industrial Monitor Direct).
+   * Mechanism: 通過 (PASS) — CODESYS 2.3->3.5 converter preserves partial POUs only, dropping I/O trees, IFM 2.3 libraries, Retain layouts, and pin/group current limits (Industrial Monitor Direct).
+   * Persistence: 通過 (PASS) — Post-2027 end-of-supply creates a multi-year OEM & aftermarket fleet migration tail (r/PLC).
+   * Capture: 通過 (PASS — 採離線 CLI / 純靜態包) — A 1–3 person team can ship an offline CODESYS 2.3 .exp parser + IFM 2.3->3.5 library/pin/group-current matrix + 5-step loaded bench Test Pack ($399–$599/vehicle program) with zero on-site hydraulic or functional-safety sign-off liability.
+Opportunity Hypothesis
+   * Opportunity Hypothesis: Offline CODESYS 2.3 .exp Static Dependency Audit & CR721S/CR710S Bench Validation Pack
+   * Source Signal IDs: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit
+   * Source Signal References:
+   * Signal ID: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit | Generated At: 2026-12-04T17:58:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md | Source File Modified At: 2026-12-04T10:00:38.647Z
+   * Money: Small/mid-size mobile-machine, agricultural, and specialty-vehicle OEMs avoiding blown bench prototypes and weeks of firmware rework on $2,518–$4,241/unit controllers (IFM CR0232).
+   * Mechanism: Offline static parsing of CODESYS 2.3 .exp exports + wiring schedules flags every legacy IFM 2.3 library call, %IX/%QX/%IW direct address, Retain variable, and PWM/CAN constant, mapping them to CR721S/CR710S channel/group-current limits and a 5-step loaded bench checklist.
+   * Capture: Offline CLI / audit & bench-test pack ($399–$599/program), zero on-site commissioning, zero functional-safety sign-off liability.
+   * Durability: Post-2027 end-of-supply across 10–15 year active mobile fleets (Industrial Monitor Direct).
+   * Evidence:
+   1. IFM CR0232 Product Page & CR0232 Datasheet — Confirm discontinued status, $4,240.80 list price, 80 I/O, and CR721S replacement notice.
+   2. IFM CR0032 Product Page — Confirms discontinued status, $2,518.00 list price, and CR710S replacement.
+   3. Industrial Monitor Direct (2026-09-16) — Documents 7 critical pre-migration checks, dropped I/O/libraries, and 5-step loaded bench verification.
+   4. r/PLC Discussion (2026-09-03) — Confirms active OEM demand and lack of any 10–15 year CODESYS 2.3 drop-in alternative.
+   * Counter Evidence:
+   1. Turnkey Local IFM Integrators: OEMs with existing certified integrators may outsource the entire CR721S rewrite without buying a standalone pre-audit pack.
+   2. OEM IP Sensitivity: Mobile-machine OEMs often restrict sharing proprietary .exp ladder/ST source files externally, requiring a pure local offline CLI executable.
+   * Critical Unknown: What % of affected OEMs handle migration in-house (needing a $399–$599 offline .exp CLI + bench pack) vs. outsourcing turnkey to IFM integrators.
+   * Falsification: If >80% of OEMs outsource 100% of CR0232/CR0032 migrations to existing integrators or refuse local .exp audit tools.
+   * Next Test: Build a prototype CODESYS 2.3 .exp parser (120-minute budget) against public .exp syntax specs and recruit 2+ mobile-PLC engineers on r/PLC / CODESYS forums.
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-05T17:43:00+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+Condition 2 & 3 met: All four gates are sufficiently answered; remaining critical unknown requires OEM engineer validation.
+Resume Condition
+N/A (HYPOTHESIS_READY).
+Learning Summary
+   * What became more likely: Delivering a pure local offline .exp CLI + bench-test SOP avoids OEM IP/security objections.
+   * What became less likely: Cloud-hosted .exp upload SaaS or functional-safety sign-off services.
+   * What did we rule out: Live vehicle hydraulic tuning or hardware reselling.

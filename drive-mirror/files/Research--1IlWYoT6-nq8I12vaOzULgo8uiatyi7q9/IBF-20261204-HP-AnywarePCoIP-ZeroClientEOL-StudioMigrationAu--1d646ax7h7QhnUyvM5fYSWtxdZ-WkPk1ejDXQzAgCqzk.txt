@@ -1,0 +1,50 @@
+﻿Research Record: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit
+* Source Signal IDs: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit
+* Source Signal References:
+   * Signal ID: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit | Generated At: 2026-12-04T17:58:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit.md | Source File Modified At: 2026-12-04T10:00:37.893Z
+|---|---|---|Level**: R2 (Economic Underwriting)
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-05T17:42:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: HP ended sales of Trusted Zero Clients / Anyware Trust Center in April 2026, ended new HP Anyware sales May 7, 2026, terminated Zero Client security patches Oct 31, 2026, and set final Anyware renewals for Oct 31, 2027 (full EOL Oct 2028/2029) (Ace Cloud Hosting, 2026-10-28, Shade, 2026-11-05). PCoIP hardware Zero Clients cannot run Parsec, Amazon DCV, or Citrix HDX, and HP Z RGS is reportedly moving to subscription (r/sysadmin, 2026-04-20). Verified alternative pricing: Parsec Teams $30–$35/user/mo ($3,600/yr for 10 seats + $25/guest invite), Enterprise $45/user/mo, Shade Growth $29.75/seat/mo (Shade, 2026-11-05). Every major migration guide online is published by a competing vendor (Shade, Parsec, Ace Cloud, Leostream, NI SP).
+   * Unknown: Exact share of 10–100 seat post-production/VFX/CAD studios still running HP Anyware with complex Linux vGPU, Wacom pressure, YUV 4:4:4, or hardware Zero Client dependencies.
+   * Decision-Critical Unknown: Whether post-production/VFX/CAD studio IT leads will pay $199–$299 for a vendor-neutral seat-tiering, 3-year TCO calculator & 4:4:4/Wacom/TPN pilot Test Pack rather than defaulting to vendor-led free pilots.
+Gate Checks
+   * Money: 通過 (PASS) — 10-seat Parsec Teams costs $3,600/yr (Enterprise $5,400/yr + $25/guest) (Shade), plus unpatched Zero Clients risk MPA v5.2 / TPN security audit failure (Ace Cloud Hosting).
+   * Mechanism: 通過 (PASS) — PCoIP Zero Clients are protocol-locked, and creative studios must validate 7 hard requirements (YUV 4:4:4, lossless, Wacom pressure/tilt, Linux vGPU, multi-monitor, on-prem data, Zero Client firmware) (Ace Cloud Hosting, NI SP).
+   * Persistence: 通過 (PASS) — Multi-year transition window through Oct 2027 renewals and Oct 2028/2029 final shutdown (Shade).
+   * Capture: 通過 (PASS) — A 1–3 person team can ship a vendor-neutral seat-audit & 3-year TCO matrix + 4:4:4/Wacom/TPN v5.2 pilot Test Pack ($199–$299) with zero hardware or managed-VDI liability.
+Opportunity Hypothesis
+   * Opportunity Hypothesis: Vendor-Neutral HP Anyware / PCoIP Exit Audit, 3-Year TCO Matrix & Creative Pilot Test Pack
+   * Source Signal IDs: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit
+   * Source Signal References:
+   * Signal ID: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit | Generated At: 2026-12-04T17:58:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit.md | Source File Modified At: 2026-12-04T10:00:37.893Z
+   * Money: 10–100 seat post-production, VFX, gaming, and CAD studios avoiding $3,600–$5,400+/yr misallocated licenses (Shade) and MPA/TPN audit failures (Ace Cloud Hosting).
+   * Mechanism: Standardized seat-classification audit separates true remote-GPU seats from cloud-storage-only editors, compares Parsec/Z RGS/Amazon DCV/Citrix/Shade across 3-year TCO and 7 creative constraints, and provides a 10-point 4:4:4/Wacom/TPN pilot verification pack.
+   * Capture: Self-serve audit & Test Pack ($199–$299, optional $499 1-hour review), zero vendor lock-in, zero VDI hosting.
+   * Durability: Multi-year EOL horizon (Oct 2026 Zero Client EOS -> Oct 2027 final renewal -> Oct 2028/2029 shutdown).
+   * Evidence:
+   1. Ace Cloud Hosting (2026-10-28) — Confirms Oct 31, 2026 Zero Client EOS, Win11 risk, TPN/MPA v5.2 compliance exposure, and 7 creative hard checks.
+   2. Shade EOL Timeline (2026-11-05) & Parsec Pricing (2026-11-05) — Confirms PCoIP Zero Client lock-in and $30–$45/user/mo + $25/guest alternative pricing.
+   3. NI SP — DCV vs HP Anyware — Verifies YUV 4:4:4, 4K multi-monitor, Linux, and Wacom Bridge evaluation criteria.
+   4. Leostream Press Release (2026-04-20) — Confirms active multi-protocol migration demand across HP Z RGS, DCV, and TGX.
+   * Counter Evidence:
+   1. Vendor-Funded Free Pilots: Leostream, NI SP, Shade, and Ace Cloud Hosting offer free sales-engineering migration assessments to win recurring seat contracts.
+   2. Simple Windows Defaulting: Studios running purely Windows desktops without Linux or Wacom may default straight to Parsec Teams without a formal audit.
+   * Critical Unknown: What % of mid-sized studios have Linux/Wacom/Zero Client/TPN complexity and will pay $199–$299 for a neutral audit pack over free vendor-led pilots.
+   * Falsification: If >80% of mid-sized studios migrate directly to Parsec or HP Z RGS using free vendor onboarding without multi-protocol auditing.
+   * Next Test: Build a sample interactive TCO + 7-metric creative pilot Test Pack (90-minute budget) and solicit feedback from 3 studio IT admins in r/editors / r/sysadmin / r/vfx.
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-05T17:42:00+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+Condition 2 & 3 met: All four gates are sufficiently answered; remaining critical unknown requires studio IT admin validation.
+Resume Condition
+N/A (HYPOTHESIS_READY).
+Learning Summary
+   * What became more likely: Vendor neutrality (specifically exposing hidden $25/guest fees, Linux vGPU gaps, and TPN compliance risks) is the core differentiator against free vendor-led pilots.
+   * What became less likely: Selling to simple all-Windows teams that don't need 4:4:4, Wacom, or Linux verification.
+   * What did we rule out: Managed VDI hosting or hardware reselling.

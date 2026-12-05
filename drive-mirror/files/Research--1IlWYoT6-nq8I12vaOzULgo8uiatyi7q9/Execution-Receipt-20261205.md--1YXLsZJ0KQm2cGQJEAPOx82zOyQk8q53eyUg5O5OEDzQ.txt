@@ -1,0 +1,35 @@
+﻿Execution Receipt: Batch 2026-12-05 (researcher@0.2.2)
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Timezone: Asia/Taipei (UTC+08:00)
+* Batch Cutoff Timestamp: 2026-12-05T17:39:34+08:00
+* Generated At: 2026-12-05T17:46:00+08:00
+* Queue Status: ALL_PENDING_SIGNALS_PROCESSED (4 new qualified signals underwritten; 0 remaining pending)
+1. Directory Coverage
+* Signals Root (1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI): Full coverage verified (3 new qualified IBF-* signals created at 2026-12-04T10:00Z / 18:00+08:00).
+* Business Input (1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg): Full coverage verified (1 new operational record Business-20261205-no-signal.md found and excluded).
+* Friction Input (19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo): Full coverage verified (1 new Friction signal Friction-2026-12-05-cross-border-payment-entity-setup.md created at 2026-12-05T01:38:32.426Z / 2026-12-05T09:38:32+08:00).
+* Market Input (12UTQ8sbPG0Ryv3mA0YB7EtWTjH3Ri0G2): Full coverage verified (0 files).
+* Research Output (1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9): Full coverage verified (prior baseline: 130 unique signals / 131 observations through Execution-Receipt-20261204.md).
+2. Batch 2026-12-05 Research Results (4 Underwritten, 0 Pending)
+* IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit (2026-12-04T17:58:00+08:00, installed-base-friction@0.2)
+   * Source: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit.md
+   * Research Output: IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAudit.md
+   * Result: R2 | HYPOTHESIS_READY
+* IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit (2026-12-04T17:58:00+08:00, installed-base-friction@0.2)
+   * Source: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md
+   * Research Output: IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md
+   * Result: R2 | HYPOTHESIS_READY
+* IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit (2026-12-04T17:58:00+08:00, installed-base-friction@0.2)
+   * Source: IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit.md
+   * Research Output: IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit.md
+   * Result: R2 | KILL (Capture & Persistence fail: Aliyun's free built-in console migration tool already performs source scanning and generates compatibility evaluation reports).
+* Friction-2026-12-05-cross-border-payment-entity-setup (2026-12-05T09:45:00+08:00, friction-sensor@0.2.1)
+   * Source: Friction-2026-12-05-cross-border-payment-entity-setup.md
+   * Research Output: Friction-2026-12-05-cross-border-payment-entity-setup.md
+   * Result: R2 | KILL (Capture fail: zero software control over bank/PSP AML/KYC underwriting + $0-fee incumbent saturation from HynoGo, Doola, Firstbase, Stripe Atlas).
+3. Exclusions, Skips & Cumulative Coverage
+* Excluded Operational Non-Signals: Business-20261205-no-signal.md (business-sensor@0.2.1, NO_SIGNAL checkpoint).
+* Previously Underwritten Skipped: 130 unique historical signals (Batch 20261204 and prior).
+* Waiting for Resume / Pending History Verification / Failed: 0.
+* Cumulative Coverage: 134 unique signals (135 observations including incremental R2 updates; 100% coverage up to 2026-12-05T17:39:34+08:00).

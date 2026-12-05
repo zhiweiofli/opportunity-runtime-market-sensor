@@ -1,0 +1,34 @@
+﻿Research Record: IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit
+* Source Signal IDs: IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit
+* Source Signal References:
+   * Signal ID: IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit | Generated At: 2026-12-04T17:58:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261204-Aliyun-TraditionalAPIGateway-2027Sunset-MigrationAudit.md | Source File Modified At: 2026-12-04T10:00:39.210Z
+|---|---|---|* Research Level: R2 (Economic Underwriting)
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-05T17:44:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Alibaba Cloud announced the sunset of Traditional API Gateway (Aug 23, 2026 end of new purchases, March 21, 2027 end of renewals, Sept 21, 2027 full shutdown) (Aliyun Product Overview, 2026-07-22) and documented breaking incompatibilities when moving to Cloud-Native API Gateway (Aliyun Manual Migration, 2026-08-05). However, Aliyun already provides an official, free built-in migration & assessment tool (迁移至云原生API网关（工具迁移）, 2026-08-21) right inside the console that scans source instances, generates a pre-migration Evaluation Report ("评估报告：扫描源端资源，查看支持程度、源端配置和目标配置预览") flagging "部分支持" items and plugin differences, and executes batch resource migration before DNS cutover.
+   * Unknown: Exact % of enterprise tenants with custom Lua/DMS/OSS backends that require full architecture rewrites (e.g., to Higress/Kong/Nginx).
+   * Decision-Critical Unknown: Whether Chinese DevOps teams will pay ¥299 for a third-party read-only OpenAPI scanner when Aliyun's official free console migration tool already performs source scanning and generates compatibility evaluation reports.
+Gate Checks
+   * Money: 通過 (PASS) — Production API teams face March 21, 2027 renewal cutoff and Sept 21, 2027 shutdown (Aliyun Docs).
+   * Mechanism: 通過 (PASS) — Cloud-Native API Gateway lacks 1:1 parity for environments, OCSP, replay protection, backend-signing/log-masking plugins, and DMS/OSS backends (Aliyun Manual Migration).
+   * Persistence: 未通過 (FAIL — 原廠免費評估工具已覆蓋 + 9.5 個月短窗口) — Aliyun's official built-in tool (迁移概述) already scans source instances for free, outputs a support-level Evaluation Report, and flags plugin differences; additionally, the migration window closes Sept 21, 2027 (~9.5 months).
+   * Capture: 未通過 (FAIL) — Selling a ¥299 external Python OpenAPI/RAM read-only scanner directly duplicates Aliyun's free native pre-migration Evaluation Report, while actual rewrites (DMS/OSS/custom Lua) are bespoke engineering or Aliyun Solutions Architect work.
+Evidence
+   1. Aliyun Tool Migration Overview (2026-08-21) & Tool Migration Hub (2026-07-31) — Confirms Aliyun's free built-in tool already performs source scanning, produces an Evaluation Report showing support degree ("部分支持") & target previews, and links plugin-difference docs.
+   2. Aliyun Product Overview (2026-07-22) — Confirms Aug 23, 2026 / March 21, 2027 / Sept 21, 2027 sunset dates.
+   3. Aliyun Manual Migration Guide (2026-08-05) — Documents feature gaps and DNS CNAME 1% canary steps for free.
+Counter Evidence
+   1. Free Official Pre-Migration Scanner: Aliyun's console migration tool already generates the exact pre-migration compatibility & resource evaluation report without altering live traffic (Aliyun Tool Migration).
+   2. Low Chinese Dev-Tool WTP: Domestic DevOps teams will not pay ¥299 for a third-party read-only scanner when the cloud vendor provides both the evaluation tool and CLI (aliyun apig) for free.
+Stop Reason
+Condition 1 & 2 met: Official free Aliyun migration evaluation tool directly absorbs the proposed ¥299 pre-migration scanner wedge, failing Persistence and Capture gates.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Cloud vendors retiring legacy managed gateways routinely bundle free console pre-assessment tools alongside their deprecation guides.
+   * What became less likely: Monetizing a ¥299 static config-scanner script on top of Aliyun's built-in migration evaluation tool.
+   * What did we rule out: Paid third-party Aliyun Traditional API Gateway pre-migration assessment CLIs.

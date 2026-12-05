@@ -1,0 +1,36 @@
+﻿Research Record: Friction-2026-12-05-cross-border-payment-entity-setup
+* Source Signal IDs: Friction-2026-12-05-cross-border-payment-entity-setup
+* Source Signal References:
+   * Signal ID: Friction-2026-12-05-cross-border-payment-entity-setup | Generated At: 2026-12-05T09:45:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-12-05-cross-border-payment-entity-setup.md | Source File Modified At: 2026-12-05T01:38:32.915Z
+|---|---|---|
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-05T17:45:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Founders in Stripe-unsupported countries (Bangladesh, Pakistan, etc.) spend $297–$500+ on SaaS/Stripe Atlas/US LLCs and weeks on integration, only to be rejected by US neobanks (Mercury, Relay, Wise, Airwallex) or MoRs (Polar, Paddle) on residency/compliance grounds, or face $8,000–$11,000 payout holds (r/stripe, 2026-12-01, Payroc, 2026-10-27). However, this space is already saturated at low/zero upfront prices by cross-border incorporation incumbents: Stripe Atlas ($500), Doola ($197–$2,999/yr), Firstbase ($399+), and non-resident specialists like HynoGo ($0 + state fee, explicitly serving 50+ restricted countries including Pakistan and Bangladesh with Mercury/Relay dossiers and live WhatsApp support). More fundamentally, no external software tool can override bank/PSP AML, KYC, or risk-country underwriting decisions.
+   * Unknown: Exact long-term Mercury/Stripe approval rate for Bangladesh/Pakistan residents using third-party dossier services.
+   * Decision-Critical Unknown: Whether an external 3–5 person software team can reliably capture value in cross-border entity/payment unblocking without becoming a regulated high-touch legal/compliance agency or competing at $0 + state fee against HynoGo and Doola.
+Gate Checks
+   * Money: 通過 (PASS) — Non-US founders pay $500 (Stripe Atlas), $197–$2,999/yr (Doola), and $399+ (Firstbase) (SaveOffice, 2026-05-15, Kanopy Labs, 2026-05-08).
+   * Mechanism: 通過 (PASS) — AML/KYC residency rules, virtual-address mismatches, and card-network risk underwriting block payouts even after LLC formation (SaveOffice).
+   * Persistence: 通過 (PASS — 結構性監管與風險政策) — Driven by OFAC/AML/KYC and payment-processor risk policies.
+   * Capture: 未通過 (FAIL — 無法控制銀行/PSP 核准 + 高度飽和與重合規服務) — Two structural blockers:
+   * Zero Control Over Underwriting: External software cannot force Mercury, Relay, Stripe, or Mollie to approve restricted-country residents or release frozen $8k–$11k reserves.
+   * Saturated High-Touch Incumbents: HynoGo ($0 + state fee, targeting Pakistan/Bangladesh with Mercury/Relay dossiers & <15-min WhatsApp support), Doola, Firstbase, and Stripe Atlas already compete fiercely on price and require heavy human compliance/support operations—violating lean small-team constraints.
+Evidence
+   * r/stripe (2026-12-01) — Documents Bangladesh founder rejected by Polar and Mercury despite paying $297 GHL and $500 Stripe Atlas.
+   * SaveOffice (2026-05-15) & Kanopy Labs (2026-05-08) — Detail Stripe Atlas ($500), Doola ($297–$2,999/yr), Firstbase ($399) pricing and Mercury/Wise US-address rejection friction.
+   * HynoGo Comparison — Verifies $0 + state fee non-resident incorporation + Mercury/Relay banking dossiers explicitly targeting Bangladesh/Pakistan founders.
+Counter Evidence
+   * Price-Zero Incumbent Saturation: HynoGo offers non-resident LLC + Mercury/Relay banking dossier support for $0 + state fee with live WhatsApp support.
+   * Uncontrollable KYC/AML & Heavy Compliance Ops: Resolving bank rejections and payout holds is high-touch legal/compliance brokering, not a scalable 3–5 person software wedge.
+Stop Reason
+Condition 1 & 2 met: Uncontrollable bank/PSP compliance underwriting plus $0-fee incumbent saturation fail the Capture gate.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Cross-border entity + banking setup for restricted countries is a high-touch, low-margin compliance agency market dominated by $0-fee formation players and Stripe Atlas/Doola.
+   * What became less likely: A 3–5 person software team solving Mercury/Stripe residency rejections without banking/MoR licenses.
+   * What did we rule out: Cross-border US LLC / payment-onboarding advisory SaaS for restricted-jurisdiction founders.
