@@ -2840,6 +2840,20 @@
       "source_status": "present"
     },
     {
+      "id": "1WsCe076ntv4PdubJNeASBZqQx3BiF66ViVqCMg-oSwk",
+      "title": "Execution-Receipt-20261206.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-06T09:58:34.023Z",
+      "drive_url": "https://docs.google.com/document/d/1WsCe076ntv4PdubJNeASBZqQx3BiF66ViVqCMg-oSwk/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261206.md--1WsCe076ntv4PdubJNeASBZqQx3BiF66ViVqCMg-oSwk.txt",
+      "sha256": "b9ec721da7125d946f3d6fecc2d251b16f0c2759beb797b5b9309ddbd2726260",
+      "source_status": "present"
+    },
+    {
       "id": "1Wy872AA5gsdsUH-SnqI_FZIC4iF59WLJWDpTHRWzjZg",
       "title": "UW-20261127-Solo401k-Form5500EZPenaltyRelief.md",
       "folder_path": [
@@ -5024,5 +5038,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-06T03:31:29.918797+00:00"
+  "last_changed_at": "2026-12-06T12:32:20.149038+00:00"
 }
