@@ -4265,6 +4265,21 @@
       "source_status": "present"
     },
     {
+      "id": "1rBkA34LP79F2TixEqqg3ZXxpFpS6t1juc-Tx71w5EeA",
+      "title": "Business-20261206-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-06T01:42:44.573Z",
+      "drive_url": "https://docs.google.com/document/d/1rBkA34LP79F2TixEqqg3ZXxpFpS6t1juc-Tx71w5EeA/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261206-no-signal.md--1rBkA34LP79F2TixEqqg3ZXxpFpS6t1juc-Tx71w5EeA.txt",
+      "sha256": "5db4bc1646cb3edcb6440f40a6573f5e8d82bb009f1c48b84248a3ddc54ab54f",
+      "source_status": "present"
+    },
+    {
       "id": "1rRIgbR6GJEmL6MN4m0EPkv9F93K-wghDo59SyKDCVtI",
       "title": "Research-UW-20261028-AmazonFBA-60DayWindow-MicroReimbursementAudit.md",
       "folder_path": [
@@ -5009,5 +5024,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-05T12:32:34.221914+00:00"
+  "last_changed_at": "2026-12-06T03:31:29.918797+00:00"
 }
