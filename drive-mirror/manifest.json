@@ -3040,6 +3040,20 @@
       "source_status": "present"
     },
     {
+      "id": "1ZL99TKDN1jlyc6WUdjyfU_rmpOFZR-DJQXcz1F7BS6U",
+      "title": "UW-20261207-STRHost-OccupancyTaxSplitAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-06T17:28:32.645Z",
+      "drive_url": "https://docs.google.com/document/d/1ZL99TKDN1jlyc6WUdjyfU_rmpOFZR-DJQXcz1F7BS6U/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261207-STRHost-OccupancyTaxSplitAudit.md--1ZL99TKDN1jlyc6WUdjyfU_rmpOFZR-DJQXcz1F7BS6U.txt",
+      "sha256": "1f6b16979e6dfade95f27e6f876bdd769f1b94bb2cd3ce9414b986a08d20fbd6",
+      "source_status": "present"
+    },
+    {
       "id": "1ZNzeeQF0jCwQeSGgeM6NQKppX_eu5vkDHJUFt2V8fSA",
       "title": "Research-Business-20261125-google-workspace-mcp-api-toll.md",
       "folder_path": [
@@ -5038,5 +5052,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-06T12:32:20.149038+00:00"
+  "last_changed_at": "2026-12-06T18:29:48.737498+00:00"
 }

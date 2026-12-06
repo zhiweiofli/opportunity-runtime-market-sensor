@@ -1,0 +1,96 @@
+﻿signal_id: UW-20261207-STRHost-OccupancyTaxSplitAudit
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: 截至2026年12月2日核实（Sean Rakidzich 2026-12-02实务拆解、Long Beach 2026-05官方采购文件及Keystone Bookkeepers 2026-11对比），美国短租（Airbnb/VRBO/直订）住宿税（Occupancy/Bed Tax）横跨州、县、自治市（Home-Rule City）三层独立税局，但平台代扣代缴（VCA）往往只覆盖州级而漏掉县/市层级，且平台均以自身总税号汇总缴纳，不计入房东个人税号名下。结果导致持有1–5套房源的小房东普遍踩中三大隐性损失：1）误以为“Airbnb已代缴全部税款”而未申报$0零税额报表，触发德州/佛州每份$50固定滞纳金（双门户年罚$1,200/套）、科州自动估算税单及STR牌照冻结；2）未扣除平台已缴部分而直接按银行到账总额报税，造成重复缴税；3）漏缴3%–4%未覆盖市县税缺口，审计时需自掏腰包补缴数千美元。与此同时，主流自动化服务Avalara MyLodgeTax收费高达每套$27–$39/月外加$299一次性设置费（首年$623–$767/套），且仍要求用户自行分渠道核对上报。
+money: 涉及全美数十万名拥有1–5套短租房源、跨Airbnb/VRBO/直订渠道运营的个人房东与小型托管商（Cohosts）。以Rakidzich 2026年12月测算单套年营收$65,000房源为例：若Airbnb漏缴3%自治市税且15%为直订，房东每年隐性欠缴地方税达$2,828；即便实际应缴地方税为$0，仅漏报2个门户的月度$0零申报表，按每份$50固定罚金计每年即产生$1,200纯粹文书罚款（3套房源即$3,600/年）（E1）。然而Avalara MyLodgeTax每套首年$623–$767的门槛（E2, E3）与普通CPA按月按门户手动拆表的代账费，使小房东认为“明明平台已扣税何必再花七百美元买代报”，最终长期处于漏报$0表单、重复缴税或遗漏市县税差的裸奔状态。
+evidence:
+- id: E1
+  source: https://www.rakidzich.com/articles/airbnb-zero-dollar-occupancy-tax-filing-penalties-state-local-splits-2026
+  source_date: '2026-12-02'
+  accessed_at: '2026-12-07T01:28:00+08:00'
+  fact: 全文核实：援引Airbnb Help Center Article 2509/653及TX/FL/CO税局规则指出，Airbnb代缴常漏掉自治市与独立县税，且不计入房东个人税号；TX酒店税与FL DR-15对逾期$0零申报均固定罚款$50/份（双门户年罚$1,200/套），CO发自动估算税单；并揭露房东直接按银行入账申报导致对Airbnb已税订单重复纳税的高发错误。局限：为短租运营顾问实务指南，示例数据为模型测算。
+- id: E2
+  source: https://citydocs.longbeach.gov/CityContracts/DocView.aspx?id=4233570&dbid=0&repo=Laserfiche-CityofLongBeach
+  source_date: '2026-05-05'
+  accessed_at: '2026-12-07T01:30:00+08:00'
+  fact: 仅读取搜索摘要（Search Snippet，Long Beach市政府2026年5月官方RFP文件）：确认Avalara MyLodgeTax面向个人房东起价为$27/月/套、专业托管版MyLodgeTax Pro为$39/月/套，且每套均需另付$299一次性设置费（即首年$623–$767/套）。局限：未读取完整RFP PDF正文。
+- id: E3
+  source: https://keystonebookkeepers.com/vacation-rental-tax-filing
+  source_date: null
+  accessed_at: '2026-12-07T01:30:00+08:00'
+  fact: 仅读取搜索摘要（Search Snippet）：对比Avalara MyLodgeTax（$39/月+$299设置费）与专业代账方案（$35/月/套），明确指出MyLodgeTax“以自动化为主、客服支持有限，且用户仍需自行负责按渠道拆分并上报应税收入（responsible for reporting taxable revenue by channel）”。局限：为竞品记账公司对比页，未读取全文。
+mechanism: 事实：短租占房税的真实摩擦在于“三层税局VCA覆盖不对称”与“每月多平台流水拆分（Airbnb已税 vs VRBO部分税 vs 直订全额税 vs 超过30/180天免税阈值）”（E1）。现有全托管软件MyLodgeTax首年每套$623–$767且仍要用户自己拆分渠道收入（E2, E3），导致1–5套小房东既买不起也不想每月手工对账。推断：区别于房客损坏索赔取证（UW-20261125-STRHost-AirCoverSmallDamagePacket），本机会锁定短租财务合规端。AI代理通过输入房源地址并读取房东导出的Airbnb/VRBO/Stripe月度流水CSV，自动完成四步工作：1）比对三层税率栈与平台最新VCA清单，标出未覆盖的市/县税缺口与长租免税天数红线（如佛州6个月vs其他州30天）；2）一键生成“4列分渠道月度申报对照表（总房费/平台已缴抵扣额/本门户应缴额）”彻底杜绝重复缴税与$0表漏报；3）生成《致市县税局书面确认函》；4）若已触发$50滞纳金或自动估算税单，自动生成附带Airbnb税单凭证的《首次罚款豁免与估算账单冲正包》。
+persistence: Structural
+next_question: 在拥有1–5套房源且处于多层级征税区（如FL/TX/CO/CA）的美国Airbnb/VRBO小房东中，过去12个月因漏报$0表单被罚、或因未做渠道抵扣而对平台已税订单重复缴税的比例及平均年度损失是多少？
+task_version: uneconomic-work@0.1
+generated_at: '2026-12-07T01:34:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: 1–5套短租房源的小房东或Cohost核对州/县/自治市三层住宿税VCA覆盖缺口、每月按Airbnb/VRBO/直订拆分“总营收 vs 平台代扣抵扣额”填写各门户$0或差额报表，并处理遗漏$0表单引发的$50滞纳金与估算税单申诉
+  structure: 规则遵从 / 昂贵信息获取 / 长尾维护
+  abandoned_value: 每年因漏报$0表单产生的$600–$1,200+/套固定滞纳金、因未填平台抵扣行造成的重复纳税损失，以及未代收市县缺口税引发的数千美元审计自掏补缴与STR牌照冻结风险（E1）
+  human_failure_reason: Avalara MyLodgeTax首年收费$623–$767/套且仍需用户自行拆分渠道收入（E2, E3）；小房东误信“Airbnb已代缴”而放弃每月去多个政务门户对账和填$0表（E1）
+ai_unlock:
+  changed_cost: 将三层税局VCA覆盖核查、多平台月度CSV分渠道抵扣算表生成、长租天数免税截断校验及补报/豁免函起草的人工记账工时从每月数小时降至5分钟核对
+  capability_basis: 多平台（Airbnb/VRBO/Stripe）结算CSV自动化解析 + 州/县/市VCA映射与免税天数规则校验 + 首次罚金豁免/估算税单申诉文书生成（E1）
+  limitations: 1）各地市县VCA协议与门户规则变动频繁，AI只能基于公开税率与平台列表核对，极端地方微调仍需按模板发邮件向城市税局书面确认（E1）；2）AI生成精准分渠道报表后，仍需房东本人登录政府门户点击提交（因政务门户多无开放API）
+unit_economics:
+  unit: 1套短租房源的年度三层税局映射体检、月度分渠道申报对照表生成及历史漏报/重复缴税自查包
+  currency: USD
+  region_and_date: 美国短租高频多层级征税州（重点FL/TX/CO/CA） / 2026年12月
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: AI全流程成本包括三层税局规则检索映射、月度CSV拆分脚本/推理、$0表提醒与申诉信生成；不含人工CPA最终复核与获客成本（CAC）
+  excluded_or_unknown_costs: 1–5套小房东实际发生重复纳税或$0罚金的群体占比均值、及纯工具对MyLodgeTax的替代转化率与获客成本（CAC）尚未取得公开统计，严格置为null
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: E1–E3证实了$0零申报滞纳金（$50/表）、市县税差及重复纳税的真实财务损失，同时证实Avalara MyLodgeTax高达$299设置费+$27–$39/月且仍要用户自拆渠道收入的供给缺口；AI解析结算CSV生成精确对照表在技术上完全成熟，判定为Plausible；因缺乏小房东实际损失分布大盘数据，数值严格置为null
+value_capture:
+  beneficiary: 拥有1–5套房源（尤其是同时挂Airbnb+VRBO或有直订）的美国短租房东、小型Cohost及专注STR的独立记账员（E1, E3）
+  payer: 小房东/Cohost本人，或服务STR房东的独立记账事务所（如Keystone类专精记账机构作为低成本前置清洗工具）
+  payment_evidence: 市场已有房东为MyLodgeTax支付$27–$39/月+$299设置费或为STR专精代账支付$35/月/套（E2, E3），说明付费习惯成立；但面向$99/年/套轻量体检与分渠道算表工具的付费意愿属待验证假设
+  capture_node: 1）房东刚收到$50滞纳金信/估算税单或STR牌照续期被税局卡住时；2）房东准备开通VRBO或独立直订网站、或报税季发现总收入与税表对不上时
+  pricing_hypothesis: 假设采用“免费输入城市与挂牌平台测试三层VCA缺口与$0表风险 + $79/年/套（含月度CSV一键生成4列报税对照表与门户提醒+补报豁免信）”；标记为待验证商业假设
+  customer_net_benefit: 以不到MyLodgeTax首年费用1/7的成本，彻底避免重复缴税、$50/次固定$0罚金及数千美元未覆盖市县税审计补缴
+scale:
+  aggregation_unit: 短租房源每套每月/每季度的多门户住宿税申报周期与年度STR牌照续期
+  repeatability: Airbnb与VRBO导出的Earnings CSV格式全美统一，州/县/市税局规则库按城市沉淀一次即可服务该城市全部房东
+  reachable_volume: null
+  basis: 尚未统计全美位于多层级征税市县且持有开放税号的1–5套短租房源精准总数，reachable_volume置为null
+action_loop:
+  observe: 房东输入房源地址、已开通的州/县/市税号清单，并每月上传Airbnb/VRBO/Stripe结算CSV
+  judge: 核对三层税率与平台最新VCA清单，标出未代缴的市/县税层与超过免税天数的订单；将各平台毛收入精确拆分为“平台已税抵扣项”与“房东应缴项”
+  act: 输出可直接抄录进州/市门户的《月度4列申报数值表》、首次开通时的《致市县税局书面确认函》，以及若已逾期时使用的《首次罚金豁免与估算账单冲正包》
+  verify: 房东提交门户后上传回执PDF存档，核对下月税局账单状态清零及年度STR牌照顺利续期
+required_access:
+  resources: 房东自有Airbnb/VRBO/Stripe结算CSV导出文件及公开的州/县/市税率与Airbnb VCA清单（无需接入政务门户或PMS私有API）
+  availability: Available
+  authorizer: 房东或Cohost本人直接上传导出文件
+  authorization_status: 用户自有经营流水与公开税率规则，无需税务执业执照或政务API授权
+  basis: 仅作为用户侧记账拆分与公开规则核对辅助工具，最终门户申报与税局沟通由房东本人完成，无准入壁垒
+defensibility:
+  basis: 通用LLM缺乏各城市独立Home-Rule税务局与Airbnb/VRBO分平台VCA覆盖差异的动态数据库；壁垒在于逐城沉淀准确的“三层税率+VCA覆盖+免税天数”结构化知识库及与PMS/STR社群分发绑定
+  alternatives_and_counterevidence: 1）现有替代：Avalara MyLodgeTax（$27–$39/月+$299设置费，E2）、Keystone等STR专精代账（$35/月，E3）、房东用Excel手工按Rakidzich指南核对（E1）；2）最强反证：仅在单一全覆盖州（平台100%代缴且无需开立个人本地税号）只挂Airbnb一家的极简房东无需申报也不存在此痛点
+personal_actionability:
+  fit: Good
+  target_customer: 位于FL、TX、CO、CA等三层征税复杂州、管理1–5套房源且同时使用Airbnb+VRBO/直订的短租房东与小型Cohost
+  deliverable: 一份《三层住宿税缺口体检 + 月度4列分渠道门户填报对照表 + 罚金豁免包》
+  customer_entry: r/airbnb_hosts、BiggerPockets STR论坛、FL/TX/CO地方房东Facebook群及“Airbnb occupancy tax $0 return penalty / double taxed”长尾SEO
+  prerequisites: 先聚焦FL、TX、CO三大痛点最集中的州建立精确县市规则库，并明确免责声明“不构成正式CPA税务意见”
+  basis: 数据完全来自标准CSV与公开税法、切中$623+ MyLodgeTax下方空白价格带，非常适合个人/小团队7天内验证
+seven_day_experiment:
+  critical_unknown: 拥有1–5套房源且被$299设置费劝退的小房东，究竟有多少比例正在因$0漏报被罚或对平台已税订单重复纳税，且愿为$79/年的分渠道算表与体检工具付费
+  test: 在r/airbnb_hosts与BiggerPockets近12个月公开讨论中抽样20个关于“occupancy tax / $50 late fee / paid twice / MyLodgeTax”的求助帖，并用3份脱敏Airbnb+VRBO结算CSV实测自动生成4列对照表的准确率
+  artifact: 1份《20例短租占房税痛点与MyLodgeTax替代需求拆解表》及3套FL/TX/CO样本房源对照表原型
+  time_and_cost_budget: 7天内完成，预算<$10（纯公开检索与CSV脚本测试）
+  success_signal: 多数受访小房东抱怨MyLodgeTax太贵且仍需自己算渠道收入，并对$79/年一键生成各门户填报数字与免罚函的工具表现出明确付费意愿
+  kill_signal: 小房东要么全部由全托管机构代办、要么所在城市已被平台100%单门户覆盖且无需任何$0零申报表
