@@ -1117,6 +1117,20 @@
       "source_status": "present"
     },
     {
+      "id": "1CVx8OXd9m_fw8dX9pew2sDbyrhF2768r7vCwtJcwg8M",
+      "title": "Friction-2026-12-07-Xero-CustomConnections-Migration.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-07T09:18:25.491Z",
+      "drive_url": "https://docs.google.com/document/d/1CVx8OXd9m_fw8dX9pew2sDbyrhF2768r7vCwtJcwg8M/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-07-Xero-CustomConnections-Migration.md--1CVx8OXd9m_fw8dX9pew2sDbyrhF2768r7vCwtJcwg8M.txt",
+      "sha256": "d5157a0256cd9438d56ceb953451b7669cd56b30c104462c5d35aee4333f825c",
+      "source_status": "present"
+    },
+    {
       "id": "1CiFVsl5i7hWiQz-1Rv9dNw6ZYrG4Szy69_zHc4odvKg",
       "title": "Research-Business-20261112-google-gemini-decisions-api-costcurve.md",
       "folder_path": [
@@ -2655,6 +2669,34 @@
       "drive_url": "https://docs.google.com/document/d/1VDT9Sh9yfyThg8GapaJlUxyXpOdDUCnH2RW6HqUu0gk/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261204-HP-AnywarePCoIP-ZeroClientEOL-StudioMigrationAu--1VDT9Sh9yfyThg8GapaJlUxyXpOdDUCnH2RW6HqUu0gk.txt",
       "sha256": "bd5eda489d85c38171f48fec071f4b2f115a94c42bb44141121dd7cd08658b93",
+      "source_status": "present"
+    },
+    {
+      "id": "1VOWyTZsUVtRyvBvh-S0u9UF6yxruD5BqjaXYpJlQwHs",
+      "title": "Execution-Receipt-20261207.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-07T09:19:40.723Z",
+      "drive_url": "https://docs.google.com/document/d/1VOWyTZsUVtRyvBvh-S0u9UF6yxruD5BqjaXYpJlQwHs/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261207.md--1VOWyTZsUVtRyvBvh-S0u9UF6yxruD5BqjaXYpJlQwHs.txt",
+      "sha256": "eec7a50e5d0ec2b29bafcedbcf6ac476f363a613ce43cd0803cbfdedbeba9255",
+      "source_status": "present"
+    },
+    {
+      "id": "1VTN_1mqCGT-PD22ykdQSbl-R8BF0-LETAliypyyMwvg",
+      "title": "Friction-2026-12-07-FailedPaymentRecovery-InvoluntaryChurn.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-07T09:19:02.353Z",
+      "drive_url": "https://docs.google.com/document/d/1VTN_1mqCGT-PD22ykdQSbl-R8BF0-LETAliypyyMwvg/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-07-FailedPaymentRecovery-InvoluntaryChurn.m--1VTN_1mqCGT-PD22ykdQSbl-R8BF0-LETAliypyyMwvg.txt",
+      "sha256": "fdc4169d24ca67e44fdca1d03a58aef9bfe9f6164db2e25dc9a397306d539b99",
       "source_status": "present"
     },
     {
@@ -4536,6 +4578,20 @@
       "source_status": "present"
     },
     {
+      "id": "1szvCi0RHJj7M5tESOLYrGRZgZdh58B-UK2-P8KfxKyQ",
+      "title": "UW-20261207-STRHost-OccupancyTaxSplitAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-07T09:17:46.050Z",
+      "drive_url": "https://docs.google.com/document/d/1szvCi0RHJj7M5tESOLYrGRZgZdh58B-UK2-P8KfxKyQ/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261207-STRHost-OccupancyTaxSplitAudit.md--1szvCi0RHJj7M5tESOLYrGRZgZdh58B-UK2-P8KfxKyQ.txt",
+      "sha256": "df74e47a6cc9909d8fd035e96a07266636df2a5beaecb45adf6b2978daf4104e",
+      "source_status": "present"
+    },
+    {
       "id": "1t0m8zgAe6r174zr-vN2wisrOMKbLrabMhm2BQpxHZQg",
       "title": "Business-20261015-github-agentic-autofix-metered-toll.md",
       "folder_path": [
@@ -5097,5 +5153,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-07T03:34:29.338116+00:00"
+  "last_changed_at": "2026-12-07T09:32:38.813139+00:00"
 }

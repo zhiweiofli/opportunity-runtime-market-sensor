@@ -1,0 +1,49 @@
+﻿Research Record: UW-20261207-STRHost-OccupancyTaxSplitAudit
+* Source Signal IDs: UW-20261207-STRHost-OccupancyTaxSplitAudit
+* Source Signal References:
+   * Signal ID: UW-20261207-STRHost-OccupancyTaxSplitAudit | Generated At: 2026-12-07T01:34:00+08:00 | Task Version: uneconomic-work@0.1 | Source File URL: UW-20261207-STRHost-OccupancyTaxSplitAudit.md | Source File Modified At: 2026-12-06T17:28:32.645Z
+|---|---|---|Underwriting)
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-07T17:18:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: US short-term rental (STR) occupancy/bed taxes span state, county, and home-rule city jurisdictions, while platform Voluntary Collection Agreements (VCAs) frequently omit municipal/county tiers and remit under platform EINs rather than host accounts (Rakidzich, 2026-12-02). Hosts with 1–5 properties hit $50/return fixed $0-filing late fees in TX/FL ($1,200/yr/property across two portals), automatic estimated tax bills in CO, and double-taxation from reporting gross deposits without subtracting platform-remitted taxes. Verified pricing from the Long Beach City RFP (2026-05-05) confirms Avalara MyLodgeTax charges $27/mo/property (individual) or $39/mo/property (Pro) plus a $299 one-time setup fee ($623–$767 Year 1 per property), while Keystone Bookkeepers charges $35/mo/property and notes MyLodgeTax still leaves users responsible for reporting taxable revenue by channel.
+   * Unknown: Exact share of 1–5 property multi-channel STR hosts in FL/TX/CO/CA who have received $0-return penalties or double-paid taxes and will pay $79/yr/property for automated CSV channel-split tables + 3-tier VCA gap checks.
+   * Decision-Critical Unknown: Whether 1–5 property hosts in multi-tier states (FL, TX, CO, CA) reject MyLodgeTax ($623–$767 Year 1) and will pay $79/yr/property for a self-serve 3-tier VCA audit + monthly Airbnb/VRBO/Stripe 4-column portal-ready split sheet.
+Gate Checks
+   * Money: 通過 (PASS) — $600–$1,200+/yr/property in fixed $0-return penalties + double-taxation risk (Rakidzich); market pricing anchored at $623–$767 Year 1 (Avalara MyLodgeTax via Long Beach RFP) and $35/mo (Keystone Bookkeepers).
+   * Mechanism: 通過 (PASS) — Asymmetric 3-tier VCA coverage and multi-channel CSV splitting (Airbnb vs VRBO vs Direct vs >30/180-day exemptions) remain manual even for MyLodgeTax users (Keystone Bookkeepers).
+   * Persistence: 通過 (PASS) — Structural multi-tier US state/county/home-rule city lodging tax framework and monthly/quarterly portal filing cycles.
+   * Capture: 通過 (PASS) — A 1–3 person team can ship a city-level 3-tier VCA gap diagnostic + monthly Airbnb/VRBO/Stripe CSV 4-column split calculator + $0 penalty-waiver packet ($79/yr/property) with zero CPA signing liability and zero government-portal API dependency.
+Opportunity Hypothesis
+   * Opportunity Hypothesis: STR Host 3-Tier Occupancy Tax VCA Gap Audit & Monthly Multi-Channel CSV Split Calculator
+   * Source Signal IDs: UW-20261207-STRHost-OccupancyTaxSplitAudit
+   * Source Signal References:
+   * Signal ID: UW-20261207-STRHost-OccupancyTaxSplitAudit | Generated At: 2026-12-07T01:34:00+08:00 | Task Version: uneconomic-work@0.1 | Source File URL: UW-20261207-STRHost-OccupancyTaxSplitAudit.md | Source File Modified At: 2026-12-06T17:28:32.645Z
+   * Money: 1–5 property Airbnb/VRBO/direct-booking hosts & cohosts in FL, TX, CO, and CA avoiding $600–$1,200+/yr $0-return penalties, double taxation, and $623–$767 Year 1 MyLodgeTax fees (Long Beach RFP, Rakidzich).
+   * Mechanism: Maps property address against state/county/city VCA coverage and >30/180-day exemptions, parses Airbnb/VRBO/Stripe CSVs into a portal-ready 4-column table (gross, platform-remitted deduction, net due), and generates city inquiry & first-time penalty-waiver letters.
+   * Capture: Self-serve compliance split calculator & waiver packet ($79/yr/property), zero CPA/tax-preparer license needed.
+   * Durability: Structural 3-tier US lodging tax fragmentation and monthly/quarterly portal cycles.
+   * Evidence:
+   1. Rakidzich (2026-12-02) — Documents 3-tier VCA gaps, $50/return TX/FL $0 late fees, CO estimated bills, and gross-deposit double-taxation.
+   2. Long Beach City RFP (2026-05-05) — Verifies Avalara MyLodgeTax pricing ($27–$39/mo/property + $299 setup = $623–$767 Year 1).
+   3. Keystone Bookkeepers — Confirms $35/mo specialist bookkeeping benchmark and MyLodgeTax's manual channel-splitting requirement.
+   * Counter Evidence:
+   1. Single-Channel Full-VCA Hosts: Airbnb-only hosts in states/cities where Airbnb remits 100% of taxes and no local $0 return is required have zero need for this tool.
+   2. Manual Portal Submission Remains: Because municipal portals lack APIs, hosts still must log in to paste the generated 4-column numbers and click submit.
+   * Critical Unknown: What % of 1–5 property hosts in FL/TX/CO/CA suffer $0-return penalties or double taxation and will pay $79/yr/property for automated CSV channel splitting + VCA mapping.
+   * Falsification: If >80% of target hosts either outsource fully to property managers/MyLodgeTax or operate in single-portal full-VCA jurisdictions requiring no $0 returns.
+   * Next Test: Audit 20 recent occupancy tax / $50 late fee / MyLodgeTax threads on r/airbnb_hosts & BiggerPockets and test 4-column CSV split generation on 3 sanitized Airbnb+VRBO exports (<$10 budget, 7 days).
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-07T17:18:00+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+Condition 2 & 3 met: All four gates are sufficiently answered; remaining critical unknown requires host community & CSV validation.
+Resume Condition
+N/A (HYPOTHESIS_READY).
+Learning Summary
+   * What became more likely: Targeting multi-channel hosts (Airbnb + VRBO/direct) in FL, TX, and CO who balk at MyLodgeTax's $299 setup fee is the sharpest wedge.
+   * What became less likely: Selling to single-channel Airbnb-only hosts in 100% VCA-covered jurisdictions.
+   * What did we rule out: Filing taxes on behalf of hosts or acting as a licensed CPA.

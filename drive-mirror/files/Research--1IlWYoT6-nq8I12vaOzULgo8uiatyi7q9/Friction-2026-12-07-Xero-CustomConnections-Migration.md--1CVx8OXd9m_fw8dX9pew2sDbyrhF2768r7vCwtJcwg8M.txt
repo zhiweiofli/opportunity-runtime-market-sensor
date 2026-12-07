@@ -1,0 +1,37 @@
+﻿Research Record: Friction-2026-12-07-Xero-CustomConnections-Migration
+* Source Signal IDs: Friction-2026-12-07-Xero-CustomConnections-Migration
+* Source Signal References:
+   * Signal ID: Friction-2026-12-07-Xero-CustomConnections-Migration | Generated At: 2026-12-07T09:38:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-12-07-Xero-CustomConnections-Migration.md | Source File Modified At: 2026-12-07T01:38:26.557Z
+|---|---|---|(Economic Underwriting)
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-07T17:19:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Xero stopped new Custom Connection app creation/sales on Dec 1, 2026 and requires existing Custom Connections to migrate to Single Organisation Apps by Sept 2027 (Xero Developer Docs, Xero FAQ, Datplan). Single Organisation M2M plans are priced at Maker A$25/mo and Builder A$150/mo (for Journals), while Multi-Org Starter is free for up to 5 connections and Core is A$35/mo for 50 connections (HowSuman, 2026-12-01, Xero FAQ). Crucially, migrating is a simple 1-step client_id / client_secret swap in Xero Developer Portal (with official migration details coming March 2027), Xero already ships a free official Remote MCP (https://api.xero.com/mcp/v1) using PKCE, and Make/Zapier users pay nothing extra to Xero (HowSuman, Harkness AI).
+   * Unknown: Exact count of legacy Custom Connection apps using Journals that will hit the A$150/mo Builder tier.
+   * Decision-Critical Unknown: Whether technical developers/agencies already maintaining custom Xero OAuth2 integrations will pay a third party for a 1-step client_id/client_secret swap or an intermediary proxy that Xero charges A$1,445/mo (Advanced + security assessment) to operate at scale.
+Gate Checks
+   * Money: 通過 (PASS) — Existing Custom Connection users (~A$10/mo) face higher Xero API tiers (A$25–A$150/mo) (Xero FAQ, X @linyiq).
+   * Mechanism: 部分通過 (PARTIAL — 極簡設定切換) — OAuth2 Client Credentials flow remains the same; migration is simply creating a Single Organisation App and replacing client_id/client_secret (Xero Docs).
+   * Persistence: 未通過 (FAIL — 一次性切換 + 2027-09 截止) — One-time credential swap with official Xero migration instructions arriving March 2027 (HowSuman).
+   * Capture: 未通過 (FAIL) — Three blockers eliminate Capture:
+   * Trivial DIY Swap for Technical Buyers: Developers who built custom OAuth2 M2M scripts or AI agents can swap client_id/client_secret in minutes without paying a vendor.
+   * Free Official Multi-Org & Remote MCP: Xero's Multi-Org Starter is free up to 5 connections, and Xero's official Remote MCP (https://api.xero.com/mcp/v1) requires no client secret (Harkness AI).
+   * Prohibitive Multi-Tenant Middleware Cost: A third-party middleware/proxy offering Journals across clients triggers Xero's A$1,445/mo Advanced tier + certification + annual security assessment (HowSuman).
+Evidence
+   * Xero Developer — Custom Connections & Xero FAQ — Confirms Dec 1, 2026 cutoff, Sept 2027 migration, and Single/Multi-Org pricing (Starter Free / Maker A$25 / Builder A$150 / Advanced A$1,445).
+   * HowSuman (2026-12-01) — Confirms March 2027 official migration details, zero impact on Make/Zapier native modules, and A$1,445/mo Advanced gate for multi-org Journals.
+   * Harkness AI — Xero MCP Guide — Confirms Xero's official PKCE Remote MCP (https://api.xero.com/mcp/v1) and 5-connection free Starter tier.
+Counter Evidence
+   * Trivial Developer Self-Service: Swapping client_id/client_secret on an existing OAuth2 Client Credentials app takes minutes for any developer who built the original integration (Xero Docs).
+   * Middleware Economics Blocked: Acting as a multi-tenant Xero Journals proxy triggers A$1,445/mo + mandatory Xero certification & annual security audit (HowSuman).
+Stop Reason
+Condition 1 & 2 met: Trivial 1-step credential swap for technical buyers plus prohibitive A$1,445/mo multi-org middleware pricing fail Persistence and Capture gates.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Xero's 2026–2027 Custom Connection sunset is a straightforward client_id/client_secret config update plus a Xero pricing tier change, not a complex third-party software market.
+   * What became less likely: Developers paying a third-party SaaS to migrate a single-org M2M OAuth2 credential.
+   * What did we rule out: Xero Custom Connection migration tools or M2M proxy wrappers.

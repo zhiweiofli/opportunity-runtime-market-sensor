@@ -1,0 +1,31 @@
+﻿Execution Receipt: Batch 2026-12-07 (researcher@0.2.2)
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Timezone: Asia/Taipei (UTC+08:00)
+* Batch Cutoff Timestamp: 2026-12-07T17:16:02+08:00
+* Generated At: 2026-12-07T17:21:00+08:00
+* Queue Status: ALL_PENDING_SIGNALS_PROCESSED (3 new qualified signals underwritten; 0 remaining pending)
+1. Directory Coverage
+* Signals Root (1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI): Full coverage verified (1 new qualified UW-* signal created at 2026-12-06T17:28:31.309Z / 2026-12-07T01:28:31+08:00).
+* Business Input (1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg): Full coverage verified (1 new operational record Business-20261207-no-signal.md found and excluded).
+* Friction Input (19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo): Full coverage verified (2 new Friction signals created at 2026-12-07T01:38:25Z–01:38:26Z / 2026-12-07T09:38:25+08:00).
+* Market Input (12UTQ8sbPG0Ryv3mA0YB7EtWTjH3Ri0G2): Full coverage verified (0 files).
+* Research Output (1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9): Full coverage verified (prior baseline: 134 unique signals / 135 observations through Execution-Receipt-20261206.md).
+2. Batch 2026-12-07 Research Results (3 Underwritten, 0 Pending)
+1. UW-20261207-STRHost-OccupancyTaxSplitAudit (2026-12-07T01:34:00+08:00, uneconomic-work@0.1)
+   * Source: UW-20261207-STRHost-OccupancyTaxSplitAudit.md
+   * Research Output: UW-20261207-STRHost-OccupancyTaxSplitAudit.md
+   * Result: R2 | HYPOTHESIS_READY
+2. Friction-2026-12-07-Xero-CustomConnections-Migration (2026-12-07T09:38:00+08:00, friction-sensor@0.2.1)
+   * Source: Friction-2026-12-07-Xero-CustomConnections-Migration.md
+   * Research Output: Friction-2026-12-07-Xero-CustomConnections-Migration.md
+   * Result: R2 | KILL (Capture & Persistence fail: trivial client_id/client_secret swap for developers + free Multi-Org Starter / official Remote MCP + A$1,445/mo multi-org Journals gate).
+3. Friction-2026-12-07-FailedPaymentRecovery-InvoluntaryChurn (2026-12-07T09:38:00+08:00, friction-sensor@0.2.1)
+   * Source: Friction-2026-12-07-FailedPaymentRecovery-InvoluntaryChurn.md
+   * Research Output: Friction-2026-12-07-FailedPaymentRecovery-InvoluntaryChurn.md
+   * Result: R2 | KILL (Capture & Persistence fail: Stripe Smart Retries + $19/mo Revenudge + $0-upfront/£49/mo RetryFix hyper-commoditization).
+3. Exclusions, Skips & Cumulative Coverage
+* Excluded Operational Non-Signals: Business-20261207-no-signal.md (business-sensor@0.2.1, NO_SIGNAL checkpoint).
+* Previously Underwritten Skipped: 134 unique historical signals / 135 observations (Batch 20261206 and prior).
+* Waiting for Resume / Pending History Verification / Failed: 0.
+* Cumulative Coverage: 137 unique signals (138 observations including incremental R2 updates; 100% coverage up to 2026-12-07T17:16:02+08:00).
