@@ -262,6 +262,21 @@
       "source_status": "present"
     },
     {
+      "id": "10hXXp9tDk-Y8gMiO__TRuELZpAlKuUOs",
+      "title": "Friction-2026-12-07-FailedPaymentRecovery-InvoluntaryChurn.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-07T01:38:25.992Z",
+      "drive_url": "https://drive.google.com/file/d/10hXXp9tDk-Y8gMiO__TRuELZpAlKuUOs/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-07-FailedPaymentRecovery-InvoluntaryChurn.m--10hXXp9tDk-Y8gMiO__TRuELZpAlKuUOs",
+      "sha256": "fdc447e69905060b73afb8f1a4230a102ab2c262a60a885e479c69ba18587e2b",
+      "source_status": "present"
+    },
+    {
       "id": "11F420ngseJd4Gjf2n773utoQPv5x2Of-",
       "title": "Research-Business-20261014-autodesk-aps-passthrough-billing.md",
       "folder_path": [
@@ -3496,6 +3511,21 @@
       "source_status": "present"
     },
     {
+      "id": "1fgF0CycEPA39cJdpxAueGTvfDrwrnKQh",
+      "title": "Friction-2026-12-07-Xero-CustomConnections-Migration.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-07T01:38:26.557Z",
+      "drive_url": "https://drive.google.com/file/d/1fgF0CycEPA39cJdpxAueGTvfDrwrnKQh/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-07-Xero-CustomConnections-Migration.md--1fgF0CycEPA39cJdpxAueGTvfDrwrnKQh",
+      "sha256": "614871a736264f04887850c4b3d9721ed285afed58ec325b342692a6a17796fd",
+      "source_status": "present"
+    },
+    {
       "id": "1fpDcowp47R8cpzOLPJan6lpfa9NeJNNm5H_fKqZLQ2o",
       "title": "UW-20261111-HOAResale-StatutoryFeeCap-OverchargeClawback.md",
       "folder_path": [
@@ -4679,6 +4709,21 @@
       "source_status": "present"
     },
     {
+      "id": "1vKnuh49nx-rNOp6yfdRAxstr8K0jNuL41RwoLGS5nR0",
+      "title": "Business-20261207-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-07T01:52:35.017Z",
+      "drive_url": "https://docs.google.com/document/d/1vKnuh49nx-rNOp6yfdRAxstr8K0jNuL41RwoLGS5nR0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261207-no-signal.md--1vKnuh49nx-rNOp6yfdRAxstr8K0jNuL41RwoLGS5nR0.txt",
+      "sha256": "b76f91ac15f1ceddab18492f0aa8976f75af1cfa1d8c5ce0a8544e755852f108",
+      "source_status": "present"
+    },
+    {
       "id": "1vekWjplO7ALdnZf071_FWVMXADB_YtbUjh_g3QlNeUQ",
       "title": "Business-20261204-no-signal.md",
       "folder_path": [
@@ -5052,5 +5097,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-06T18:29:48.737498+00:00"
+  "last_changed_at": "2026-12-07T03:34:29.338116+00:00"
 }

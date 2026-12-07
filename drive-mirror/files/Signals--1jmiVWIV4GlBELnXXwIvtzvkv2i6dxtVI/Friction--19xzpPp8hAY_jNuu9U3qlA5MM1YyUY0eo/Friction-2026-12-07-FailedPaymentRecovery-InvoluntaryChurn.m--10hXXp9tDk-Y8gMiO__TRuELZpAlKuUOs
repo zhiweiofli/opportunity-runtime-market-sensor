@@ -1,0 +1,20 @@
+Signal ID: Friction-2026-12-07-FailedPaymentRecovery-InvoluntaryChurn
+Type: Friction
+What Changed: 已付费订阅客户的续费支付因卡片过期、余额不足、do-not-honor、欺诈疑虑或UPI/e-mandate问题失败，导致involuntary churn；2026-12窗口内仍有创始人讨论及新工具（RetryFix）定价公开。
+Friction: Payment / Dunning / Recovery（失败支付后的重试、客户通知、支付方法更新环节）
+Money: SaaS/订阅公司已从客户获得承诺支付（或历史MRR），但失败后需手动或半自动处理；关联revenue loss（未回收的续费）与churn。行业基准：失败支付占总churn 20-40%，每月renewal失败率7-12%常见。精确单家金额未知。
+Evidence:
+1. Reddit r/SaaS 帖文（约2026-12-02）：创始人询问如何在收入预测中处理失败订阅支付；评论提及Stripe Smart Retries约30%成功，建议分离involuntary churn、使用dunning工具、跟踪invoice.payment_failed。URL: https://www.reddit.com/r/SaaS/comments/1yae15q/how_do_you_account_for_failed_subscription/
+2. RetryFix定价与描述（2026-12确认）：针对Stripe失败支付，提供decline-aware dunning；Pay on recovery 10%或£49/月固定。行业说明失败支付常占收入2-5%，恢复30-50%为讨论范围。URL: https://retryfix.com/pricing 及 https://churntools.com/tools/retryfix
+3. Payments Dive / Butter相关（2026-10/12报道）：Butter Payments被收购，此前称失败支付导致订阅企业每年高达$440B损失；工具按增量恢复收费。URL: https://www.paymentsdive.com/news/butter-subscription-payments-sold-acquisition/833415/
+4. Cashfree India SaaS分析（近期）：UPI AutoPay部分场景失败率高达90%，involuntary churn可占总量40%+；RBI 2026 e-mandate框架对高额仍需OTP。URL: https://www.cashfree.com/blog/saas-payment-failures-india/
+Mechanism: 客户未主动取消，但支付方法临时或永久失效；默认重试对hard decline无效，通知不及时或不够具体，导致静默流失。推断：差异化策略（按decline reason）可提高可回收比例。
+Current Workaround: Stripe Smart Retries + 基础dunning邮件；或手动检查/更新；或接入RetryFix、Churn Buster等（按恢复比例或固定费付费）。成本：未回收部分直接revenue loss；工具费为可量化workaround成本。依据：帖文评论与工具定价。
+Payer: 中高MRR的SaaS/订阅公司（尤其Stripe用户）愿意为提升恢复率的工具付费，证据为现有工具的pay-on-recovery模式与Butter等收购。
+Economic Effect: revenue / churn（involuntary）
+Friction Value: 频率（每月7-12% renewal失败） × 单次经济影响（失败金额的可回收部分，基准30-50%） × 可回收比例（工具可额外提升部分）；精确值依赖具体业务，未知具体数字。
+Persistence: Structural（支付网络、卡片生命周期、银行规则与本地支付方式持续存在）
+Next Question: 当前Stripe用户中，hard decline（expired_card等）占比与实际额外恢复率是多少？哪些规模的公司已付费使用专门recovery工具？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-07T09:38:00+08:00
+Role Spec Status: reviewed

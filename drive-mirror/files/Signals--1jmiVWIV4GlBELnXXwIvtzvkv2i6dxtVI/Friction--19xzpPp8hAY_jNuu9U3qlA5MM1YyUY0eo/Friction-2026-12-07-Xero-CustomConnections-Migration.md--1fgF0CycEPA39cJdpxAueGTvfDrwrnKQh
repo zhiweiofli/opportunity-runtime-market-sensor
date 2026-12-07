@@ -1,0 +1,19 @@
+Signal ID: Friction-2026-12-07-Xero-CustomConnections-Migration
+Type: Friction
+What Changed: 2026-12-01起Xero停止新建Custom Connection app及新订阅销售；现有Custom Connection持续工作至2027-09，之后须迁移至Single Organisation App（需付费计划以支持Client Credentials）。
+Friction: Integration / Migration / Setup（已付费的M2M/Custom Connection向新计划迁移、重新授权、配置scopes）
+Money: 已购买Custom Connection订阅的Xero用户/开发者（旧价约A$10/月或等值）仍在使用，但面临迁移工作与潜在更高月费（Maker A$25/月含Client Credentials，Builder A$150/月含journals）；关联labor/time成本与潜在transaction/integration failure风险。精确迁移成本未知。
+Evidence:
+1. Xero官方Developer FAQ与文档（当前有效）：自2026-12-01不可新建Custom Connection；现有至2027-09须迁移；迁移步骤包括创建新Single Organisation App、选付费计划、授权、替换client ID/secret。URL: https://developer.xero.com/faq/custom-integration 及 https://developer.xero.com/documentation/guides/oauth2/custom-connections
+2. X帖文（2026-12-07，@linyiq）：新加坡SME AI简报指出Xero关闭旧自定义集成路线，影响新finance integrations报价；Maker A$25/月含client credentials，Builder A$150/月含journals；需区分customer-owned与shared。URL: https://x.com/linyiq/status/2129737397504209096
+3. 支持文档（Datplan等）：确认日期表（12-01关闭新购，2027-02处理未用订阅，2027-09全面迁移）。URL: https://www.datplan.com/blog/xero-custom-connections-changes/
+Mechanism: 已付费的内部工具/AI agent/自动化依赖Custom Connection的client credentials进行无用户干预的API访问；平台强制迁移导致开发者须重新配置、测试，期间可能中断数据流或增加手动操作。推断：对依赖journal access的会计自动化影响更大。
+Current Workaround: 保持现有Custom Connection至2027-09；提前创建Single Organisation App并支付新计划费；测试demo company。成本：迁移开发时间 + 新月费差额。依据：官方FAQ步骤。
+Payer: 使用Xero自定义集成的SME、会计实践、或构建finance AI agent的开发者/工具提供商可能为迁移服务或中间层付费，以减少中断。依据：X帖文明确讨论对报价与connector的影响。
+Economic Effect: labor / time / cost（迁移与潜在更高订阅） / failed transaction（若未及时迁移）
+Friction Value: 频率（受影响的现有Custom Connection用户数未知） × 单次经济影响（迁移工时 + 月费差额A$15+） × 可回收比例（通过服务或工具可降低的部分）；具体数值未知。
+Persistence: Temporary（明确截止2027-09，但窗口内迁移工作持续）
+Next Question: 有多少活跃Custom Connection用户依赖client credentials或journal access？迁移后实际月费变化与中断案例有多少？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-07T09:38:00+08:00
+Role Spec Status: reviewed

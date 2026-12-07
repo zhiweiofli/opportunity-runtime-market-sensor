@@ -1,0 +1,34 @@
+﻿Business Sensor 观察记录：NO_SIGNAL (2026-12-07)
+* 任务版本：business-sensor@0.2.1
+* 角色规范状态：reviewed
+* 观察窗口 (Asia/Taipei)：2026-11-30 09:51:07 至 2026-12-07 09:51:07 (UTC+08:00)
+* 判定结果：NO_SIGNAL
+* 逻辑存储路径：Opportunity Runtime/Signals/Business/Business-20261207-no-signal.md
+* 实际输出目录：Opportunity Runtime/Signals/Business/
+* 历史去重核对：已核对历史 20 项商业信号（含 11 月 25 日建档的 Business-20261125-google-workspace-mcp-api-toll.md）及此前归档的 NO_SIGNAL 检查点
+1. 检索与核实范围 (Retrieval Scope)
+本轮感知重点覆盖 2026-12-05 至 2026-12-07（Asia/Taipei）周末窗口内全球最新生效的 AI 订阅积分过期规则、美国州级电商平台佣金税负取消、联邦医疗保险价格透明终版规则生效、云平台模型目录增补以及开发者工具既有定价盘点。重点核实了 Anthropic Claude 预付用量积分（Usage Credits）自 12 月 7 日起执行 12 个月到期作废新规、德克萨斯州审计长办公室正式废除电商平台卖家佣金销售税（Rule 3.330，12 月 7 日生效）、美国联邦健康险价格透明规则（TiC Final Rule）于 12 月 7 日生效、Amazon Bedrock 上线 Z.ai GLM 5.4、以及 GitHub/Devin/Netlify 既有定价核查等候选事件。
+2. 候选动态逐项评估与过滤原因 (Evaluated Events & Filtering)
+* 候选事件 1：Anthropic Claude 预付用量积分（Usage Credits）于 12 月 7 日起执行 12 个月过期作废规则
+   * 事实摘要：根据 Emergent 与 Enrich Labs（原公告于 11 月 6 日发送），自 2026 年 12 月 7 日起，Claude Pro、Max 与 Ultra 个人订阅用户购买的一次性充值、折扣积分包（$50/$250/$1,000）及自动充值余额将在购买后 12 个月到期作废（不可退款或延期），12 月 6 日前购入的存量余额维持永久有效（Team 方案原本即有 12 个月有效期）。
+   * 门槛对照与过滤原因：未通过门槛 1（新增独立商业事实）与门槛 5（小团队捕获路径）。该政策早于 11 月 6 日即已公告，且主要针对 C 端个人订阅用户的预付充值余额管理（避免长期囤积折价额度），不改变 Claude API 商业费率，亦无独立小团队可切入的收费卡点，执行快速 Kill（IGNORE）。
+* 候选事件 2：德克萨斯州正式修订 Rule 3.330，自 12 月 7 日起停止对电商平台佣金征收销售税
+   * 事实摘要：根据 Value Added Resource 12 月 6 日更新，德州政府于 12 月 4 日在《德州公报》正式发布 Rule 3.330 修订终版，自 2026 年 12 月 7 日起停止将合资格电商平台（Marketplace）向卖家及买家收取的佣金、上架费与平台撮合费视为应税数据处理服务征收销售税（预计 2027 财年减少州及地方税收 $2,310 万，且不追溯退税）。
+   * 门槛对照与过滤原因：属于州级税务监管纠偏（减轻电商平台与卖家合规税负），不构成新的外部软件收费站或跨行业预算迁移利润池，执行快速 Kill（IGNORE）。
+* 候选事件 3：美国联邦健康险价格透明（Transparency in Coverage）终版规则于 12 月 7 日正式生效
+   * 事实摘要：根据 HMP Global 与 Norton Rose Fulbright（10 月 6 日公布终版规则），该联邦规则于 2026 年 12 月 7 日生效（具体机读费率文件更新与电话实时自付估算分别于 5 个月后及 2027 年 1 月 1 日起分阶段执行），要求商业健康险机构与第三方管理机构（TPA）披露标准化协议费率文件并由高管签署准确性声明。
+   * 门槛对照与过滤原因：属于 10 月已定稿且面向大型持牌商业医保与 TPA 机构的重合规监管落地，实操执行节点在 2027 年，暂不构成当前 3–5 人轻资产独立小团队可捕获的商业信号，列入 WATCH。
+* 候选事件 4：Amazon Bedrock 上线 Z.ai GLM 5.4 及 GitHub / FedEx 常规更新（2026-12-04 至 12-07）
+   * 事实摘要：AWS 于 12 月 4 日在 Bedrock 上线 Z.ai GLM 5.4；Justin McKelvey 与 SecondStack 核对 GitHub、Devin、Netlify 与 Gemini 4 Carbon / GPT-6.2 Sol 既有公开定价；Kadima Logistics 整理 FedEx 12 月 7 日生效的燃油附加费表。
+   * 门槛对照与过滤原因：均属于云平台常规模型上架、第三方博客既有价格核查或实体快递燃油附加费日常浮动，无新增商业结构性变化，执行快速 Kill（IGNORE）。
+3. 判定依据与准则遵循 (Justification)
+本传感器严格遵循"宁缺毋滥，证据不足不凑数"的核心准则。周末窗口内虽有多个 12 月 7 日既定生效节点，但相关规则分别为提前 1–2 个月公布的消费端积分过期条款、州级平台佣金免税纠偏、联邦商业医保远期合规条例或既定费率核查，均不满足"一手资金凭证、非单点偶发、结构性变化、持续性、3–5人独立小团队可捕获路径"五项核心门槛。因此本轮确认为 NO_SIGNAL。
+4. 持续追踪与忽略清单 (Watch & Ignore List)
+* 持续追踪 (Watch List)：
+   * 美股 23/5 连续交易后的企业事件数据溢出：继续观察 Nasdaq 与 NYSE 12 月 6 日进入 23/5 交易后，隔夜公司行动与停牌监控是否催生中小型量化或财经数据服务需求。
+   * Atlassian 12 月 3 日起扣后的 Marketplace 降本插件溢出：继续观察 Rovo Credits（$0.01/Credit）与 Automation Steps（$0.50/千步）出账后的企业规则优化需求。
+   * Google Workspace MCP 生态应对进展：持续追踪 Business-20261125-google-workspace-mcp-api-toll 公布后，主流 Agent 编排框架对 Scaled Tier 零免费额度规则的架构调整与 Docs/Sheets/Slides MCP 单价公布动态。
+* 明确忽略 (Ignore List)：
+   * C 端个人订阅预付积分余额的常规有效期条款收紧。
+   * 实体快递承运商随航空燃油价格浮动的周度燃油附加费微调。
+   * 仅汇总既有开发平台公开价格表的第三方对比博客。
