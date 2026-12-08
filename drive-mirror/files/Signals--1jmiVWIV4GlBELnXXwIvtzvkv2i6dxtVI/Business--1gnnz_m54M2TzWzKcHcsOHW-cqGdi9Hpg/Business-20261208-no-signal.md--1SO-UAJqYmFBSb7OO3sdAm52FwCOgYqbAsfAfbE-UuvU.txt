@@ -1,0 +1,31 @@
+﻿Business Sensor 观察记录：NO_SIGNAL (2026-12-08)
+* 任务版本：business-sensor@0.2.1
+* 角色规范状态：reviewed
+* 观察窗口 (Asia/Taipei)：2026-12-01 09:22:55 至 2026-12-08 09:22:55 (UTC+08:00)
+* 判定结果：NO_SIGNAL
+* 逻辑存储路径：Opportunity Runtime/Signals/Business/Business-20261208-no-signal.md
+* 实际输出目录：Opportunity Runtime/Signals/Business/
+* 历史去重核对：已核对历史 20 项商业信号（含 11 月 25 日建档的 Business-20261125-google-workspace-mcp-api-toll.md）及此前归档的 NO_SIGNAL 检查点
+1. 检索与核实范围 (Retrieval Scope)
+本轮感知重点覆盖 2026-12-06 至 2026-12-08（Asia/Taipei）窗口内全球云端大模型工具调用端点扩展、企业 SaaS 席位与 AI 构建平台既有定价盘点、资本市场 IPO/配售动态以及美国联邦医保合规资源更新。重点核实了 Amazon Bedrock 宣布在 bedrock-runtime 端点全面开放 OpenAI GPT 前沿模型的内置 Web Search 工具、Figma 席位与 AI 积分结构复盘、DeepSeek V4.1 Flash 峰谷定价及 AI 应用构建器费用对比、以及 CMS 12 月 8 日生效的审查资源更新等候选事件。
+2. 候选动态逐项评估与过滤原因 (Evaluated Events & Filtering)
+* 候选事件 1：Amazon Bedrock bedrock-runtime 端点全面开放 OpenAI GPT 模型内置 Web Search（2026-12-07）
+   * 事实摘要：根据 AWS 官方公告 Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint，AWS 宣布此前仅支持 bedrock-mantle 端点的服务器端 Web Search 工具现已正式在 bedrock-runtime 端点向 Bedrock 托管的所有 OpenAI GPT 前沿模型全面开放（GA），支持在 AWS 安全边界内完成联网检索与引用返回（零数据出站）。
+   * 门槛对照与过滤原因：触发快速 Kill（平台很快原生吃掉）。属于超大规模云厂商将既有的服务器端内置联网检索能力扩展至另一 API 端点，进一步将模型联网检索基础设施收编进云原生封闭边界，未产生新的商业收费结构或独立于云平台之外的 3–5 人小团队可捕获节点，执行快速 Kill（IGNORE）。
+* 候选事件 2：Figma、DeepSeek V4.1 Flash 及 AI 应用构建平台既有定价盘点（2026-12-07）
+   * 事实摘要：SuperDupr（12 月 7 日）核对 Figma 席位定价（Professional 年付 Full $16 / Dev $12 / Collab $3，Organization $55/$25/$5，Enterprise $90/$35/$5，含每月 500–4,250 AI Credits）；Gamma 盘点 DeepSeek V4.1 Flash 峰谷定价（高峰 $0.30/$1.20，低谷 $0.15/$0.60）及 Emergent（$20）/ Base44（$16）/ Replit（$20）/ Bolt.new（$25）/ v0（$30）/ Bubble（$32）等应用构建器费用。
+   * 门槛对照与过滤原因：均属于第三层第三方博客对既有公开定价页面的常规对比梳理（无突发新调价或收费节点重构），执行快速 Kill（IGNORE）。
+* 候选事件 3：资本市场公开募股定价与 CMS 医疗医保规则更新（2026-12-07 至 12-08）
+   * 事实摘要：Morningstar / Accesswire 与 BioSpace 披露 SPAC 及生物医药二级市场增发定价；AHCA/NCAL 提示 CMS 更新版审查资源于 12 月 8 日生效。
+   * 门槛对照与过滤原因：属于二级市场股权融资事件与美国联邦医保监管行政表格更新，无软件或数据情报小团队可介入的可持续商业利润池，执行快速 Kill（IGNORE）。
+3. 判定依据与准则遵循 (Justification)
+本传感器严格遵循"宁缺毋滥，证据不足不凑数"的核心准则。本轮检索窗口内未发现同时满足"一手资金凭证、非单点偶发、结构性变化、持续性、3–5人独立小团队可捕获路径"五项核心门槛的新增商业信号，候选项均属于云平台既有内置检索工具的端点扩容、第三方既有 SaaS 费率盘点、二级市场证券发行或医保监管文档更新。因此本轮确认为 NO_SIGNAL。
+4. 持续追踪与忽略清单 (Watch & Ignore List)
+* 持续追踪 (Watch List)：
+   * 12 月中旬模型退场与切换节点：关注 12 月 11 日 OpenAI 正式下线 GPT-5 / o3 系列 API 及 12 月 15 日 Google 将 Gemini 4 Argon 流量正式切换至 Gemini 4 Carbon（$4/$20）时的企业预算重分配。
+   * 美股 23/5 连续交易后的企业事件数据溢出：继续观察 Nasdaq 与 NYSE 12 月 6 日进入 23/5 交易后，隔夜公司行动与停牌监控是否催生中小型量化或财经数据服务需求。
+   * Google Workspace MCP 生态应对进展：持续追踪 Business-20261125-google-workspace-mcp-api-toll 公布后，主流 Agent 编排框架对 Scaled Tier 零免费额度规则的架构调整与 Docs/Sheets/Slides MCP 单价公布动态。
+* 明确忽略 (Ignore List)：
+   * 云平台将既有内置检索/安全工具扩展至新 API 端点的常规补齐。
+   * 仅汇总既有 SaaS 与 AI 应用构建平台公开价格表的第三方对比博客。
+   * 二级市场股权发行、SPAC 上市定价与联邦医保行政审查表单更新。

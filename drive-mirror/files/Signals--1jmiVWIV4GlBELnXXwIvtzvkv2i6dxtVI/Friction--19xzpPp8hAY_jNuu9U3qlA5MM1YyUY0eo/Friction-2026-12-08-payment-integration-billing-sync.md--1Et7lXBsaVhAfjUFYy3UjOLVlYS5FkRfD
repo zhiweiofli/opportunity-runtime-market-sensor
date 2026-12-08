@@ -1,0 +1,23 @@
+Signal ID: Friction-2026-12-08-payment-integration-billing-sync
+Type: Friction
+What Changed: 软件公司与 SaaS 已为支付能力（Stripe 等）付费并运行，但支付集成复杂度与 webhook/订阅状态同步持续产生摩擦；2026年9月 Payroc/Censuswide 调研（10月起广泛报道，12月7日 Serchen 再讨论）显示大比例因集成成本/复杂度延迟或放弃支付功能，并直接损失收入；同期开发者社区持续报告“客户已付费但应用未开通权益”的 billing drift。
+Friction: Payment / Integration / Configuration / Support：支付能力集成成本高、切换困难；webhook 交付成功但本地 entitlement 未更新（或反向），导致付费用户无法使用或需人工修复；订阅失败恢复与对账仍高度手动。
+Money: 已付费方：独立软件供应商（ISVs）向支付提供商付费，同时因集成摩擦损失收入（功能未上线、市场未进入）；SaaS 经营者向 Stripe 等付费，仍需人工处理 provisioning 失败、support 工单与对账。损失类型：revenue loss（延迟功能/未回收失败支付）、labor/support cost（手动开通/修复）、failed transaction / churn risk。具体金额未知，调研定性为“outright revenue loss”。
+Evidence:
+1. Serchen / Payroc 文章（2026-12-07）：Censuswide 2026年9月2-11日调研750名美英加 ISV 高级专业人士，73% 因集成成本/复杂度延迟或放弃增加支付能力；97% 称慢或复杂集成直接造成收入损失；80% 因切换成本/复杂度即使不满也不愿更换提供商。https://www.serchen.com/blog/cost-of-payments-inertia （同主题 2026-10-28/29 多家报道）
+2. 开发者文章（2026-12-01）：“Customer paid but order still pending in Stripe: 7 causes”——客户已有 Stripe 收据，应用仍显示 pending；常见原因包括仅依赖 success page 而非 webhook、endpoint 错误、事件未处理等，需手动重发或脚本修复。https://hanzalah-seikhai.vercel.app/blog/stripe-customer-paid-order-still-pending/
+3. 持续模式：2026-11 至 12 月多篇（Indie Hackers、DEV、Zeroic 等）描述相同症状——Stripe 显示 active，应用仍 free；推荐 nightly reconciliation job；Reddit 类帖讨论 silent revenue leak（收费但未 provision）。支持事实：实践者明确将 webhook 不可靠性与手动对账列为常规操作成本。
+4. 支付失败恢复仍需人工：2026-12-06 文讨论对大账户失败支付仍路由至人工 Slack 处理。https://buildship.com/blog/recover-failed-stripe-payments-dunning-workflow
+Mechanism: （推断）集成与状态同步摩擦使已支付的能力无法按时变现（功能延迟）、已收款的用户无法即时获得价值（provisioning 失败 → support 成本与潜在 churn），或失败支付未自动回收。调研显示满意度高但仍因切换摩擦锁定，形成惯性成本。
+Current Workaround: 手动重发 webhook、运行 nightly cron 对账 Stripe vs 本地 DB、support 人工开通权益、自定义 DLQ/重试逻辑、对大客户人工跟进失败支付。成本依据：开发者时间（工程修复）、support 工单、可能的临时收入泄漏；具体小时数/金额未知，多篇文章将此列为常规必要操作。
+Payer: ISV/SaaS 经营者（已为支付处理付费，愿意为降低集成/同步摩擦与减少 support 成本付费）；依据是调研中高比例承认收入损失，且市场已有 reconciliation / dunning 工具与服务存在。
+Economic Effect: revenue（延迟功能、未回收失败支付）、labor / support cost、failed transaction、潜在 churn / conversion loss（付费后无法使用）。
+Friction Value: 频率——调研覆盖大比例 ISV（73-97%），开发者社区反复出现（多篇 2026-11/12 文章）；单次经济影响——功能延迟或一次未 provision 可导致直接收入损失或 support 成本（未知精确值，实践者称可到数千至更高）；可回收比例——未知，但 AI/更好工具被寄予期望（96% 称 AI 已帮助集成）。依据：Censuswide 调研 + 多篇一手开发者经验。
+Persistence: Structural（依据：切换成本高、webhook 异步特性与对账需求长期存在；调研显示即使满意仍因复杂度锁定；非单点 bug，而是架构与流程层面）。
+Next Question: 在具体中小型 SaaS 中，billing drift 与手动对账的实际频率、单次 support/工程时间成本，以及是否已有愿意为专用同步/对账工具付费的案例？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-08T09:37:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-01 至 2026-12-08（Asia/Taipei），以本轮可核实最新资料（含 12-07 文章）为准；调研原始数据为 2026-09，但近期仍被引用讨论。首次试跑，无历史 Signal 索引。
+无法访问或未深入：部分 Reddit 全文细节、私有支持论坛、特定 GitHub Issues 完整线程（公开搜索有限）。

@@ -1329,6 +1329,21 @@
       "source_status": "present"
     },
     {
+      "id": "1Et7lXBsaVhAfjUFYy3UjOLVlYS5FkRfD",
+      "title": "Friction-2026-12-08-payment-integration-billing-sync.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-08T01:37:57.995Z",
+      "drive_url": "https://drive.google.com/file/d/1Et7lXBsaVhAfjUFYy3UjOLVlYS5FkRfD/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-08-payment-integration-billing-sync.md--1Et7lXBsaVhAfjUFYy3UjOLVlYS5FkRfD",
+      "sha256": "ad8097ff50cf802a497016ef2b4e17e213d3b39265426a99c798f7e9110f3d7e",
+      "source_status": "present"
+    },
+    {
       "id": "1F3j1xihzwX499bjWruHkLTcy76rq4rlK",
       "title": "Friction-2026-11-09-Stripe-Fulfillment-Webhook-Mismatch.md",
       "folder_path": [
@@ -2356,6 +2371,21 @@
       "drive_url": "https://docs.google.com/document/d/1Rz1MkIGVjcLuF_Q7cODjzBXizbGxJs4ADDTVgbmKQ2I/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-Friction-20261105-GoogleFormsPaymentReconciliation.--1Rz1MkIGVjcLuF_Q7cODjzBXizbGxJs4ADDTVgbmKQ2I.txt",
       "sha256": "4e46e98df9e445626c2785bfbcdec5b7cd9c15dba1e263e6dd24a3a3cd672e0e",
+      "source_status": "present"
+    },
+    {
+      "id": "1SO-UAJqYmFBSb7OO3sdAm52FwCOgYqbAsfAfbE-UuvU",
+      "title": "Business-20261208-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T01:24:33.666Z",
+      "drive_url": "https://docs.google.com/document/d/1SO-UAJqYmFBSb7OO3sdAm52FwCOgYqbAsfAfbE-UuvU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261208-no-signal.md--1SO-UAJqYmFBSb7OO3sdAm52FwCOgYqbAsfAfbE-UuvU.txt",
+      "sha256": "02b0b5d8cbd03517caf4f4d181c157c3439424b3daf9a3f0bd06312602f35d00",
       "source_status": "present"
     },
     {
@@ -5153,5 +5183,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-07T09:32:38.813139+00:00"
+  "last_changed_at": "2026-12-08T03:31:35.973064+00:00"
 }
