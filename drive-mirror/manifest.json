@@ -1488,6 +1488,20 @@
       "source_status": "present"
     },
     {
+      "id": "1FnvrrrgD_9A5IiC4LLkVqxyZG4o6WxPXyEFfgrEyAUg",
+      "title": "IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T09:25:17.194Z",
+      "drive_url": "https://docs.google.com/document/d/1FnvrrrgD_9A5IiC4LLkVqxyZG4o6WxPXyEFfgrEyAUg/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMi--1FnvrrrgD_9A5IiC4LLkVqxyZG4o6WxPXyEFfgrEyAUg.txt",
+      "sha256": "3e002a097dae02a2a8c2c78ecba37c95d20a050499353c10b9ee5ac78229f1c7",
+      "source_status": "present"
+    },
+    {
       "id": "1FxkAAgxfWb-8fJjaHpnH_sJ_WONuaikhbBQGNQhI_fw",
       "title": "Research-IBF-20261030-WooCommerce-PHP82-LegacyGatewayCheckoutFailure.md",
       "folder_path": [
@@ -1499,6 +1513,20 @@
       "drive_url": "https://docs.google.com/document/d/1FxkAAgxfWb-8fJjaHpnH_sJ_WONuaikhbBQGNQhI_fw/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-IBF-20261030-WooCommerce-PHP82-LegacyGatewayCheckou--1FxkAAgxfWb-8fJjaHpnH_sJ_WONuaikhbBQGNQhI_fw.txt",
       "sha256": "1f5c3d87c9f6a9d9e05004c78906a714f87f29099ffed9e985ef866a17803126",
+      "source_status": "present"
+    },
+    {
+      "id": "1FyTWsHyFY3-4_K-a2OrWemuk-0pH6pfAgeU0B_d_F4w",
+      "title": "IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T09:25:18.140Z",
+      "drive_url": "https://docs.google.com/document/d/1FyTWsHyFY3-4_K-a2OrWemuk-0pH6pfAgeU0B_d_F4w/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAud--1FyTWsHyFY3-4_K-a2OrWemuk-0pH6pfAgeU0B_d_F4w.txt",
+      "sha256": "aec2ec5b472b7ddacc2bb73f84f880967c2fbbc3173c199ec2af8ab76364de41",
       "source_status": "present"
     },
     {
@@ -2741,6 +2769,20 @@
       "drive_url": "https://docs.google.com/document/d/1VWKaatwK4CM_HH4YPbUCNDya3tTJ5Dw4Rq2eLp87V5M/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-IBF-20261124-WindowsServer-SeptNov2026CU-Type3Print--1VWKaatwK4CM_HH4YPbUCNDya3tTJ5Dw4Rq2eLp87V5M.txt",
       "sha256": "9852014d2623f044094d8303889d8e0211b5a22f3df08c07bb66b99182031df8",
+      "source_status": "present"
+    },
+    {
+      "id": "1VaNdNMVrmFOZVHgVZOazk6RR4VOkJ4wd-A-JxzlqHZY",
+      "title": "IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T09:25:16.637Z",
+      "drive_url": "https://docs.google.com/document/d/1VaNdNMVrmFOZVHgVZOazk6RR4VOkJ4wd-A-JxzlqHZY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-Migra--1VaNdNMVrmFOZVHgVZOazk6RR4VOkJ4wd-A-JxzlqHZY.txt",
+      "sha256": "5460770c4e9cdef661a3a6677f256bf11baf5948ffa919751f113bb919473a30",
       "source_status": "present"
     },
     {
@@ -5183,5 +5225,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-08T03:31:35.973064+00:00"
+  "last_changed_at": "2026-12-08T09:30:34.598094+00:00"
 }

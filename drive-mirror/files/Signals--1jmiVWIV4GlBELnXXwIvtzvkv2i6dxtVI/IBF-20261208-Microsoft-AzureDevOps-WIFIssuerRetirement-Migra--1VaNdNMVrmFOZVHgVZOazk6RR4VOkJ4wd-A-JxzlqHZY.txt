@@ -1,0 +1,102 @@
+﻿---
+signal_id: IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Microsoft 已于 2026 年 7 月 1 日正式弃用 Azure DevOps Pipelines 工作负载身份联合（WIF）服务连接中的旧版 Azure DevOps 签发者（https://vstoken.dev.azure.com），并定于 2027 年 7 月 1 日彻底停服。所有在 2025 年 11 月前创建的 WIF 服务连接（涵盖 ARM、Docker 及第三方扩展连接）若未迁往 Microsoft Entra 签发者（https://login.microsoftonline.com/），届时将全部鉴权失败导致 CI/CD 流水线停摆。2026 年下半年微软官方博客评论区与一线架构师实操揭示了四大隐性摩擦：1）Portal 仅支持逐个手动点击转换（每条约需数分钟），拥有数十至数百条连接的企业无法手工完成；2）微软产品经理在 2026-08-24 官方评论中确认尚不支持 Terraform 托管连接的转换路径；3）未公开文档化的 REST 接口（operation=MigrateToEntraIssuer）即使服务端转换失败也会返回 HTTP 200（真实结果藏在 operationStatus.state），且一旦因权限错配失败，API 不会返回新的 flexible-FIC subject 编码，管理员必须自行按 GUID 字节数组 Base64URL 规则重构；4）多租户应用（AzureADMultipleOrgs）与主权云不在本次弃用范围内，但页面与脚本极易误触——盲目将 App Registration 的 SignInAudience 改为单租户会直接破坏跨租户部署。
+money: 涉及全球仍在运行 2025 年 11 月前创建的 Azure Pipelines WIF 服务连接的软件企业、云原生团队及 Azure MSP 服务商。虽然每次失败的流水线都会影响生产发布与部署进度，且拥有数百条服务连接或重度使用 Terraform 的团队无法依赖门户逐一点选，但公开渠道尚未披露第三方独立“Azure DevOps WIF 批量迁移审计”商业报价，故具体金额基线暂置 null。
+evidence:
+  - id: E1
+    source: https://devblogs.microsoft.com/devops/retirement-of-azure-devops-issuer-in-workload-identity-federation-service-connections/
+    source_date: '2026-06-22'
+    accessed_at: '2026-12-08'
+    fact: 全文核实：微软官方博客公布 2026-07-01 弃用、2027-07-01 停服时间表；明确多租户应用（AzureADMultipleOrgs）与主权云除外；2026-08-24 作者评论确认尚不支持 Terraform 托管的连接转换，且 2026-07 用户反馈批量 REST 调用失败时 API 不返回新 issuer/subject。
+  - id: E2
+    source: https://sysadmin-central.com/2026/07/01/migrate-azure-devops-service-connections-entra-issuer/
+    source_date: '2026-07-01'
+    accessed_at: '2026-12-08'
+    fact: 全文核实：Azure MVP 实测揭露 Portal 逐条转换仅适合 5 条以内连接；抓包逆向出 operation=MigrateToEntraIssuer 在失败时仍返回 HTTP 200 的静默坑，并拆解新 subject 需用 Guid.ToByteArray 转 Base64URL 及固定 Azure DevOps 第一方 App ID（499b84ac-...），同时警告切勿盲目修改多租户应用的 SignInAudience。
+  - id: E3
+    source: https://www.reddit.com/r/AZURE/comments/1ulber6/your_azure_devops_pipelines_have_a_2027_deadline/
+    source_date: '2026-07-02'
+    accessed_at: '2026-12-08'
+    fact: 全文核实：r/AZURE 社区讨论证实拥有超过 10 条至数百条服务连接的运维人员在门户手工迁移不可行，且部分团队对“旧 Service Principal 密钥 vs 新 WIF 规则”存在明显认知混淆。
+mechanism: 事实：Azure DevOps 于 2025 年 11 月前将 WIF 设为无密钥认证最佳实践，导致大量企业沉淀了数十至数百个旧签发者服务连接；2027-07-01 停服强制切向 Entra 签发者，但官方对多租户边界隔离、Terraform 托管状态及权限错配失败后的 subject 重算缺乏一站式安全预检工具（E1, E2, E3）。推断：拥有多项目或 Terraform 管理的 DevOps 团队在动手批量转换前，急需先用纯只读脚本摸清全组织到底有多少存量受影响连接、哪些属于多租户禁止触碰的例外、哪些跨项目共享且存在 Entra 权限断层，避免误改 SignInAudience 造成跨租户生产部署瘫痪。
+persistence: Structural
+next_question: 在拥有 20 个以上 Azure DevOps Service Connections 的企业 DevOps 团队中，有多少比例混合了 Terraform 托管连接与多租户 App Registration 且尚未完成 2027-07-01 迁前只读盘点？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-08T17:25:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 企业 CI/CD 流水线身份认证与云服务连接
+  brand: Microsoft
+  model: Azure DevOps Pipelines Workload Identity Federation (vstoken.dev.azure.com -> Entra Issuer)
+friction:
+  type: 原厂认证签发者退场与批量/IaC 迁移工具链缺失
+  symptom: 2027-07-01 后旧版 WIF 服务连接停止鉴权；门户仅支持逐条手动转换，REST API 失败仍返回 HTTP 200 且不吐出新 subject，Terraform 与多租户边界易误操作踩坑
+installed_base:
+  estimate: 全球在 2025 年 11 月前启用了无密钥 WIF 服务连接的 Azure DevOps 组织（微软 2026-06 披露当时全平台仍有近 50% WIF 连接使用旧签发者，精确企业组织数待核实）
+  basis: 微软官方博客 2026-06-22 数据明确指出，直至 2026 年中仍有近半数存量 WIF 连接使用旧 Azure DevOps 签发者（E1）。
+current_solution:
+  description: 1) 在 Azure DevOps UI 中逐个项目、逐条服务连接手工点击 Update（每条约数分钟）；2) 自行编写或修改社区 PowerShell 脚本调用未正式文档化的 MigrateToEntraIssuer 接口；3) 拖延至流水线出现警告甚至 2027 年接近停服时再排查。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: 公开资料中未披露针对该单项迁移审计的外部顾问固定报价，严格置 null。
+alternative:
+  description: 交付“Azure DevOps WIF 2027 退场全组织只读预检与安全迁移脚本包”（纯只读枚举全部项目 WIF 连接，自动隔离 AzureADMultipleOrgs 多租户/主权云例外、识别 Terraform/IaC 托管痕迹、预计算每位节点的准确 Base64URL flexible-FIC subject 并生成可审计的 $WhatIf 计划与单条试跑回滚清单）
+  estimated_solution_cost: 149.0
+  currency: USD
+  basis: 待验证商业假设：面向拥有多项目/数十条以上服务连接的企业 DevOps 团队或 Azure MSP，销售一次性只读审计与合规迁移脚本包（$149）。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: 微软官方承认 Terraform 路径未就绪、批量权限错配时 API 不返回新 subject；社区虽有零散脚本（E2），但缺乏针对多项目、IaC 识别、安全隔离多租户及企业审计报告的封装工具包。
+signals:
+  recurrence: high
+  urgency: medium
+  diy_activity: high
+  basis: 流水线已开始输出 ##[warning] 告警，微软博客评论区与 r/AZURE 均出现自写逆向脚本的刚需讨论（E1, E2, E3）。
+assessment:
+  installed_base: {value: high, basis: 微软官方披露截至 2026-06 仍有近 50% WIF 连接停留在旧签发者，覆盖海量企业 Azure CI/CD}
+  friction_rate: {value: medium, basis: 仅 1–5 条单租户连接的企业可手工点完，但 10+ 连接、跨 Entra 权限分离或含 Terraform/多租户的团队摩擦极高}
+  failure_cost: {value: high, basis: 2027-07-01 后生产部署流水线鉴权中断，或误改多租户 SignInAudience 立即破坏跨租户发布}
+  support_gap: {value: high, basis: 微软明确 2027-07-01 停止旧签发者支持，且官方暂不支持 Terraform 场景转换}
+  switching_cost: {value: medium, basis: 单租户连接协议可平滑切换，但跨部门 Entra 权限审批与 IaC 状态同步耗时}
+  vendor_repair_speed: {value: low, basis: 属于微软全平台统一标准化的安全架构退场，不会延期或保留旧单租户支持}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 149.0
+  currency: USD
+  scope: 因缺少同口径外部 Azure DevOps 审计服务公开定价，不强算杠杆倍数
+  basis: 严格遵循无公开基线报价时不编造杠杆原则，置 null
+opportunity_durability:
+  value: medium
+  basis: 窗口期从 2026 年 7 月持续至 2027 年 7 月 1 日彻底停服（剩余约 7 个月窗口），越临近 2027 Q2 紧迫度越高
+economic_value:
+  level: Medium
+  payer: 管理数十至数百条 Azure Pipelines 服务连接的企业 DevOps / Platform Engineering 负责人、或服务多家客户租户的 Azure MSP（推测）
+  economic_anchor: 门户手工逐条迁移数百条连接与逐一核对 Entra 权限的工程工时、以及误改多租户 App Registration 导致的跨租户发布故障
+  capture_mechanism: 提供即拿即用的只读 PowerShell/CLI 审计器，10 分钟内盘清全组织受影响连接、标红不可触碰的多租户/Terraform 资产并导出精确 FIC 映射表
+  repeatability: Azure DevOps REST API 端点、GUID Base64URL 编码规则及 Entra 权限校验逻辑跨所有组织 100% 通用，可无限复用
+  basis: 社区已有免费单人博客脚本（E2），付费价值在于“多租户安全隔离 + Terraform 标注 + 审计报表 + 非技术人员可读交接清单”，付费意愿相对受开源脚本竞争稀释，暂定 Medium 待验证
+personal_actionability:
+  fit: Good
+  route: 封装“Azure DevOps WIF 退场全组织只读审计器 + Terraform/多租户安全隔离与 FIC 预计算工具包”（纯本地只读脚本交付，不收集客户 Token 或云端凭证）
+  target_customer: 拥有 20+ 服务连接、使用 Terraform 或多部门 Entra 权限分离的中型软件企业 DevOps 团队及 Azure MSP
+  deliverable: 1）只读全组织盘点脚本（输出 CSV/HTML 审计报告：单租户可迁 / 多租户豁免 / 权限缺失需手填 FIC / 疑似 IaC 托管）；2）带安全校验的 flexible-FIC subject 批量预生成工具；3）Terraform state 同步与单条金丝雀验证 Runbook
+  pricing_hypothesis: $99-$149/组织（开源基础盘点脚本引流，完整多租户隔离+IaC对账+MSP多组织审计报告包收费，待验证）
+  customer_entry: Reddit r/AZURE、r/azuredevops、Microsoft Azure DevOps Developer Community 及 LinkedIn DevOps 社群
+  fit_basis: 纯本地 PowerShell / Azure CLI 只读脚本与配置模板，无需托管 SaaS、无基础设施运维成本、不触碰客户生产云权限
+  prerequisites: 熟悉 Azure DevOps Service Endpoint REST API、Entra ID Federated Identity Credential 编码规则及 PowerShell 7 / Az 模块
+  first_test: 基于 E2 公开规则编写一版纯只读审计原型脚本（零写入操作，仅枚举连接、检查 SignInAudience 与权限、计算目标 FIC subject 并生成 HTML 样本报告），在 r/azuredevops 征集 3 名管理员反馈实用性
+  time_budget: 90分钟
+  success_signal: 原型在测试组织准确区分单租户/多租户并输出正确 subject 编码，且社区中有 3 名以上管理 20+ 连接的工程师索取试用
+  kill_signal: 微软近期推出的 Azure DevOps CLI 转换命令已完美覆盖批量、Terraform 与权限诊断，管理员认为无需外部只读审计工具
+  key_unknown: 微软官方后续推出的 Azure DevOps CLI 转换命令在真实企业多权限隔离与 Terraform 场景下的实际覆盖率
+---

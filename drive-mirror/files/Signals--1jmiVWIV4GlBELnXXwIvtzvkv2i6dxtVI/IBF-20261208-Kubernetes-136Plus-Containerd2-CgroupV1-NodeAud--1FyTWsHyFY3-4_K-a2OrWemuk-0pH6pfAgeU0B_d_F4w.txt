@@ -1,0 +1,102 @@
+﻿---
+signal_id: IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Kubernetes 1.35 是最后一个支持 containerd 1.x（含 1.6/1.7）的版本；自 Kubernetes 1.36 及 1.37（2026-08-26 GA）起，全平台强制要求 containerd 2.0+ 运行时，并将 cgroup v1 设为默认硬拦截（kubelet 拒绝启动，节点直接翻转为 NotReady 并驱逐工作负载）。与此同时，Kubernetes 1.34 已于 2026-10-27 停止标准支持（EKS 1.34 于 2026-12-02 进入 6 倍控制面费率的扩展支持期），1.35 也将于 2027-02-28 停止支持。2026 年下半年技术核查（Devoriales 2026-07-30 源码级校验及 r/Tidra 2026-08-01 运维分析）揭示了多处致命静默断层：1）即便在 EKS/GKE/AKS 托管集群中，客户自管节点镜像（Golden AMI）、Launch Templates 与引导脚本中的 containerd 1.x 不会随控制面自动升级，往往在节点重启、缩容重建或高负载扩容时才突然无法加入集群；2）K8s 1.37 默认开启 SELinuxMount，若同节点特权与非特权 Pod 共享同一挂载卷路径且未设 subPath 将直接报错；3）K8s 1.37 将多条已弃用 cAdvisor flags 转为致命启动错误，并移除了 container_cpu_load_average_10s 等指标导致既有监控面板与告警规则静默失效。
+money: 涉及全球仍在运行 Kubernetes 1.34/1.35（含 EKS/GKE/AKS 及自建集群）的中小科技企业与 DevOps 运维团队。随着 1.34 于 2026-10-27 EOL（r/kubernetes 讨论指出 EKS 1.34 扩展支持控制面成本暴涨至 6 倍，2026-12-02 生效）以及 1.35 将于 2027-02-28 EOL，团队被迫升级至 1.36/1.37；若未提前排查节点运行时、cgroup v1、SELinux 共享卷与废弃 cAdvisor 指标，升级后会在业务高峰扩容时引发节点大面积 NotReady 停服或核心监控失明（外部 K8s 升级外包固定报价未获取公开基准，置为 null）。
+evidence:
+  - id: E1
+    source: https://devoriales.com/kubernetes-1-37-what-actually-landed-before-code-freeze
+    source_date: '2026-07-30'
+    accessed_at: '2026-12-08'
+    fact: 全文核实：基于 CHANGELOG-1.37.md 逐项确认——v1.35 是支持 containerd 1.x 的最后版本（1.36+ 强制 2.0+，监控指标为 kubelet_cri_losing_support）；1.35 起 kubelet 默认拒绝在 cgroup v1 节点启动；1.37 默认开启 SELinuxMount（破坏特权/非特权 Pod 共享同路径卷）；多条废弃 cAdvisor flags 变为致命错误；移除 container_cpu_load_average_10s 等指标；确认 1.34 EOL 为 2026-10-27、1.35 EOL 为 2027-02-28。
+  - id: E2
+    source: https://www.reddit.com/r/Tidra/comments/1vcyn5m/kubernetes_137_lands_august_26_the_real_deadline/
+    source_date: '2026-08-01'
+    accessed_at: '2026-12-08'
+    fact: 全文核实：明确指出托管集群（EKS/GKE/AKS）同样无法豁免——客户仍拥有节点镜像、Launch Templates 与引导脚本，控制面升级而节点停留在 containerd 1.6/1.7 或 cgroup v1 会导致节点在重启或弹性扩容时直接 NotReady 并驱逐 Pod。
+  - id: E3
+    source: https://containerd.io/releases/
+    source_date: null
+    accessed_at: '2026-12-08'
+    fact: 仅读取搜索摘要（Search Snippet，containerd 官方发布页）：确认 containerd 2.0+ 版本规划，且 containerd 2.2 计划移除 cgroup v1 支持。局限：未读取完整发布页正文。
+mechanism: 事实：K8s 1.34/1.35 接连逼近停服与扩展支持高价期，迫使存量集群升往 1.36/1.37；但升级破坏点并不在控制面 API，而全部分散在底层节点操作系统（cgroup v1/containerd 1.x）、定制 Golden AMI、SELinux 卷挂载与 Prometheus 告警规则中（E1, E2）。推断：许多缺乏专职 Platform Team 的中小技术团队只依赖 `kubent` 或 `pluto` 扫描已弃用 API 资源（Ingress/PDB 等），根本查不出节点层 `kubelet_cri_losing_support`、cgroup v1、SELinux 共享卷及废弃 cAdvisor 指标，导致升级控制面后在扩容时踩雷。一套只读的“K8s 1.35→1.36/1.37 节点运行时与监控静默失效预检脚本包”可填补现有 API 扫描器的盲区。
+persistence: Structural
+next_question: 在即将把 EKS/GKE/AKS 或自建集群从 K8s 1.34/1.35 升至 1.36/1.37 的中小研发团队中，有多少比例仍在使用基于 cgroup v1 或 containerd 1.x 的定制节点镜像与旧 cAdvisor 告警规则？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-08T17:25:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 容器编排基础设施与节点运行时环境
+  brand: CNCF / Kubernetes
+  model: Kubernetes 1.34/1.35 -> 1.36/1.37 (containerd 1.x->2.0, cgroup v1->v2, SELinuxMount, cAdvisor)
+friction:
+  type: 基础设施大版本底层运行时停服与非 API 静默不兼容
+  symptom: 1.36+ 强制 containerd 2.0+ 且默认拒绝 cgroup v1 启动 kubelet（节点直接 NotReady）；1.37 默认 SELinuxMount 破坏共享卷，废弃 cAdvisor flags 致命报错且监控指标静默消失
+installed_base:
+  estimate: 全球仍在运行 Kubernetes 1.34/1.35 的企业生产集群（EKS/GKE/AKS 与自建集群，精确集群数待核实）
+  basis: Kubernetes 1.34 于 2026-10-27 EOL（EKS 扩展支持已启动），1.35 将于 2027-02-28 EOL，存量集群正处于强制升级窗口（E1, E2）。
+current_solution:
+  description: 1) 为 EKS 1.34 支付高昂扩展支持费拖延升级；2) 仅使用 kubent/pluto 检查 K8s API 弃用（漏检节点运行时、cgroup、SELinux 与 cAdvisor 指标）；3) 运维手工登录节点逐台排查 containerd 版本、/etc/eks 引导参数与 Prometheus YAML。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: 公开资料中未披露专门针对“K8s 1.35->1.37 节点运行时/SELinux/cAdvisor 预检”的独立第三方报价，严格置 null。
+alternative:
+  description: 交付“Kubernetes 1.35→1.36/1.37 底层运行时与静默失效只读预检工具包”（单条只读脚本扫描全部节点 containerd 版本、cgroup v1/v2 状态、kubelet_cri_losing_support 指标、致命 cAdvisor flags、特权/非特权共享卷 SELinux 冲突及 Prometheus/Grafana 失效指标清单，输出可直接提交变更单的就绪审计报告）
+  estimated_solution_cost: 99.0
+  currency: USD
+  basis: 待验证商业假设：面向缺乏专职平台工程团队的中小 SaaS/企业运维销售一次性只读审计脚本与金丝雀升级清单包（$99）。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: 现有主流开源工具（如 Pluto、Kubent）专注检测 K8s API 对象弃用，缺乏一站式覆盖“containerd 2.0 + cgroup v2 + SELinuxMount 共享卷 + cAdvisor 移除指标/致命 flag”的轻量级只读预检包。
+signals:
+  recurrence: high
+  urgency: high
+  diy_activity: high
+  basis: 1.34 已于 2026-10-27 EOL、1.35 将于 2027-02-28 EOL，r/kubernetes 社区近期密集抱怨补丁与扩展支持成本负担（E1, E2）。
+assessment:
+  installed_base: {value: high, basis: 全球生产级容器集群主力均基于 Kubernetes 及其云托管版}
+  friction_rate: {value: medium, basis: 全新标准托管节点影响较小，但凡携带定制 AMI、老旧 Linux 发行版、SELinux 共享卷或自定义 kubelet 参数的集群均会命中}
+  failure_cost: {value: high, basis: 节点在扩容或重启时突然 NotReady 驱逐 Pod，或监控告警在升级后静默失明}
+  support_gap: {value: high, basis: 1.34 已停服、1.35 即将在 2 个多月后停服，升级无法回避}
+  switching_cost: {value: medium, basis: 需更新 Golden AMI、改写 Launch Template 引导脚本、为共享卷加 subPath 或配 seLinuxChangePolicy}
+  vendor_repair_speed: {value: low, basis: 社区明确淘汰 containerd 1.x 与 cgroup v1，仅将部分 flag 移除延后至 1.38}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 99.0
+  currency: USD
+  scope: 因缺少同口径外部 DevOps 升级预检服务公开固定报价，不强算杠杆倍数
+  basis: 严格遵循无公开基线报价时不编造杠杆原则，置 null
+opportunity_durability:
+  value: high
+  basis: 随 K8s 1.34 (已 EOL) -> 1.35 (2027-02 EOL) -> 1.36 (2027-06 EOL) 滚动推进，未来 1 年内大量慢节奏企业集群都会跨过 1.35->1.36/1.37 门槛
+economic_value:
+  level: Medium
+  payer: 运维多个 K8s 1.34/1.35 集群但缺乏专职 Platform Team 的中小企业 DevOps / SRE 负责人（推测）
+  economic_anchor: 滞留旧版本承受高额云厂商扩展支持费用（如 EKS 扩展支持控制面溢价）、以及升级后节点 NotReady 停服与监控失明排查工时
+  capture_mechanism: 提供零权限入侵的只读审计脚本，几分钟内一次性扫完节点运行时、cgroup、SELinux 卷、cAdvisor flag 与 Prometheus 规则文件，替代数小时人工逐项核对
+  repeatability: K8s kubelet 指标、node status 字段、Pod spec 与 Prometheus 规则匹配逻辑 100% 跨集群通用，一次开发可无限复用
+  basis: 目标用户具备较强技术背景且部分团队会自行写 bash/kubectl 脚本排查，纯脚本工具付费意愿相对受 DIY 能力稀释，定为 Medium 待验证
+personal_actionability:
+  fit: Good
+  route: 开发“Kubernetes 1.35→1.36/1.37 只读节点运行时与静默失效审计 CLI + 升级检查包”（纯本地只读 kubectl/YAML 扫描脚本，零集群写入权限）
+  target_customer: 准备在 2027 Q1 1.35 EOL 前升级生产集群的中小研发团队 DevOps/SRE
+  deliverable: 1）只读审计脚本（检查全部节点 containerd 版本、cgroup v1/v2、Pod SELinux 共享卷冲突、kubelet cAdvisor flags 及本地 Prometheus 规则 YAML）；2）按风险等级输出的变更前整改清单；3）金丝雀节点池验证 Runbook
+  pricing_hypothesis: $49-$99/套（开源基础只读检查 + 完整 SELinux/Prometheus 规则扫描与整改清单包收费，待验证）
+  customer_entry: Reddit r/kubernetes、r/devops、CNCF Slack 及 DevOps 技术博客社群
+  fit_basis: 纯本地只读脚本，不安装任何集群内 Agent/Operator，不承担生产集群升级操作责任
+  prerequisites: 熟悉 kubectl JSONPath、kubelet 配置参数、SELinuxMount 触发条件及 Prometheus 规则静态文本匹配
+  first_test: 编写一版 120 行以内的只读 Bash/Python 审计原型，在本地 kind/minikube 或模拟导出清单上验证能否准确标出 containerd <2.0、cgroup v1、共享卷及废弃 cAdvisor 指标，在 r/kubernetes 分享样本报告征集 3 名 SRE 反馈
+  time_budget: 90分钟
+  success_signal: 原型准确检出全部 4 类隐性阻塞点，且在 r/kubernetes 讨论中有 3 名以上 SRE 索取脚本在自己 1.34/1.35 集群跑只读检测
+  kill_signal: 绝大多数目标 SRE 反馈云厂商自带的升级前检查（如 EKS Upgrade Insights）已完全覆盖上述全部 4 项检测，无使用第三方脚本必要
+  key_unknown: 云厂商自带升级预检（如 AWS EKS Upgrade Insights）是否已经完整覆盖了定制 AMI 上的 cgroup v1、SELinuxMount 共享卷及外部 Prometheus 废弃指标扫描
+---

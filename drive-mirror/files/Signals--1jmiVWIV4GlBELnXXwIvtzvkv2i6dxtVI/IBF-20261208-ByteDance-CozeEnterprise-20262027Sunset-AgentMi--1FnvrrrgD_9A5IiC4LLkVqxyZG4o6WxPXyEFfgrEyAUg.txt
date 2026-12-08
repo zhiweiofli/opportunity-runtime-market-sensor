@@ -1,0 +1,102 @@
+﻿---
+signal_id: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: 字节跳动旗下 AI 开发平台扣子（Coze）于 2026 年 10 月 29 日正式发布《扣子企业版停止新售与续费》公告（docs.coze.cn/enterprise-plan-discontinuation-notice）：2026 年 11 月 30 日已停止企业标准版与企业旗舰版新客户购买；在火山引擎购买的历史旧版套餐（旧个人进阶版、旧企业版、旧团队版）将于 2026 年 12 月 31 日（距今仅剩 23 天）全面下线并退款；现售企业套餐最晚于 2027 年 12 月 31 日全面停服。此前 2026 年 5–10 月扣子已连续下线专业版、分 4 批下架 28+ 款模型并砍掉海外版 9 项企业功能（含长期记忆、触发器、多智能体、评测与日志）。更致命的迁移摩擦在于官方公告原文明确表示“现有的扣子对话、记忆、文件、编程项目、低代码工作流等资源导出与备份，将在后续公告中明确”——即截至当前企业仍无官方自动化导出工具，且长期记忆（Long-term Memory）极可能无法跨平台迁移。
+money: 涉及国内在 2024–2026 年间基于扣子企业版/团队版搭建了生产级客服机器人、企业微信/飞书内部助手、业务工作流与知识库 Agent 的中小企业、电商团队及 AI 外包服务商。对于旧版套餐用户，2026 年 12 月 31 日下线仅剩三周窗口期；若未提前手工/半自动盘点 Prompt、知识库原始文档、工作流逻辑节点与外部 API 插件配置，一旦套餐到期或能力进一步收缩，依赖企微/客服渠道的线上业务将直接断服，而重建单套生产级 Agent 通常需 1–2 天以上工程与测试工时（外部商业迁移代维服务暂未取得公开统一标价，置为 null）。
+evidence:
+  - id: E1
+    source: https://docs.coze.cn/enterprise-plan-discontinuation-notice
+    source_date: '2026-10-29'
+    accessed_at: '2026-12-08'
+    fact: 全文核实：扣子官方公告确认 2026-11-30 暂停企业标准/旗舰版新购，2026-12-31 历史火山引擎旧版套餐全面下线，2027-12-31 新版企业套餐停止新售与续费；原文明确现有对话、记忆、文件、编程项目、低代码工作流等资源导出与备份方案“将在后续公告中明确”（即当前尚未发布）。
+  - id: E2
+    source: https://developer.cloud.tencent.com/article/2773699?policyId=1003
+    source_date: '2026-11-01'
+    accessed_at: '2026-12-08'
+    fact: 全文核实：详细梳理 2026-05 至 2026-10 扣子专业版停服、下架 28+ 模型及海外版 9 项核心功能下线时间线；指出目前无法完整导出 Agent 配置与运行数据，必须逐一记录 Prompt、知识库来源、工作流逻辑与 API 配置，且记忆数据可能无法迁移；估算单 Agent 迁移至替代平台约需 1–2 天及验证周期。
+  - id: E3
+    source: https://m.chinaventure.com.cn/news/80-20261105-393923.html
+    source_date: '2026-11-05'
+    accessed_at: '2026-12-08'
+    fact: 仅读取搜索摘要（Search Snippet）：投中网报道扣子团队已整体并入豆包体系，同期腾讯元器也于 2026-11-09 停服（2027-01-09 前导出逾期删除），印证国内低代码 Agent 平台退场潮并非个案。局限：未读取报道全文。
+mechanism: 事实：过去两年国内大量中小企业与外包团队把客服、内部审批与知识问答沉淀在扣子低代码工作流与官方托管知识库中；如今产品线整合并入豆包且企业版明确下线，而官方导出方案迟迟未出（E1, E2）。推断：非技术背景的业务团队或早期由外包交付 Agent 的企业，往往既没有保留原始知识库源文档和最新 Prompt 版本，也不清楚扣子工作流节点如何等价映射到 Dify、腾讯云 ADP 或阿里百炼，更缺乏回归评测集来验证迁出后准确率是否滑坡。一套标准化的“扣子 Agent 资产盘点模板 + 跨平台（Dify/百炼/ADP）节点映射手册 + 回归测试集生成包”可低成本填补这一“先导出留底、再防劣化迁出”的盲区。
+persistence: Structural
+next_question: 在即将受 2026-12-31（旧版）或 2027-12-31（新版）下线影响的扣子企业版用户中，有多少比例缺乏完整的外部 Prompt/知识库源文件备份与迁移后效果对比评测集？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-08T17:25:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 企业级低代码 AI Agent 开发与托管平台
+  brand: 字节跳动 (ByteDance)
+  model: 扣子（Coze）企业标准版 / 企业旗舰版 / 火山引擎旧版企业与团队套餐
+friction:
+  type: 平台商业化退场与资产导出/跨平台迁移断层
+  symptom: 2026-12-31 旧版下线、2027-12-31 新版停服，但官方资源导出方案尚未落地；模型频繁下架，工作流、长期记忆与外部 API Connector 无一键跨平台迁移路径
+installed_base:
+  estimate: 国内在 2024–2026 年购买或使用扣子企业版/团队版/专业版部署生产级客服与业务流程 Agent 的企业与外包团队（精确付费企业数待核实）
+  basis: 扣子为过去两年国内最主流的低代码智能体开发平台之一，2026-11 多家云厂商与媒体密集发布专文承接其企业版迁出用户（E1, E2, E3）。
+current_solution:
+  description: 1) 由内部运营或外包开发登录扣子后台手工截图/复制 Prompt、逐个重传知识库文档并在 Dify/腾讯云 ADP/阿里百炼从零重搭；2) 退订旧版改买新版企业版续命至 2027-12-31；3) 观望等待官方“后续导出公告”。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: CNY
+  basis: 公开资料中尚未检索到“扣子企业版代迁移”标准化公开报价，严格置 null。
+alternative:
+  description: 交付“扣子（Coze）Agent 无损资产盘点与跨平台（Dify / 腾讯云 ADP / 阿里百炼）迁移评测包”（包含：1）按 Prompt/变量/知识库切片策略/工作流节点/API 插件鉴权结构设计的结构化资产盘点清单；2）扣子高频节点与记忆/触发器向 Dify DSL 与百炼/ADP 的等价映射对照表；3）基于历史真实问答生成的 50–100 题迁出前后一致性回归评测集模板）
+  estimated_solution_cost: 199.0
+  currency: CNY
+  basis: 待验证商业假设：向受下线影响的中小企业 AI 负责人或外包实施人员销售标准化迁移资产归档与回归评测工具包（¥199，或含人工 1 小时协助导出与 Dify DSL 对齐 ¥499）。
+gap:
+  vendor_support: discontinued
+  availability: low
+  competition: medium
+  basis: 扣子官方尚未发布完整资源导出工具；腾讯云 ADP、阿里百炼等云厂商的迁移文章主要偏向推销自家平台，缺乏中立、聚焦“完整抢救现有资产 + 迁移前后效果无损校验”的工程交付包。
+signals:
+  recurrence: high
+  urgency: high
+  diy_activity: high
+  basis: 2026-12-31 旧版下线迫在眉睫，技术社区已出现大量讨论工作流备份与跨平台重构的实战帖（E2）。
+assessment:
+  installed_base: {value: high, basis: 国内近两年低代码 AI Agent 试错与落地中扣子市占率极高}
+  friction_rate: {value: high, basis: 100% 扣子企业版/旧版套餐用户均受 2026-12-31 或 2027-12-31 退场冲击}
+  failure_cost: {value: medium, basis: 客服或内部企微助手到期停服影响业务连续性，未留存原始知识库与评测集直接迁移易引发回答准确率滑坡}
+  support_gap: {value: high, basis: 官方明确停止新购与续费，且核心资源导出工具尚处“后续公告”空窗期}
+  switching_cost: {value: medium, basis: 纯 Prompt 问答类易于重建，但复杂工作流、企微渠道对接与长期记忆替换成本较高}
+  vendor_repair_speed: {value: low, basis: 团队已整合并入豆包，官方明确清退独立扣子企业版套餐}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 199.0
+  currency: CNY
+  scope: 因缺少同口径第三方“Coze Agent 迁出审计/评测”公开定价，不强算杠杆倍数
+  basis: 遵循无公开基线报价时不编造杠杆原则，置 null
+opportunity_durability:
+  value: medium
+  basis: 2026-12-31 为旧版急迫窗口，2027 全年为新版企业套餐迁出缓冲期（约 1 年有效需求期）
+economic_value:
+  level: High
+  payer: 已在扣子上线生产级客服/企微 Agent 的中小企业数字化负责人、以及当初帮客户用扣子交付项目的 AI 外包工作室（推测）
+  economic_anchor: 官方未提供一键导出导致的资产丢失风险、单 Agent 1–2 天的手工重建与调试工时（E2），以及迁移后无评测对比引发的线上幻觉/客诉成本
+  capture_mechanism: 提供标准化资产抢救归档模板、Dify/ADP/百炼等价节点映射表与迁移前后自动化对比评测脚本，帮企业快速留底并保真迁出
+  repeatability: 扣子工作流节点类型（大模型/代码/判断/循环/HTTP/知识库检索）与 Dify/ADP 映射关系完全标准化，交付包可跨企业 100% 复用
+  basis: 相比业务团队自己摸索漏掉参数或迁移后准确率暴跌，百元级标准化迁移与评测包决策门槛极低
+personal_actionability:
+  fit: Good
+  route: 制作“扣子（Coze）Agent 资产抢救归档包 + Dify/ADP/百炼节点映射与回归评测套件”（纯模板、映射手册与本地评测脚本交付，零云端运维）
+  target_customer: 仍在使用扣子旧版（2026-12-31 到期）或新版企业版（2027-12-31 到期）的中小企业运营/IT 团队与 AI 交付工作室
+  deliverable: 1）Coze Agent 全要素资产导出登记表（覆盖 Prompt、变量、知识库分段参数、API 插件与记忆规则）；2）Coze -> Dify DSL / 腾讯云 ADP / 阿里百炼等价节点与渠道（企微/公众号）迁移对照矩阵；3）50 题迁前迁后一致性对比评测 Python 脚本
+  pricing_hypothesis: ¥149-¥299 标准化迁移与评测工具包（待市场验证）
+  customer_entry: 稀土掘金、即刻/小红书 AI 工作流社群、V2EX 及企业微信服务商/外包交流群
+  fit_basis: 纯本地评测脚本与结构化迁移对照文档，不接触客户企业私有业务数据或扣子账号权限
+  prerequisites: 熟悉扣子工作流节点语义与至少两家主流替代平台（如 Dify、腾讯云 ADP 或阿里百炼）的等价编排机制
+  first_test: 梳理扣子核心节点（含触发器、记忆、HTTP 插件、知识库）向 Dify 开源版的等价映射对照表，并编写一版 50 行以内的“双端 API 问答一致性对比评测脚本”，在掘金/AI 社群发布样本征集 3 名正在迁出扣子的开发者反馈
+  time_budget: 90分钟
+  success_signal: 至少 3 名在用扣子的开发者或外包团队确认该映射对照表与评测脚本切中当前痛点并索取完整版
+  kill_signal: 扣子官方在 12 月中旬火速发布一键无损导出 JSON/DSL 工具，且主要云厂商提供全自动免费导入工具
+  key_unknown: 扣子官方“后续公告”究竟何时发布以及是否会直接支持标准 DSL 导出
+---
