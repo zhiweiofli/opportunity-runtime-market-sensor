@@ -1,0 +1,35 @@
+﻿Execution Receipt: Batch 2026-12-08 (researcher@0.2.2)
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Timezone: Asia/Taipei (UTC+08:00)
+* Batch Cutoff Timestamp: 2026-12-08T17:49:35+08:00
+* Generated At: 2026-12-08T17:55:00+08:00
+* Queue Status: ALL_PENDING_SIGNALS_PROCESSED (4 new qualified signals underwritten; 0 remaining pending)
+1. Directory Coverage
+* Signals Root (1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI): Full coverage verified (3 new qualified IBF-* signals created at 2026-12-08T09:25Z / 17:25+08:00).
+* Business Input (1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg): Full coverage verified (1 new operational record Business-20261208-no-signal.md found and excluded).
+* Friction Input (19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo): Full coverage verified (1 new Friction signal Friction-2026-12-08-payment-integration-billing-sync.md created at 2026-12-08T01:37:57.995Z / 2026-12-08T09:37:57+08:00).
+* Market Input (12UTQ8sbPG0Ryv3mA0YB7EtWTjH3Ri0G2): Full coverage verified (0 files).
+* Research Output (1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9): Full coverage verified (prior baseline: 137 unique signals / 138 observations through Execution-Receipt-20261207.md).
+2. Batch 2026-12-08 Research Results (4 Underwritten, 0 Pending)
+1. Friction-2026-12-08-payment-integration-billing-sync (2026-12-08T09:37:00+08:00, friction-sensor@0.2.1)
+   * Source: Friction-2026-12-08-payment-integration-billing-sync.md
+   * Research Output: Friction-2026-12-08-payment-integration-billing-sync.md
+   * Result: R2 | KILL (Capture & Persistence fail: native Stripe Billing Entitlements/Customer Portal/Auto-Reconciliation + $0–$20/mo Svix/Hookdeck saturation).
+2. IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit (2026-12-08T17:25:00+08:00, installed-base-friction@0.2)
+   * Source: IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit.md
+   * Research Output: IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit.md
+   * Result: R2 | KILL (Capture fail: free syndicated community PowerShell bulk-migration script with multitenant exclusion + low DevOps WTP for paid PowerShell scripts).
+3. IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit (2026-12-08T17:25:00+08:00, installed-base-friction@0.2)
+   * Source: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit.md
+   * Research Output: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit.md
+   * Result: R2 | HYPOTHESIS_READY
+4. IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit (2026-12-08T17:25:00+08:00, installed-base-friction@0.2)
+   * Source: IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit.md
+   * Research Output: IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit.md
+   * Result: R2 | KILL (Capture & Persistence fail: AWS EKS Upgrade Insights + free kubectl preflight guides + OSS-first SRE culture).
+3. Exclusions, Skips & Cumulative Coverage
+* Excluded Operational Non-Signals: Business-20261208-no-signal.md (business-sensor@0.2.1, NO_SIGNAL checkpoint).
+* Previously Underwritten Skipped: 137 unique historical signals / 138 observations (Batch 20261207 and prior).
+* Waiting for Resume / Pending History Verification / Failed: 0.
+* Cumulative Coverage: 141 unique signals (142 observations including incremental R2 updates; 100% coverage up to 2026-12-08T17:49:35+08:00).

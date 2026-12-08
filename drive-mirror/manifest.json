@@ -932,6 +932,20 @@
       "source_status": "present"
     },
     {
+      "id": "19PzoXzgN0ylNWrkGoXODzZe0hhxZrY--XBTDppwdHC0",
+      "title": "IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T09:53:14.765Z",
+      "drive_url": "https://docs.google.com/document/d/19PzoXzgN0ylNWrkGoXODzZe0hhxZrY--XBTDppwdHC0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAud--19PzoXzgN0ylNWrkGoXODzZe0hhxZrY--XBTDppwdHC0.txt",
+      "sha256": "3ad9150ef1be918551ccb0ef8e5bbde59778ef716e3a0c7b6df5dd34922f6d2b",
+      "source_status": "present"
+    },
+    {
       "id": "19_edcm_hD03dA-L5MkHvjBRDvIeURARAHWwiJQBFhTM",
       "title": "Research-UW-20261113-ASC-ImplantCarveOut-UnderpaymentAudit.md",
       "folder_path": [
@@ -3169,6 +3183,20 @@
       "source_status": "present"
     },
     {
+      "id": "1ZHlBiARdWXi7_nIXQi_DZOb3drKTkrzRVDUep1W-Hb0",
+      "title": "Friction-2026-12-08-payment-integration-billing-sync.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T09:51:18.111Z",
+      "drive_url": "https://docs.google.com/document/d/1ZHlBiARdWXi7_nIXQi_DZOb3drKTkrzRVDUep1W-Hb0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-08-payment-integration-billing-sync.md--1ZHlBiARdWXi7_nIXQi_DZOb3drKTkrzRVDUep1W-Hb0.txt",
+      "sha256": "a5e407c35cd8a2c8614d183fd2af8853c567c1331f201f328d6796783676b033",
+      "source_status": "present"
+    },
+    {
       "id": "1ZL99TKDN1jlyc6WUdjyfU_rmpOFZR-DJQXcz1F7BS6U",
       "title": "UW-20261207-STRHost-OccupancyTaxSplitAudit.md",
       "folder_path": [
@@ -3226,6 +3254,20 @@
       "source_status": "present"
     },
     {
+      "id": "1_LkjmUsbTa3zfRlAyekgieAA387BKuC8MulPIFFyz4Y",
+      "title": "IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T09:51:54.841Z",
+      "drive_url": "https://docs.google.com/document/d/1_LkjmUsbTa3zfRlAyekgieAA387BKuC8MulPIFFyz4Y/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-Migra--1_LkjmUsbTa3zfRlAyekgieAA387BKuC8MulPIFFyz4Y.txt",
+      "sha256": "32064fa34178cdfb7124c43d9f26ea6ec89b6ebd9a741480695fbbcf1d8ae760",
+      "source_status": "present"
+    },
+    {
       "id": "1_hdl2tUhW7ckbDqJBn_GTevmdQTbIYwvvZpJrLd5bZ4",
       "title": "Business-20261112-google-gemini-decisions-api-costcurve.md",
       "folder_path": [
@@ -3238,6 +3280,20 @@
       "drive_url": "https://docs.google.com/document/d/1_hdl2tUhW7ckbDqJBn_GTevmdQTbIYwvvZpJrLd5bZ4/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261112-google-gemini-decisions-api-costcurve.md--1_hdl2tUhW7ckbDqJBn_GTevmdQTbIYwvvZpJrLd5bZ4.txt",
       "sha256": "45b1d1e0a0a65b136de61c60ff2f6c3344292f1ddfb2e49935e19ab666ea76e8",
+      "source_status": "present"
+    },
+    {
+      "id": "1_lPt7KjiFKnpT1e1IBgJA-uS140-hCL7Dazq5RnYf1E",
+      "title": "Execution-Receipt-20261208.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T09:53:57.502Z",
+      "drive_url": "https://docs.google.com/document/d/1_lPt7KjiFKnpT1e1IBgJA-uS140-hCL7Dazq5RnYf1E/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261208.md--1_lPt7KjiFKnpT1e1IBgJA-uS140-hCL7Dazq5RnYf1E.txt",
+      "sha256": "43f5cf81886ead8460198d7ec4a7dc3fccf7ffc04dd5f8b3f13cd50934324cdc",
       "source_status": "present"
     },
     {
@@ -3509,6 +3565,20 @@
       "drive_url": "https://docs.google.com/document/d/1eQk4LCwDD-aL6--ZrVErOvsE6HoJf5FXvQN5eHDK4PM/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261027-Shopify-AdditionalScripts-CustomPixelMigration.--1eQk4LCwDD-aL6--ZrVErOvsE6HoJf5FXvQN5eHDK4PM.txt",
       "sha256": "975a9cbd40ab51483dffb6a4b7ba048b6ad4c7f092f5393b85b119d0cf8e204d",
+      "source_status": "present"
+    },
+    {
+      "id": "1e_3dbMv2a4ZqzTgEGVHF7l9sxavoND02ZpXTHD49gEY",
+      "title": "IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T09:52:34.446Z",
+      "drive_url": "https://docs.google.com/document/d/1e_3dbMv2a4ZqzTgEGVHF7l9sxavoND02ZpXTHD49gEY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMi--1e_3dbMv2a4ZqzTgEGVHF7l9sxavoND02ZpXTHD49gEY.txt",
+      "sha256": "2383ae87717a9bd11682bc79663087e38c27812f5db2a8048548ca00e72d3378",
       "source_status": "present"
     },
     {
@@ -5225,5 +5295,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-08T09:30:34.598094+00:00"
+  "last_changed_at": "2026-12-08T12:34:08.361753+00:00"
 }

@@ -1,0 +1,49 @@
+﻿Research Record: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit
+* Source Signal IDs: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit
+* Source Signal References:
+   * Signal ID: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit | Generated At: 2026-12-08T17:25:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit.md | Source File Modified At: 2026-12-08T09:25:17.194Z
+|---|---|---|Underwriting)
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-08T17:53:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: ByteDance announced the discontinuation of Coze Enterprise Edition on Oct 29, 2026: new Enterprise Standard/Flagship purchases stopped Nov 30, 2026; legacy Volcano Engine plans shut down Dec 31, 2026 (23 days away); and current Enterprise plans shut down Dec 31, 2027 (Coze Official Notice, ChinaVenture, 2026-11-05). Coze's official notice states export/backup tools "will be clarified in a future announcement." Manual migration takes 1–2 days (medium workflow) to 3–5 days (complex multi-agent) per Agent (Tencent Cloud Dev, 2026-11-01, Tencent Cloud Dev, 2026-11-01). Existing CSDN browser-extension exporters (CSDN, 2026-11-06) explicitly warn they only dump raw JSON, cannot map Coze workflow nodes to Dify DSL, and break whenever Coze's DOM changes.
+   * Unknown: Exact % of Chinese SMEs and AI outsourcing studios still running production Coze bots ahead of Dec 31, 2026 / Dec 31, 2027 without source backups or regression evals, and whether they will pay ¥149–¥299 for a mapping + regression-eval kit.
+   * Decision-Critical Unknown: Whether affected SMEs and AI outsourcing teams will pay ¥149–¥299 for a vendor-neutral Coze -> Dify DSL / Bailian / ADP node-mapping & 50-question regression eval suite before Coze's promised official export announcement arrives.
+Gate Checks
+   * Money: 通過 (PASS) — Production WeCom/customer-service bots face Dec 31, 2026 (legacy) and Dec 31, 2027 (new Enterprise) shutdowns, with 1–5 engineering days per Agent rebuild (Tencent Cloud Dev).
+   * Mechanism: 通過 (PASS) — No official one-click export exists yet (Coze Notice), long-term memory is non-portable, and CSDN raw JSON dumpers cannot convert nodes to Dify DSL or verify post-migration accuracy (CSDN).
+   * Persistence: 通過 (PASS — 1 年雙階段退場窗口) — Acute Dec 31, 2026 legacy cutoff plus 12-month Enterprise cutoff through Dec 31, 2027.
+   * Capture: 通過 (PASS) — A 1–3 person team can ship a local Coze asset-inventory template + Coze->Dify DSL/Bailian/ADP node-mapping matrix + 50-question before/after API regression-eval Python script (¥149–¥299) with zero cloud hosting and zero Coze credential custody.
+Opportunity Hypothesis
+   * Opportunity Hypothesis: Coze (扣子) Enterprise Sunset Asset-Rescue, Dify/ADP Node-Mapping & Regression Eval Kit
+   * Source Signal IDs: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit
+   * Source Signal References:
+   * Signal ID: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit | Generated At: 2026-12-08T17:25:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit.md | Source File Modified At: 2026-12-08T09:25:17.194Z
+   * Money: Chinese SMEs & AI outsourcing studios migrating production Coze bots ahead of Dec 31, 2026 / Dec 31, 2027 cutoffs, saving 1–5 days of rebuild/QA per Agent (Tencent Cloud Dev).
+   * Mechanism: Structured export checklist (Prompts, chunking params, variables, API auth, WeCom bindings) + vendor-neutral Coze->Dify DSL/ADP/Bailian node mapping + 50-question dual-endpoint regression eval script prevents post-migration accuracy drops.
+   * Capture: One-time local kit (¥149–¥299, optional ¥499 1-hour Dify DSL alignment), zero SaaS infra, zero customer data custody.
+   * Durability: Dec 31, 2026 legacy cutoff + full-year 2027 Enterprise exit window (Coze Official Notice).
+   * Evidence:
+   * Coze Official Notice (2026-10-29) — Confirms Nov 30, Dec 31, 2026, and Dec 31, 2027 dates and lack of released export tools.
+   * Tencent Cloud Dev (2026-11-01) & Article 2773699 — Confirms 1–5 day per-Agent manual rebuild cost and advises not waiting for Coze's unscheduled export tool.
+   * CSDN Exporter Guide (2026-11-06) — Confirms raw JSON browser dumpers cannot convert Coze workflows to Dify DSL.
+   * Counter Evidence:
+   * Pending Official Export Tool: If ByteDance releases a clean one-click export/Dify-compatible DSL tool in mid-December 2026, asset-rescue urgency drops sharply.
+   * Cloud-Vendor Free Migration Support: Tencent Cloud ADP (Article 2773692) and Alibaba Bailian offer free migration guides/solutions-architect help to win migrating enterprise accounts.
+   * Critical Unknown: Whether Coze releases an official export tool before Dec 31, 2026 and whether Chinese SMEs/outsourcing studios will pay ¥149–¥299 for a neutral Dify mapping + regression eval kit.
+   * Falsification: If ByteDance ships an official lossless DSL exporter in Dec 2026 or >80% of target studios refuse paid ¥199 migration kits in favor of free Tencent/Alibaba onboarding.
+   * Next Test: Build a Coze->Dify node-mapping sheet + 50-line dual-endpoint regression eval Python script (90-minute budget) and recruit 3 migrating Coze builders on Juejin / V2EX.
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-08T17:53:00+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+Condition 2 & 3 met: All four gates are sufficiently answered; remaining critical unknown requires developer/studio validation ahead of Dec 31, 2026.
+Resume Condition
+N/A (HYPOTHESIS_READY).
+Learning Summary
+   * What became more likely: Positioning around Dify DSL mapping + before/after accuracy regression evals (rather than simple JSON scraping) differentiates cleanly from CSDN browser extensions and vendor-biased cloud guides.
+   * What became less likely: Competing on raw Coze JSON export against CSDN browser plugins.
+   * What did we rule out: Hosting a multi-tenant Coze-replacement SaaS or handling enterprise WeCom credentials.

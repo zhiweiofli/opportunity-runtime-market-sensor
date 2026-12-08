@@ -1,0 +1,36 @@
+﻿Research Record: IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit
+* Source Signal IDs: IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit
+* Source Signal References:
+   * Signal ID: IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit | Generated At: 2026-12-08T17:25:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit.md | Source File Modified At: 2026-12-08T09:25:16.637Z
+|---|---|---|Level**: R2 (Economic Underwriting)
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-08T17:52:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Microsoft deprecated the legacy Azure DevOps WIF issuer (vstoken.dev.azure.com) on July 1, 2026 with final shutdown on July 1, 2027 (Microsoft DevBlog, 2026-06-22). Portal updates only convert 1 connection at a time, Terraform-managed connections were unsupported as of Aug 2026, and MigrateToEntraIssuer returns HTTP 200 on failures. However, Azure MVP Shaun Wilkinson (Sysadmin Central, 2026-07-01) already published the complete working PowerShell bulk-migration script for free—explicitly excluding multitenant apps (AzureADMultipleOrgs) and documenting the exact Base64URL Guid.ToByteArray flexible-FIC subject formula—and it was widely syndicated in Azure Weekly #570 (2026-07-05) and TLDR DevOps (2026-07-31).
+   * Unknown: Exact % of Azure DevOps orgs with 20+ connections that remain unmigrated ahead of July 2027.
+   * Decision-Critical Unknown: Whether technical Azure DevOps / Terraform / Entra ID engineers will pay $99–$149 for a local PowerShell audit script when free working PowerShell bulk-migration scripts (with multitenant exclusion) are already published and Microsoft continues shipping official CLI/portal updates through July 2027.
+Gate Checks
+   * Money: 通過 (PASS) — Enterprise DevOps teams with 20–100s of service connections face CI/CD auth failure on July 1, 2027 and production outage risk if SignInAudience is misconfigured (r/AZURE, 2026-07-02).
+   * Mechanism: 通過 (PASS) — Portal manual UI does not scale, MigrateToEntraIssuer returns HTTP 200 silently on error, and Terraform state reconciliation requires care (Sysadmin Central).
+   * Persistence: 部分通過 (PARTIAL — 7 個月窗口，且原廠持續補齊 CLI) — Hard cutoff is July 1, 2027, during which Microsoft is expected to expand CLI/official migration support.
+   * Capture: 未通過 (FAIL — 免費開源腳本已完整覆蓋 + 技術買家付費意願極低) — Two structural blockers:
+   * Free Working Community Script: Sysadmin Central (2026-07-01), Azure Weekly #570, and TLDR DevOps already distribute the exact PowerShell bulk-migration + multitenant-exclusion script and Guid.ToByteArray FIC formula for $0.
+   * Technical Buyer Culture: Azure DevOps / Terraform / PowerShell engineers routinely run and adapt free community PowerShell scripts (or wait for official Azure CLI updates) rather than buying $149 third-party PowerShell scripts.
+Evidence
+   1. Microsoft DevBlog (2026-06-22) — Confirms July 1, 2027 shutdown, multitenant exclusion, and Aug 2026 Terraform gap.
+   2. Sysadmin Central (2026-07-01) & TLDR DevOps (2026-07-31) — Publishes the complete free PowerShell bulk-migration script (MigrateToEntraIssuer) with multitenant app exclusion and Base64URL subject calculation.
+   3. r/AZURE (2026-07-02) — Confirms admin demand for bulk scripts.
+Counter Evidence
+   1. Free Working Script Already Syndicated: Complete PowerShell script handling bulk MigrateToEntraIssuer and excluding AzureADMultipleOrgs is already free on Sysadmin Central and Azure Weekly #570.
+   2. Low WTP Among DevOps/PowerShell Engineers: Target buyers are technical engineers comfortable running PowerShell/Terraform scripts themselves.
+Stop Reason
+Condition 1 & 2 met: Free syndicated community PowerShell script plus low technical-buyer WTP for paid PowerShell audit scripts fail the Capture gate.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: DevOps/sysadmin migration frictions where working PowerShell/CLI scripts are already shared free in newsletters (Azure Weekly, TLDR DevOps) do not support $99–$149 standalone script sales.
+   * What became less likely: Charging $149 for an Azure DevOps PowerShell WIF audit script.
+   * What did we rule out: Paid third-party Azure DevOps WIF PowerShell migration scripts.

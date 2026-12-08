@@ -1,0 +1,34 @@
+﻿Research Record: IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit
+* Source Signal IDs: IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit
+* Source Signal References:
+   * Signal ID: IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit | Generated At: 2026-12-08T17:25:00+08:00 | Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit.md | Source File Modified At: 2026-12-08T09:25:18.140Z
+|---|---|---|Underwriting)
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-08T17:54:00+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known: Kubernetes 1.34 hit EOL Oct 27, 2026 (EKS 1.34 entered 6× extended support pricing Dec 2, 2026) and K8s 1.35 hits EOL Feb 28, 2027, forcing upgrades to 1.36/1.37 where containerd 2.0+, cgroup v2, SELinuxMount, and cAdvisor metric/flag removals apply (Devoriales, 2026-07-30, r/Tidra, 2026-08-01). However, cloud providers already ship free native pre-upgrade checks—e.g. AWS EKS Upgrade Insights (aws eks list-insights) (SquareOps, 2026-11-11)—while free kubectl preflight one-liners for SELinuxMount (kubectl get csidriver -o custom-columns=...), add-on matrices, and node AMIs are already published (Marcin Cuber, 2026-10-19), alongside free OSS scanners (pluto, kubent).
+   * Unknown: Exact % of non-EKS / self-managed K8s 1.34/1.35 clusters running custom Golden AMIs with cgroup v1 or containerd 1.x.
+   * Decision-Critical Unknown: Whether DevOps/SRE engineers who already run kubectl, pluto/kubent, and cloud-native EKS Upgrade Insights will pay $49–$99 for a 120-line read-only bash/Python preflight script.
+Gate Checks
+   * Money: 通過 (PASS) — EKS 1.34 6× extended support pricing (Dec 2, 2026) and K8s 1.35 Feb 28, 2027 EOL force upgrades (Devoriales).
+   * Mechanism: 通過 (PASS) — containerd 1.x, cgroup v1, SELinuxMount, and cAdvisor metric removals sit below the K8s API layer (r/Tidra).
+   * Persistence: 未通過 (FAIL — 雲廠原生預檢 + 免費社群腳本覆蓋) — AWS EKS Upgrade Insights (aws eks list-insights) (SquareOps) and free step-by-step kubectl preflight guides (Marcin Cuber) already cover upgrade readiness and SELinuxMount checks for free.
+   * Capture: 未通過 (FAIL) — Kubernetes SREs/DevOps engineers are highly technical OSS-first buyers who write/copy kubectl & bash checks for free (pluto, kubent, eks list-insights) and will not pay $49–$99 for a read-only CLI script.
+Evidence
+   * Devoriales (2026-07-30) & r/Tidra (2026-08-01) — Confirm K8s 1.36/1.37 containerd 2.0, cgroup v2, SELinuxMount, and cAdvisor breaking changes.
+   * SquareOps EKS 1.37 Guide (2026-11-11) — Confirms free native AWS EKS Upgrade Insights (aws eks list-insights) and 1.34 -> 1.35 -> 1.36 -> 1.37 upgrade checks.
+   * Marcin Cuber EKS 1.36->1.37 Guide (2026-10-19) — Publishes exact free kubectl get csidriver / seLinuxChangePolicy / add-on preflight commands.
+Counter Evidence
+   * Free Cloud-Native & Community Preflight: EKS Upgrade Insights and free Medium/GitHub kubectl scripts already cover the pre-upgrade checklist (SquareOps, Marcin Cuber).
+   * OSS-First SRE Buyer Culture: SREs expect kubectl / pluto / kubent plugins to be open-source, not $49–$99 paid scripts.
+Stop Reason
+Condition 1 & 2 met: Cloud-native preflight tools (EKS Upgrade Insights) and free kubectl runbooks plus OSS-first SRE buying behavior fail Persistence and Capture gates.
+Resume Condition
+N/A (KILL).
+Learning Summary
+   * What became more likely: Kubernetes upgrade preflight checks belong to free OSS (kubent/pluto) and cloud-provider native insights (EKS Upgrade Insights).
+   * What became less likely: SREs paying $49–$99 for a 120-line read-only bash/Python kubectl preflight script.
+   * What did we rule out: Paid third-party Kubernetes 1.35->1.37 node-runtime read-only audit CLIs.
