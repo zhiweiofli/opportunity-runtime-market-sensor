@@ -749,6 +749,20 @@
       "source_status": "present"
     },
     {
+      "id": "16hFz-whL6WE61sYTrrSKv004WKW2LATy4vbNldHzaoU",
+      "title": "UW-20261209-SmallSalon-Form8846FICATipCredit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T17:27:11.971Z",
+      "drive_url": "https://docs.google.com/document/d/16hFz-whL6WE61sYTrrSKv004WKW2LATy4vbNldHzaoU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261209-SmallSalon-Form8846FICATipCredit.md--16hFz-whL6WE61sYTrrSKv004WKW2LATy4vbNldHzaoU.txt",
+      "sha256": "c8726bb13c03e9fb7004e8c31ff0aedf766f9535e5710541432651fa2574dcee",
+      "source_status": "present"
+    },
+    {
       "id": "16vjsQ8EmGc7_8-O-ZwK0uSOmI87AjV-Ytu-wkSKipTM",
       "title": "Research-Friction-2026-11-14-Xbox-GTA6-Preorder-Payment-Auth-Failure.md",
       "folder_path": [
@@ -1943,6 +1957,20 @@
       "drive_url": "https://docs.google.com/document/d/1Lu4HGTy-uxV4ocdXjv9rxCbPMovQUX1PHWFPNh2uRTA/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261123-SmallContractor-WorkersCompAuditDispute.md--1Lu4HGTy-uxV4ocdXjv9rxCbPMovQUX1PHWFPNh2uRTA.txt",
       "sha256": "e3068c82470f573b8bbf89af1e3b175599df77c274054408d9c0bf53384235f1",
+      "source_status": "present"
+    },
+    {
+      "id": "1M-srvOPfq-IJCSAhzPl-48n7tQcU6y1_Sk9s-dASFFU",
+      "title": "UW-20261209-Homebuyer-TitleInsuranceReissueRate.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-08T17:27:13.384Z",
+      "drive_url": "https://docs.google.com/document/d/1M-srvOPfq-IJCSAhzPl-48n7tQcU6y1_Sk9s-dASFFU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261209-Homebuyer-TitleInsuranceReissueRate.md--1M-srvOPfq-IJCSAhzPl-48n7tQcU6y1_Sk9s-dASFFU.txt",
+      "sha256": "9dc02878b2cad6249003eec40425340346918c185259b732aa7755f3bf22065c",
       "source_status": "present"
     },
     {
@@ -5295,5 +5323,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-08T12:34:08.361753+00:00"
+  "last_changed_at": "2026-12-08T18:31:43.814650+00:00"
 }

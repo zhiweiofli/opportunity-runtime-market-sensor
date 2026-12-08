@@ -1,0 +1,96 @@
+﻿signal_id: UW-20261209-Homebuyer-TitleInsuranceReissueRate
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: 截至2026年9月–10月核实（Atlantic Title Firm 2026-09更新佛州费率表、AmeriSave 2026-10及Nevada Real Estate Group 2026-07再融资分析），随着2023–2025年高位利率（6.5%–8%）购房群体在2026年进入再融资或短期换房潮，佛罗里达、德克萨斯、科罗拉多、纽约、宾夕法尼亚等实行法定/备案产权险费率（Promulgated/Filed Rates）的州均规定了36%–42%甚至高达40%–60%的“产权险再发行折扣（Reissue Rate / Substitution Rate）”及$25同步发行折扣（Simultaneous Issue）。然而Atlantic Title Firm明确披露：“再发行抵扣永远不会自动生效（the reissue credit is never applied automatically）”——许多过户代理（Closing Agent）懒得主动排查旧保单，直接按全额原始费率出单，导致买家或再融资借款人平白多付$645–$2,045。
+money: 涉及全美每年数百万起住宅与小型商业房产再融资（Refinance）及3年内转售交易。以佛罗里达州2026年9月现行法定费率（FAC 69O-186.003）为例：保额$300,000全额保费$1,575 vs 再发行费率$930（立省$645，省41%）；保额$500,000全额$2,575 vs 再发行$1,530（立省$1,045，省41%）；保额$1,000,000全额$5,075 vs 再发行$3,030（立省$2,045，省40%）（E1）。由于房地产过户律师或买家经纪不逐一核对Loan Estimate/Closing Disclosure上的产权险阶梯算法，而普通借款人更找不到几年前购房文件夹里的“原业主产权保单（Prior Owner's Policy）”副本或不懂向原过户公司调档，导致大量合法折扣在过户签字时直接流失。
+evidence:
+- id: E1
+  source: https://atlantictitlefirm.com/florida-title-insurance-reissue-rate-calculator
+  source_date: '2026-09-01'
+  accessed_at: '2026-12-09T01:30:00+08:00'
+  fact: 全文核实：援引佛州行政法典FAC 69O-186.003公布2026年9月完整法定再发行费率表（$300k省$645、$500k省$1,045、$1M省$2,045，叠加$25同步发行折扣）；明确指出“reissue credit is never applied automatically，许多产权公司懒得去查，买家或借款人就直接多付了钱”，且必须提交原业主产权保单（Prior Owner's Policy）副本方可解锁。局限：为佛州产权公司计算器与实务指南。
+- id: E2
+  source: https://www.amerisave.com/learn/noclosingcost-refinance-in-complete-guide-to-refinancing-without-upfront-fees
+  source_date: '2026-10-13'
+  accessed_at: '2026-12-09T01:28:00+08:00'
+  fact: 仅读取搜索摘要（Search Snippet）：2026年10月再融资指南确认再发行费率可节省40%–60%产权险费用，并提醒借款人“如果预估单未体现该折扣，必须主动向过户方提出”。局限：未读取全文。
+- id: E3
+  source: https://www.firstintegritytitle.com/reissue-rates-explained/
+  source_date: null
+  accessed_at: '2026-12-09T01:28:00+08:00'
+  fact: 仅读取搜索摘要（Search Snippet）：科罗拉多/亚利桑那产权公司说明即使新交易更换了完全不同的产权承保商，只要能提供旧保单出具日期与凭证，依然享有10%–50%再发行折扣。局限：未读取全文。
+mechanism: 事实：再发行与同步发行折扣属于法定/备案刚性费率权利，但在实操中被两重摩擦卡死——1）借款人拿到Loan Estimate（LE）或Closing Disclosure（CD）时看不懂第C/H栏的产权保费是按“Original全额”还是“Reissue折扣”算出来的（E1, E2）；2）即便知道有折扣，往往因为找不到3–7年前买房时的“Prior Owner's Policy Schedule A”，不知如何从旧结算单（ALTA/HUD-1）或县土地登记契据（Deed Recording）倒查出原过户行与承保商调取副本（E1）。推断：AI代理可读取用户上传的《Loan Estimate / Closing Disclosure PDF》与可选的旧购房文件夹/邮箱检索结果，1分钟完成两件事：1）按所在州法定/备案阶梯费率自动反算“当前报价 vs 应享Reissue/Simultaneous费率”，精准算出多收的美元数（如$645–$2,045）；2）若用户找不到旧保单，自动从旧ALTA结算单或县公开Deed记录中提取原过户机构、过户日期与保单号，一键生成《致新过户行再发行折扣核减函 + 致原产权行旧保单副本调取函》。
+persistence: Structural
+next_question: 在佛罗里达、德州、科罗拉多等再发行折扣显著各州近12个月的再融资及短期转售借款人中，有多少比例在Closing Disclosure上被按全额原始费率多收了$500–$2,000，且愿在过户前支付$49–$79做一键核价与旧保单调取包？
+task_version: uneconomic-work@0.1
+generated_at: '2026-12-09T01:36:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: 再融资借款人或短期换房买家在过户前审查Loan Estimate/Closing Disclosure产权险收费阶梯、反算是否漏算Reissue/Simultaneous折扣，并从历史购房文件或县登记记录定位原产权保单（Schedule A）副本发给新过户代理
+  structure: 昂贵信息获取 / 规则遵从 / 注意力瓶颈
+  abandoned_value: 每次再融资或转售过户因过户行未主动适用再发行/同步发行折扣而多付的$445–$2,045+现金保费（E1, E2）
+  human_failure_reason: 过户行默认不主动核查旧保单，普通借款人看不懂LE/CD复杂收费名目与各州分段费率表，且嫌翻找多年前纸质/邮箱过户文件并向旧产权公司索要副本太麻烦，往往签字时直接放弃（E1, E2）
+ai_unlock:
+  changed_cost: 将LE/CD保费阶梯反算校验、旧购房邮箱/结算单抽取原产权公司与保单号及双封调档/抗辩函生成从数小时研究降至2分钟自动核验
+  capability_basis: LE/CD多模态PDF解析 + 各州（FL/TX/CO/NY/PA等）法定再发行阶梯算式库 + 旧结算单/保单线索抽取与调档函生成（E1, E3）
+  limitations: 1）若房产此前从未购买过Owner's Title Policy（如部分全现金直购或多年继承无保险），则依法不享有再发行折扣（E1）；2）极少数由原保单承保商跨区调档仍需人工等待1–3个工作日，AI只能自动发函索取不能直接入侵承保商内网
+unit_economics:
+  unit: 1笔购房/再融资交易的LE/CD产权险再发行折扣审计、旧保单定位与过户行核减函包生成
+  currency: USD
+  region_and_date: 美国实行再发行折扣重点州（FL/TX/CO/NY/PA） / 2026年12月
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: AI全流程成本涵盖LE/CD PDF解析、州别阶梯费率计算、历史文件检索及函件生成；不含过户律师审核费与获客成本（CAC）
+  excluded_or_unknown_costs: 现实中再融资/转售LE初版漏算再发行折扣的真实发生率、旧保单成功调回率及获客成本（CAC）尚未取得公开普查数据，严格置为null
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: E1–E3证实了单笔交易$445–$2,045的明确折扣锚点以及“从不自动适用、过户行常懒得查”的行业现实，AI解析标准联邦LE/CD表格并按各州公布费率反算在技术上高度成熟，判定为Plausible；因缺乏漏算发生率大盘统计，数值严格置为null
+value_capture:
+  beneficiary: 在FL、TX、CO、NY、PA等州办理再融资或购买3年内转售房的个人房主、小型房产投资客及希望帮客户省钱成交的独立贷款经纪（Loan Officer）（E1, E2）
+  payer: 借款人/买家本人，或希望在竞争中用“帮客户省$1,000过户费”赢单的独立抵押贷款经纪（Mortgage Broker）/房产经纪
+  payment_evidence: 房主对过户前核对Loan Estimate省钱有强诉求，但过户属低频消费（几年一次），直接C端投放CAC风险高，需重点验证通过独立Loan Officer或再融资比价工具导流的获客经济性
+  capture_node: 借款人刚收到贷款方发来的《Loan Estimate (LE)》或过户前3天《Closing Disclosure (CD)》时介入
+  pricing_hypothesis: 假设采用“免费上传LE/CD测算是否被多收产权险 + $49旧保单定位调档与过户行核减包（或向独立Loan Officer按$99/月团队版授权）”；标记为待验证商业假设
+  customer_net_benefit: 过户前2分钟识别$645–$2,045隐性溢价并拿回旧保单，直接减少过户当天现金支出（Cash to Close）
+scale:
+  aggregation_unit: 每次住宅/商业抵押贷款再融资或房产买卖过户收到LE/CD时
+  repeatability: 联邦LE与CD格式全美100%统一（TRID标准表格），且FL、TX等州法定费率全州统一，一次建模即可复用全州交易
+  reachable_volume: null
+  basis: 尚未统计全美实行再发行折扣各州每年实际漏算折扣的过户总笔数，reachable_volume置为null
+action_loop:
+  observe: 用户上传当前交易《Loan Estimate / Closing Disclosure PDF》及可选的历史购房结算单（ALTA/HUD-1）或物业地址
+  judge: 提取Section C/H中的Owner's/Lender's Title Insurance报价与贷款/购房金额，按所在州法定费率表反算是否被按全额Original Rate计费，并测算Reissue + Simultaneous最大可省差额
+  act: 若存在多收且用户缺少旧保单，从旧结算单或公开契据记录定位原过户行，生成《致原产权行Prior Policy调取请求信》与《致当前过户行Reissue Credit调整要求函》
+  verify: 用户发函后比对新版Closing Disclosure的Title Insurance金额栏，确认$445–$2,045折扣已实际扣减
+required_access:
+  resources: 用户自有TRID标准LE/CD PDF、历史结算单及公开的州保险局/产权协会费率表
+  availability: Available
+  authorizer: 借款人/买家本人直接上传文件
+  authorization_status: 用户自有过户文件与州公开费率表，无需接入MLS或产权公司内部系统
+  basis: 纯基于用户侧标准PDF与公开法定费率计算，无牌照或私有接口壁垒
+defensibility:
+  basis: 通用LLM常算错各州分段递减的千分比产权费率（如FL $0–$100k vs $100k–$1M分层及$25同步发行）；壁垒在于精确维护全美主要法定费率州的公式引擎，并与独立抵押贷款经纪（Loan Officer）获客渠道结合
+  alternatives_and_counterevidence: 1）现有替代：部分透明产权公司（如Atlantic Title Firm）提供免费州级计算器并主动帮客户查旧保单（E1）；2）最强反证：C端过户属低频事件，直接靠付费广告获客可能重蹈低频工具CAC过高的覆辙（需优先测试Mortgage Broker B2B2C渠道或免费计算器SEO自然流量）
+personal_actionability:
+  fit: Conditional
+  target_customer: 2026–2027年在FL、TX、CO、NY、PA办理再融资或买二手房的借款人，及独立抵押贷款经纪（Loan Officer）
+  deliverable: 一份《LE/CD产权险多收诊断表 + 旧保单调档函与Reissue核减函PDF》
+  customer_entry: 独立Mortgage Broker社群、r/FirstTimeHomeBuyer、r/RealEstate及“Florida / Texas title insurance reissue rate calculator”长尾SEO
+  prerequisites: 因C端低频易受CAC挤压，必须验证自然SEO计算器或Loan Officer B2B2C渠道，避免高价买量
+  basis: TRID标准PDF与各州公开费率极易实现，但因过户低频导致获客路径敏感，适配度评为Conditional
+seven_day_experiment:
+  critical_unknown: 实际再融资/二手房交易的Loan Estimate初版中，未自动计入Reissue/Simultaneous折扣的比例有多高，以及独立Loan Officer是否愿把该工具作为帮客户省钱的免费获客/成交辅助采购
+  test: 调研r/RealEstate、r/FirstTimeHomeBuyer与r/Mortgages近12个月关于“title insurance reissue rate / closing disclosure overcharge”的真实帖子，并访谈3–5位FL/TX独立Loan Officer或房产经纪，实测10份脱敏LE/CD样本
+  artifact: 1份《10份LE/CD产权险Reissue漏算实测表》及1套FL/TX标准TRID计算验证脚本
+  time_and_cost_budget: 7天内完成，预算<$10（纯公开检索与脚本测试）
+  success_signal: 在至少30%+样本中发现明确未计入的Reissue/Simultaneous折扣，且受访Loan Officer认可该自查工具能帮其报价明显低于竞争对手
+  kill_signal: 主流贷方与产权公司在2026年已普遍在LE初版自动套用再发行费率，或用户普遍直接用当地产权公司免费计算器解决

@@ -1,0 +1,96 @@
+﻿signal_id: UW-20261209-SmallSalon-Form8846FICATipCredit
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: 截至2026年12月7日核实（Accounting Freedom 2026-12-07、Keiter CPA 2026-11-16及IRS Form 8846 2025/2026年12月最新指引），2025年7月4日签署的《大而美法案》（OBBBA, Public Law 119-21）首次将原仅限餐饮酒吧行业享受的IRC § 45B雇主FICA小费税收抵免（按员工合资格小费的7.65%等额抵减联邦所得税，未使用额度可回溯1年或结转20年）正式永久扩展至美发沙龙、理发店、美甲工作室、医美护肤与水疗按摩（Beauty Service Businesses），追溯自2025年1月1日起生效（首次在2026年申报的2025税年企业税表Form 8846上兑现）。但与餐饮业（适用$5.15/小时基线且无小费占比门槛）不同，美业面临两项极易踩空的法定门槛：1）年度总小费必须达到美业服务总收入的15%以上；2）按员工每月工时扣除“补足$7.25/小时联邦最低工资”所需小费额，且必须严格剔除租椅自雇人员（Booth Renters）与强制服务费（Service Charges）。
+money: 涉及全美数十万家雇有W-2员工的独立美发沙龙、理发店、美甲与SPA工作室（通常5–25名员工）。Accounting Freedom 2026年12月7日测算显示：一家年W-2可抵免小费达$200,000的中小型沙龙，每年可直接获得约$10,000–$15,300的等额联邦所得税抵免（7.65%）（E1）。然而多数美业店主不仅从未听说该新政，且其POS系统（Square/Vagaro/Clover）与普通薪酬/代账CPA往往将小费、提成与租椅分成混记在单笔银行入账中，无法按月逐人拆出“工时×$7.25缺口扣减”与15%总收入测试底稿，导致大量沙龙在2025/2026报税季直接漏领数千至上万美元税收抵免（E1, E3）。
+evidence:
+- id: E1
+  source: https://www.accountingfreedom.com/fica-tip-credit-salons-spas-barbershops/
+  source_date: '2026-12-07'
+  accessed_at: '2026-12-09T01:30:00+08:00'
+  fact: 全文核实：详述OBBBA将IRC § 45B（7.65% FICA Tip Credit，Form 8846）自2025税年起扩展至美发/美甲/美容/水疗业；指出多数美业店主从未听说或误以为不适用，且“大多数企业卡死在薪酬记录无法证明（payroll records cannot prove it）”——必须通过15%总服务收入测试、剔除Booth Renters与强制服务费，并按月计算$7.25/hr最低工资差额；测算$200k年小费沙龙可获$10,000–$15,300/年抵免，并提醒2026年W-2须新增小费与职业代码分列。局限：为专精CPA事务所指南。
+- id: E2
+  source: https://keitercpa.com/blog/fica-tip-credit-tax-saving-opportunity-restaurants-salons-spas/
+  source_date: '2026-11-16'
+  accessed_at: '2026-12-09T01:30:00+08:00'
+  fact: 全文核实：对比餐饮业（$5.15/hr基线）与美业（$7.25/hr联邦最低工资基线）在Form 8846上的计算差异；强调必须严格区分自愿小费与强制服务费（后者不合资格），且指出雇主可对3年未过时效开放年度做合规复核。局限：为中型CPA所科普文章，未披露单独编制Form 8846工作底稿收费。
+- id: E3
+  source: https://www.irs.gov/pub/irs-pdf/f8846.pdf
+  source_date: '2025-10-30'
+  accessed_at: '2026-12-09T01:28:00+08:00'
+  fact: 仅读取搜索摘要（Search Snippet，IRS 2025 Form 8846官方表格及2026年12月修订草案i8846--dft.pdf）：确认2025年后美业雇主正式纳入Form 8846适用范围，明确规定美业须按每月工时×$7.25/小时扣除基本工资不足部分，并可在原申报截止日起3年内通过修正申报补领。局限：未读取完整PDF全文。
+mechanism: 事实：虽然税法已于2025税年向美业开放7.65% Form 8846抵免，但普通中小沙龙老板与通用报税CPA普遍面临三重衔接断点——1）通用CPA习惯了餐饮业$5.15规则而不熟悉美业新规与15%总收入测试（E1, E2）；2）Square/Vagaro/Clover POS导出的流水常混杂W-2员工、1099租椅技师、产品零售收入与强制服务费，会计端缺乏“逐人逐月工时×$7.25缺口”的自动转换底稿（E1）；3）2026年W-2还新增了职业代码与合格小费分列要求（E1）。推断：AI代理通过一键读取沙龙POS年度销售/小费导出表（Square/Vagaro/Boulevard/Toast）及薪酬系统（Gusto/ADP/Homebase）月度工时薪资CSV，自动剥离1099租椅人员与强制服务费、跑出15%美业服务收入达标校验、按IRS Form 8846官方算式逐人逐月扣除$7.25/hr缺口并算出7.65%精确抵免额，生成《CPA直接可用Form 8846工作底稿 + 2026 W-2小费职业代码核对表》，可将原本需要专业CPA手工梳理数小时的数据清洗压缩至10分钟。
+persistence: Structural
+next_question: 在雇有5名以上W-2员工的美国独立美发、美甲与SPA沙龙中，2025税年（2026年报税季）因CPA未主动提及或POS/薪酬记录未分账而漏报Form 8846的比例，以及沙龙主/独立Bookkeeper对自动化底稿包的付费意愿是多少？
+task_version: uneconomic-work@0.1
+generated_at: '2026-12-09T01:36:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: 雇有W-2员工的独立美发/美甲/水疗沙龙核对POS与薪酬记录、剥离1099租椅技师与强制服务费、测算15%美业服务总收入门槛、按月逐人计算$7.25/hr最低工资差额，并整理供CPA填报IRS Form 8846及2026 W-2分列的工作底稿
+  structure: 规则遵从 / 昂贵信息获取 / 长尾维护
+  abandoned_value: 沙龙因不知2025新政或POS/薪酬数据未分离而每年漏领的$3,000–$15,300+等额联邦FICA小费税收抵免（E1）
+  human_failure_reason: 美业店主不知新政，通用报税CPA嫌从POS（Square/Vagaro）与薪酬软件逐月拆出“W-2自愿小费+工时×$7.25缺口”太耗时且默认跳过；沙龙POS与普通账本通常把小费与刷卡入账混在一起（E1）
+ai_unlock:
+  changed_cost: 将POS小费报表与薪酬月度工时CSV的交叉清洗、1099/服务费剔除、15%门槛检验及Form 8846逐月$7.25差额算表的人工会计工时从数小时降至10分钟出稿
+  capability_basis: POS（Square/Vagaro/Clover）与薪酬CSV多源对齐 + OBBBA 15%收入测试与Form 8846 $7.25/hr官方公式引擎 + 2026 W-2职业代码自检清单（E1, E2, E3）
+  limitations: 1）若沙龙历史上完全未通过W-2薪酬系统申报员工现金小费（未缴过7.65%雇主FICA税），则不能对未缴税小费申请抵免，只能先整改2026年薪酬设置（E1）；2）若沙龙全部采用1099租椅（Booth Renters）或未达15%总小费比例则不合资格（E1）
+unit_economics:
+  unit: 1家美业沙龙单税年Form 8846资格检验（15%门槛）、POS与薪酬对账清洗及CPA工作底稿生成
+  currency: USD
+  region_and_date: 美国市场 / 2026年12月
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: AI全流程成本包括POS与薪酬CSV/PDF解析、15%测试与$7.25/hr逐月算表、Form 8846底稿与W-2自检表生成；不含CPA整体报税费与获客成本（CAC）
+  excluded_or_unknown_costs: 美业沙龙实际通过15%测试且雇有W-2员工的精准占比、单店平均年度可抵免额及获客成本（CAC）尚未取得公开普查数据，严格置为null
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: E1–E3证实了2025/2026年OBBBA刚性新政扩展（$10k–$15.3k/年潜在抵免）以及“POS与薪酬记录断层导致漏领”的明确痛点，AI对齐两套CSV并跑Form 8846公式在技术上完全确定，判定为Plausible；因缺乏美业沙龙实测采用率与均额统计，数值严格置为null
+value_capture:
+  beneficiary: 雇有3名以上W-2员工的美国独立美发沙龙、理发店、美甲工作室与SPA/医美诊所（E1, E2）
+  payer: 沙龙店主本人（为其CPA提供即用底稿或发现遗漏后做2025年修正申报），或服务美业客户的独立Bookkeeper/中型CPA事务所
+  payment_evidence: 市场已有美业专精CPA（如Accounting Freedom、GT Tax）围绕Form 8846吸引客户转所（E1），但面向$79–$149独立底稿工具包的付费意愿属待验证假设
+  capture_node: 1）2026年底–2027年4月报税季沙龙主导出年度POS与薪酬汇总准备交CPA时；2）已报完2025税表的沙龙主发现漏领后准备在3年窗口内提交修正申报（Amended Return）时
+  pricing_hypothesis: 假设采用“免费输入W-3 Line 7或估算年小费测算可抵免金额与15%门槛 + $99单店年度Form 8846 CPA工作底稿与W-2配置包（含修正申报核对表）”；标记为待验证商业假设
+  customer_net_benefit: 以百美元级成本即可避免漏领数千至上万美元等额税额抵免，同时提前把2026 W-2小费分列与职业代码合规一次跑通
+scale:
+  aggregation_unit: 符合条件的美业沙龙每个报税年度（及2025年可追溯修正窗口）
+  repeatability: 联邦Form 8846与OBBBA 15%/$7.25规则全美50州完全统一，且美业POS（Square/Vagaro/Boulevard）与薪酬（Gusto/ADP）报表格式高度集中
+  reachable_volume: null
+  basis: 尚未统计全美雇有W-2员工（非纯1099租椅）且达15%小费比例的美业沙龙精确总数，reachable_volume置为null
+action_loop:
+  observe: 沙龙主或记账员上传POS年度服务收入与小费明细表（区分服务vs零售/自愿vs强制服务费）及薪酬系统月度员工工时/基本工资导出CSV
+  judge: 剥离1099租椅人员与强制服务费，检验“合格美业小费 / 美业服务总收入 >= 15%”；逐名W-2员工、逐月计算$7.25/hr联邦最低工资缺口并扣减超限部分，核算7.65%总抵免额
+  act: 输出填妥数据的《IRS Form 8846工作底稿 + 逐月逐人明细审计表 + 致CPA交接说明 + 2026 W-2职业代码自检清单》
+  verify: 沙龙主将底稿交CPA并入Form 1120S/1065/1040（或提交2025修正申报），核对税表Form 3800 Line 4f抵免落地及退税/减税额
+required_access:
+  resources: 沙龙自有POS导出报表与薪酬导出CSV（无需直连IRS或POS官方私有API）
+  availability: Available
+  authorizer: 沙龙店主或授权记账员直接上传文件
+  authorization_status: 用户自有经营数据，无需CPA或税务代理牌照即可生成工作底稿
+  basis: 定位为“给现有CPA的数据清洗与Form 8846算表工作底稿工具”，最终签字报税仍由沙龙CPA完成，无执业准入壁垒
+defensibility:
+  basis: 通用会计软件（QuickBooks/Gusto）暂未普遍内置“美业15%测试+POS服务零售拆分+$7.25/hr逐月算表”一体底稿；壁垒在于沉淀Vagaro/Square/Boulevard等美业POS解析器与快速抢占2025/2026新政红利心智
+  alternatives_and_counterevidence: 1）现有替代：换用专精餐饮/美业的CPA事务所（E1），或由现有CPA手工在Excel中核对；2）最强反证：未来1–2年内Gusto/ADP/Square Payroll自身可能原生上线针对美业的Form 8846一键报表，压缩独立清洗工具的时间窗口；且很多小美甲/理发店采用纯Booth Rental（1099）模式导致不适用（E1）
+personal_actionability:
+  fit: Good
+  target_customer: 雇有3–20名W-2员工、使用Square/Vagaro/Clover且尚未申报2025年Form 8846的美国独立美发沙龙、水疗中心与美甲店
+  deliverable: 一份《美业Form 8846 15%合规测试 + 逐人逐月$7.25抵免底稿 + 2026 W-2配置清单PDF》
+  customer_entry: 沙龙业主社群（r/hairstylist, r/Esthetics, Salon Today社群）、美业Bookkeeper社群及“Form 8846 salon FICA tip credit calculator”长尾SEO
+  prerequisites: 必须严格核验“W-2员工 vs Booth Renter”以及“是否实际已代扣代缴FICA税”，严禁替未报税现金小费编造抵免
+  basis: 2025/2026新政刚性爆发、单户价值高达$10k+、无需执业资质即可交付，非常适合个人/小团队在7天内验证
+seven_day_experiment:
+  critical_unknown: 雇有W-2员工的美国独立沙龙主中，2025税年实际漏报Form 8846的比例有多高，以及现有Gusto/Square Payroll是否已完全自动算出美业$7.25缺口
+  test: 调研美业店主论坛与r/tax近6个月关于“Form 8846 salon / FICA tip credit beauty”的讨论，并核查Square Payroll/Gusto/Vagaro帮助中心文档对2025/2026美业Form 8846报表的原生支持度
+  artifact: 1份《主流沙龙POS/薪酬软件Form 8846原生支持现状表》及1套可用样本CSV测试的$7.25算表原型
+  time_and_cost_budget: 7天内完成，预算<$10（纯公开检索与脚本原型）
+  success_signal: 证实主流沙龙POS与普通Payroll未自动完成“15%服务收入测试+POS服务费剥离+$7.25逐月算表”，且沙龙主/记账员对$99底稿包反馈强烈
+  kill_signal: 确认Gusto/Square Payroll/ADP已全量免费内置美业15%测试与一键Form 8846导出，且绝大多数美业CPA已主动覆盖
