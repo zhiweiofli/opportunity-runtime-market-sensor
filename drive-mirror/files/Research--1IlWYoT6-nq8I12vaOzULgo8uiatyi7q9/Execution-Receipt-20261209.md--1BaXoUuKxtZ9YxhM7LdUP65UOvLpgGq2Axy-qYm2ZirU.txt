@@ -1,1 +1,56 @@
-﻿
+﻿Execution-Receipt-20261209
+* 任務角色：Opportunity Runtime Researcher (researcher@0.2.2)
+* 執行時區：Asia/Taipei (UTC+08:00)
+* 本輪截止時間（Batch Cutoff）：2026-12-09T17:32:33+08:00
+* 前序基線：Execution-Receipt-20261208.md（累計覆蓋 141 個不重複 Signal / 142 筆觀察，截至 2026-12-08T17:49:35+08:00）
+* 本輪累計覆蓋：145 個不重複 Signal / 146 筆觀察（本輪新增 4 個合格 Signal / 4 筆觀察，均已完成 R2 承保並持久化至 Opportunity Runtime/Research/）
+一、本輪合格信號承保結果（按觀察時間順序）
+#
+	Signal ID
+	觀察時間 (UTC+08:00)
+	來源版本
+	深度
+	最終判定
+	研究報告連結
+	1
+	UW-20261209-Homebuyer-TitleInsuranceReissueRate
+	2026-12-09T01:36:00+08:00
+	uneconomic-work@0.1
+	R2
+	KILL
+	UW-20261209-Homebuyer-TitleInsuranceReissueRate.md
+	2
+	UW-20261209-SmallSalon-Form8846FICATipCredit
+	2026-12-09T01:36:00+08:00
+	uneconomic-work@0.1
+	R2
+	HYPOTHESIS_READY
+	UW-20261209-SmallSalon-Form8846FICATipCredit.md
+	3
+	Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss
+	2026-12-09T09:37:00+08:00
+	friction-sensor@0.2.1
+	R2
+	KILL
+	Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss.md
+	4
+	Friction-2026-12-09-Payment-Integration-Inertia
+	2026-12-09T09:37:00+08:00
+	friction-sensor@0.2.1
+	R2
+	KILL
+	Friction-2026-12-09-Payment-Integration-Inertia.md
+	二、排除與跳過紀錄
+* 作業性 NO_SIGNAL 排除（1 筆）：
+   * Business-20261209-no-signal.md（business-sensor@0.2.1，2026-12-09T09:36:14+08:00，Verdict: NO_SIGNAL）— 依規則排除，不產出研究報告。
+* 已覆蓋 Signal 跳過（3 筆）：
+   * IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit.md（已於 Batch 2026-12-08 判定 KILL）
+   * IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit.md（已於 Batch 2026-12-08 判定 HYPOTHESIS_READY）
+   * IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit.md（已於 Batch 2026-12-08 判定 KILL）
+* Market 輸入資料夾：已檢查（0 筆新檔案）。
+三、本輪核心發現摘要
+* 可推進假設（1 筆）：UW-20261209-SmallSalon-Form8846FICATipCredit（美業 OBBBA Form 8846 7.65% FICA 小費抵免）。獨立反證確認 Gusto 官方明示不計算也不申報 Form 8846，且美業須跨過 15% 服務收入門檻、$7.25/hr 基線與剔除 1099 租椅，具備 1–2 年明確窗口與高 ROI。
+* 淘汰項目（3 筆）：
+   * UW-20261209-Homebuyer-TitleInsuranceReissueRate：免費對比計算器（如 Link Title）已納入 Reissue Credit 與 GSE Waiver，低頻 C 端 CAC 過高，且 FHFA 正評估擴大再融資產權險豁免試點。
+   * Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss：Shopify App Store 已有 $9.99/月零訂單告警（Order Alert Hub）與 $39/月模擬結帳錄影監控（Revenue Shield），品類已高度飽和。
+   * Friction-2026-12-09-Payment-Integration-Inertia：實為大型收單機構 Payroc 的行銷白皮書導流調查，96% 受訪者已使用 AI 加速整合，剩餘卡點為金融安全與合規風險，小團隊無從捕獲。

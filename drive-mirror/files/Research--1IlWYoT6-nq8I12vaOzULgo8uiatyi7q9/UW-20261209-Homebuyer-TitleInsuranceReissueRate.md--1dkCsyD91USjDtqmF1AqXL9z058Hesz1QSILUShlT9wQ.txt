@@ -1,1 +1,25 @@
-﻿
+﻿UW-20261209-Homebuyer-TitleInsuranceReissueRate — R2 承保研究報告
+* 判定結果：KILL（R2 淘汰，未通過商業捕獲與替代品防禦門檻）
+* 觀察鍵（Observation Key）：UW-20261209-Homebuyer-TitleInsuranceReissueRate | 2026-12-09T01:36:00+08:00 | uneconomic-work@0.1
+|---|研究時間：2026-12-09（Asia/Taipei, UTC+08:00）
+* 團隊與交付限制：1–3 人小團隊、無重資產、無高人力維運
+一、信號摘要
+在佛羅里達、德州、科羅拉多、紐約、賓州等實施法定或備案產權保險費率（Promulgated / Filed Rates）的美國州別，再融資（Refinance）與短期轉售買家依規定可享 36%–60%「產權險再發行折扣（Reissue Rate / Substitution Rate）」及 $25 同步發行折扣（Simultaneous Issue）。根據 Atlantic Title Firm 佛州費率指南（FAC 69O-186.003），$300,000 保額全額 $1,575 對比再發行 $930（省 $645）、$500,000 全額 $2,575 對比 $1,530（省 $1,045）、$1,000,000 全額 $5,075 對比 $3,030（省 $2,045），且該折扣不會自動套用，須由借款人提交原業主產權保單（Prior Owner's Policy）副本。
+二、四道閘門核驗（R2）
+閘門
+	結論
+	核心依據與獨立反證
+	1. Money（經濟價值）
+	PASS
+	單筆再融資或轉售過戶可節省 $645–$2,045（Atlantic Title Firm、AmeriSave 再融資指南），具備明確的金錢節省錨點。
+	2. Mechanism（技術可行性）
+	PASS
+	聯邦 TRID Loan Estimate / Closing Disclosure PDF 格式全美統一，小團隊可用檔案解析與各州階梯費率公式完成診斷並產出調檔函。
+	3. Persistence（持續性與政策風險）
+	CONDITIONAL
+	聯邦住房金融局（FHFA）正推進再融資產權險豁免試點擴張。根據 Scotsman Guide 報導 與 Cohivra 2026 年住房行政命令分析，2026 年 10 月 22 日美國總統簽署行政命令指示 FHFA 評估將 Fannie Mae 與 Freddie Mac 的再融資產權接受／豁免試點轉為全國常態計畫，長期可能直接壓縮傳統再融資產權險市場規模。
+	4. Capture（商業捕獲與替代競爭）
+	FAIL
+	1）免費替代品已成熟：Link Title 全美產權險計算器 已免費向借款人與貸款專員（Loan Officer）提供即時比較，且明確納入 ALTA 再發行折扣（Reissue Rate Credits）、同步發行折扣、AOLPro 與 GSE Title Waiver 並排對比；產權公司如 Atlantic Title Firm 與 First Integrity Title 亦提供免費計算器與人工協查導流。2）低頻交易的獲客死結：個人房主每 3–7 年才過戶一次（LTV 極低、無復購），付費購買 $49 一次性工具難以覆蓋房貸／房產高昂的付費獲客成本（CAC）；而若轉向 Loan Officer B2B2C 獲客，貸款專員已有產權公司免費提供的對比工具，缺乏獨立付費動機。
+	三、最終結論
+雖具真實單筆省費痛點，但受限於 低頻一次性 C 端獲客經濟性極差、免費產權對比計算器已將 Reissue Credit 與 GSE Waiver 納入標準導流工具，以及 FHFA 再融資產權豁免政策擴張風險，獨立付費 AI 工具無法建立可持續收費站，判定為 R2 KILL。

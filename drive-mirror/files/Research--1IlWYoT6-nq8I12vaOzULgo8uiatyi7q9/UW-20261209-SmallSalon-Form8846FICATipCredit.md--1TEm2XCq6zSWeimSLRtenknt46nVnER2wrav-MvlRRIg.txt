@@ -1,1 +1,37 @@
-﻿
+﻿UW-20261209-SmallSalon-Form8846FICATipCredit — R2 承保研究報告
+判定結果：HYPOTHESIS_READY（R2 通過，具明確法規紅利與未滿足的工作流斷層）
+
+
+觀察鍵（Observation Key）：UW-20261209-SmallSalon-Form8846FICATipCredit | 2026-12-09T01:36:00+08:00 | uneconomic-work@0.1
+|---|
+研究時間：2026-12-09（Asia/Taipei, UTC+08:00）
+
+
+團隊與交付限制：1–3 人小團隊、無重資產、無高人力維運
+一、信號摘要
+2025 年 7 月 4 日簽署的《大而美法案》（OBBBA, Public Law 119-21）將原僅限餐飲業的 IRC § 45B 雇主 FICA 小費稅收抵免（7.65%，申報表 IRS Form 8846）永久擴展至美髮沙龍、理髮店、美甲、美容護膚與水療按摩業（Beauty Service Businesses），追溯自 2025 稅年生效，並具備 3 年修正申報回溯期（IRS Form 8846、AIM Financial 指引）。
+
+
+據 Accounting Freedom 2026-12-07 測算，年合格 W-2 小費達 $200,000 的中小型沙龍每年可獲 $10,000–$15,300 聯邦所得稅抵免；但與餐飲業（$5.15/小時基線）不同，美業必須同時滿足 15% 美業服務總收入門檻、按月逐人扣除 $7.25/小時聯邦最低工資缺口，並嚴格剔除 1099 租椅技師（Booth Renters）與強制服務費（Keiter CPA 解析）。
+二、四道閘門核驗（R2）
+閘門
+	結論
+	核心依據與獨立反證
+	1. Money（經濟價值）
+	PASS
+	單店年省 $3,000–$15,300+ 等額聯邦稅額抵免（Accounting Freedom），且涵蓋 2025 稅年修正申報（3 年窗口）與 2026 年即將申報的常規報稅季，單客 ROI 極高。
+	2. Mechanism（技術可行性）
+	PASS
+	我們針對主流薪酬系統做了獨立反證核查：Gusto 官方說明文件 與 2026 薪酬軟體評測 明確寫道：Gusto 不會計算最終抵免金額，也不會申報 IRS Form 8846（"We do not file IRS Form 8846. We do not calculate your final credit amount."）。Square Payroll 與 Gusto 雖追蹤小費，但並未內建「POS 服務 vs 零售收入拆分 + 15% 美業門檻檢驗 + 剔除 1099 租椅 + 逐月 $7.25/hr 扣減」的 CPA 工作底稿。小團隊僅需處理 CSV 對齊與法定公式引擎，無需執照或私有 API，技術風險極低。
+	3. Persistence（持續性與窗口風險）
+	PASS（1–2 年窗口期）
+	反證風險：Gusto 在官方文件中明確表示正在開發強化 FICA Tip Credit 的自動化工具與預填體驗（"building additional tools... More automation in credit calculation. A pre-filled Form 8846 experience"，Gusto 說明）。未來 12–24 個月原生薪酬平台可能逐步補齊該計算；但在 2026 年底至 2027 年 4 月的 2025 補申報與 2026 報稅高峰期，斷層仍明確存在。
+	4. Capture（商業捕獲）
+	PASS
+	定價假設（$99 單店 CPA 即用底稿 + 15% 合規自檢 + 2026 W-2 職業代碼核對表）相對於 $3,000–$15,300 退稅／減稅價值不到 1%–3%，決策摩擦極低；且可同時切入沙龍主（r/hairstylist、r/Esthetics）與接案美業的獨立 Bookkeeper／小型 CPA（B2B2C 批次授權）。
+	三、關鍵限制與合規邊界
+* 純 1099 租椅店不適用：僅雇有 W-2 員工且已實際代扣代繳 7.65% 雇主 FICA 稅的小費才符合抵免資格，嚴禁替未報稅現金小費編造抵免（Accounting Freedom、AIM Financial）。
+* 定位邊界：產品嚴格定位為「交付給現有 CPA 審核入表的數據清洗與 Form 8846 工作底稿工具」，不替代註冊會計師簽證申報。
+四、下一步 7 天驗證實驗
+* 盤點 Square Payroll、Vagaro、Boulevard 與 ADP 的匯出 CSV 欄位格式，完成 1 套自動化 $7.25/hr 逐月扣減與 15% 收入測試原型腳本。
+* 在沙龍主與美業 Bookkeeper 社群投放「免費 W-3 / 小費基數試算」並測試 $99 完整 CPA 工作底稿包的實際轉換率。

@@ -1082,10 +1082,10 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-09T09:34:19.828Z",
+      "modified_at": "2026-12-09T09:37:12.176Z",
       "drive_url": "https://docs.google.com/document/d/1B4kqvjzoZvmQgY1ZSw70_pwjwffvzz8r5EPmVKXljLg/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss.md--1B4kqvjzoZvmQgY1ZSw70_pwjwffvzz8r5EPmVKXljLg.txt",
-      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "sha256": "f1ee189563fa08d0efe9b5ac36beaa0a0e5e216288e358b527419019fda52baa",
       "source_status": "present"
     },
     {
@@ -1124,10 +1124,10 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-09T09:34:20.818Z",
+      "modified_at": "2026-12-09T09:38:10.348Z",
       "drive_url": "https://docs.google.com/document/d/1BaXoUuKxtZ9YxhM7LdUP65UOvLpgGq2Axy-qYm2ZirU/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261209.md--1BaXoUuKxtZ9YxhM7LdUP65UOvLpgGq2Axy-qYm2ZirU.txt",
-      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "sha256": "58c9ea1720b900d2446799206a8ca9678c1714b50d73c6554e2d94fdcda3c023",
       "source_status": "present"
     },
     {
@@ -2564,10 +2564,10 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-09T09:34:19.543Z",
+      "modified_at": "2026-12-09T09:36:42.330Z",
       "drive_url": "https://docs.google.com/document/d/1TEm2XCq6zSWeimSLRtenknt46nVnER2wrav-MvlRRIg/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261209-SmallSalon-Form8846FICATipCredit.md--1TEm2XCq6zSWeimSLRtenknt46nVnER2wrav-MvlRRIg.txt",
-      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "sha256": "bfd7df2f491be751e664e0e117481fa18f8774ba24d4b9a58f9734d11dccd63c",
       "source_status": "present"
     },
     {
@@ -3574,10 +3574,10 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-09T09:34:19.016Z",
+      "modified_at": "2026-12-09T09:35:29.033Z",
       "drive_url": "https://docs.google.com/document/d/1dkCsyD91USjDtqmF1AqXL9z058Hesz1QSILUShlT9wQ/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261209-Homebuyer-TitleInsuranceReissueRate.md--1dkCsyD91USjDtqmF1AqXL9z058Hesz1QSILUShlT9wQ.txt",
-      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "sha256": "345349da75f03bf0d37611b39c85649c3f9e26c0599168df5380a74ff2843b78",
       "source_status": "present"
     },
     {
@@ -4287,10 +4287,10 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-09T09:34:20.511Z",
+      "modified_at": "2026-12-09T09:37:37.540Z",
       "drive_url": "https://docs.google.com/document/d/1l9G1nuwweeRw-rQFFZntiG-Qw4w6plhlcZPYJXH0FM0/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-09-Payment-Integration-Inertia.md--1l9G1nuwweeRw-rQFFZntiG-Qw4w6plhlcZPYJXH0FM0.txt",
-      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "sha256": "54aa30244f1730b5dd6dfd82efa016dd993fca86ce4be1df390c2902e3428a43",
       "source_status": "present"
     },
     {
@@ -5438,5 +5438,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-09T09:35:05.709382+00:00"
+  "last_changed_at": "2026-12-09T12:39:09.757965+00:00"
 }

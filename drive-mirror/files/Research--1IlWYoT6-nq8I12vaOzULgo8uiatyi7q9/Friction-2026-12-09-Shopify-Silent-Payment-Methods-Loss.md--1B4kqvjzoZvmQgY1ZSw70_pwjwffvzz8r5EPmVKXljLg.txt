@@ -1,1 +1,25 @@
-﻿
+﻿Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss — R2 承保研究報告
+* 判定結果：KILL（R2 淘汰，商業捕獲門檻失敗——Shopify App Store 競品已極度飽和且價格壓至 $9.99–$39/月）
+* 觀察鍵（Observation Key）：Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss | 2026-12-09T09:37:00+08:00 | friction-sensor@0.2.1
+|---|研究時間：2026-12-09（Asia/Taipei, UTC+08:00）
+* 團隊與交付限制：1–3 人小團隊、無重資產、無高人力維運
+一、信號摘要
+部分付費投放廣告的 Shopify 商家出現已設定的付款方式（尤其第三方支付通道或區域限制變更）靜默消失或停用，結帳頁顯示「this store can’t accept payments」，但 Shopify、金流商與廣告平台均無主動告警。社群回報（r/ShopifyeCommerce 貼文、r/EcommerceIndia 貼文）顯示商家在 11 月底旺季投放廣告兩週後才因手動測試下單發現零成交，造成營收損失與獲客成本（CAC）浪費。
+二、四道閘門核驗（R2）
+閘門
+	結論
+	核心依據與獨立反證
+	1. Money（經濟價值）
+	PASS
+	商家在廣告持續消耗期間遭遇 0% 結帳轉化率，單次事件損失為數天至兩週的旺季營收與廣告費，損失真實。
+	2. Mechanism（技術可行性）
+	PASS
+	透過無頭瀏覽器定期模擬加入購物車至結帳步驟，或監控零訂單異常與商店腳本異動，技術上 1–3 人小團隊可實現。
+	3. Persistence（持續性）
+	CONDITIONAL
+	Shopify 於 2026 年 11 月 30 日推出備援收款機制（允許符合資格的第三方支付商店加掛 Shopify Payments 作為失敗重試備援，DCN Solutions 報導）；但該功能對多實體商店有限制且加收 1.25 個百分點費率，亦無法完全解決主要金流設定整組被移除的風險（Axioprax 備援指南）。
+	4. Capture（商業捕獲與競爭格局）
+	FAIL
+	Shopify App Store 已有直接、成熟且低價的現成競品覆蓋全光譜需求：1）全流程模擬結帳監控：Revenue Shield: Store Monitor（PixelOptic 開發，App Store 評分 5.0）已提供桌面與手機端真實購買流程測試、結帳與腳本異動掃描，並在失敗時自動附帶錄影證據、截圖與 Console 日誌發送 Slack/Email/SMS 告警，Starter 版僅 $39/月（每小時檢查、4,000 次/月），Growth 版 $79/月（每 12 分鐘檢查）。2）零訂單與待付款告警：Order Alert Hub 直接提供「時段內零訂單（zero orders）」與「待處理付款（pending payments）」自動通知，定價僅 $9.99/月。3）基礎替代品與原生流程：商家亦可使用免費至 $12/月的 UptimeRobot 或免費的 Shopify Flow 零訂單工作流（Revenue Shield 2026 監控工具評比）。
+	三、最終結論
+「Shopify 結帳中斷／零訂單／金流失效監控」已是高度商品化的紅海品類，App Store 內已有 $9.99/月零訂單告警與 $39/月附帶錄影證據的無侵入模擬結帳監控工具，且 Shopify 原生 Flow 與 11 月底上線的備援付款功能進一步壓縮空間。獨立新進團隊缺乏差異化定價權與獲客優勢，判定為 R2 KILL。
