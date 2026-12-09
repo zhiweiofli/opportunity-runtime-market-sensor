@@ -2885,6 +2885,21 @@
       "source_status": "present"
     },
     {
+      "id": "1Vyll-yMiXqU5Uffwva8fGcy90gLXtnn3",
+      "title": "Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-09T01:38:28.863Z",
+      "drive_url": "https://drive.google.com/file/d/1Vyll-yMiXqU5Uffwva8fGcy90gLXtnn3/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss.md--1Vyll-yMiXqU5Uffwva8fGcy90gLXtnn3",
+      "sha256": "eeb6b060eab1f0093ee6b2e194258b94a86337bb9583e510c1ed07b3c290ed3c",
+      "source_status": "present"
+    },
+    {
       "id": "1W9v_p2EWvFzkvZTbPv6eBb_s9-tgSKR3",
       "title": "Research-Business-20261014-autodesk-aps-passthrough-billing.md",
       "folder_path": [
@@ -3208,6 +3223,21 @@
       "drive_url": "https://docs.google.com/document/d/1YXLsZJ0KQm2cGQJEAPOx82zOyQk8q53eyUg5O5OEDzQ/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261205.md--1YXLsZJ0KQm2cGQJEAPOx82zOyQk8q53eyUg5O5OEDzQ.txt",
       "sha256": "606a42b5fafd1f57eeb008230e4c36893a268c5f91abd06c9964c4eaeb21b39a",
+      "source_status": "present"
+    },
+    {
+      "id": "1ZCdrwkm2gjfpTT7pIadTpT7eeYvmF5wPOV4BqSPUue8",
+      "title": "Business-20261209-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-09T01:37:46.697Z",
+      "drive_url": "https://docs.google.com/document/d/1ZCdrwkm2gjfpTT7pIadTpT7eeYvmF5wPOV4BqSPUue8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261209-no-signal.md--1ZCdrwkm2gjfpTT7pIadTpT7eeYvmF5wPOV4BqSPUue8.txt",
+      "sha256": "56db7f69ff17408d2601e2af4a6512ccf6f44f01f22bada0bf8a45f7e430d896",
       "source_status": "present"
     },
     {
@@ -4821,6 +4851,21 @@
       "source_status": "present"
     },
     {
+      "id": "1twbx34KfNzpwosRBtJ3uHEOoug5uOBP8",
+      "title": "Friction-2026-12-09-Payment-Integration-Inertia.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-09T01:38:28.488Z",
+      "drive_url": "https://drive.google.com/file/d/1twbx34KfNzpwosRBtJ3uHEOoug5uOBP8/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-09-Payment-Integration-Inertia.md--1twbx34KfNzpwosRBtJ3uHEOoug5uOBP8",
+      "sha256": "c09bf2b91908cc97acf509875605bfb975737a71ff720e7ecd6dcb2ce96d0ed8",
+      "source_status": "present"
+    },
+    {
       "id": "1u17er4dQX2NSVbUFRM_uMPrAZbTR9wJ6",
       "title": "Friction-2026-11-27-Shopify-Collective-LocalPickup.md",
       "folder_path": [
@@ -5323,5 +5368,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-08T18:31:43.814650+00:00"
+  "last_changed_at": "2026-12-09T03:36:45.448240+00:00"
 }

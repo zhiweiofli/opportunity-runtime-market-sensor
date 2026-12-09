@@ -1,0 +1,39 @@
+﻿Business Sensor Report — 2026-12-09
+属性
+	详细参数
+	Verdict
+	NO_SIGNAL
+	Role / Version
+	business-sensor@0.2.1
+	观察窗口 (Asia/Taipei, UTC+08:00)
+	2026-12-02 09:36:14 至 2026-12-09 09:36:14
+	生成时间 (Asia/Taipei, UTC+08:00)
+	2026-12-09 09:36:14
+	输出目录
+	Opportunity Runtime/Signals/Business/
+	1. 结论摘要
+本轮观察窗口（重点检索 2026-12-08 至 2026-12-09 新增定价、计费、抽成及平台商业规则变化）共评估 5 类候选事件，均未同时满足 Business Sensor 五项准入闸门（一层金钱证据、非单一新闻、结构性变化、持续性、3–5 人小团队可承接路径）。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 候选事件评估与排除原因
+A. Watch（持续观察）
+* Cloudflare AI Discovery 默认 Opt-Out 功能上线（2026-12-08）
+   * 事实摘要：继 10 月与 OpenAI 在约 1% 网络流量开展试点后，Cloudflare 于 2026-12-08 在控制台推出默认开启（opt-out）的"Share site and page insights"功能，针对新接入站点生效，并将于 2027-01-15 向所有套餐的存量站点全面铺开，用于减少无效爬虫请求并暴露难以抓取的公开页面，详见 Making sites using Cloudflare easier to find。
+   * 排除原因：属于免费的网络层发现辅助开关，目前未附带收费标准、收入分成或新的收费站（Toll Booth）定价机制，不满足"一层金钱证据"。
+* Sentry Seer 切换至按用量计费（2026-12-08 生效）
+   * 事实摘要：Sentry 于 2026-12-08 将其 AI 调试功能 Seer 切换为按用量计费（Issue Scans 每次运行 $0.003 起，Issue Fixes 每次运行 $1，独立于 Pay-as-you-go 预算计费），详见 Sentry Pricing 2026: Free, Team $26, Business $80 + a Real Bill。
+   * 排除原因：属于既定公告的 SaaS 内部功能计量方式调整，缺乏外部小团队可承接的新收费站或独立利润池路径。
+* 近期已公告待生效节点（持续追踪）
+   * OpenAI GPT-5 / o3 模型下线与路由迁移：预计于 2026-12-11 前后触发。
+   * Gemini 4 Argon 路由迁移：预计于 2026-12-15 前后触发。
+B. Ignore（已排除）
+* Delivr.ai 定价表修订（2026-12-08 生效）
+   * 事实摘要：在 Pricing Schedule (2026-12-08) 中重申 Intent Signals 计量单位定义（涵盖单家公司评分及单人 HEM），但明确声明"No rate, volume band or fee changes"，仍沿用 tier-2026-07-r3 费率（1–1,000 单位 $50.00/1K，1,001–5,000 单位 $25.00/1K，5,000 以上 $12.50/1K）。
+   * 排除原因：无实际费率或商业条款变化，不满足"结构性变化"。
+* AWS 常规维护预览与第三方现有费率解读（2026-12-08）
+   * AWS 更新：包括 Amazon RDS for MySQL Extended Support minor versions 与 Amazon Aurora DSQL major version upgrades preview（标准定价），均属常规产品维护与预览。
+   * 三方费率解读：包括 Claude Code cost and Codex spend by developer and repository、Google Translate API MCP: Setup and Pricing (2026)、BenchLM Anthropic API Pricing 及 LiteLLM Gemini 3.5 Flash，均属三方成本梳理或现有价目同步（Level 3 资料），非一手商业结构变更。
+* 非软件资本市场与医疗监管更新（2026-12-08）
+   * 事实摘要：涵盖 Applied Digital $1.49B 票据发行定价、ALX Oncology 公开增发定价 以及 CMS 护理院调查资源更新。
+   * 排除原因：属于证券融资或传统医疗合规文件更新，不符合软件与 AI 小团队可捕获利润池范围。
+3. 五项准入闸门核验结论
+* 一层金钱证据：未见新增收费入口、费率上调或强制迁移账单的实证公告。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：本轮新检索条目均未形成可供 3–5 人团队切入的可持续利润池，维持 NO_SIGNAL 判定。

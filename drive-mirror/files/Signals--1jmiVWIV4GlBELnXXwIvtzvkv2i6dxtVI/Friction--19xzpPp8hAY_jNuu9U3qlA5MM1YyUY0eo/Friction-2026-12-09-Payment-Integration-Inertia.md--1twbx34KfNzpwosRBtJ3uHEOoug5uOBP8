@@ -1,0 +1,19 @@
+Signal ID: Friction-2026-12-09-Payment-Integration-Inertia
+Type: Friction
+What Changed: Independent software vendors (ISVs) and software providers already processing or embedding payments continue to delay or abandon adding new payment capabilities (methods, routing, local options) because integration remains too costly or complex. Survey fielded 2–11 September 2026; findings publicly reported late October–early December 2026.
+Friction: Payment Integration / Configuration. Complexity and cost of connecting additional payment capabilities or switching providers blocks roadmap items that would expand revenue.
+Money: Software companies already pay for (or revenue-share with) current payment providers and have live payment flows. They still manually defer or drop features; 73% delayed or rejected a payment capability; 97% report the friction cost them revenue. Switching inertia is high (80% less likely to switch even if unhappy). Related loss type: revenue / delayed conversion / opportunity cost.
+Evidence:
+1. Censuswide survey of 750 senior professionals (founders, CTOs, CPOs, CROs, technical leads, engineers) at ISVs/software providers in US/UK/Canada (250 per country), fielded 2–11 Sep 2026. 73% delayed or decided against adding a payment capability because integration was too costly or complex; 97% said slow or complicated integrations had cost them revenue outright. https://www.serchen.com/blog/cost-of-payments-inertia (published 7 Dec 2026) and multiple contemporaneous reports.
+2. 97% said current provider meets needs well, yet 80% said cost/complexity of switching makes them less likely to move. Country breakdowns consistent (72–75% delayed; ≥91% revenue impact). Same sources.
+3. 96% report AI has already made integration faster/easier/more cost-effective; 75% expect readiness for AI/agentic integrations within 7–11 months. Barriers remain (security 43%, cost 38%, organizational risk 36%). Same sources.
+Mechanism: Integration friction creates a hidden backlog of payment features that never ship. This delays time-to-revenue for new markets, methods, or models and leaves money on the table even while basic payments function. Inferred from the quantified “cost them revenue” response and the gap between satisfaction and action.
+Current Workaround: Stay with current provider, defer features, or absorb engineering time/cost. Cost is opportunity revenue (not quantified in dollars in the public summary) plus ongoing engineering effort. Some use AI assistance already.
+Payer: ISVs/software providers themselves (to capture delayed revenue) or payment platforms that reduce integration cost/complexity. Evidence is the self-reported revenue loss and the high willingness signals around AI-assisted integration.
+Economic Effect: revenue (delayed or lost), conversion (missed new payment-driven sales), labor/time (engineering hours on integration).
+Friction Value: Frequency high (73% of surveyed ISVs affected); single-event economic impact = lost revenue from deferred capability (unknown exact $; respondents affirm it occurred); recoverable rate medium-high if integration effort drops (AI already helping 96%). Exact product unknown; basis is survey percentages.
+Persistence: Structural. Integration complexity, switching costs, and security/compliance requirements are longstanding; AI is beginning to reduce but has not eliminated the barrier as of late 2026.
+Next Question: What is the typical dollar range of revenue delayed or lost per deferred payment capability, and which specific integration steps (onboarding, PCI, reconciliation, local methods) dominate the cost?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-09T09:37:00+08:00
+Role Spec Status: reviewed

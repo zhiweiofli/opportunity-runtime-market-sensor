@@ -1,0 +1,19 @@
+Signal ID: Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss
+Type: Friction
+What Changed: Paying Shopify merchants (platform subscription + ad spend) experience silent disappearance or deactivation of configured payment methods, resulting in zero checkout completions for days to weeks with no proactive alert from Shopify, the gateway, or ad platforms. Documented cases in late November–early December 2026, including peak season.
+Friction: Payment / Configuration / Authentication or provider linkage. Payment methods vanish from checkout (“this store can’t accept payments”) without notice, blocking completed transactions.
+Money: Merchants already pay Shopify (and third-party gateways) and continue paying for ads. Orders drop to zero while spend continues. Loss type: failed transaction / revenue / wasted CAC. One reported case: methods vanished ~23 Nov, discovered ~5 Dec after two weeks of peak-season ads.
+Evidence:
+1. Reddit r/ShopifyeCommerce post ~6 Dec 2026 (India merchant, worldwide shipping, third-party providers): after 22 Nov no sales; test order on 5 Dec showed “this store can’t accept payments”; payment setup had disappeared. Ads running. https://reddit.com/r/ShopifyeCommerce/comments/1ydn05j/showing_my_store_cant_accept_my_payments_right_now/
+2. Reddit r/EcommerceIndia post ~7 Dec 2026 summarizing similar case (methods vanished 23 Nov, found 5 Dec after two weeks peak ads); recommends daily checks and test orders because failures are silent. https://reddit.com/r/EcommerceIndia/comments/1yevr05/a_store_can_take_zero_orders_for_two_weeks_before/
+3. Supporting pattern: other recent Shopify payment config, hold, or processing_error reports (e.g., community threads on entity-change holds, all-card declines). No single platform-wide outage claimed; these are configuration/linkage failures.
+Mechanism: Silent config drift or provider disconnect prevents checkout completion. Merchants continue acquiring traffic (paid ads) that converts at 0%, producing pure revenue loss and wasted acquisition spend until manual detection.
+Current Workaround: Manual daily test orders (one-rupee product, refunded), Shopify Flow alerts on zero orders, manual payment settings checks, or adding backup providers. Cost is operator time plus delayed discovery (days–weeks of lost sales). Basis: community recommendations in the posts.
+Payer: Shopify merchants (to protect ad-driven revenue) or Shopify / gateway providers (to reduce support load and churn). Evidence is active ad spend + zero orders and existing willingness to run manual monitors.
+Economic Effect: failed transaction, revenue, CAC waste, labor (monitoring).
+Friction Value: Frequency unknown at population level but recurring in merchant communities; single-event impact = days–weeks of peak-season revenue + ad spend at 0% conversion (store-specific, not quantified); recoverable rate high once detected and restored. Basis is the reported timelines and ad continuation.
+Persistence: Structural. Payment provider linkages, regional restrictions, entity changes, and silent failure modes persist; Shopify has added backup processing features (announced ~30 Nov 2026) but silent disappearance of methods remains a reported risk.
+Next Question: How frequently do payment-method configurations silently deactivate on Shopify (or similar platforms), and what is the median time-to-detection and revenue lost in those incidents?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-09T09:37:00+08:00
+Role Spec Status: reviewed
