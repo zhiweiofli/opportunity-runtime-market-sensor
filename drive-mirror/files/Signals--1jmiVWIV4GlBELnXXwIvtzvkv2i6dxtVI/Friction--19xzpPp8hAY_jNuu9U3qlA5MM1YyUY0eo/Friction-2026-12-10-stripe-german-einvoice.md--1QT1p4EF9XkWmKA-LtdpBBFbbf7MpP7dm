@@ -1,0 +1,23 @@
+Signal ID: Friction-2026-12-10-stripe-german-einvoice
+Type: Friction
+What Changed: SaaS / B2B companies already using Stripe Billing (paying processing fees) and selling to German B2B customers face the January 1, 2027 German mandate requiring structured EN 16931 e-invoices (XRechnung or ZUGFeRD 2.0.1+). Stripe Invoice objects and PDFs do not natively satisfy this; users must map JSON to compliant XML. Friction observed in community posts Dec 3–4, 2026 (Asia/Taipei window Dec 3–10, 2026).
+Friction: Compliance / Localization / Payment / Integration – converting Stripe Invoice JSON to valid XRechnung/EN 16931 XML. Specific blockers include tax-inclusive line amounts causing double-tax, 1-cent rounding mismatches (BR-CO-15), missing mandatory German BR-DE fields (e.g., seller phone BT-42, payment means, buyer reference), and schema order issues.
+Money: Companies already pay Stripe for billing/subscriptions. Still manually or custom-code the e-invoice generation. Associated losses: labor cost (engineering time for mapping/validation/maintenance), risk of delayed or failed payments if German AP systems (DATEV, sevdesk) reject plain PDFs, potential compliance non-acceptance. Exact amounts unknown.
+Evidence:
+1. Reddit r/stripe post (2026-12-03): “Gotchas mapping Stripe Invoice JSON to German EN 16931 / XRechnung XML (tax-inclusive lines + 1-cent rounding)” – details four validation-breaking issues when mapping directly. URL: https://www.reddit.com/r/stripe/comments/1ybw9be/gotchas_mapping_stripe_invoice_json_to_german_en/
+2. DEV.to article by osborn (2026-12-04): “Converting Stripe Invoices to German XRechnung / EN 16931 XML: Fixing the 1-Cent Rounding Bug and Missing BR-DE Fields” – reproduces the bugs with code examples, confirms Stripe does not emit compliant files, and notes German AP pushback on plain PDFs. URL: https://dev.to/s_l_d1e1e748350b92d29c733/converting-stripe-invoices-to-german-xrechnung-en-16931-xml-fixing-the-1-cent-rounding-bug-and-9la
+3. Independent confirmations that Stripe Billing/Invoicing does not natively generate EN 16931 e-invoices (e.g., Rechnungskit comparisons, Stripe marketplace partner apps like Billit/DDD Invoices exist precisely for this gap; KPMG summary of 2027 mandate).
+Mechanism: (Inference) Custom or missing mapping blocks automated, auditable invoice delivery required by German buyers. This introduces friction in the payment-to-settlement loop (rejection → manual follow-up → delayed cash), plus ongoing engineering cost to keep mappings valid against KoSIT rules and future XRechnung updates.
+Current Workaround: Custom webhook-to-XML converters (as described in the posts, with specific arithmetic and field handling); or paid third-party Stripe apps/partners (Billit, Rechnungskit, DDD Invoices, etc.) that generate ZUGFeRD/XRechnung. Cost basis: developer hours for one-off + maintenance (unknown exact, but posts show non-trivial edge cases); partner tools charge subscriptions or per-invoice fees (published pricing exists on vendor sites, not invented here).
+Payer: SaaS companies with meaningful German B2B revenue who want to avoid payment delays and compliance risk; secondarily, the e-invoicing tool vendors already capturing the layer. Evidence: existence of multiple commercial solutions and community building of custom tools ahead of the mandate.
+Economic Effect: labor / time cost + potential failed or delayed transactions (revenue realization lag).
+Friction Value: Frequency – recurring for every German B2B invoice issued via Stripe (scale unknown without company-level data); Economic loss per event – engineering time to build/maintain mapper (days initially, ongoing) or tool subscription; Recoverable rate – high as mandate is fixed and tools already exist. No precise numbers fabricated.
+Persistence: Structural – driven by German legal requirement (BMF: issuers >€800k prior-year turnover must issue structured e-invoices from 2027-01-01; smaller firms 2028). Not a temporary bug.
+Next Question: What share of active Stripe Billing users with German B2B customers currently use custom code vs paid partner apps, and what is the typical engineering time or tool spend to achieve reliable KoSIT-passing output?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-10T09:45:00+08:00
+Role Spec Status: reviewed
+
+Observation window used: 2026-12-03 to 2026-12-10 Asia/Taipei (latest verifiable data ~2026-12-10).
+No historical Signal index available (first run); no cross-history dedup claimed.
+Platforms accessed: Web search, Reddit snippets, DEV.to, X (limited relevant), Stripe docs/marketplace via search. Some Reddit full threads not fully loadable.

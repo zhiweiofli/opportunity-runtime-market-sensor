@@ -2315,6 +2315,21 @@
       "source_status": "present"
     },
     {
+      "id": "1QT1p4EF9XkWmKA-LtdpBBFbbf7MpP7dm",
+      "title": "Friction-2026-12-10-stripe-german-einvoice.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-10T01:38:32.468Z",
+      "drive_url": "https://drive.google.com/file/d/1QT1p4EF9XkWmKA-LtdpBBFbbf7MpP7dm/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-10-stripe-german-einvoice.md--1QT1p4EF9XkWmKA-LtdpBBFbbf7MpP7dm",
+      "sha256": "3c7fbfe42a6d6f4806b5e04b6e0f581ef36950cc005a9ae3a8389b79b2e1f573",
+      "source_status": "present"
+    },
+    {
       "id": "1QkIgaob8pE_bb5x8vLk0u7D6oeCCkWlj",
       "title": "Friction-20261024-n8n-CredentialHandoverSetup.md",
       "folder_path": [
@@ -3465,6 +3480,21 @@
       "drive_url": "https://docs.google.com/document/d/1bvz5g-5cNo-G7i87--SNUSijeUxo8EV-1s9YgTGy9_Y/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-IBF-20261106-AWSRDS-MySQL-ExtendedSupport-ZombieTax--1bvz5g-5cNo-G7i87--SNUSijeUxo8EV-1s9YgTGy9_Y.txt",
       "sha256": "4f027e9d2d0297ddf063f4ebc15007deb08e57a77b3a09d0f1e0d37bf3819e9e",
+      "source_status": "present"
+    },
+    {
+      "id": "1c-kJXow9mObm8J_aYQbPM8inEyXZRfNanwGQKPRBZY0",
+      "title": "Business-20261210-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-10T01:44:54.346Z",
+      "drive_url": "https://docs.google.com/document/d/1c-kJXow9mObm8J_aYQbPM8inEyXZRfNanwGQKPRBZY0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261210-no-signal.md--1c-kJXow9mObm8J_aYQbPM8inEyXZRfNanwGQKPRBZY0.txt",
+      "sha256": "7e5f1429b6ec304d473a088c9334a0d9367d89a43c256930ffedc862ae4aa7d7",
       "source_status": "present"
     },
     {
@@ -5438,5 +5468,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-09T12:39:09.757965+00:00"
+  "last_changed_at": "2026-12-10T03:37:25.769376+00:00"
 }
