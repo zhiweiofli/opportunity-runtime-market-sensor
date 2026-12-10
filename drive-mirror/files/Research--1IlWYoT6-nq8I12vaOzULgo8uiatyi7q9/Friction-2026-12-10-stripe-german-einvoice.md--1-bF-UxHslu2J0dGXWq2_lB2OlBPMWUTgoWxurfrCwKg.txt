@@ -1,0 +1,48 @@
+﻿Friction-2026-12-10-stripe-german-einvoice — R2 承保研究報告
+* Source Signal IDs: Friction-2026-12-10-stripe-german-einvoice
+* Source Signal References:
+   * Friction-2026-12-10-stripe-german-einvoice | Generated At: 2026-12-10T09:45:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File | Source File Modified At: 2026-12-10T01:38:32.468Z
+|---|---|---|Research Level: R2（Economic Underwriting）
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-10T17:47:30+08:00
+   * Role Spec Status: reviewed
+一、信號摘要與經濟情境
+德國 B2B 電子發票強制規範將於 2027 年 1 月 1 日進入第二階段：凡在德國設立且 2026 年營業額超過 €800,000 的企業，對德國境內 B2B 交易必須開立符合 EN 16931 標準的結構化電子發票（XRechnung 或 ZUGFeRD 2.0.1+），不再僅憑一般 PDF 即可合規（Avalara 德國電子發票指南、Stripe 德國電子發票說明）。社群文章指出，直接將 Stripe Invoice JSON 轉為 XRechnung XML 時常遭遇含稅行項目重複計稅、1 分錢四捨五入誤差（BR-CO-15）及缺少德國強制欄位（BR-DE）等技術卡點（Reddit r/stripe 貼文、DEV.to 實作紀錄）。
+二、Unknown Ledger
+   * Known：
+   * 德國 2027-01-01 法規僅針對設立於德國且前一年營業額 >€800,000 的境內 B2B 發票開立者（≤€800k 寬限至 2028-01-01，§ 34a UStDV 小規模創業者亦豁免，Stripe 指南）。
+   * Stripe 官方已明確採用「Stripe App Marketplace 合作夥伴無程式碼轉發」作為標準解法（Stripe 官方文件）。
+   * Unknown：自建 webhook 腳本 vs 採用 Stripe App Marketplace 現成夥伴工具的精確比例。
+   * Decision-Critical Unknown：獨立 1–3 人新創團隊能否在 Stripe 官方已背書且免費／低價的 App Marketplace 夥伴之外建立差異化收費站（已透過實證檢索確認為否）。
+三、四道閘門核驗（R2）
+閘門
+	結論
+	核心依據與獨立反證
+	1. Money（經濟價值）
+	PASS
+	設立於德國且年營收 >€800k 的 Stripe Billing B2B 用戶（Stripe Invoicing 抽成 0.4%–0.5%，Stripe Invoicing 定價）面臨 2027-01-01 合規死線與買方 AP（DATEV/sevdesk）拒收風險，具備真實合規與工程時間節省需求。
+	2. Mechanism（技術可行性）
+	PASS
+	將 Stripe Invoice JSON 映射為通過 KoSIT 驗證的 XRechnung / ZUGFeRD XML（處理 BR-CO-15 四捨五入與 BR-DE 欄位）在技術上完全可由小團隊實現。
+	3. Persistence（持續性）
+	PASS
+	德國 BMF 法定強制規範（2027 年 >€800k、2028 年全面 B2B），屬結構性合規需求（Avalara 指南）。
+	4. Capture（商業捕獲與競爭格局）
+	FAIL
+	該斷層已被 Stripe 官方認證的 App Marketplace 原生夥伴直接佔領並商品化：1）Stripe 官方指南（2026-10-09 更新）直接點名推薦：Stripe 支援透過無程式碼 App 夥伴轉發 XRechnung 電子發票，並明確舉例 Billit e-invoicing（Stripe Dashboard 原生整合、免額外合約與平台，且標明商戶啟用後至 2027-01-01 前免費）。2）DDD Invoices（認證 Peppol Access Point）亦已上架 Stripe App Marketplace，免費安裝並原生覆蓋 30+ 國家電子發票轉換與歸檔。3）另有 Rechnungskit 等專注德國市場的既有連接器，外部 1–3 人團隊既無 Stripe Dashboard 原生分發位，也難以與認證 Peppol 存取點及官方背書夥伴競爭。
+	四、Evidence 與 Counter Evidence
+   * Evidence:
+   * Reddit r/stripe 貼文（2026-12-03）— 記錄 Stripe Invoice JSON 轉 XRechnung 時的含稅行、BR-CO-15 1 分錢誤差與 BR-DE 缺欄問題。
+   * DEV.to 實作文章（2026-12-04）— 重現轉換 bug 並確認德國 AP 對純 PDF 的拒收趨勢。
+   * Avalara 德國電子發票時間表（2026-09-14）— 確認 2027-01-01（>€800k）與 2028-01-01（全面）B2B 強制節點。
+   * Counter Evidence:
+   * Stripe 德國電子發票官方指南（2026-10-09）— 官方明確表示已透過 App Marketplace 無程式碼夥伴支援 XRechnung 轉發並點名 Billit。
+   * Billit e-invoicing on Stripe App Marketplace — 提供 Stripe 原生計費與 Dashboard 體驗，且提供至 2027-01-01 的免費啟用期。
+   * DDD Invoices on Stripe App Marketplace — 認證 Peppol 存取點，原生將 Stripe 發票與訂閱轉為 30+ 國家合規電子發票與歸檔。
+五、停止原因與假設收斂
+   * Stop Reason：已取得足夠強的商業捕獲反證（條件 1：Capture 閘門失敗），Stripe App Marketplace 已有官方背書的原生無程式碼合作夥伴（Billit、DDD Invoices）直接覆蓋 Stripe Billing -> XRechnung/ZUGFeRD 節點，無需繼續耗費資源驗證。
+   * What became more likely：僅極少數因特殊客製化需求不願使用市集 App 的開發者會自行撰寫轉換腳本（如 DEV.to 案例），屬開源／技術教學題材而非可獨立收費的 SaaS 機會。
+   * What became less likely：獨立小團隊靠「Stripe 轉 XRechnung XML API／外掛」取得定價權與可規模化分發渠道的可能性。
+   * What did we rule out：排除了以獨立第三方轉檔工具切入德國 Stripe 用戶的可行性。

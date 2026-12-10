@@ -1,0 +1,35 @@
+﻿Execution-Receipt-20261210
+* 任務角色：Opportunity Runtime Researcher (researcher@0.2.2)
+* 執行時區：Asia/Taipei (UTC+08:00)
+* 本輪截止時間（Batch Cutoff）：2026-12-10T17:45:58+08:00
+* 前序基線：Execution-Receipt-20261209.md（累計覆蓋 145 個不重複 Signal / 146 筆觀察，截至 2026-12-09T17:32:33+08:00）
+* 本輪累計覆蓋：146 個不重複 Signal / 147 筆觀察（本輪新增 1 個合格 Signal / 1 筆觀察，已完成 R2 承保並持久化至 Opportunity Runtime/Research/）
+一、目錄讀取覆蓋狀態
+* Signals 根目錄（1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI）：已完整列舉並核對（0 筆新檔案）。
+* Business 輸入目錄（1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg）：已完整列舉並讀取新增項目（1 筆 NO_SIGNAL）。
+* Friction 輸入目錄（19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo）：已完整列舉並讀取新增項目（1 筆合格 Signal）。
+* Market 輸入目錄（12UTQ8sbPG0Ryv3mA0YB7EtWTjH3Ri0G2）：已完整列舉（0 筆檔案）。
+* Research 輸出目錄（1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9）：已完整核對前序回執並寫入本輪 2 份檔案。
+二、本輪合格信號承保結果（按觀察時間順序）
+#
+	Signal ID
+	觀察時間 (UTC+08:00)
+	來源版本
+	深度
+	最終判定
+	研究報告連結
+	1
+	Friction-2026-12-10-stripe-german-einvoice
+	2026-12-10T09:45:00+08:00
+	friction-sensor@0.2.1
+	R2
+	KILL
+	Friction-2026-12-10-stripe-german-einvoice.md
+	三、排除、跳過與其他紀錄
+1. 作業性 NO_SIGNAL 排除（1 筆）：
+   * Business-20261210-no-signal.md（business-sensor@0.2.1，2026-12-10T09:43:20+08:00，Verdict: NO_SIGNAL）— 依規則排除，不產出研究報告。
+2. 已處理跳過：
+   * Friction-2026-12-09-Payment-Integration-Inertia.md、Friction-2026-12-09-Shopify-Silent-Payment-Methods-Loss.md 與 Business-20261209-no-signal.md（均已於 Batch 2026-12-09 處理或排除）。
+3. 等待恢復 / 待核對歷史 / 待保存 / 剩餘項 / 失敗：均為 0 筆。
+四、本輪核心發現摘要
+* Friction-2026-12-10-stripe-german-einvoice（R2 KILL）：德國 2027-01-01 起針對 >€800,000 境內 B2B 強制實施 EN 16931 電子發票（XRechnung / ZUGFeRD），但 Stripe 官方德國電子發票指南 已明確採用 App Marketplace 無程式碼夥伴方案，且 Billit e-invoicing（至 2027-01-01 前免費）與認證 Peppol 存取點 DDD Invoices 已直接在 Stripe Dashboard 內解決該痛點，外部小團隊缺乏可捕獲空間。

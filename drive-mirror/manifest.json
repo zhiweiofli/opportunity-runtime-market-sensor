@@ -190,6 +190,20 @@
       "source_status": "present"
     },
     {
+      "id": "1-bF-UxHslu2J0dGXWq2_lB2OlBPMWUTgoWxurfrCwKg",
+      "title": "Friction-2026-12-10-stripe-german-einvoice.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-10T09:47:32.310Z",
+      "drive_url": "https://docs.google.com/document/d/1-bF-UxHslu2J0dGXWq2_lB2OlBPMWUTgoWxurfrCwKg/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-10-stripe-german-einvoice.md--1-bF-UxHslu2J0dGXWq2_lB2OlBPMWUTgoWxurfrCwKg.txt",
+      "sha256": "a5b6073999675405b07a41d86bfc7c94cf1fdfec3bcc051051c3123b6615cb9d",
+      "source_status": "present"
+    },
+    {
       "id": "1-rXpiIJ_h6HbudDHHgxHdTfkzxlUQsp_LKfTCR3T5CA",
       "title": "UW-20261116-AutoFinance-EarlyPayoff-GAPUnearnedPremiumClawback.md",
       "folder_path": [
@@ -559,6 +573,20 @@
       "drive_url": "https://docs.google.com/document/d/13zyKMYy-wb21HDNOzks0MMiva71kxjKfK-994vFqZNs/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-UW-20261102-SmallBusiness-EquipmentLease-EvergreenA--13zyKMYy-wb21HDNOzks0MMiva71kxjKfK-994vFqZNs.txt",
       "sha256": "7d6c601df7a9317579452bd41866a4f565c2737d39e58e9a353ee3d306cb2fd3",
+      "source_status": "present"
+    },
+    {
+      "id": "14EMwf5m-08co-jzHGRnmcAyNnme6J01d5oc-SeXoVp8",
+      "title": "Execution-Receipt-20261210.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-10T09:48:02.589Z",
+      "drive_url": "https://docs.google.com/document/d/14EMwf5m-08co-jzHGRnmcAyNnme6J01d5oc-SeXoVp8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261210.md--14EMwf5m-08co-jzHGRnmcAyNnme6J01d5oc-SeXoVp8.txt",
+      "sha256": "81047529c5347a20e6ad76b41f1f7c0d5927fed2d88fd7ac9de742fe12419411",
       "source_status": "present"
     },
     {
@@ -5468,5 +5496,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-10T03:37:25.769376+00:00"
+  "last_changed_at": "2026-12-10T12:41:10.218261+00:00"
 }
