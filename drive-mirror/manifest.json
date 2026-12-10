@@ -1314,6 +1314,20 @@
       "source_status": "present"
     },
     {
+      "id": "1DawcrYXM0Yg6oDMBi6Em79q2LED5mWUFYq86IWaGP1s",
+      "title": "UW-20261211-SmallTenant-CAMReconciliationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-10T18:39:41.490Z",
+      "drive_url": "https://docs.google.com/document/d/1DawcrYXM0Yg6oDMBi6Em79q2LED5mWUFYq86IWaGP1s/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261211-SmallTenant-CAMReconciliationAudit.md--1DawcrYXM0Yg6oDMBi6Em79q2LED5mWUFYq86IWaGP1s.txt",
+      "sha256": "a7df4431a1b22370463feb2353a6e293fccd9038ff01616c2864d8468d7cbbcd",
+      "source_status": "present"
+    },
+    {
       "id": "1Dseq03oYMTkNNoU_ezX9cSZVX6mCJKhJbMJPZPKFVb8",
       "title": "Research-UW-20261125-STRHost-AirCoverSmallDamagePacket.md",
       "folder_path": [
@@ -5496,5 +5510,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-10T12:41:10.218261+00:00"
+  "last_changed_at": "2026-12-10T21:30:50.433501+00:00"
 }

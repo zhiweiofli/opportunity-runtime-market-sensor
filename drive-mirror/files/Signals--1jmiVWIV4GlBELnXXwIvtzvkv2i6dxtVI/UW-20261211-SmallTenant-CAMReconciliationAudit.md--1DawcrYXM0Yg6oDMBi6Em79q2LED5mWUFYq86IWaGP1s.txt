@@ -1,0 +1,96 @@
+﻿signal_id: UW-20261211-SmallTenant-CAMReconciliationAudit
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: 截至2026年11月–12月核实（Audit Peak 2026-11-20、GrowthFactor 2026-05-08、LeaseParse 2026-03-29及RestaurantBottomLine 2026-12-04），美国商业地产（零售、餐饮、诊所、小型办公）年度公共区域维护费（CAM）对账季持续暴露高发错算：40%的CAM对账单存在实质性错误，全行业年化超收规模约$15B，成功审计平均可追回年总占用成本的3%–5%（重大错误可达年度CAM的15%–20%）。然而LeaseParse明确披露“仅当年CAM支出超过$100,000的租约，聘请按25%–50%追回分成的专业CAM审计机构才通常划算”，而企业级租赁对账SaaS（如Basking.io）年费门槛达$10,000/年起；更关键的是，Audit Peak指出大量商业租约设定了仅30天至12个月的严格审计异议窗口，且许多租约明确“禁止按结果分成（contingent-fee）的审计方”或要求CPA出具报告。结果导致年CAM支出在$8,000–$60,000的1,000–5,000平方英尺独立小租户既请不起专业机构，又在窄窗口期内被迫直接付款。
+money: 涉及全美数百万家采用NNN（净租约）或Modified Gross（修正毛租）的独立零售店、餐饮店、牙科/医疗诊所与小型办公室（典型面积1,000–5,000平方英尺，CAM年费约$2–$14/平方英尺，即$8,500–$60,000/年）。GrowthFactor实测算例显示：仅4,250平方英尺的零售租户，若房东将分母从总可租面积（GLA 85,000 SF）偷换为已出租面积（60%出租率即51,000 SF），单年CAM即从$17,000暴涨至$28,333（多付$11,333/年）；若叠加上限（Non-cumulative vs Cumulative Cap）漏算或对不可控税费加收15%行政管理费，单年隐性多付常达$2,550–$10,000+（E1, E2, E3）。
+evidence:
+- id: E1
+  source: https://leaseparse.com/blog/cam-reconciliation-guide
+  source_date: '2026-03-29'
+  accessed_at: '2026-12-11T01:12:00+08:00'
+  fact: 全文核实：援引PredictAP与CAMAudit数据指出40%的CAM对账单存在实质性错误（全行业$15B问题），查出错误后平均追回年占用成本的3%–5%（重大错误达年CAM的15%–20%）；明确划定专业审计门槛——“年CAM支出超过$100,000的租约，聘请25%–50%分成的专业CAM审计机构才通常划算；较小租约需租户自行按步骤核查”。局限：为租赁AI摘要工具商指南。
+- id: E2
+  source: https://www.auditpeak.com/cam-audit/
+  source_date: '2026-11-20'
+  accessed_at: '2026-12-11T01:10:00+08:00'
+  fact: 全文核实：披露两大刚性合同摩擦——1）房东送达对账单后即触发30天至1年不等的审计窗口，“错过即视为最终确认（often final）”；2）许多租约条款要求由CPA执行并“禁止按结果分成（contingent-fee）的审计方”。同时列出8大高发错算（分母偷换、资本性屋顶/HVAC改造混入维修池、管理费基数错误等）。局限：为CPA审计机构实务指南。
+- id: E3
+  source: https://www.growthfactor.ai/resources/blog/cam-charges-explained
+  source_date: '2026-05-08'
+  accessed_at: '2026-12-11T01:10:00+08:00'
+  fact: 全文核实：给出小型零售租户（4,250 SF）完整单位算例——零售CAM通常$2–$14/SF/年；在60%出租率中心内，房东以已租面积替代GLA作分母可致单户年CAM从$17,000跳升至$28,333（多付$11,333）；15%行政费叠算可使4,250 SF租户年多付$2,550；5%非累积上限 vs 累积上限5年差额约$3,100。局限：为零售选址SaaS测算示例。
+mechanism: 事实：年CAM支出低于$100,000的小型商业租户被25%–50%分成的专业CAM审计商排除（E1），且部分租约还禁止分成审计方（E2）；现有租赁AI工具（如LeaseParse）仅停留在“提取租约条款摘要”，并未将租约中的GLA分母、排除项、非累积上限与管理费基数公式与房东发来的《年度CAM对账单PDF》及总账明细做交叉算术核验。推断：小店老板拿到数十页商业租约与年度CAM真调账单（True-up Invoice）时，根本无力在30–90天窗口内跨页核对分母定义、资本性支出混入（Capex Creep）与封顶计算。多模态AI可同时读取租约PDF与年度CAM对账单PDF，10分钟输出《CAM多收逐行核验表》，自动标出疑似违规项与精确差额，并一键生成符合租约审计条款的《书面审计异议通知与总账/发票调阅函》（以租户本人名义发送，天然绕开“禁止分成审计方”条款并锁定法定时效窗口）。
+persistence: Structural
+next_question: 在年CAM支出$10,000–$60,000的独立零售店、餐饮店与小型诊所租户中，收到房东年度CAM对账单后能在30–90天异议窗口内提交书面核查请求的比例有多高，且愿意为一次性“租约+对账单交叉AI审计与异议函包”支付$99–$199？
+task_version: uneconomic-work@0.1
+generated_at: '2026-12-11T01:15:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: 年CAM支出低于$100,000的小型商业租户在收到房东年度CAM对账单后的30–365天窗口内，对照几十页原始租约及修正案核验GLA分母、可控费用上限（非累积/累积）、资本性支出排除项与管理费基数，并起草书面审计通知与总账调阅函
+  structure: 昂贵信息获取 / 规则遵从 / 对抗交互 / 等待
+  abandoned_value: 独立小租户因未核查CAM对账单而每年被多收的$1,500–$10,000+可避免超额占用成本（E1, E3）
+  human_failure_reason: 传统分成审计商要求年CAM超过$100,000才划算（E1），企业级对账SaaS年费$10,000+，且许多租约禁止分成审计方或设30天短窗口（E2）；小租户既请不起商业地产律师/CPA，又看不懂租约术语，只能直接付款（E1, E2）
+ai_unlock:
+  changed_cost: 将跨50页商业租约条款抽取、年度CAM对账单算术重算、Capex混入排查及审计通知函起草的人工分析师/CPA数小时工时降至10分钟自动化预检
+  capability_basis: 多模态PDF双文档交叉解析（商业租约CAM条款 + 年度CAM对账单/总账） + 分母/封顶/管理费基数公式校验 + 租约合规异议函生成（E1, E2, E3）
+  limitations: 1）若对账单仅给出高度汇总的一行数字（无明细分类），AI只能先生成《总账与大额发票调阅函》待房东回传明细后再行二次核算（E2）；2）若租约本身未约定审计权或未限制Capex/分母，则仅能提示续约修改而无法追溯追偿（E2, E3）
+unit_economics:
+  unit: 1家小型商业租户的1份商业租约与1年度CAM对账单交叉审计及异议/调阅函生成
+  currency: USD
+  region_and_date: 美国商业地产市场 / 2026年12月
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: AI全流程成本涵盖租约与对账单PDF多模态解析、公式核验、异常明细抽取与异议函生成；不含CPA正式现场查账（Agreed-Upon Procedures）及获客成本（CAC）
+  excluded_or_unknown_costs: 小型租户（年CAM $10k–$60k）中实际可追回差额的中位数、房东收到租户自发异议函后的让步率及获客成本（CAC）尚未取得公开基准，严格置为null
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: E1与E2证实了年CAM<$100,000的明确供给阈值与禁止分成审计方的合同摩擦，E1与E3证实了40%错算率及单户数千至上万美元差额，AI双文档解析在技术上高度成熟，判定为Plausible；因缺乏小租户实测追回率大盘统计，数值严格置为null
+value_capture:
+  beneficiary: 采用NNN或修正毛租的美国独立零售店、餐厅、咖啡馆、牙科/医疗诊所及小型办公室租户（1,000–5,000平方英尺）（E1, E3）
+  payer: 小企业主本人，或服务多店加盟商的记账会计师（Bookkeeper）/商业地产租户代表经纪（Tenant Rep Broker）
+  payment_evidence: 大租户已广泛接受25%–50%追回分成或$10,000+/yr平台费（E1），但面向小租户的$99–$199固定价AI预审包付费意愿属待验证商业假设
+  capture_node: 每年Q1–Q2房东集中发出上年度CAM Reconciliation对账补缴单（True-up Invoice）并触发30–90天异议倒计时时切入（E2, E3）
+  pricing_hypothesis: 假设采用“免费上传对账单与租约做初步风险扫描 + $149完整逐行核验表与《书面审计通知/总账调阅函》包”（固定费用不触犯禁分成条款）；标记为待验证商业假设
+  customer_net_benefit: 以$149固定成本在30天死线前锁定审计权并揪出$1,500–$10,000+疑似多收费，同时规避分成审计禁令与高额CPA/律师起步费
+scale:
+  aggregation_unit: 每年一次房东送达年度CAM对账单后的30–365天审计窗口期
+  repeatability: NNN租约的GLA分母、Capex排除、可控上限与管理费基数逻辑全美高度通用，且多店加盟商（如餐饮/美容连锁）可批量复用
+  reachable_volume: null
+  basis: 尚未统计全美年CAM支出<$100,000且租约含正式审计权的小型商业租户精确总量，reachable_volume置为null
+action_loop:
+  observe: 租户上传《商业租约PDF（及修正案）》与房东发来的《年度CAM对账单PDF》（及可选往年对账单）
+  judge: 从租约抽取Pro-rata分母定义（GLA vs 实租）、可控费用封顶（非累积 vs 累积）、Capex排除规则、管理费基数及审计通知时限，逐项重算对账单并标出异常偏差金额
+  act: 若发现疑似超收或明细缺失，按租约指定送达方式一键生成《书面审计异议通知函 + 总账与大额发票调阅清单》，并在房东回传总账后二次自动核验
+  verify: 比对房东出具的修订版对账单（Revised Reconciliation）或下期租金抵扣贷项（Rent Credit），确认多收金额已扣减
+required_access:
+  resources: 租户自有商业租约PDF与房东年度CAM对账单PDF
+  availability: Available
+  authorizer: 商业租户（小企业主）本人直接上传自有文件
+  authorization_status: 租约与账单属于租户自有商业文件，无需接入房东物业管理系统（Yardi/MRI）或第三方私有API
+  basis: 纯基于用户侧PDF与合同算术核验，无牌照或系统集成壁垒
+defensibility:
+  basis: 通用LLM直接读50页租约常混淆“非累积 vs 累积Cap”复利算式或漏读修正案覆盖条款；壁垒在于精准的商业租约CAM公式解析引擎与按时效倒计时触发的二次总账核验工作流
+  alternatives_and_counterevidence: 1）现有替代：LeaseParse等AI工具已可做租约条款摘要，但尚未闭环做对账单/总账交叉算术核验与异议函生成（E1）；2）最强反证：部分小租户的强势房东格式租约完全删去了审计权条款，或小店主担心与房东关系恶化而不愿发函争议（E2）
+personal_actionability:
+  fit: Good
+  target_customer: 每年Q1–Q2收到CAM补缴账单的美国独立餐厅、零售店、诊所老板，及服务连锁加盟商的Bookkeeper/Tenant Rep经纪
+  deliverable: 一份《租约条款 vs CAM对账单逐行差异诊断报告 + 合规书面审计通知与总账调阅函》
+  customer_entry: 餐厅/零售店主社群（如r/smallbusiness, r/restaurateur）、商业地产Tenant Rep经纪合作及“CAM reconciliation audit checklist”长尾SEO
+  prerequisites: 需优先验证小租户租约中实际保留正式Audit Rights的比例，以及面对房东时小店主实际发出异议函的意愿
+  basis: 双文档PDF输入完全自洽、无需牌照且直击$100k门槛以下空白，适配度评为Good
+seven_day_experiment:
+  critical_unknown: 年CAM支出$10,000–$60,000的小型商业租户中，有多少比例租约保留了有效审计权且业主愿意用$99–$149 AI预审包去核查并向房东发函异议
+  test: 调研r/smallbusiness、r/restaurateur与r/CommercialRealEstate近12个月关于“CAM reconciliation / NNN overcharge”的真实案例，并访谈3–5位服务小店主的商业地产Tenant Rep经纪或小店老板，实测5–10套脱敏租约+CAM对账单样本
+  artifact: 1份《小租户CAM对账错算实测与租约审计权样本表》及1套租约-对账单交叉校验Prompt/脚本原型
+  time_and_cost_budget: 7天内完成，预算<$10（纯公开检索与样本测试）
+  success_signal: 在30%+样本中发现明确可量化算术/条款偏差（>$1,000/年），且受访Tenant Rep经纪或店主认可固定价预审包可绕开分成禁令并解决窗口期焦虑
+  kill_signal: 小型零售/餐饮标准租约普遍完全剥夺审计权，或小店主因畏惧房东报复不续约而普遍拒绝任何形式的对账单异议
