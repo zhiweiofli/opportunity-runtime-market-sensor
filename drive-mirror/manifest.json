@@ -2815,6 +2815,21 @@
       "source_status": "present"
     },
     {
+      "id": "1UeSVPmuTf7bAUlHNBdelm88-owzQYJ-oBlm4jje4voc",
+      "title": "Business-20261211-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-11T01:40:10.865Z",
+      "drive_url": "https://docs.google.com/document/d/1UeSVPmuTf7bAUlHNBdelm88-owzQYJ-oBlm4jje4voc/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261211-no-signal.md--1UeSVPmuTf7bAUlHNBdelm88-owzQYJ-oBlm4jje4voc.txt",
+      "sha256": "be940b8b2f5efb3b8d50161066f11f3d813b2989499bb995fac0de0191c6f538",
+      "source_status": "present"
+    },
+    {
       "id": "1Um9-R5wpbKM2gElFElS73ahEBeUBTpmf89YO_5nxlX4",
       "title": "IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md",
       "folder_path": [
@@ -3408,6 +3423,21 @@
       "drive_url": "https://docs.google.com/document/d/1Zyt7oOWc7Y-h6QDwBckP3mcuILJHCIv7gjTMRCeUOus/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-IBF-20261027-LegacyCNC-RS232-WirelessDNCBridge.md--1Zyt7oOWc7Y-h6QDwBckP3mcuILJHCIv7gjTMRCeUOus.txt",
       "sha256": "84cc4eac4b933aeb6e1413cfd121050613fb2163e04044d716ae37cd11558e9e",
+      "source_status": "present"
+    },
+    {
+      "id": "1_8U-WEBsY2fJh9mhhJykhfDM1d3cVzc8",
+      "title": "Friction-2026-12-11-Affiliate-Payout-Migration.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-11T01:37:57.869Z",
+      "drive_url": "https://drive.google.com/file/d/1_8U-WEBsY2fJh9mhhJykhfDM1d3cVzc8/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-11-Affiliate-Payout-Migration.md--1_8U-WEBsY2fJh9mhhJykhfDM1d3cVzc8",
+      "sha256": "162dc0014e98f8a263230630c0778f9e1cb6b7b1c44627821c95cd6a1d29b5a7",
       "source_status": "present"
     },
     {
@@ -5510,5 +5540,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-10T21:30:50.433501+00:00"
+  "last_changed_at": "2026-12-11T03:36:43.085663+00:00"
 }

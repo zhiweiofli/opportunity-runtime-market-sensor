@@ -1,0 +1,36 @@
+﻿Business Sensor Report — 2026-12-11
+属性
+	详情
+	Verdict
+	NO_SIGNAL
+	Role / Version
+	business-sensor@0.2.1
+	观察窗口 (Asia/Taipei, UTC+08:00)
+	2026-12-04 09:38:49 至 2026-12-11 09:38:49
+	生成时间 (Asia/Taipei, UTC+08:00)
+	2026-12-11 09:38:49
+	输出目录
+	Opportunity Runtime/Signals/Business/
+	1. 结论摘要
+本轮观察窗口（重点检索 2026-12-10 至 2026-12-11 新增定价、计费、抽成、预算迁移及平台商业规则变化）共评估 4 类候选事件，均未同时满足 Business Sensor 五项准入闸门（一层金钱证据、非单一新闻、结构性变化、持续性、3–5 人小团队可承接路径）。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 候选事件评估与排除原因
+A. Watch（持续观察）
+* Google Gemini Agent 全球推广与 Team Standard / Premium 方案（2026-12-09 宣布，12-10 行业分析发布）
+   * 事实摘要：据 The Futurum Group 2026-12-10 报道，Google Cloud 于 2026-12-09 启动 Google Gemini Agent 全球分阶段推广，并面向任意生产力套件开放自助版 Team Standard 与 Team Premium 方案，每个 team mini 拥有独立 @agents 身份、沙箱及 Model Armor，同时支持接入 Anthropic Claude Opus 5.5 / Sonnet 5.5 及即将预览的 OpenAI 模型；但报道明确指出"Google's announcement lists no prices for the new team plans"。
+   * 排除原因：尚未公布新团队方案的具体定价或外部代理/插件分成规则（缺一层金钱证据），纳入 Watch 待后续官方定价页公布后再评估。
+* 近期已公告待生效节点（持续追踪）
+   * Gemini 4 Argon 路由迁移：预计于 2026-12-15 前后触发。
+   * 欧盟产品责任指令 Directive (EU) 2024/2853（2026-12-09 已生效）：继续观察是否出现针对软件/AI 欧盟授权代表或责任险的新增明确定价与采购证据。
+B. Ignore（已排除）
+* OpenAI GPT-5 与 o3 系列模型 API 下线（2026-12-11 到期）
+   * 事实摘要：根据 OpenAI API Deprecations 官方文档（最初通知日期为 2026-06-11），gpt-5、gpt-5-mini、gpt-5-nano、gpt-5-pro、o3、o3-pro 于 2026-12-11 正式停用，官方建议迁移至 gpt-6.2-sol、gpt-6.1-terra、gpt-6-luna 等替代模型；另见 Emergent 2026-12-10 提醒 及 OpenAI Developer Community 讨论。
+   * 排除原因：属于提前 6 个月公告的常规模型生命周期迭代下线，并未形成新的收费站（New Toll Booth）或可供 3–5 人小团队独立捕获的持续利润池。
+* AWS 例行功能与开源工具发布（2026-12-10）
+   * 事实摘要：Amazon SES 发布 Autonomous Replies（沿用 SES Essentials/Pro/Enterprise 或按量计费）；Amazon Neptune 发布开源 MCP 记忆系统 NeptuneMemory（Apache 2.0 协议，按 Neptune Analytics 资源用量计费）。
+   * 排除原因：属于云厂商常规产品能力增强，沿用既有计费框架，无新增商业结构变化。
+* Grok Build 定价盘点与非软件价格调整（2026-12-10 至 12-11）
+   * 事实摘要：Elvex 2026-12-10 指南 梳理了 Cursor 于 2026-11-30 更名为 Grok Build 后的 X 订阅阶梯（Free / Plus $8 / Premium $30 / Super $100 / Ultra $200）；此外有线电视套餐 Comcast 价格调整表 与建材商 GenFlex 涨价通知 于 2026-12-11 生效。
+   * 排除原因：Grok Build 变更发生于 2026-11-30（窗口外）且为第三方盘点；Comcast 与 GenFlex 属于传统电信及实体建材调价，不符合软件与 AI 小团队可捕获范围。
+3. 五项准入闸门核验结论
+* 一层金钱证据：2026-12-10 至 2026-12-11 未见软件、云服务或 AI 平台发布新的一手收费入口、抽成变化或超预期付费迁移。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：本轮候选项均不满足全部五项闸门，维持 NO_SIGNAL 判定。
