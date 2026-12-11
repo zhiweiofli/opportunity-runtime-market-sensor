@@ -1,0 +1,47 @@
+﻿Friction-2026-12-11-Affiliate-Payout-Migration — R2 承保研究報告
+* Source Signal IDs: Friction-2026-12-11-Affiliate-Payout-Migration
+* Source Signal References:
+   * Friction-2026-12-11-Affiliate-Payout-Migration | Generated At: 2026-12-11T09:45:00+08:00 | Task Version: friction-sensor@0.2.1 | Source File | Source File Modified At: 2026-12-11T01:37:58.322Z
+|---|---|---|R2（Economic Underwriting）
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-11T17:11:30+08:00
+   * Role Spec Status: reviewed
+一、信號摘要與經濟情境
+SaaS 公司在更換聯盟行銷（Affiliate）平台（如從 Rewardful、FirstPromoter、Tolt、PartnerStack 或手動 CSV 付款遷移）時，因舊平台不支援批次匯出聯盟客的敏感收款資訊（銀行帳戶、PayPal/Wise 帳號）與稅務表單（W-9 / W-8），導致數百名聯盟客必須重新註冊填寫資料，使企業寧可忍受鎖定或持續耗費人工執行 CSV 批次付款（Indie Hackers 貼文、AffiliateWP 手動付款文件）。
+二、Unknown Ledger
+   * Known：
+   1. 目標聯盟行銷平台為了搶客，已普遍將「遷移服務」免費打包在訂閱方案中。
+   2. 原平台不匯出銀行帳號與 W-9/W-8 稅表屬合規與安全隔離限制，外部第三方工具亦無法繞過原平台權限直接抽取敏感金融憑證。
+   * Unknown：100–500 名聯盟客規模 SaaS 企業每月手動處理 CSV 付款的精確工時成本。
+   * Decision-Critical Unknown：外部獨立團隊能否繞過原平台出口限制取得敏感付款／稅務資料，並在目標平台全部免費代遷的市場下收取獨立遷移費（已透過實證檢索確認為否）。
+三、四道閘門核驗（R2）
+閘門
+	結論
+	核心依據與獨立反證
+	1. Money（經濟價值）
+	PASS
+	營運 100–500 名聯盟客的 SaaS 企業已支付 $49–$149+/月平台費（FirstPromoter 定價對比、AffiliateWP 定價）或投入人工對帳成本，轉換摩擦確實阻礙省費與歸因升級。
+	2. Mechanism（技術可行性）
+	FAIL
+	真正的卡點（銀行帳戶／PayPal 憑證與 W-9/W-8 稅表不支援批次匯出）受限於原平台的隱私、PCI/PII 安全與合規隔離。任何外部獨立遷移工具都不可能合法繞過原平台 API 權限去抓取未開放匯出的銀行帳號與稅務個資；而原平台已開放匯出的資料（聯盟客名單、推薦碼、Stripe Customer ID、佣金紀錄），目標平台本身已可直接匯入。
+	3. Persistence（持續性）
+	FAIL
+	各大平台正加速推出官方一鍵遷移與代遷服務（如 Hamster Garage 遷移指南、ReferOn 遷移工具），壓縮外部中介工具空間。
+	4. Capture（商業捕獲與競爭格局）
+	FAIL
+	目標平台已將遷移完全免費化作為獲客武器：*1）Referly 官方遷移頁 明示：所有方案免費遷移，支援直接串接或 CSV 匯入 Rewardful、FirstPromoter、Tolt、Tapfiliate、PartnerStack、Partnero、Dub、Trackdesk 8 大平台，完整保留推薦連結、優惠碼與餘額。*2）Rewardful 官方遷移指南（2026-12-08 更新）提供專人客服免費執行匯入並保留原有追蹤 Token。*3）FirstPromoter 亦提供「Worry free migration — Leave it to us」24–48 小時免費代遷服務。*當目標平台全都免費代客搬家，外部 1–3 人工具團隊沒有任何可獨立收費的商業節點。
+	四、Evidence 與 Counter Evidence
+   * Evidence:
+   1. Indie Hackers 銷售訪談貼文（2026-12-03）— 500 名聯盟客公司因原平台無法批次匯出收款資訊與 W-9/W-8 而放棄更換平台。
+   2. AffiliateWP 手動付款文件（2026-08-27）— 證實中小團隊仍需匯出未付佣金 CSV 上傳 PayPal/Wise 批次付款。
+   * Counter Evidence:
+   1. Referly 官方遷移頁 — 支援 8 大平台一鍵直接匯入且所有方案免費遷移。
+   2. Rewardful 官方遷移指南（2026-12-08）— 官方客服直接代為執行資料匯入與連結 Token 保留。
+   3. FirstPromoter 競品對比頁 — 承諾 24–48 小時免費代遷且不更動聯盟客原有追蹤連結。
+五、停止原因與假設收斂
+   * Stop Reason：Mechanism 與 Capture 均已出現決定性反證（條件 1：KILL）：外部工具無法突破原平台不匯出銀行／稅務個資的權限限制，而可匯出的名單／歸因／餘額資料已被目標平台免費代遷全面覆蓋。
+   * What became more likely：唯有自身同時作為「收款／聯盟網路目的地平台」（如自建全套 Affiliate Payout SaaS 並用免費代遷獲客）才可能消化此摩擦，而非獨立銷售「遷移工具」。
+   * What became less likely：任何獨立第三方「聯盟平台資料搬家 SaaS」具備付費意願與技術可行性。
+   * What did we rule out：排除了以 1–3 人獨立遷移工具或輕量級中介服務切入此摩擦的路徑。

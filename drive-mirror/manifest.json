@@ -1471,6 +1471,20 @@
       "source_status": "present"
     },
     {
+      "id": "1FIihmV8AHxI5jDNz6mwK8n5EVGLBcvCVYzdbkp03oqs",
+      "title": "Execution-Receipt-20261211.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-11T09:11:21.130Z",
+      "drive_url": "https://docs.google.com/document/d/1FIihmV8AHxI5jDNz6mwK8n5EVGLBcvCVYzdbkp03oqs/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261211.md--1FIihmV8AHxI5jDNz6mwK8n5EVGLBcvCVYzdbkp03oqs.txt",
+      "sha256": "1801d6b15b096a8a67332ddbecd6e518005374895975b7f964c7afd9dbc9f289",
+      "source_status": "present"
+    },
+    {
       "id": "1FXWI_V_Hyg_UEjLGanq33mEyXMolh8DJouvyYkfsRFI",
       "title": "Friction-2026-11-29-ERP-WhatsApp-Excel-Manual.md",
       "folder_path": [
@@ -4197,6 +4211,20 @@
       "source_status": "present"
     },
     {
+      "id": "1igFcEbCsGLp9n73Jn__RUGETsCOgYoCKYf8r-H3AZoo",
+      "title": "UW-20261211-SmallTenant-CAMReconciliationAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-11T09:09:48.634Z",
+      "drive_url": "https://docs.google.com/document/d/1igFcEbCsGLp9n73Jn__RUGETsCOgYoCKYf8r-H3AZoo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261211-SmallTenant-CAMReconciliationAudit.md--1igFcEbCsGLp9n73Jn__RUGETsCOgYoCKYf8r-H3AZoo.txt",
+      "sha256": "d789d6553cf010cbeaf4d794ea9bb1f4006374808ec7f257868c304edf0d03cc",
+      "source_status": "present"
+    },
+    {
       "id": "1igblYtRuwdU68IzxLsBXrlHu9yEyZvwtxCQ-_9zMA38",
       "title": "2026-11-15-1901-judge",
       "folder_path": [
@@ -4592,6 +4620,20 @@
       "drive_url": "https://drive.google.com/file/d/1oE9bNIZFRxRmHBYX4X3fF2_M_mqg3OaN/view?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-11-27-Accounting-API-Idempotency-Gaps.md--1oE9bNIZFRxRmHBYX4X3fF2_M_mqg3OaN",
       "sha256": "ca0f98ed5b1df1a1836b3686eaac9efe4ba60a7fd83a5ae9df42830ffef4ff7f",
+      "source_status": "present"
+    },
+    {
+      "id": "1oZ9lGYjctk3mhKk1TeUzXGUDGTgOpY-5GYPVOaDZwLg",
+      "title": "Friction-2026-12-11-Affiliate-Payout-Migration.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-11T09:10:28.272Z",
+      "drive_url": "https://docs.google.com/document/d/1oZ9lGYjctk3mhKk1TeUzXGUDGTgOpY-5GYPVOaDZwLg/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-11-Affiliate-Payout-Migration.md--1oZ9lGYjctk3mhKk1TeUzXGUDGTgOpY-5GYPVOaDZwLg.txt",
+      "sha256": "0e2a15f76aef31e1016465ffd2f2755c634dfb1402a0ed6bdb571e8db1a03ef0",
       "source_status": "present"
     },
     {
@@ -5540,5 +5582,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-11T03:36:43.085663+00:00"
+  "last_changed_at": "2026-12-11T09:34:27.077110+00:00"
 }

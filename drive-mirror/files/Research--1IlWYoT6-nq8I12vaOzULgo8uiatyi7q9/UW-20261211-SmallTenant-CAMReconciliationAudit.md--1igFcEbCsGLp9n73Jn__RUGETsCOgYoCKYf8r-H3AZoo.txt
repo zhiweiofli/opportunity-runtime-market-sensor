@@ -1,0 +1,57 @@
+﻿UW-20261211-SmallTenant-CAMReconciliationAudit — R2 承保研究報告
+* Source Signal IDs: UW-20261211-SmallTenant-CAMReconciliationAudit
+* Source Signal References:
+   * UW-20261211-SmallTenant-CAMReconciliationAudit | Generated At: 2026-12-11T01:15:00+08:00 | Task Version: uneconomic-work@0.1 | Source File | Source File Modified At: 2026-12-10T18:39:41.490Z
+|---|---|---|
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-11T17:10:00+08:00
+   * Role Spec Status: reviewed
+一、Unknown Ledger
+   * Known：
+   * 商業地產年度公共區域維護費（CAM）對帳單約 40% 存在實質性錯算（全產業 $15B 問題），成功審計平均追回年總占用成本 3%–5%（重大錯誤達 15%–20%，LeaseParse 指南）。
+   * 傳統按 25%–50% 分成的專業審計機構僅承接年 CAM 支出 >$100,000 的大型租約，且許多租約明確禁止按結果分成（contingent-fee）的審計方，並設下 30 天至 1 年的嚴格異議死線（Audit Peak 指南）。
+   * 企業級 AI CAM 對帳代理已於 2026 年 11 月出現，但鎖定大型連鎖與企業客戶（如 Tango CAM Reconciliation Agent 針對數百至數千店鋪的零售企業；LeaseMind by MightyBot 主打 SOC 2 Type II 與設計夥伴試點；房東端工具如 STRATAFOLIO 與 Re-Leased 則服務業主總帳）。
+   * Unknown：年 CAM $10,000–$60,000 的獨立小租戶租約中，實際保留有效 Audit Rights 的比例，以及小店主對房東發出正式異議函的心理阻力與實際讓步率。
+   * Decision-Critical Unknown：小租戶（年 CAM <$60,000）是否願意支付 $99–$199 固定費用進行「租約 vs 對帳單」預審並實際寄出以租戶本人名義發出的總帳調閱／異議函。
+二、四道閘門核驗（R2）
+閘門
+	結論
+	核心依據與獨立反證
+	1. Money（經濟價值）
+	PASS
+	4,250 平方英尺小型零售租戶若遭房東將分母由 GLA 改為已出租面積（60% 出租率）或疊加 15% 行政費／漏算非累積上限，單年可多付 $2,550–$11,333（GrowthFactor 算例），遠高於 $99–$199 固定價預審成本。
+	2. Mechanism（技術可行性）
+	PASS
+	多數獨立小店無法自行在 30–90 天窗口內跨頁核對 50 頁商業租約與年度 True-up 對帳單。雙 PDF 交叉核驗產出差異表並以「租戶本人名義」產生《書面審計異議與總帳調閱函》，可天然繞開「禁止分成審計方」條款且無需介入房東 Yardi/MRI 系統，1–3 人小團隊完全可運維。
+	3. Persistence（持續性）
+	PASS
+	每年 Q1–Q2 房東固定發出上年度 CAM True-up 對帳單並觸發 30–90 天死線，具高度年度週期性；雖然大型企業市場已有 Tango 與 LeaseMind 切入，但企業級方案定價與導入門檻高，年 CAM $10k–$60k 的單店與 1–5 店小租戶仍處於服務真空。
+	4. Capture（商業捕獲）
+	PASS
+	採用「免費初篩風險掃描 + $149 固定價完整核驗表與租戶名義異議／總帳調閱函包」避開分成禁令；同時可透過多店加盟商記帳師（Bookkeeper）與租戶代表經紀（Tenant Rep Broker）進行 B2B2C 批次獲客。
+	三、Opportunity Hypothesis（完整假設）
+   * Opportunity Hypothesis: 面向年 CAM 支出 <$100,000 美國小型商業租戶（獨立零售／餐廳／診所／小型連鎖加盟主）的固定價「租約 × 年度 CAM 對帳單」交叉審計與異議函生成工具
+   * Source Signal IDs: UW-20261211-SmallTenant-CAMReconciliationAudit
+   * Source Signal References: UW-20261211-SmallTenant-CAMReconciliationAudit | 2026-12-11T01:15:00+08:00 | uneconomic-work@0.1 | Source File | 2026-12-10T18:39:41.490Z
+   * Money: 獨立小租戶（1,000–5,000 平方英尺，年 CAM $8,500–$60,000）因房東分母錯算、Capex 混入或漏算封頂而被多收的 $1,500–$11,333/年可追回或抵扣租金支出（GrowthFactor 算例、LeaseParse 指南）。
+   * Mechanism: 雙 PDF 交叉核驗將租約條款（GLA 分母、Non-cumulative vs Cumulative Cap、管理費基數、Capex 排除）與年度 CAM 對帳單逐行對帳，並在 30–90 天窗口內以租戶本人名義發出固定價產生的合規異議／總帳調閱函，繞開「禁止分成審計方」條款與 CPA 高起步費（Audit Peak 指南）。
+   * Capture: 切入每年 Q1–Q2 CAM True-up 對帳季，以 $149 固定價單次包（或向 Bookkeeper / Tenant Rep Broker 提供多店批次版）捕獲 >$100k 分成審計門檻以下的長尾 SMB 市場。
+   * Durability: 每年 Q1–Q2 重複發生的結算週期與 NNN 租約複雜性長期存在；且專業分成審計商與企業級 AI 工具（Tango、LeaseMind）因單位經濟與銷售模式聚焦大型連鎖／企業租戶，短期不易下沉覆蓋 $149 自助客群。
+   * Evidence:
+   1. LeaseParse CAM 對帳指南（2026-03-29）— 40% CAM 對帳單有實質錯誤（$15B 問題），專業分成審計僅對 >$100,000/yr CAM 划算。
+   2. Audit Peak CAM 審計指南（2026-11-20）— 揭露 30 天至 1 年短異議窗口及租約禁止 contingent-fee 審計方之條款限制。
+   3. GrowthFactor CAM 費率解析（2026-05-08）— 實證 4,250 SF 零售租戶分母錯算年多付 $11,333、行政費疊算年多付 $2,550。
+   * Counter Evidence:
+   1. Tango CAM Reconciliation Agent 發布新聞（2026-11-10）— 企業級房地產軟體巨頭已推出 AI CAM 核對代理，若未來推出低價 SMB 版將形成擠壓。
+   2. LeaseMind by MightyBot（2026-11-19）— 新創團隊已推出 AI 租約抽取與 CAM 審計代理（目前處設計夥伴試點階段），顯示賽道已開始出現同類 AI 競爭者。
+   3. 小型零售／餐飲的房東格式租約常大幅限縮或刪除 Audit Rights，且部分小店主因擔心續約報復而不願發函爭議（Audit Peak 指南）。
+   * Critical Unknown: 在年 CAM $10,000–$60,000 的小型商業租戶中，實際保留有效審計權且業主願意支付 $99–$149 向房東發出異議函的比例。
+   * Falsification: 7 天實測 5–10 套小租戶真實租約中發現多數已徹底剝奪審計權／封頂保護，或受訪小店主／Tenant Rep 經紀普遍因忌憚房東關係而拒絕使用預審異議函。
+   * Next Test: 收集 5–10 份脫敏小型商業租約＋CAM 對帳單實測誤差檢出率，並訪談 3–5 位服務小店主的 Tenant Rep 經紀或加盟商 Bookkeeper 驗證付費意願（預算 <$10，7 天內完成）。
+四、停止原因與假設收斂
+   * Stop Reason：四道閘門已獲得足夠依據（條件 2），剩餘關鍵未知（SMB 租約審計權保留率與店主發函意願）必須透過真實樣本與訪談驗證（條件 3），無需繼續泛搜公開資料。
+   * What became more likely：企業級 AI CAM 審計代理（Tango、LeaseMind）已驗證該工作流需求真實存在，且當前仍留下年 CAM <$100k 的單店與小型加盟商自助市場空白。
+   * What became less likely：依賴結果分成（contingent fee）或僅提供單純租約摘要（無算術對帳與異議函交付）的商業模式。
+   * What did we rule out：排除了以高價企業 SaaS（>$10k/yr）或無差別針對房東端（已被 QuickBooks/STRATAFOLIO/Yardi 佔據）切入的路徑。
