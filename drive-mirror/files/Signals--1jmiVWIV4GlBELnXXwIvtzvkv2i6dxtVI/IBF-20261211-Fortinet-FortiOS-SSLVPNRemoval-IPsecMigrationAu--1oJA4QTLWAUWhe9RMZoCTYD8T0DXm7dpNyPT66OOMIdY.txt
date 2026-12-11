@@ -1,0 +1,115 @@
+﻿IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit
+1. 具体问题是什么？
+* 事实：Fortinet 已在 FortiOS 7.6.3 及以上版本全机型彻底移除 SSL-VPN 隧道模式，且部分桌面级 G 系列硬件（如 FortiGate 90G）在 FortiOS 7.4.x 上已不再支持 SSL-VPN（E1）。虽然 FortiOS 7.4 经 CSB-260330-1 公告延长工程支持至 2027-05-11、全面支持至 2028-11-11，但一线网管反馈 7.4 中的危漏洞已开始要求升往 7.6 修复（E1）。
+* 事实（客户端与授权摩擦）：被迫从 SSL-VPN 迁往 IPsec VPN（如配合 Entra ID SAML SSO） 的企业遭遇三重现实摩擦：
+   1. 免费客户端故障频发且停更功能：FortiClient VPN-Only 免费版在 7.6+ 环境下被广泛反馈存在安装/连接异常及特性停更，且非 EMS 授权下 IPsec over TCP/443 穿透受限，部分酒店/ISP 网络屏蔽默认 UDP 端口导致远程员工连不上（E1）。
+   2. 隐性授权门槛：付费购买 FortiClient EMS 或新版 Standalone FortiClient（官方目录价约 $10/user/年），但常规渠道最低起订 50 席（$500/年），令只有 10 名 VPN 用户的小企业进退两难（仅 Marketplace 通过 FortiPoints 可下探至 5 席）（E1）。
+   3. 网络适配器副作用：与 SSL-VPN 使用独立虚拟网卡不同，IPsec 直接修改主网卡 DNS，异常断开后会导致员工笔记本在断网前无法解析公司 DNS，配置远比 SSL-VPN 繁琐（E1）。
+2. 为什么可能有较高经济价值？
+* 安全与升级两难：FortiGate 是全球中小企业与分支机构主力防火墙，大量 60F/80F/90G 等桌面级用户长期依赖免费 FortiClient SSL-VPN 远程办公；不升级 7.6 面临持续暴露的 SSL-VPN/7.4 漏洞风险，升级 7.6 或换购新 G 系列硬件则 SSL-VPN 直接消失（E1）。
+* 采购与排障成本：错买 50 席 Standalone 或 25 席 EMS 带来每年数百至上千美元额外订阅支出，而在不买 EMS 的情况下，团队普遍卡在“如何用 PowerShell 批量下发注册表配置、OS 原生 IKEv2 证书自动登录、或低成本 5 席 FortiPoints 路线”上反复试错重装（E1）。
+3. 我具体可以为谁做什么？
+* 目标对象（推断）：管理中小客户 FortiGate 防火墙的 MSP、以及只有 5–50 名远程办公用户的企业网管（预算不足以全员采购 EMS）。
+* 低资本介入路径（只读配置审计 + 迁移/授权选型蓝图）：交付 《FortiGate SSL-VPN 退场审计与低成本 IPsec/替代迁移包》：
+   1. 只读配置解析：解析客户脱敏的 FortiGate 配置文件（.conf），自动识别当前型号（标出 G 系列限制）、FortiOS 版本安全窗口、SSL-VPN 门户/隧道组与策略依赖项；
+   2. 低成本客户端路线决策矩阵：按用户规模（<10 人 / 10–50 人 / 50+ 人）与认证方式（本地 / Entra ID SAML），对比 5 席 FortiPoints Standalone vs. OS 原生 IKEv2 证书脚本 vs. EMS（含每台防火墙可领 3 个免费云端 EMS 席位）vs. Tailscale 等零端口方案的真实年成本与 TCP 443 穿透能力；
+   3. 配套实施脚本模板：提供社区验证过的 PowerShell VPN 配置下发模板、异常断开 DNS 清理脚本与 Entra SAML IPsec 排错 Checklist。
+* 商业假设（待验证商业假设）：向企业网管或中小 MSP 销售标准化审计与脚本蓝图包（$129/套），不代管防火墙变更、不销售授权代理。
+4. 下一步怎样低成本验证？
+1. 在 r/fortinet 与 r/msp 统计近 3 个月从 SSL-VPN 迁往 IPsec SAML 或替换 G 系列防火墙时在免费客户端故障、50 席起订门槛与 DNS 残留上踩坑的高频诉求；
+2. 基于公开的 FortiGate .conf 语法结构编写静态解析脚本，验证能否准确抽出 config vpn ssl 与关联防火墙策略并输出迁移清单；
+3. 向 5–10 名正在规划 FortiOS 7.4→7.6 升级的网管或 MSP 工程师提供免费配置文件审计样本，测试其对 $129 完整脚本与选型蓝图包的付费意愿。
+
+
+________________
+
+
+
+
+signal_id: IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Fortinet 已在 FortiOS 7.6.3+ 全机型移除 SSL-VPN 隧道模式，且桌面级 G 系列（如 90G）在 FortiOS 7.4.x 上已无 SSL-VPN；虽然 7.4 工程支持延长至 2027-05-11（EOS 2028-11-11），但中危 CVE 已开始指向 7.6 修复。被迫迁往 IPsec VPN 时，免费 FortiClient VPN-Only 在 7.6+ 故障频发且限制 TCP/443，而新版 Standalone FortiClient（~$10/user/年）常规起订 50 席，IPsec 异常断开还易遗留主网卡 DNS 污染。
+money: 涉及全球大量部署 FortiGate 桌面级/中端防火墙（如 60F/80F/90G 等）且长期依赖免费 FortiClient SSL-VPN 远程办公的中小企业与 MSP 托管商。常规渠道 Standalone FortiClient 最低 50 席（~$500/年），小团队被迫多买冗余裕席位或改购更贵的 EMS 授权；且免费客户端在 7.6+ 排查重装消耗大量网管工时。外部独立“SSL-VPN 退场审计”服务报价未取得公开基准，置为 null。
+evidence:
+  - id: E1
+    source: https://www.reddit.com/r/fortinet/comments/1x6uflw/anyone_actually_have_any_info_on_when_fortinet_is/
+    source_date: '2026-10-15'
+    accessed_at: '2026-12-11T17:58:00+08:00'
+    fact: 全文核实：社区资深工程师援引 Fortinet CSB-260330-1 确认 FortiOS 7.4 EOES 延至 2027-05-11、EOS 延至 2028-11-11，但 7.6.3+ 已全线移除 SSL-VPN，且 90G 等桌面级 G 系列在 7.4 即无 SSL-VPN；多名管理员实测免费 VPN-Only 客户端在 7.6+ 极不稳定、无 EMS 限制 TCP/443 穿透且 IPsec 断连易留主网卡 DNS 污染；Standalone FortiClient 目录价 ~$10/user/年但常规起订 50 席（Marketplace 用 FortiPoints 可低至 5 席），每台有 FC Premium 的 FortiGate 可在云端领 3 个免费 EMS 席位。
+mechanism: 事实：过去十年无数中小企业因 FortiGate 自带“不限用户数的免费 SSL-VPN”而选用其防火墙，如今 Fortinet 在硬件换代（G 系列）与固件升级（7.6.3+）中彻底拔掉免费 SSL-VPN 通道，将稳定性和 TCP/443 穿透变相绑定至付费 EMS 或 50 席起订的 Standalone 授权（E1）。推断：缺乏专业 Fortinet 认证架构师的中小企业网管与 MSP，既不清楚 3 个免费云端 EMS 席位或 5 席 FortiPoints 绕行规则，又在 IPsec + Entra SAML 配置、DNS 污染清理与 PowerShell 注册表批量下发中反复试错，存在清晰的低成本静态审计与标准化迁移蓝图需求。
+persistence: Structural
+next_question: 在仍使用 FortiGate SSL-VPN（5–50 名远程用户）的中小企业与 MSP 中，有多少比例尚未完成 7.6 升级前的 IPsec SAML 迁移方案选型，且愿意为一次性配置审计与脚本蓝图包付费？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-11T18:05:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 企业边界防火墙与远程接入 VPN 基础设施
+  brand: Fortinet
+  model: FortiGate (FortiOS 7.4/7.6+ & Desktop G-Series) / FortiClient SSL-VPN -> IPsec VPN
+friction:
+  type: 原厂核心免费功能移除与客户端授权/兼容断层
+  symptom: FortiOS 7.6.3+ 及桌面级 G 系列（如 90G）移除 SSL-VPN；免费 FortiClient 在 7.6+ 不稳定且受限 TCP/443，Standalone 起订 50 席门槛高，IPsec 异常断开易致主网卡 DNS 解析失效
+installed_base:
+  estimate: 全球部署 FortiGate 防火墙并依赖免费 SSL-VPN 的数以十万计中小企业、分支机构与 MSP 客户（精确在网设备数待核实）
+  basis: FortiGate 为全球出货量领先的企业边界防火墙之一，过去大量 SMB 依赖其免授权费的 SSL-VPN 远程办公（E1）。
+current_solution:
+  description: 1) 死守 FortiOS 7.4 延缓升级（但面临部分漏洞指向 7.6 修复的安全压力）；2) 购买 25 席 EMS 或 50 席 Standalone FortiClient 解决稳定性与 TCP/443；3) 网管自行摸索 PowerShell 注册表脚本部署免费 VPN 客户端或转用 OS 原生 IKEv2 / Tailscale。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: E1 披露了 Standalone FortiClient 目录价（约 $10/user/年，常规 50 席起订即 $500/年），但未披露外部“FortiGate SSL-VPN 迁移审计”咨询服务统一报价，technician_repair_price 置为 null。
+alternative:
+  description: 交付“FortiGate SSL-VPN 退场静态审计与 IPsec/替代方案蓝图包”（只读解析脱敏 `.conf` 配置抽出 SSL-VPN 门户/隧道/策略依赖项，按用户数匹配 5 席 FortiPoints / 3 席免费云 EMS / OS 原生 IKEv2 / Tailscale 最省授权路线，并附 PowerShell 注册表下发与断连 DNS 清理脚本及 Entra SAML 排错 Checklist）
+  estimated_solution_cost: 129.0
+  currency: USD
+  basis: 待验证商业假设：向中小企业网管或 MSP 销售一次性只读配置审计与脚本蓝图包（$129）。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: Fortinet 官方文档分散在 7.4/7.6 硬件矩阵与 CSB 公告中；网管普遍不知 5 席 FortiPoints 与 3 席云端免费 EMS 规则，且缺乏一套“从 `.conf` 导出清单 + 低成本客户端选型 + PowerShell DNS 修复脚本”的一体化小团队工具包。
+signals:
+  recurrence: high
+  urgency: medium
+  diy_activity: high
+  basis: 社区大量网管在采购 90G 等新设备或准备升 7.6 时集中遭遇断层，自行摸索 PowerShell 注册表与 SAML MTU 排错（E1）。
+assessment:
+  installed_base: {value: high, basis: FortiGate 在全球 SMB 与 MSP 市场拥有极高装机量}
+  friction_rate: {value: high, basis: 只要使用 SSL-VPN 且计划升级 7.6+ 或更换桌面 G 系列硬件的客户 100% 命中}
+  failure_cost: {value: medium, basis: 远程办公人员在酒店/家用网络连不上 VPN 或断连后笔记本 DNS 瘫痪，以及为 10 名用户被迫买 50 席授权的预算浪费}
+  support_gap: {value: high, basis: SSL-VPN 在 7.6.3+ 与桌面 G 系列已被永久移除，免费 VPN 客户端不再获得新特性支持}
+  switching_cost: {value: medium, basis: 防火墙策略与 SAML 可通过配置重构迁往 IPsec 或零信任方案，但客户端批量分发与异常排障耗时}
+  vendor_repair_speed: {value: low, basis: Fortinet 战略明确淘汰 SSL-VPN，强制推向 IPsec/ZTNA 与付费 FortiClient 生态}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 129.0
+  currency: USD
+  scope: 缺少同口径独立迁移审计服务外部报价，不将客户端年费直接混算为单次审计杠杆倍数
+  basis: 遵循同口径原则，置为 null。
+opportunity_durability:
+  value: high
+  basis: 伴随企业硬件换代至 G 系列以及 FortiOS 7.4 迈向 2027-05-11 EOES 与 2028-11-11 EOS，未来 12–24 个月内存在持续分批迁移需求。
+economic_value:
+  level: Medium
+  payer: 管理 5–50 名远程 VPN 用户 FortiGate 设备的中小企业网管及服务中小企业的 MSP（推断）
+  economic_anchor: 避免误购 50 席 Standalone（~$500/年）或冗余 EMS 授权的连续年费支出，以及减少几十台客户端反复重装与 DNS 故障工时（E1）
+  capture_mechanism: 通过静态 `.conf` 审计 + 授权精算 + PowerShell 自动化部署/DNS 修复模板，帮小团队用最低授权成本平稳退场 SSL-VPN
+  repeatability: FortiOS 配置文件语法与 Windows FortiClient 注册表/DNS 适配器清理逻辑高度标准，可 100% 跨客户复用
+  basis: 百美元级一次性蓝图包与持续多出的数倍客户端年费及工时相比具备可行切入点（待验证）。
+personal_actionability:
+  solo_friendly: true
+  upfront_capex: low
+  inventory_required: false
+  support_burden: low
+  basis: 纯静态脱敏 `.conf` 解析 + 选型矩阵 + 标准化脚本模板，不接入客户内网、不承担 VPN 停服 SLA。
+risks:
+  - Fortinet 7.4 EOS 延至 2028-11-11，部分不急于升 7.6 的存量 F 系列用户可能继续拖延
+  - 越来越多中小企业直接放弃传统 VPN 转投 Tailscale 等现代零信任方案
+  - 客户对把防火墙 `.conf` 文件交由外部脚本解析存在天然安全顾虑，脚本必须纯本地运行
+

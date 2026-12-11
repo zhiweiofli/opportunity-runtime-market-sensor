@@ -2586,6 +2586,20 @@
       "source_status": "present"
     },
     {
+      "id": "1SjWSaEn46wcHprbUYAD7Qk2wgF17F88w0Hncisppjrs",
+      "title": "IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-11T10:00:32.124Z",
+      "drive_url": "https://docs.google.com/document/d/1SjWSaEn46wcHprbUYAD7Qk2wgF17F88w0Hncisppjrs/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit.md--1SjWSaEn46wcHprbUYAD7Qk2wgF17F88w0Hncisppjrs.txt",
+      "sha256": "c4bc54e279cef4bf0bf78222b37a4d8a90125afe286800bb0ec78f6c38867953",
+      "source_status": "present"
+    },
+    {
       "id": "1SllNdHOCrzAJ1ghWstSc9MDxxt1xzCIAv8TVvtpHQf0",
       "title": "UW-20261120-SmallBusiness-IRSReasonableCauseForm843.md",
       "folder_path": [
@@ -4623,6 +4637,20 @@
       "source_status": "present"
     },
     {
+      "id": "1oJA4QTLWAUWhe9RMZoCTYD8T0DXm7dpNyPT66OOMIdY",
+      "title": "IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-11T10:00:34.051Z",
+      "drive_url": "https://docs.google.com/document/d/1oJA4QTLWAUWhe9RMZoCTYD8T0DXm7dpNyPT66OOMIdY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAu--1oJA4QTLWAUWhe9RMZoCTYD8T0DXm7dpNyPT66OOMIdY.txt",
+      "sha256": "1bacf14ef6dc0e67f077e8ed6df35d3253341bc8adfeab0dc69d2f2561ddb2cc",
+      "source_status": "present"
+    },
+    {
       "id": "1oZ9lGYjctk3mhKk1TeUzXGUDGTgOpY-5GYPVOaDZwLg",
       "title": "Friction-2026-12-11-Affiliate-Payout-Migration.md",
       "folder_path": [
@@ -4947,6 +4975,20 @@
       "drive_url": "https://docs.google.com/document/d/1sLV9bwl7sbc7qPKJFIO1W4riNQVcdHuM-qB1jCfksCo/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-11-27-Shopify-Collective-LocalPickup.md--1sLV9bwl7sbc7qPKJFIO1W4riNQVcdHuM-qB1jCfksCo.txt",
       "sha256": "b6bfbcf524c9bdf38b9ecad6263da6368064850ffb7cbbfd67ff1a0eb8c2d1c7",
+      "source_status": "present"
+    },
+    {
+      "id": "1sNMLA78XUiVeUdtUOrcaGAaDf9rMhKK8D4xUkUpKUHs",
+      "title": "IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-11T10:00:33.032Z",
+      "drive_url": "https://docs.google.com/document/d/1sNMLA78XUiVeUdtUOrcaGAaDf9rMhKK8D4xUkUpKUHs/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit.md--1sNMLA78XUiVeUdtUOrcaGAaDf9rMhKK8D4xUkUpKUHs.txt",
+      "sha256": "c4c27cc2142a29ed4535f74d1c21a9cfdf0b82b5e1b7c73a761812ec5957da83",
       "source_status": "present"
     },
     {
@@ -5582,5 +5624,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-11T09:34:27.077110+00:00"
+  "last_changed_at": "2026-12-11T12:39:17.075214+00:00"
 }

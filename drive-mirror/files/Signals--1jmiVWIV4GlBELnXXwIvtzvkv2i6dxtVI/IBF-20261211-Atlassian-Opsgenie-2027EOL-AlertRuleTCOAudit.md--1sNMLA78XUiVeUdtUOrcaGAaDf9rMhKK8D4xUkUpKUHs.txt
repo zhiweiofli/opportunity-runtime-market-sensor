@@ -1,0 +1,119 @@
+﻿IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit
+1. 具体问题是什么？
+* 事实：Atlassian 已于 2025-06-04 停止 Opsgenie standalone 新购，并将于 2027-04-05 彻底停服并删除数据；部分在 2027-04-05 前到期的订阅已被强制切入只读模式（E1, E2）。
+* 事实（功能与迁移断层）：Atlassian 官方默认迁移路径为 Jira Service Management (JSM) + Compass，但两项摩擦同时发生：
+   1. 规则不自动迁移：官方迁移工具仅同步团队、用户、集成、排班与告警历史，alert creation rules 与 global notification policies 不会自动迁移，必须在 JSM Automation 中手动重写，且自定义角色可能降级为标准用户；切换后 Opsgenie 仅保留 120 天并行窗口（E1, E2）。
+   2. 成本陡增：要在 JSM 中获得同等的 on-call 排班、无限短信/电话告警、Teams 告警与心跳监控，必须采购 JSM Premium（$47–$57/agent/月，均值约 $51/agent/月）——一个 50 人工程团队年费约 $30,600/年；而如 AlertOps 等替代方案为 $28/user/月（E1, E2），开源替代 Grafana OnCall OSS 也已于 2026 年 3 月归档（E2）。
+2. 为什么可能有较高经济价值？
+* 强硬死线与迁移工期：简单环境迁移需 4–8 周，复杂环境需 2–4 个月（E1），距离 2027-04-05 全面删库仅剩不到 4 个月（且提前续约窗口已陆续触发只读锁定）。
+* 成本锚点明确：50 人团队误选 JSM Premium 年费约 $30,600，即使仅通过独立评估避开不必要的高阶席位或提前发现未迁移的告警规则，也能避免线上值班漏警事故与数万美元级超支（E1, E2）。
+3. 我具体可以为谁做什么？
+* 目标对象（推断）：仍在运行 Opsgenie 的 15–150 人研发/DevOps 团队负责人、SRE 团队，或承接其运维外包的 MSP。
+* 低资本介入路径（数据/审计优先）：交付纯只读的 《Opsgenie 导出配置差异与 TCO 迁移审计包》：
+   1. 解析客户导出的 Opsgenie JSON/备份（排班、升级策略、集成、Alert Creation Rules、Global Policies）；
+   2. 自动标出官方工具无法迁移、需在 JSM Automation 或替代工具重写的规则清单与降级风险角色；
+   3. 基于实际活跃响应席位输出 JSM Premium vs. incident.io / AlertOps 等替代方案的 12 个月 TCO 对比表及 120 天并行切换/心跳回归测试 Checklist。
+* 商业假设（待验证商业假设）：按单次审计包 $199 定价（不含代客手工重构工程服务，不承担值班 SLA 责任）。
+4. 下一步怎样低成本验证？
+1. 在 r/devops、r/sre 与 Atlassian Community 近 90 天关于 Opsgenie 只读/迁往 JSM 的讨论帖下，统计仍未完成迁移的团队规模与最大卡点（规则重写 vs. JSM Premium 涨价）；
+2. 用 1 份脱敏的 Opsgenie 导出配置样本跑通静态规则解析脚本，验证能否准确识别所有未覆盖的 alert creation rules / global policies；
+3. 向 5–10 位正在评估 Opsgenie 替代方案的工程负责人提供免费只读规则差异体检，验证其为完整 TCO + 迁移回归测试包付费 $199 的意愿。
+
+
+________________
+
+
+
+
+signal_id: IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Atlassian 已于 2025-06-04 停止 Opsgenie standalone 新购，并将于 2027-04-05 彻底停服并删除数据，部分提前到期订阅已被切入只读模式。官方默认迁往 Jira Service Management (JSM)，但一方面需购买 JSM Premium（$47–$57/agent/月，均值约 $51/agent/月，50 人团队约 $30,600/年）才能保住无限短信/电话、告警策略与心跳功能，另一方面官方迁移工具不会迁移 alert creation rules 与 global notification policies（需在 JSM Automation 手工重建），且迁移后并行窗口仅 120 天。
+money: 涉及仍在生产环境依赖 Opsgenie 进行值班排班与告警路由的中小软件企业、SaaS 研发团队与 SRE 团队。50 人工程团队若直接平移至 JSM Premium 年支出约 $30,600（相比 AlertOps 的 $28/user/月多出约 $13,800/年），且复杂环境迁移耗时达 2–4 个月（简单环境 4–8 周）；外部独立迁移咨询完整项目报价尚未取得公开基准，置为 null。
+evidence:
+  - id: E1
+    source: https://incident.io/blog/jira-service-management-vs-opsgenie-comparison
+    source_date: '2026-03-13'
+    accessed_at: '2026-12-11T17:45:00+08:00'
+    fact: 全文核实：确认 Opsgenie 2025-06-04 停售、2027-04-05 彻底停服并删除数据；JSM Premium 约 $47–$57/agent/月（均价 $51/agent/月，50 人约 $30,600/年）；官方迁移工具不迁移 alert creation rules 与 global notification policies，自定义角色可能降级；迁移耗时 4–8 周（简单）至 2–4 个月（复杂）。局限：为竞品（incident.io）对比文章。
+  - id: E2
+    source: https://www.reddit.com/r/devops/comments/1s20yof/opsgenie_end_of_life_readonly_april_17th_2026/
+    source_date: '2026-03-24'
+    accessed_at: '2026-12-11T17:45:00+08:00'
+    fact: 全文核实：一线 DevOps 确认在 2027-04-05 前到期的 Opsgenie 订阅已开始被切入只读模式；评论区证实迁移后并行期仅 120 天、alert actions/incident rules 无法自动迁移、AlertOps 报价 $28/user/月，且 Grafana OnCall OSS 已于 2026 年 3 月归档。
+mechanism: 事实：Opsgenie 2027-04-05 彻底删库进入最后 4 个月倒计时，但官方迁往 JSM 存在“高级告警能力强制绑定 JSM Premium 高价席位”与“alert creation rules/global policies 不自动迁移”的双重断层（E1, E2）。推断：大量 15–150 人研发团队在被迫迁出前，既不清楚现有 Opsgenie 配置中有多少条规则会在迁移时静默丢失，也未按真实活跃响应者重新测算 JSM Premium vs. 替代工具的 TCO，极易在 120 天并行期内漏警或被迫支付高额冗余裕席位费。
+persistence: Structural
+next_question: 在仍使用 Opsgenie 的 15–150 人研发团队中，有多少比例仍未完成 2027-04-05 前的规则盘点与替代方案 TCO 对比，且愿意为一次性只读导出审计与迁移核对包付费？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-11T18:05:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 研发运维事件响应与 On-Call 值班告警平台
+  brand: Atlassian
+  model: Opsgenie Standalone -> Jira Service Management (JSM) / 第三方 On-Call 替代平台
+friction:
+  type: 原厂产品停服删库与规则迁移断层/席位涨价
+  symptom: 2027-04-05 全面停服删库（部分到期账户已进只读）；官方工具不迁移 alert creation rules 与 global notification policies，同等告警能力须采购 JSM Premium（~$51/agent/月）
+installed_base:
+  estimate: 全球仍在运行 Opsgenie 的中小软件公司、SaaS 研发团队与 SRE 运维团队（精确存量组织数待核实）
+  basis: Opsgenie 曾是中小研发团队主力值班告警工具，2026 年社区频繁出现到期被锁只读与选型对比讨论（E1, E2）。
+current_solution:
+  description: 1) 直接接受 Atlassian 推荐升至 JSM Premium 并由内部 SRE 耗时数周手工重建自动化规则；2) 仓促比价迁往 incident.io / AlertOps / PagerDuty；3) 拖延至账户进入只读后再紧急导出 JSON 抢救。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: 公开资料披露了 JSM Premium（~$51/agent/月）与 AlertOps（$28/user/月）软件订阅价，但未披露独立“Opsgenie 迁移审计”第三方服务报价，technician_repair_price 置为 null。
+alternative:
+  description: 交付只读“Opsgenie 导出配置差异与 TCO 迁移审计包”（解析导出 JSON 自动清点不可迁移的 alert creation rules / global policies、标注降级角色、按真实活跃值班席位测算 JSM Premium vs. 替代方案 12 个月 TCO，并输出 120 天并行期心跳/路由回归测试 Checklist）
+  estimated_solution_cost: 199.0
+  currency: USD
+  basis: 待验证商业假设：向中小 DevOps/SRE 团队销售一次性只读审计与 TCO/迁移核对包（$199）。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: Atlassian 提供基础搬迁工具但遗漏关键告警规则且商业上强推 JSM Premium；竞品（如 incident.io、AlertOps）各自推销自家平台，缺乏中立、聚焦“现有规则无损盘点 + 真实席位 TCO 对比”的轻量审计包。
+signals:
+  recurrence: high
+  urgency: high
+  diy_activity: high
+  basis: 距离 2027-04-05 停服删库不到 4 个月（接近 2–4 个月复杂迁移周期下限），且提前到期订阅已被切入只读（E1, E2）。
+assessment:
+  installed_base: {value: high, basis: Opsgenie 在全球研发/DevOps 群体中有长期庞大存量}
+  friction_rate: {value: high, basis: 100% 存量用户必须在 2027-04-05 前迁出，凡配置了复杂告警规则或需保留短信/Teams/心跳的团队均触发规则重写或高价升级}
+  failure_cost: {value: high, basis: 规则漏迁导致线上故障无人响应（漏警），或按全员购买 JSM Premium 造成每年数万美元级预算浪费}
+  support_gap: {value: high, basis: 2027-04-05 全面停服删库，官方工具不迁关键规则}
+  switching_cost: {value: medium, basis: 排班与基础集成有导出/导入能力，但告警路由规则与团队习惯需数周至数月重构}
+  vendor_repair_speed: {value: low, basis: Atlassian 明确退市 Opsgenie 并整合进 JSM，不会恢复 standalone 路线}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 199.0
+  currency: USD
+  scope: 缺少同口径独立迁移审计服务外部报价，不将年度 SaaS 订阅费直接混算为单次审计杠杆倍数
+  basis: 遵循同口径原则，置为 null。
+opportunity_durability:
+  value: medium
+  basis: 2026 年 12 月至 2027 年 4 月 5 日为硬窗口期（约 4 个月高紧迫窗口，2027 年 8 月左右随 120 天并行期结束而收尾）。
+economic_value:
+  level: High
+  payer: 15–150 人规模软件/SaaS 公司的 DevOps 负责人、工程副总裁或托管运维 MSP（推断）
+  economic_anchor: 50 人团队迁往 JSM Premium 约 $30,600/年的订阅成本（E1）与 2–4 个月复杂迁移工期中的规则漏迁风险
+  capture_mechanism: 通过只读解析导出配置，帮团队在立项前看清“必须重写的规则清单 + 可省下的 JSM 冗余席位成本”，降低误选与漏警风险
+  repeatability: Opsgenie 导出的团队、排班、升级策略、集成与告警规则 JSON 结构高度统一，解析与 TCO 模型可跨团队复用
+  basis: 相比 $30,600/年级别的订阅决策与 4–8 周工程投入，$199 审计包决策门槛低（待验证）。
+personal_actionability:
+  solo_friendly: true
+  upfront_capex: low
+  inventory_required: false
+  support_burden: low
+  basis: 纯静态导出配置解析 + 标准化 TCO 模型与回归 Checklist，无需自建运维平台、无需接入客户生产告警链路。
+risks:
+  - 窗口期集中于未来 4–6 个月，属于阶段性退市红利
+  - 竞品厂商可能为抢客户免费提供白手套迁移服务，压缩纯迁移辅助的溢价空间
+  - 若团队规模极小（<5 人）可直接白嫖或快速手工重写，付费意愿有限
+
