@@ -1,0 +1,56 @@
+﻿IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit — R2 承保研究報告
+* Source Signal IDs: IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit
+* Source Signal References:
+   * IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit | Generated At: 2026-12-11T18:05:00+08:00 | Task Version: installed-base-friction@0.2 | Source File | Source File Modified At: 2026-12-11T10:00:32.124Z
+|---|---|---|
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-12T17:23:30+08:00
+   * Role Spec Status: reviewed
+一、Unknown Ledger
+   * Known：
+   1. Windows Server 2016 擴展支援將於 2027-01-12 終止（距今僅剩 31 天），Azure Arc ESU 計費自 2027-01-13 開始；與 2012 週期不同，Azure VM 不再免費享 ESU（僅 Azure VMware Solution 與 Azure Local VMs 免除，Microsoft Azure Arc 官方部落格 2026-12-07）。
+   2. Azure Arc ESU 採用按月隨用隨付（pay-as-you-go），但若在 2027-01-12 後才納管或加核，將**追溯補計費（back-billed）**至 2027-01-12（BITSUMMIT 實務指南），且強制要求 Arc Agent 1.62+ 與有效 SA / Server Subscription / SPLA 資格，按最低 16 物理核／8 虛擬核計費（Standard $1,008/年、Datacenter $5,760/年，IT Business Digest）。
+   3. 微軟官方提供 azcmagent show 單機檢查與 Azure Policy 批量掛載（Microsoft Learn API 文件），但未提供「納管前純只讀本地盤點 + 16/8 核宿主密度授權最優化 + 3 年 ESU vs. 原地升 Server 2025 財務 TCO 對比」工具。
+   * Unknown：仍管理 Server 2016 存量的中小型 MSP 與 IT 團隊中，尚未完成核數與 SA 資格盤點且願為只讀腳本＋決策報告支付 $149–$399 的比例。
+   * Decision-Critical Unknown：在 2027-01-12 極緊迫窗口前，區域型 MSP 與中小企業 IT 是否願意以 $149（單組織）／$399（MSP 多租戶）購買只讀 PowerShell 盤點與 TCO 決策包。
+二、四道閘門核驗（R2）
+閘門
+	結論
+	核心依據與獨立反證
+	1. Money（經濟價值）
+	PASS
+	單台 16 核機器年 ESU 高達 $1,008（Standard）至 $5,760（Datacenter），20 台 Standard 3 年即 $60,480（IT Business Digest）；且誤算物理機 vs. VM 授權、漏算 Essentials 無 ESU 覆蓋或 1/12 後補納管被回溯計費（back-billing，BITSUMMIT）均會造成高昂預算爆雷。
+	2. Mechanism（技術可行性）
+	PASS
+	純只讀 PowerShell 盤點腳本（抓取版本、物理/虛擬核數、宿主 VM 密度、集群狀態、Arc Agent >=1.62、Essentials 角色）＋ 自動化 TCO 引擎（對比 3 年 Arc ESU vs. 非集群直升 Server 2025 vs. 集群 3 次滾動升級），不寫入生產環境、不承擔升級施工風險，1–3 人小團隊即可交付。
+	3. Persistence（持續性，短中週期）
+	PASS（6 個月強窗口）
+	雖然 2027-01-12 僅剩 31 天，但因 1/12 後仍存在「補救納管被 back-bill」與「先買幾個月 Arc ESU 過渡再升級退出」的長尾窗口（Arc ESU 按月計費），2026-12 至 2027 Q2 仍具高度集中需求（約 6 個月窗口）。
+	4. Capture（商業捕獲）
+	PASS
+	定價 $149/組織或 $399 MSP 多租戶版，相對於單台省下的 $1,008–$5,760/年 ESU 支出具極高槓桿；尤其適合多客戶 MSP 快速批量掃描客戶存量並生成給客戶簽核的預算報告。
+	三、Opportunity Hypothesis（完整假設）
+   * Opportunity Hypothesis: 面向中小企業 IT 與 MSP 的 Windows Server 2016 停服只讀 PowerShell 盤點與 Arc ESU vs. Server 2025 升級 TCO 決策審計包
+   * Source Signal IDs: IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit
+   * Source Signal References: IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit | 2026-12-11T18:05:00+08:00 | installed-base-friction@0.2 | Source File | 2026-12-11T10:00:32.124Z
+   * Money: 幫管理多台 Server 2016 的中小企業與 MSP 精算每台 $1,008–$5,760/年的 Arc ESU 支出、避開 1/12 後補登記的回溯計費陷阱，並找出可省錢直升 Server 2025 的非集群機器（IT Business Digest、BITSUMMIT）。
+   * Mechanism: 透過本地只讀 PowerShell 腳本 5 分鐘彙整版本、物理/虛擬核數、宿主密度、Arc Agent 1.62+ 與 Essentials 依賴，並套用微軟 16 核/8 核計費地板公式產出 3 年 ESU vs. 升級決策表。
+   * Capture: 針對 2026-12 至 2027 Q2 衝刺合規的企業 IT 經理（$149/組織）與區域型 MSP（$399 多租戶版），作為客戶提案與採購前的快速審計工具包。
+   * Durability: 2027-01-12 停服死線加上後續半年的補救退出窗口（Arc ESU 按月計費需規劃每台退場日期），具備約 6 個月的明確剛性需求窗口。
+   * Evidence:
+   1. Microsoft Azure Arc 官方部落格（2026-12-07）— 確認 2027-01-12 EOL、2027-01-13 開始計費、須透過 Azure Arc 交付並證明 SA/訂閱資格。
+   2. IT Business Digest（2026-11-17）— 揭露 Datacenter $60/2-core/月、Standard $10.50/2-core/月與 16/8 核地板（20 台 Standard 3 年 $60,480）及 Essentials 不獲 ESU 覆蓋。
+   3. BITSUMMIT 實務指南（2026-10-26）— 確認 1/12 後註冊會回溯補計費（back-billing）與縮減授權有 5 天計費延遲。
+   * Counter Evidence:
+   1. 大型微軟 CSP 合作夥伴（如 CloudServus）常提供免費人工評估以換取後續 ESU／遷移簽單，可能分流部分中大型企業客戶。
+   2. 2027-01-12 僅剩 31 天，極短窗口壓縮從零建置到行銷轉換的時間，且完全無 SA 的小微客戶可能選擇放任超期裸奔。
+   * Critical Unknown: 獨立 MSP 與中小企業 IT 是否願意為加速年底盤點而支付 $149–$399 購買純只讀腳本＋TCO 審計包（而非依賴免費 CSP 詢價）。
+   * Falsification: 7 天內訪談 5–10 家仍在管理 Server 2016 的 MSP 后，發現多數已完成盤點或已由上游 CSP 免費提供相同 TCO 腳本，無人願為 $149–$399 工具包付費。
+   * Next Test: 實作本地只讀 PowerShell 盤點＋16/8 核地板算價原型，並在 r/sysadmin、r/msp 向 5–10 位 MSP 展示範例報告測試 $149–$399 付費意願（預算 <$10，7 天內完成）。
+四、停止原因與假設收斂
+   * Stop Reason：四道閘門均已取得足夠依據（條件 2），剩餘關鍵未知須透過 MSP 訪談與腳本實測驗證（條件 3）。
+   * What became more likely：針對「MSP 多租戶批發版（$399）」切入比單一企業版更具規模效率，因為單一 MSP 往往管理 10–50 家中小客戶且急需在 1 月前向客戶簡報預算。
+   * What became less likely：重度介入的現場集群升級代工服務（違背輕人力與低風險原則）。
+   * What did we rule out：排除了以 2012 舊規則（「遷上 Azure VM 免費拿 ESU」）為前提的遷移建議。

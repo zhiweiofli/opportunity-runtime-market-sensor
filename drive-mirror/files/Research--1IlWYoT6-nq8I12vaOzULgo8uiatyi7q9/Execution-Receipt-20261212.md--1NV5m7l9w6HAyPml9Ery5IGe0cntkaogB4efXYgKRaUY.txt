@@ -1,0 +1,31 @@
+﻿Execution-Receipt-20261212
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-12T17:20:00+08:00 (Asia/Taipei)
+* Batch Cutoff: 2026-12-12T17:20:00+08:00 (Asia/Taipei)
+* Prior Baseline: Execution-Receipt-20261211.md（截至 2026-12-11T17:08:02+08:00，累計 148 筆不重複 Signal / 149 筆觀測）
+本輪摘要
+* 本輪處理合格 Signal 數: 5 筆（5 筆觀測，依觀察時間先後處理）
+* 本輪判定結果:
+   * HYPOTHESIS_READY: 2 筆
+   * KILL: 3 筆
+* 排除項目（Operational Non-Signal）:
+   * Business-20261212-no-signal.md（business-sensor@0.2.1，2026-12-12 09:41:20+08:00，Verdict: NO_SIGNAL）
+* 累計覆蓋總計: 153 筆不重複 Signal / 154 筆觀測（截至 2026-12-12T17:20:00+08:00）
+本輪輸出清單（依觀察時間排序）
+1. IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit — HYPOTHESIS_READY（R2）
+   * 輸出報告：IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit.md
+2. IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit — HYPOTHESIS_READY（R2）
+   * 輸出報告：IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit.md
+3. IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit — KILL（R2）
+   * 來源：IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit.md（2026-12-11T18:05:00+08:00）
+   * 輸出報告：IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit.md
+4. Friction-2026-12-12-Payments-Integration-Inertia-ISV — KILL（R2）
+   * 來源：Friction-2026-12-12-Signals.md（2026-12-12T09:37:00+08:00）
+   * 輸出報告：Friction-2026-12-12-Payments-Integration-Inertia-ISV.md
+5. Friction-2026-12-12-ERP-Migration-Vendor-Master-Manual-Cleanup — KILL（R2）
+   * 來源：Friction-2026-12-12-Signals.md（2026-12-12T09:37:00+08:00）
+   * 輸出報告：Friction-2026-12-12-ERP-Migration-Vendor-Master-Manual-Cleanup.md
+備註
+* 所有 Signals 原始輸入檔案均維持唯讀、未經修改。
+* 本輪所有 R2 評估皆已完成獨立反證查核並寫入對應 Google Doc。

@@ -1,0 +1,29 @@
+﻿IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-12T17:20:00+08:00 (Asia/Taipei)
+* Source Signal IDs: IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit
+* Source Signal References: IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit.md（觀察時間：2026-12-11T18:05:00+08:00；來源感測器：installed-base-friction@0.2）
+* Research Level: R2
+* Stage Result: KILL
+* Final Status: KILL
+Gate Checks
+1. Money（付費意願與預算）: FAIL — 雖存在明確的續約與遷移預算壓力（Jira Service Management Premium 約每代理每月 $47–$57 美元，平均 $51 美元，50 位工程師年費約 $30,600 美元；對比 AlertOps 每使用者每月 $28 美元），但競品如 incident.io 為爭取 $15,000–$30,000 美元/年的 SaaS ARR，已免費提供自動匯入器與白手套遷移支援，壓縮了獨立 $199 美元 JSON 稽核工具的付費空間。
+2. Mechanism（產品機制與 1–3 人團隊可行性）: CONDITIONAL PASS — 解析 Opsgenie 匯出設定（包含 JSM 遷移工具略過的 alert creation rules 與 global notification policies）在技術上可由 1–3 人團隊實現，但缺乏與目標 SaaS 平台直接整合的綁定優勢。
+3. Persistence（問題持續性）: FAIL — Opsgenie 將於 2027-04-05 正式停止服務並刪除資料（部分提早到期的方案已轉為唯讀），屬於有時限的一次性遷移事件；隨著 2027 年 4 月臨近，存量遷移需求將迅速歸零。
+4. Capture（1–3 人團隊捕獲能力）: FAIL — Atlassian 本身提供免費遷移工具，而 incident.io 等替代平台將自動匯入器與 Slack 頻道白手套支援作為免費獲客漏斗。獨立第三方微工具既無法攔截平台免費提供的導入流程，也難以建立長期留存。
+Unknown Ledger
+* [已解決] 獨立付費的 Opsgenie 規則稽核與 TCO 比較報告是否有足夠商業空間？→ 否，競品免費匯入工具與白手套支援已覆蓋該環節以換取高單價 SaaS 年約。
+* [已關閉] 2027-04-05 之後是否仍有持續需求？→ 否，Opsgenie 將於該日刪除資料，遷移窗口永久關閉。
+Evidence
+* Atlassian 已於 2025-06-04 停止 Opsgenie 獨立新購，並排定於 2027-04-05 全面終止支援（EOL）與刪除資料，部分提早到期方案已轉為唯讀狀態（見 Reddit r/devops 討論，2026-03-24）。
+* Jira Service Management（JSM）遷移工具不支援自動搬移 alert creation rules 與 global notification policies，僅提供 120 天並行窗口；JSM Premium 成本約 $47–$57/agent/月（均值 $51，50 人團隊約 $30,600/年），高於 AlertOps 的 $28/user/月，且 Grafana OnCall OSS 已於 2026 年 3 月封存（見 incident.io JSM vs Opsgenie 比較，2026-03-13）。
+Counter Evidence
+* 替代平台如 incident.io 已提供免費的 Opsgenie 自動化直連匯入器（3–5 天即可完成切換）與免費 Slack 頻道白手套遷移支援，藉此贏取 $15,000–$30,000 美元/年的 SaaS 訂閱合約，使獨立 $199 美元付費 JSON 稽核楔子缺乏競爭力（見 incident.io Opsgenie 遷移指南，2025-11-25）。
+* Atlassian 官方亦免費提供基礎遷移工具，且 2027-04-05 資料刪除期限後市場即告終結，不具長期複利價值。
+Stop Reason
+在 R2 階段因競品免費提供自動匯入器與白手套遷移作為 SaaS 獲客漏斗（阻斷 Money 與 Capture），加上 2027-04-05 強制關停與刪除資料導致需求壽命有限（阻斷 Persistence），判定為 KILL。
+Learning Summary
+* What became more likely: 高客單價事件響應 SaaS 廠商（如 incident.io）會持續以免費白手套遷移與自動匯入器吸收 Opsgenie 流失客戶。
+* What became less likely: 獨立第三方團隊能靠一次性 $199 美元設定檔稽核或 TCO 計算微工具從 Atlassian 生態遷移潮中穩定變現。
+* What did we rule out: 排除了針對 2027-04-05 Opsgenie 退場開發獨立付費設定稽核 SaaS 的方向。

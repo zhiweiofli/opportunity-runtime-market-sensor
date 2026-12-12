@@ -1,0 +1,55 @@
+﻿IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit — R2 承保研究報告
+* Source Signal IDs: IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit
+* Source Signal References:
+   * IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit | Generated At: 2026-12-11T18:05:00+08:00 | Task Version: installed-base-friction@0.2 | Source File | Source File Modified At: 2026-12-11T10:00:34.051Z
+|---|---|---|
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-12T17:22:00+08:00
+   * Role Spec Status: reviewed
+一、Unknown Ledger
+   * Known：
+   1. Fortinet 已在 FortiOS 7.6.3+ 全機型移除 SSL-VPN 隧道模式，且桌面級 G 系列（如 FortiGate 90G）在 7.4.x 即不支援 SSL-VPN；7.4 EOES 為 2027-05-11、EOS 為 2028-11-11（Reddit r/fortinet 討論）。
+   2. 遷往 IPsec VPN 時，免費 FortiClient VPN-Only 在 7.6+ 不穩定且受限 TCP/443，而 Standalone FortiClient 傳統起訂 50 席（~$500/年），但存在 5 席 FortiPoints 與每台 FortiGate 可領 3 個免費雲端 EMS 席位的低成本路徑。
+   3. 原廠 FortiConverter 服務（$50–$5,000，同品牌硬體換代升級可免費申請，Fortinet 文件庫）僅負責「舊型號轉新型號」的裝置設定移轉，並不解決 SSL-VPN 退場後的用戶端授權精算、PowerShell 註冊表下發與 IPsec 斷線 DNS 殘留問題。
+   * Unknown：5–50 名遠端辦公用戶的中小企業網管與 MSP 中，尚未完成 7.6 遷移選型且願為純本地 .conf 靜態審計與腳本包支付 $129 的真實比例。
+   * Decision-Critical Unknown：網管或 MSP 是否因安全顧慮拒絕上傳 .conf（需純本地運行），以及對 $129 腳本＋授權精算藍圖包的真實付費轉換率。
+二、四道閘門核驗（R2）
+閘門
+	結論
+	核心依據與獨立反證
+	1. Money（經濟價值）
+	PASS
+	避免僅 5–15 名用戶的小企業誤買 50 席 Standalone（~$500/年）或 25 席 EMS 的連續年費浪費，並大幅減少網管排查免費 FortiClient DNS 殘留與 Entra SAML MTU 故障的工時（r/fortinet 實測回報）。
+	2. Mechanism（技術可行性）
+	PASS
+	純本地執行的只讀 .conf 解析腳本（抽出 config vpn ssl 與關聯防火牆策略）＋ 授權選型決策矩陣（5 席 FortiPoints / 3 席免費雲端 EMS / OS 原生 IKEv2 / Tailscale）＋ PowerShell DNS 清理與註冊表下發模板，無需接入客戶內網或承擔 VPN 停服 SLA，1–3 人小團隊完全可交付。
+	3. Persistence（持續性）
+	PASS
+	伴隨企業硬體汰換至 G 系列與 FortiOS 7.4 邁向 2027-05-11 EOES / 2028-11-11 EOS，未來 12–24 個月將持續出現分批升級遷移潮；原廠戰略明確淘汰 SSL-VPN，不會恢復免費通道。
+	4. Capture（商業捕獲）
+	PASS
+	$129 一次性「純本地腳本＋授權精算藍圖包」相對於省下數百美元／年授權費具備明確回報；且可透過 r/fortinet、r/msp 與 MSP 社群精準触達。
+	三、Opportunity Hypothesis（完整假設）
+   * Opportunity Hypothesis: 面向 5–50 名遠端用戶 FortiGate 企業與 MSP 的純本地 SSL-VPN 退場靜態審計、低成本授權精算與 PowerShell IPsec/DNS 修復藍圖包
+   * Source Signal IDs: IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit
+   * Source Signal References: IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit | 2026-12-11T18:05:00+08:00 | installed-base-friction@0.2 | Source File | 2026-12-11T10:00:34.051Z
+   * Money: 幫 5–50 人團隊避免誤購 50 席 Standalone（~$500/年）或冗餘 EMS 授權，並消除免費客戶端 7.6+ 斷線 DNS 癱瘓與 Entra SAML 反覆重裝工時（r/fortinet 討論）。
+   * Mechanism: 純本地只讀解析 .conf 抽出 SSL-VPN 依賴項，輸出按用戶數與 TCP/443 需求匹配的最低成本授權矩陣（5 席 FortiPoints / 3 席免費雲端 EMS / IKEv2 / Tailscale），並附帶社區驗證的 PowerShell 註冊表下發與異常斷線 DNS 清理腳本。
+   * Capture: 針對規劃 FortiOS 7.4→7.6 升級或新購 G 系列設備的中小企業網管與 MSP，銷售 $129 一次性純本地審計與腳本藍圖包。
+   * Durability: 2027-05-11 7.4 EOES 與 2028-11-11 EOS 驅動未來 12–24 個月持續遷移需求，且原廠 FortiConverter 僅處理硬體換代設定轉換、不涵蓋客戶端授權精算與 Windows 端 DNS/PowerShell 腳本。
+   * Evidence:
+   1. Reddit r/fortinet 工程師實測（2026-10-15）— 證實 7.6.3+ 與 90G 移除 SSL-VPN、免費 VPN-Only 限制 TCP/443 且遺留 DNS 污染、50 席起訂與 5 席 FortiPoints / 3 席免費 EMS 規則。
+   2. Fortinet FortiConverter FAQ — 證實官方工具僅針對裝置換代（$50–$5,000，FortiGate-to-FortiGate 免費）且明確排除客製化調整與用戶端腳本。
+   * Counter Evidence:
+   1. FortiConverter 免費換代授權說明 — 新購硬體的用戶可免費使用原廠 FortiConverter 移轉基礎設定。
+   2. 部分不急於升 7.6 的存量 F 系列用戶可能利用 7.4 延後支援（至 2028-11-11）繼續拖延，或直接改用 Tailscale 等零信任方案而不需 IPsec 腳本。
+   * Critical Unknown: 5–50 人規模的 FortiGate 網管與 MSP 中，對純本地 .conf 靜態審計＋授權精算＋PowerShell 修復包支付 $129 的實際轉換率。
+   * Falsification: 7 天內向 5–10 位網管/MSP 展示樣本報告後，多數表示已直接改用免費 Tailscale 或免費 FortiConverter 即可解決，無人願為 $129 藍圖包付費。
+   * Next Test: 編寫純本地 .conf 靜態解析原型腳本，並在 r/fortinet 與 r/msp 向 5–10 位規劃升 7.6 的網管提供免費脫敏審計以測試 $129 付費意願（預算 <$10，7 天完成）。
+四、停止原因與假設收斂
+   * Stop Reason：四道閘門均已取得足夠依據（條件 2），剩餘關鍵未知需透過真實樣本與 MSP 訪談驗證（條件 3）。
+   * What became more likely：結合「授權避坑（5 席 FortiPoints / 3 席免費雲端 EMS）」與「Windows 端 PowerShell DNS 清理腳本」的組合包比單純配置解析更具吸引力。
+   * What became less likely：雲端上傳 .conf SaaS（安全顧慮高）或與原廠 FortiConverter 重疊的基礎設定轉換工具。
+   * What did we rule out：排除了代管防火牆施工與販售 Fortinet 授權代理的重資產／高售後模式。

@@ -176,6 +176,20 @@
       "source_status": "present"
     },
     {
+      "id": "1-MHJrplGySEc33AuzYusZjJ8xcvaJvka0Ec-QoV8mOI",
+      "title": "Friction-2026-12-12-Payments-Integration-Inertia-ISV.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-12T09:24:08.223Z",
+      "drive_url": "https://docs.google.com/document/d/1-MHJrplGySEc33AuzYusZjJ8xcvaJvka0Ec-QoV8mOI/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-12-Payments-Integration-Inertia-ISV.md--1-MHJrplGySEc33AuzYusZjJ8xcvaJvka0Ec-QoV8mOI.txt",
+      "sha256": "c9aa9e2a240146e686442cd52ed57e6a16874bfa5e7c47940ac0021727916099",
+      "source_status": "present"
+    },
+    {
       "id": "1-Sm4w2OMi_xDGg6AQQkuO-bwpS9CctUK-9ld4GTMB3c",
       "title": "Execution-Receipt-20261203.md",
       "folder_path": [
@@ -1128,6 +1142,20 @@
       "drive_url": "https://docs.google.com/document/d/1BGWMQaXXtLy5pAMzswzJOXQHfp0vMBBP_4BIXqRMvFo/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261106-Atlassian-JCMA-JSM-AssetsRelationalSchemaLoss.m--1BGWMQaXXtLy5pAMzswzJOXQHfp0vMBBP_4BIXqRMvFo.txt",
       "sha256": "b5df5c807b7a58f7f9f8f74471435b58e2fb1ddd8af1092479e1c7e4604c1a94",
+      "source_status": "present"
+    },
+    {
+      "id": "1BMAnvQ4Ysily1HLyBlasGGdS_YsheJj0ib3aFFHeEoU",
+      "title": "IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-12T09:21:55.916Z",
+      "drive_url": "https://docs.google.com/document/d/1BMAnvQ4Ysily1HLyBlasGGdS_YsheJj0ib3aFFHeEoU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261211-Fortinet-FortiOS-SSLVPNRemoval-IPsecMigrationAu--1BMAnvQ4Ysily1HLyBlasGGdS_YsheJj0ib3aFFHeEoU.txt",
+      "sha256": "e2a0ad35eaac59002cd124f8397ff2933de31481772fb60ee3dc20c459c3a733",
       "source_status": "present"
     },
     {
@@ -2158,6 +2186,20 @@
       "source_status": "present"
     },
     {
+      "id": "1NV5m7l9w6HAyPml9Ery5IGe0cntkaogB4efXYgKRaUY",
+      "title": "Execution-Receipt-20261212.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-12T09:25:13.542Z",
+      "drive_url": "https://docs.google.com/document/d/1NV5m7l9w6HAyPml9Ery5IGe0cntkaogB4efXYgKRaUY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261212.md--1NV5m7l9w6HAyPml9Ery5IGe0cntkaogB4efXYgKRaUY.txt",
+      "sha256": "8f69cd9f9bc76f5a969bc121fe80b4b8a6475c543c04256a94c8079d5eaa5c8a",
+      "source_status": "present"
+    },
+    {
       "id": "1O-z1fewfvlvUHhT9asJKKgFhoa8vy3dUDJduB_mNPz0",
       "title": "UW-20261125-STRHost-AirCoverSmallDamagePacket.md",
       "folder_path": [
@@ -2998,6 +3040,20 @@
       "source_status": "present"
     },
     {
+      "id": "1Vir_Sg1EU02mNbTDdLcC9bo7-g__opp_a6scK89zB04",
+      "title": "IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-12T09:23:37.007Z",
+      "drive_url": "https://docs.google.com/document/d/1Vir_Sg1EU02mNbTDdLcC9bo7-g__opp_a6scK89zB04/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261211-Atlassian-Opsgenie-2027EOL-AlertRuleTCOAudit.md--1Vir_Sg1EU02mNbTDdLcC9bo7-g__opp_a6scK89zB04.txt",
+      "sha256": "764395a57fde3fda1f3117c18f938fffbc49854bd77987a0098edbc4d888bfd8",
+      "source_status": "present"
+    },
+    {
       "id": "1VrlI0Pc24h4ozU1um5Ix9YPvBlG-WOC-",
       "title": "Friction-2026-10-29-MSP-Autotask-Manual-Contracts-Onboarding.md",
       "folder_path": [
@@ -3151,6 +3207,20 @@
       "drive_url": "https://docs.google.com/document/d/1WTZRAF-lX_a4TDHIxbhnRvQKWNer_YO3hCvyg7GGzJY/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261109-UnclaimedProperty-SmallBalance-HeirClaimPacket.m--1WTZRAF-lX_a4TDHIxbhnRvQKWNer_YO3hCvyg7GGzJY.txt",
       "sha256": "093dde50d166e12d16bd4ed11efd972151556c20e89aca6d99ff500c873d3da2",
+      "source_status": "present"
+    },
+    {
+      "id": "1WTaJlDq_UMZLC_9yOYm00gfLfUZKpbokhDc4RH5iGDo",
+      "title": "Friction-2026-12-12-ERP-Migration-Vendor-Master-Manual-Cleanup.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-12T09:24:40.351Z",
+      "drive_url": "https://docs.google.com/document/d/1WTaJlDq_UMZLC_9yOYm00gfLfUZKpbokhDc4RH5iGDo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-12-ERP-Migration-Vendor-Master-Manual-Clean--1WTaJlDq_UMZLC_9yOYm00gfLfUZKpbokhDc4RH5iGDo.txt",
+      "sha256": "a8accbbcb9f173983e19d8cf2ed48d38c5f27e5eb3d8a52780ee22dcd6da7c1a",
       "source_status": "present"
     },
     {
@@ -3365,6 +3435,20 @@
       "drive_url": "https://docs.google.com/document/d/1YXLsZJ0KQm2cGQJEAPOx82zOyQk8q53eyUg5O5OEDzQ/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261205.md--1YXLsZJ0KQm2cGQJEAPOx82zOyQk8q53eyUg5O5OEDzQ.txt",
       "sha256": "606a42b5fafd1f57eeb008230e4c36893a268c5f91abd06c9964c4eaeb21b39a",
+      "source_status": "present"
+    },
+    {
+      "id": "1Z105rLgB5s0q4dNtatuFbLp3TGVMZHB6nUS5QiqpN7E",
+      "title": "IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-12T09:22:42.126Z",
+      "drive_url": "https://docs.google.com/document/d/1Z105rLgB5s0q4dNtatuFbLp3TGVMZHB6nUS5QiqpN7E/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261211-Microsoft-Server2016-2027EOL-ArcESUAudit.md--1Z105rLgB5s0q4dNtatuFbLp3TGVMZHB6nUS5QiqpN7E.txt",
+      "sha256": "4f878c4a9e7ea025d30caab3cae497db8eafcf5e36dca812520475ac535d95fc",
       "source_status": "present"
     },
     {
@@ -5654,5 +5738,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-12T03:35:55.277525+00:00"
+  "last_changed_at": "2026-12-12T09:32:04.654827+00:00"
 }
