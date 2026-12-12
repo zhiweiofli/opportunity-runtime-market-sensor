@@ -1,0 +1,40 @@
+﻿Business Sensor Report — 2026-12-12
+参数
+	详情
+	Verdict
+	NO_SIGNAL
+	Role / Version
+	business-sensor@0.2.1
+	观察窗口 (Asia/Taipei, UTC+08:00)
+	2026-12-05 09:41:20 至 2026-12-12 09:41:20
+	生成时间 (Asia/Taipei, UTC+08:00)
+	2026-12-12 09:41:20
+	输出目录
+	Opportunity Runtime/Signals/Business/
+	1. 结论摘要
+本轮观察窗口（重点检索 2026-12-11 至 2026-12-12 新增定价、计费、抽成、预算迁移及平台商业规则变化）共评估 5 类候选事件，均未同时满足 Business Sensor 五项准入闸门（一层金钱证据、非单一新闻、结构性变化、持续性、3–5 人小团队可承接路径）。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 候选事件评估与排除原因
+A. Watch（持续观察）
+* 近期已公告待生效节点（持续追踪）
+   * Gemini 4 Argon 路由迁移：预计于 2026-12-15 前后触发。
+   * Google Gemini Agent Team Standard / Premium 定价：The Futurum Group 2026-12-10 报道 指出尚未公布具体定价，继续观察官方定价页更新。
+   * 欧盟产品责任指令 Directive (EU) 2024/2853（2026-12-09 已生效）：继续观察是否出现面向软件/AI 欧盟授权代表或责任险的新增一层付费与采购证据。
+B. Ignore（已排除）
+* OpenAI GPT-6.3 Astra 发布（2026-12-11）
+   * 事实摘要：OpenAI 于 2026-12-11 发布推理模型 gpt-6.3-astra，标准定价为输入 $8.00 / 1M tokens、缓存输入 $0.40 / 1M tokens、输出 $40.00 / 1M tokens（272K 以上长上下文为输入 $16.00 / 输出 $60.00，Batch 半价），详见 GPT-6.3 Astra API Price and How to Call It。
+   * 排除原因：费率与前代 GPT-6.2 Astra 完全一致，未发生价格曲线下移或新增收费站变化。
+* OpenAI Custom GPTs 全面停用（2026-12-11）
+   * 事实摘要：据 Custom GPT retirement and migration FAQ，Custom GPTs 于 2026-12-11 10 AM Pacific（18:00 UTC）起在所有 ChatGPT 套餐中停用。
+   * 排除原因：属于平台内部既有产品形态退场迁移，未形成新的外部收费节点或可供 3–5 人小团队承接的持续利润池。
+* AWS 例行功能发布（2026-12-11）
+   * 事实摘要：AWS Network Load Balancer 新增 QUIC Connection ID Encryption（无额外功能费，按标准 Secrets Manager 计费）；Amazon S3 Vectors 新增 Server Access Logging（日志投递免费，仅按存储计费）。
+   * 排除原因：属于常规安全与可观测性能力增强，沿用既有基础设施计费模型。
+* 美国联邦大麻（Hemp）定义变更（2026-12-11 生效）
+   * 事实摘要：Pine Payment 2026-11-16 解析 指出 2026-12-11 起联邦层面按总 THC 及每容器 0.4mg 上限收紧 Hemp 认定，影响 CBD 实体商户的收单承保审核。
+   * 排除原因：涉及实体快消品合规与高风险收单，不符合软件/AI 轻资产与非重线下偏好约束。
+* 第三方 API 费率对比与价格快照（2026-12-11）
+   * 事实摘要：包括 Buttercloud LLM API Pricing 与 LiteLLM Grok 4.6 API Pricing。
+   * 排除原因：均属第三方现有价目盘点（Level 3 资料），未揭示新的官方费率或商业结构变化。
+3. 五项准入闸门核验结论
+* 一层金钱证据：2026-12-11 至 2026-12-12 未见软件、云服务或 AI 平台发布新的一手收费入口、抽成变化或成本曲线结构性突变。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：本轮候选项均不满足全部五项闸门，维持 NO_SIGNAL 判定。

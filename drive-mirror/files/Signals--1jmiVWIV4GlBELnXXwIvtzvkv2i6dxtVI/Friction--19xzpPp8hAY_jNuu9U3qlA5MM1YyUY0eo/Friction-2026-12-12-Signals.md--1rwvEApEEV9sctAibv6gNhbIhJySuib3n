@@ -1,0 +1,52 @@
+# Friction Signals – 2026-12-12
+
+Observation window (Asia/Taipei): 2026-12-05 00:00 to 2026-12-12 09:37 (latest verifiable data cutoff). First trial run; no historical Signal index provided for cross-deduplication.
+
+---
+
+Signal ID: Friction-2026-12-12-Payments-Integration-Inertia-ISV
+Type: Friction
+What Changed: Software companies / ISVs already investing in product development and existing payment providers continue to face high cost/complexity of integrating new payment capabilities; survey results re-highlighted in early December 2026 coverage. Fieldwork Sep 2–11, 2026; Serchen post Dec 7, 2026.
+Friction: Integration / Setup of payment capabilities into software products (discovery of needs, technical implementation, testing, go-live of new payment features or markets).
+Money: ISVs and software providers have already paid for engineering time, existing payment processors, and roadmap resources; they still delay or abandon adding payment features (73% of surveyed) and report revenue loss from slow/complex integrations (97%). Loss type: revenue (delayed launches, missed deals/markets, slower time-to-revenue) and labor (engineering effort diverted or wasted on complex integrations).
+Evidence:
+1. Serchen / Payroc article “The Cost of Payments Inertia”, published 7 Dec 2026: “73 percent of respondents said their organization had delayed or decided against adding a payment capability because integration was too costly or too complex. 97 percent said slow or complicated integrations had cost them revenue outright.” Survey of 750 senior professionals (founders, CTOs, CPOs, CROs, technical leads, engineers) at ISVs/software providers in US/UK/Canada by Censuswide, fielded Sep 2–11 2026. https://www.serchen.com/blog/cost-of-payments-inertia
+2. Same findings in Payroc landing and multiple secondary reports (Oct 2026 originals, Dec coverage): 80% less likely to switch providers due to switching cost/complexity even when unhappy; 96% said AI already helped make integration faster/easier/cheaper. https://info.payroc.com/the-cost-of-payments-inertia and https://ppc.land/payroc-poll-97-of-software-providers-say-slow-payment-setups-cost-revenue/
+3. Paul Vienneau (Payroc CTO) quote in coverage: “Most software companies aren't unhappy with their payment provider, but they are paying for integration in ways that rarely show up on a balance sheet: launches that slip, features that never get built, markets they don't enter.”
+Mechanism: High integration effort keeps payment features off the roadmap or delayed (inferred from survey self-reports of delayed decisions and revenue impact). Teams remain locked into current providers, forgoing new capabilities or markets that would generate additional transaction volume/revenue. Not a single bug; structural complexity of payments integration.
+Current Workaround: Delay or drop the capability; stay with current provider despite limitations; use AI tools to partially accelerate (96% report some help). Cost: opportunity cost of lost revenue (self-reported by 97%), engineering time spent on complex work or rework. Exact dollar amounts unknown (not quantified beyond the percentages).
+Payer: Software companies / ISVs themselves (to accelerate their own revenue); payment providers or integration platforms that reduce the friction (e.g., Payroc positioning AI-native tools). Evidence: respondents are the ones reporting delayed capabilities and revenue loss; they already spend on development and processors.
+Economic Effect: revenue (lost/delayed), conversion (of features into live revenue), labor/time (engineering).
+Friction Value: Frequency high (73% delayed at least once; 97% experienced revenue cost). Single-event economic impact: unknown exact $ but self-reported revenue cost; recoverable rate unknown (AI claimed to help for many). No precise calculation possible without loss magnitudes.
+Persistence: Structural (integration complexity and switching costs are long-standing; AI is emerging mitigator but barriers remain: security 43%, adoption cost 38%, organizational risk 36%).
+Next Question: What is the typical magnitude of delayed revenue or engineering months per delayed payment capability for mid-size ISVs? Are there concrete case studies of ISVs that paid for external integration help vs. building in-house?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-12T09:37:00+08:00
+Role Spec Status: reviewed
+
+---
+
+Signal ID: Friction-2026-12-12-ERP-Migration-Vendor-Master-Manual-Cleanup
+Type: Friction
+What Changed: Organizations already funding large ERP migration projects continue to face extensive manual cleansing and authentication of vendor master data (duplicates, bank details, tax IDs) before/during cutover; recent articles Dec 7–11 2026 emphasize this as the expensive, under-budgeted work.
+Friction: Migration / Setup / Configuration of vendor master data (deduplication, authentication of bank/tax identity, exception handling) during ERP transitions.
+Money: Companies have already paid (or are paying) for ERP licenses, implementation partners, and project teams; they still perform or hire for heavy manual review of vendor records. Associated losses: labor cost (internal + contractors), project overruns/delays, risk of failed transactions (duplicate payments, misdirected ACH), potential fraud exposure carried into the new system. Gartner cited ~$12.9M average annual cost of poor data quality per org.
+Evidence:
+1. PaymentWorks article “ERP Migration and Vendor Data Risk…”, published/updated ~11 Dec 2026: migration copies existing vendor master (duplicates, stale/unauthenticated bank accounts, missing tax IDs) into the new system of record; cleanup requires matching on tax ID/name/address/bank, pulling W-9s, independent reconfirmation of bank details. Cutover chaos loosens controls. https://www.paymentworks.com/2026/12/11/erp-data-migration-challenges/
+2. KORE1 “ERP Data Cleansing Before Go-Live…”, updated Nov 2026 but still circulating: cleanse is routinely under-budgeted; pricing of contract sprints (data analyst median $115/hr, lean two-seat ~$107k for 13 weeks). Controllers often do it late with spreadsheets. https://www.kore1.com/erp-data-cleansing/
+3. Multiple practitioner guides (SysGenPro, Newpath Dec 7, Relish, ApexAnalytix Dec 1) consistently describe automated matching followed by mandatory manual business-owner review for duplicates and exceptions; recommend cleaning before load to avoid post-go-live merge costs and payment errors.
+4. Supporting facts cited: duplicate payments 0.8–2% of total payments; UNICEF internal audit example of 90k problematic vendor records; Decathlon cleaned 22k+ records over 4 months.
+Mechanism: Dirty or unauthenticated vendor data is migrated as-is, then drives POs, invoice matching, and payments in the trusted new system. Manual intervention is required because automated tools cannot resolve ambiguous business decisions or independently verify identity/bank ownership. Delays push go-live, dual-run costs rise, and residual errors cause ongoing labor or cash leakage.
+Current Workaround: Late-stage spreadsheet reviews by controllers/AP, hiring contract data analysts/business analysts for time-boxed sprints, or deferring full cleanup (carrying risk). Cost basis: contractor rates ~$70–120/hr; lean sprint examples ~$100k; internal labor opportunity cost; higher cost if done post-go-live (transaction history attaches). Exact per-company figures vary and are not universally quantified.
+Payer: Mid-market and enterprise finance/procurement/IT teams already budgeted for ERP programs (they pay implementation partners and may pay specialized data-cleansing tools or contractors). Evidence: projects already funded; articles target CFOs, controllers, AP leads who control the spend.
+Economic Effect: labor/time, cost (project overruns), failed transaction risk (duplicate/misdirected payments), potential churn of project momentum.
+Friction Value: Frequency: common across ERP migrations (repeatedly described as the under-budgeted bottleneck). Single-event impact: tens to hundreds of thousands in contractor/internal labor + delay costs per project; recoverable rate higher if addressed pre-cutover (cheaper) vs. post. No single precise number; Gartner poor-data-quality figure is broader.
+Persistence: Structural (legacy data accumulation and need for human business judgment on merges/identity are inherent to migrations; tools help but do not eliminate the manual gate).
+Next Question: What percentage of mid-market ERP migrations currently budget a dedicated pre-cutover vendor-master cleanse sprint, and what is the observed delta in go-live delay or post-go-live payment error rate with vs. without it?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-12T09:37:00+08:00
+Role Spec Status: reviewed
+
+---
+
+Notes: No other signals met the threshold of already-paying + still-manual + clear economic leakage within the window with sufficient original evidence. Platforms accessed: web search, specific page opens, Google Drive list. X keyword search yielded no strong matches in window. Reddit/community results were older or lower-evidence. Did not invent numbers or payer willingness.

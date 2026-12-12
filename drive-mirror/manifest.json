@@ -3854,6 +3854,21 @@
       "source_status": "present"
     },
     {
+      "id": "1f424HQHIe-pIDAqQs7vmM9IgmYQktbmaRbCltChyEB8",
+      "title": "Business-20261212-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-12T01:42:31.105Z",
+      "drive_url": "https://docs.google.com/document/d/1f424HQHIe-pIDAqQs7vmM9IgmYQktbmaRbCltChyEB8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261212-no-signal.md--1f424HQHIe-pIDAqQs7vmM9IgmYQktbmaRbCltChyEB8.txt",
+      "sha256": "efa16cb1c2da5242d5c7c2675741206f15e5d1c8705c4feedac6c0eca23d162a",
+      "source_status": "present"
+    },
+    {
       "id": "1fBLVbuVh3VwH3rI0Vk0a8GIeOfsk2pykke8A3xet8VI",
       "title": "2026-11-26-1633-judge",
       "folder_path": [
@@ -4921,6 +4936,21 @@
       "source_status": "present"
     },
     {
+      "id": "1rwvEApEEV9sctAibv6gNhbIhJySuib3n",
+      "title": "Friction-2026-12-12-Signals.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-12T01:38:03.613Z",
+      "drive_url": "https://drive.google.com/file/d/1rwvEApEEV9sctAibv6gNhbIhJySuib3n/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-12-Signals.md--1rwvEApEEV9sctAibv6gNhbIhJySuib3n",
+      "sha256": "7ee3b260b57f116eb135985216a46f7587f82ec0f9a2f58a31878d0647d3c979",
+      "source_status": "present"
+    },
+    {
       "id": "1s0NHWj6Zo-d-Qv3D-gJf9iNBBKghhtxC3-2BrS2PLUU",
       "title": "Execution-Receipt-20261105.md",
       "folder_path": [
@@ -5624,5 +5654,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-11T12:39:17.075214+00:00"
+  "last_changed_at": "2026-12-12T03:35:55.277525+00:00"
 }
