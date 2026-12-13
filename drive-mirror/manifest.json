@@ -5682,6 +5682,20 @@
       "source_status": "present"
     },
     {
+      "id": "1yOy_Rray02ZLrLOEZAFGkcliEyeqHGiFZUn7Yi69jpk",
+      "title": "Execution-Receipt-20261213.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-13T09:38:48.429Z",
+      "drive_url": "https://docs.google.com/document/d/1yOy_Rray02ZLrLOEZAFGkcliEyeqHGiFZUn7Yi69jpk/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261213.md--1yOy_Rray02ZLrLOEZAFGkcliEyeqHGiFZUn7Yi69jpk.txt",
+      "sha256": "39a60d9d8229560934308963732cd9d99a4b0de3464618363095848d61755fb9",
+      "source_status": "present"
+    },
+    {
       "id": "1yf8oct9FrU1eRn4s-Kfsph8eHzvBpCdJP5CpCnpk67s",
       "title": "UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md",
       "folder_path": [
@@ -5753,5 +5767,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-13T03:37:44.392429+00:00"
+  "last_changed_at": "2026-12-13T12:37:43.606101+00:00"
 }

@@ -1,0 +1,21 @@
+﻿Execution-Receipt-20261213
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-13T17:37:42+08:00 (Asia/Taipei)
+* Batch Cutoff: 2026-12-13T17:37:42+08:00 (Asia/Taipei)
+* Run Verdict: NO_PENDING_SIGNALS
+* Prior Baseline: Execution-Receipt-20261212.md（截至 2026-12-12T17:20:00+08:00，累計 153 筆不重複 Signal / 154 筆觀測）
+目錄讀取覆蓋
+* Signals 根目錄（Signals）：完整列舉並篩檢 2026-12-12T01:00:00Z 以後更新項目，無新增檔案。
+* Business 輸入目錄（Business）：完整列舉並篩檢新增項目，僅發現 1 份新報告 Business-20261213-no-signal.md（modifiedTime: 2026-12-13T01:33:49.504Z）。
+* Friction 輸入目錄（Friction）：完整列舉並篩檢新增項目，最新檔案仍為 Friction-2026-12-12-Signals.md（已於 Batch 2026-12-12 完整處理）。
+* Market 輸入目錄（Market）：完整列舉，目錄為空（0 份檔案）。
+* Research 輸出目錄（Research）：完整列舉並回讀 Execution-Receipt-20261212.md 確認歷史覆蓋。
+本輪發現、跳過與排除明細
+* 新發現合格 Signal: 0 筆
+* 已處理跳過: 截至 2026-12-12T17:20:00+08:00 之 153 筆不重複 Signal / 154 筆觀測均已有完整保存之研究紀錄，無需重複研究。
+* 等待恢復 / 待核對歷史或衝突: 無
+* 排除項（Operational Non-Signal）:
+   * Business-20261213-no-signal.md（business-sensor@0.2.1，2026-12-13 09:32:43+08:00，Verdict: NO_SIGNAL — 5 項候選事件均未同時滿足 Business Sensor 五項准入閘門，不進入真實研究）。
+* 本輪研究結果 / 待保存 / 剩餘項 / 失敗: 無（NO_PENDING_SIGNALS）。
+* 累計覆蓋總計: 維持 153 筆不重複 Signal / 154 筆觀測（截至 2026-12-13T17:37:42+08:00）。
