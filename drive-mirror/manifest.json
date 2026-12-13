@@ -3625,6 +3625,20 @@
       "source_status": "present"
     },
     {
+      "id": "1arZcFlOI1-ezK4Ue_b7YTaEHcFtV7Zvn-oNrM08YtJo",
+      "title": "UW-20261214-Homeowner-RecoverableDepreciationHoldback.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-13T17:06:24.606Z",
+      "drive_url": "https://docs.google.com/document/d/1arZcFlOI1-ezK4Ue_b7YTaEHcFtV7Zvn-oNrM08YtJo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261214-Homeowner-RecoverableDepreciationHoldback.md--1arZcFlOI1-ezK4Ue_b7YTaEHcFtV7Zvn-oNrM08YtJo.txt",
+      "sha256": "8cef064f629b8327b561c76422f1d3e2d702e54e8675e028c203fbf4ad0fc774",
+      "source_status": "present"
+    },
+    {
       "id": "1ardFJPoIcskIRcRC8WR1csHoeR2qRFAeNeMcmuz1qnI",
       "title": "Research-UW-20261109-SmallBusiness-EIDLLienSubordination-BankLoanPacket.md",
       "folder_path": [
@@ -5767,5 +5781,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-13T12:37:43.606101+00:00"
+  "last_changed_at": "2026-12-13T18:34:31.399336+00:00"
 }

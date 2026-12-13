@@ -1,0 +1,97 @@
+﻿signal_id: UW-20261214-Homeowner-RecoverableDepreciationHoldback
+signal_type: uneconomic-work
+sensor_version: uneconomic-work@0.1
+status: LEAD
+created_at: "2026-12-14T01:15:00+08:00"
+timezone: Asia/Shanghai
+title: "房主/小业主 RCV 房屋保险理赔的可恢复折旧（Recoverable Depreciation）结案核销与 Xactimate 逐行对账包"
+research_eligible: true
+research_blockers: []
+
+
+target_segment:
+  who: "使用重置成本价值（RCV）保单理赔屋顶或风暴损毁、且雇用非 Xactimate 系统独立施工方的美国房主与小型房东"
+  context: "理赔首笔仅赔付实际现金价值（ACV = RCV - 折旧 - 免赔额），2,900 至 10,000 美元的可恢复折旧款被扣留；施工完成后须在保单约定的 180 天（或 6-12 个月）期限内提交逐行对应保险公司估损单的完工发票与证明，否则折旧款永久作废"
+
+
+value_at_stake:
+  work_description: "将施工方普通文字发票、材料劳务收据与完工照片，逐行映射到保险公司 Xactimate 估损单（Loss Statement），核查保单 180 天/6-12 个月截止期限并起草书面延期申请，同时排查劳务非法折旧及抵押贷款银行背书/核验流程，生成保险公司可一键放款的结案对账包"
+  recoverable_value_estimate: "单次常见屋顶理赔扣留的可恢复折旧款为 2,900 美元至 10,000 美元（行业示例中 14,500 美元屋顶扣留 4,640 美元，18,000 美元屋顶扣留 7,200 美元，30,000 美元屋顶扣留 10,000 美元；2019-2023 年风雹屋顶平均赔付 14,747 美元）"
+  value_currency: USD
+  value_basis: "E1、E2、E3 均直接给出标准 ISO HO 00 03 保单及理赔实例中被扣留的可恢复折旧金额；并非全行业中位数，属于实际保单示例与行业均值区间"
+
+
+human_or_supply_failure:
+  failure_mode: "高收费门槛与制度性自办倒逼导致的长尾放弃/误期作废"
+  mechanism:
+    - "公共理赔师（Public Adjuster）按总赔付额收取 10% 至 20% 佣金（如佛罗里达州紧急状态下限 10%、常规上限 20%；常见理赔行情 10%-15%），行业共识认为常规理赔聘请公共理赔师并不划算"
+    - "部分州（如佛罗里达州 SB 2-A，自 2023 年 1 月 1 日起生效）禁止住宅保单的赔付权益转让（AOB），导致施工方无法代房主向保险公司结算，房主必须以个人名义完成全部结案申领"
+    - "独立/小型施工方通常不按 Xactimate 编码开具发票，保险公司常以“发票缺少明细、与原核定范围不匹配”为由拒付或拖延可恢复折旧，一旦错过出险日起 180 天（或保单规定 6-12 个月）的完工申领窗口且未提前书面申请延期，折旧款即永久丧失"
+  human_full_process_cost_usd: null
+  supply_threshold_note: "公共理赔师 10%-20% 佣金通常针对全案总赔付额（14,747 美元均案即约 1,475 至 2,950 美元），且对顺畅推进的常规结案不具性价比；独立施工方缺乏 Xactimate 对账软件与时间投入动力"
+
+
+ai_cost_reduction:
+  unlocked_capability: "多模态解析保险公司 Xactimate 估损单 PDF、施工方非标最终发票/收据与完工照片，自动生成逐行对应保险公司估损项的差异与完工核销表（Line-Item Reconciliation Schedule）、180 天截止倒计时与书面延期函、州级劳务折旧合规初筛，以及可直接提交理赔员（及抵押贷款放款核验）的结案申领数据包"
+  ai_full_process_cost_usd: null
+  unit_economics_status:
+    reversal: Plausible
+    reasoning: "AI 边际推理与文档生成成本极低，目标价值为数千美元级别的可恢复折旧释放；但实际获客成本、各州理赔合规边界（避免越界构成无证公共理赔执业 UPA）、以及保险公司对标准化结案包的实际采纳/放款提速幅度仍需后续研究验证，故单位经济反转当前判定为 Plausible，具体成本数字标为 null"
+
+
+required_access:
+  data_needed:
+    - "房主本人持有的保险公司理赔估损单（Xactimate Loss Statement / Scope of Loss）PDF"
+    - "施工方开具的最终完工发票、分项收据及完工现场照片"
+    - "保单 Loss Settlement 条款页（确认 180 天或 6-12 个月申领时限及是否允许劳务折旧）"
+  availability: Available
+  availability_note: "全部核心输入均由房主/小业主本人合法持有并直接上传，无需突破外部封闭系统或爬取第三方私有 API"
+
+
+personal_actionability:
+  fit: Good
+  fit_note: "纯软件与多模态文档工作流，无需重资产、无需线下履约或库存，适合个人或小团队以工具化/自助 SaaS 形式切入；需注意将产品严格限定在“房主自助文档整理与对账工具”，避免直接代理谈判而触及各州公共理赔师持证监管红线"
+
+
+existing_alternatives_and_gaps:
+  - alternative: "公共理赔师（Public Adjuster）"
+    gap: "按总赔付额收取 10%-20% 佣金，对已获定损、仅需完成二期折旧释放的常规案件费用过高"
+  - alternative: "面向施工方的 AI 补损工具（如 RoofGenius）"
+    gap: "通过 google:search 摘要可见（未全文浏览），RoofGenius 2026-09-19 文章主要服务屋顶施工方在修前做冰雹定损与补充索赔（supplement），并未解决 AOB 受限或非 Xactimate 施工方场景下房主自办二期可恢复折旧结案核销的痛点"
+
+
+evidence:
+  - id: E1
+    source: "https://theroofingbrief.com/filing-an-insurance-claim-for-roof-damage/"
+    source_date: "2026-06-10"
+    accessed_at: "2026-12-14T01:08:00+08:00"
+    retrieval_method: "full-text (google:browse)"
+    fact: "标准 RCV 房屋保单（ISO HO 00 03 05 11）分两笔赔付，首笔为 ACV，二期可恢复折旧须在完工并提交分项最终发票（含材料与人工）及完工证明后释放；文中示例显示 14,500 美元 RCV 屋顶（2,500 美元免赔额、32% 折旧）首笔仅赔 7,360 美元，4,640 美元可恢复折旧被扣留（另一情景扣留 2,900 美元）；ISO HO 00 03 要求出险后 180 天内通知修理/更换意向；佛罗里达州公共理赔师收费受 Fla. Stat. 626.854(11)(b) 限制（紧急状态 1 年内上限 10%，其余 20%），且明确指出常规顺畅理赔不值得付 PA 费用；佛罗里达 SB 2-A（Fla. Stat. 627.7152(13)）自 2023 年 1 月 1 日起禁止住宅/商业保单赔付权益转让（AOB），迫使房主自办理赔结案；按揭机构背书/核验每里程碑增加 5-14 天"
+    limitations: "行业科普与指南文章，部分示例为测算情景，AOB 禁令与 PA 费率上限以佛罗里达州法规为例"
+  - id: E2
+    source: "https://lifetimexteriors.com/roof-insurance-claims-faq/roof-storm-damage-reporting-deadlines"
+    source_date: "2026-04-14"
+    accessed_at: "2026-12-14T01:10:00+08:00"
+    retrieval_method: "full-text (google:browse)"
+    fact: "引用 III 2019-2023 数据指出风雹屋顶平均赔付为 14,747 美元；18,000 美元屋顶示例（10 年房龄、25 年寿命、1,000 美元免赔额）中 RCV 17,000 美元对比 ACV 9,800 美元，扣留 7,200 美元可恢复折旧；明确指出须在出险日起 180 天内提交最终发票与完工照片以申领折旧（引用 Travelers Insurance 规则），错过该期限将导致折旧款永久不可恢复；公共理赔师按和解额收取 10%-15% 风险代理费；另引述 Weiss Ratings/NAIC 2024 数据称 42%-48% 房主理赔无赔付结案，州保险厅（DOI）投诉有 52% 获有利结果"
+    limitations: "第三方屋顶外墙服务商 FAQ 页面，部分统计口径来自其转引的行业报告"
+  - id: E3
+    source: "https://forthepublicadjusters.com/blog/recoverable-depreciation-first-check/"
+    source_date: "2026-09-28"
+    accessed_at: "2026-12-14T01:10:00+08:00"
+    retrieval_method: "full-text (google:browse)"
+    fact: "给出 30,000 美元 RCV、10,000 美元折旧、3,000 美元免赔额首笔仅赔 17,000 美元、扣留 10,000 美元的实例；具体列举保险公司扣留或拒付二期折旧的四大常见手段：（1）质疑施工方发票缺少明细、与原核定范围不符或包含未批准项，指出“逐行镜像保险公司估损单的发票”明显更难被拒；（2）要求完工照片与完工证明；（3）即使因施工方排期或天气延误，仍严格执行 6-12 个月截止期（必须提前书面申请延期）；（4）不当折旧人工费（引用田纳西州最高法院 2019 年 Lammert v. Auto-Owners Insurance 判例）"
+    limitations: "公共理赔机构博客文章，本身立场倾向展示理赔阻力，但所列发票匹配与期限规则与 E1/E2 相互印证"
+  - id: E4
+    source: "https://roofgenius.ai/blog/hail-damage-insurance-claim-guide-2026"
+    source_date: "2026-09-19"
+    accessed_at: "2026-12-14T01:12:00+08:00"
+    retrieval_method: "snippet-only (google:search)"
+    fact: "检索摘要显示 RoofGenius 等现有 AI 工具定位为协助屋顶施工方处理冰雹理赔前期的定损范围与补充索赔（supplement），而非面向已完工后自办二期可恢复折旧核销的房主"
+    limitations: "仅来自 google:search 检索摘要，未全文浏览该页面"
+
+
+open_questions_for_research:
+  - "不同州（如 TX、CO、FL、MN）对屋主自助文档工具与无证公共理赔执业（Unauthorized Practice of Public Adjusting）的合规边界如何精确界定？"
+  - "非 Xactimate 施工方开具的普通发票与保险公司 Xactimate 估损单在实际理赔中，因口径不一致被退回/压低二期放款的比例与实际人工对账耗时是多少？"
+  - "实际触达目标房主的低成本分发渠道（如与独立小型屋顶商、按揭贷款服务指引、房产保险维权社区合作）转化率如何？"
