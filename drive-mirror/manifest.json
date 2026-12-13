@@ -1628,6 +1628,21 @@
       "source_status": "present"
     },
     {
+      "id": "1Fl8U7q1vroD3gIgbPV5cxT5sX5-nrLoZ4dQXUURefqc",
+      "title": "Business-20261213-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-13T01:33:49.504Z",
+      "drive_url": "https://docs.google.com/document/d/1Fl8U7q1vroD3gIgbPV5cxT5sX5-nrLoZ4dQXUURefqc/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261213-no-signal.md--1Fl8U7q1vroD3gIgbPV5cxT5sX5-nrLoZ4dQXUURefqc.txt",
+      "sha256": "7bf60e8ec7e8cd12010ef4a42f0ee2df0d62ff9cbd0d2b56396b89233d64ba2a",
+      "source_status": "present"
+    },
+    {
       "id": "1FnvrrrgD_9A5IiC4LLkVqxyZG4o6WxPXyEFfgrEyAUg",
       "title": "IBF-20261208-ByteDance-CozeEnterprise-20262027Sunset-AgentMigrationAudit.md",
       "folder_path": [
@@ -5738,5 +5753,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-12T09:32:04.654827+00:00"
+  "last_changed_at": "2026-12-13T03:37:44.392429+00:00"
 }

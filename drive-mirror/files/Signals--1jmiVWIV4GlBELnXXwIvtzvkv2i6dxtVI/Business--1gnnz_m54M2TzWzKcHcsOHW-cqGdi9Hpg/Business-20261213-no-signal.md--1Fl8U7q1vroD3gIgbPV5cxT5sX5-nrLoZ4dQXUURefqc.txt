@@ -1,0 +1,39 @@
+﻿Business Sensor Report — 2026-12-13
+属性
+	详细参数
+	Verdict
+	NO_SIGNAL
+	Role / Version
+	business-sensor@0.2.1
+	观察窗口 (Asia/Taipei, UTC+08:00)
+	2026-12-06 09:32:43 至 2026-12-13 09:32:43
+	生成时间 (Asia/Taipei, UTC+08:00)
+	2026-12-13 09:32:43
+	输出目录
+	Opportunity Runtime/Signals/Business/
+	1. 结论摘要
+本轮观察窗口（重点检索 2026-12-12 至 2026-12-13 新增定价、计费、抽成、预算迁移及平台商业规则变化）共评估 5 类候选事件，均未同时满足 Business Sensor 五项准入闸门（一层金钱证据、非单一新闻、结构性变化、持续性、3–5 人小团队可承接路径）。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 候选事件评估与排除原因
+A. Watch（持续观察）
+* CME Group 线上市场数据访问政策收紧（2026-12-12 生效）
+   * 事实摘要：根据 Update to Our Market Data Online Access Policy，自 2026-12-12 起，未登录访客在 cmegroup.com 与 CME Group App 无法再查看连续 10 分钟延迟行情，改为每小时 :15 发布一次快照，并须登录免费的 cmegroup.com 账号方可恢复 10 分钟延迟数据及当日统计查看（部分分析工具将于 2026-12-18 起并入注册墙后）。
+   * 排除原因：目前仅要求免费账号注册登录（complimentary site registration），尚未形成直接的付费收费站（New Toll Booth）或 API 强制计费变更，纳入 Watch 观察后续是否转向商业数据授权收费。
+* 近期已公告待生效节点（持续追踪）
+   * Gemini 4 Argon 路由迁移：预计于 2026-12-15 前后触发。
+   * Google Gemini Agent Team Standard / Premium 官方定价 与 欧盟产品责任指令 Directive (EU) 2024/2853（2026-12-09 已生效）后续一层付费线索。
+B. Ignore（已排除）
+* OpenAI GPT-6.3 Astra 与 Midjourney V9 常规产品迭代（2026-12-11 至 12-12）
+   * 事实摘要：据 AI News December 12, 2026，OpenAI GPT-6.3 Astra 上线原生音视频与 24 小时模式，ChatGPT Plus/Pro/Business 用量提升 3 倍，API 提速 25% 且维持 $8/1M 输入 token 费率；Midjourney 于 2026-12-11 将全量账号默认切换至 V9。
+   * 排除原因：属于大模型厂商常规性能与额度升级，未形成新的收费站或可由 3–5 人小团队独立捕获的利润池。
+* Qwen38 27B 单一推理商价格上线（2026-12-12）
+   * 事实摘要：LiteLLM Qwen38 27B 页面 于 2026-12-12 收录 Sarvam 提供的 qwen38-27b 费率（输入 $0.1915/1M、输出 $2.447/1M、缓存读取 $0.05319/1M）。
+   * 排除原因：单一推理供应商的常规模型上架记录，不足以证明全行业成本曲线突变。
+* 第三方价目对比与 SaaS 续约指南（2026-12-12）
+   * 事实摘要：包括 Pocketsflow 对 Mighty Networks 抽成盘点（Starter $79/月+2%、Momentum $209/月+1%、Path to Pro $419/月+1%）、AI Business Weekly LLM 费率对比 及 GetOmnichannel SaaS 续约涨价应对指南。
+   * 排除原因：均属第三方现有价目整理或议价指南（Level 3 资料），未揭示窗口内的新增商业变更。
+* 医疗理赔与年金产品费率例行更新（2026-12-12 至 12-13）
+   * 事实摘要：涵盖 New Hampshire Healthy Families 临床理赔政策（2026-12-13 生效）与 EquiTrust MarketTen Bonus Index 费率表。
+   * 排除原因：属于传统医保理赔规则与保险年金产品更新，不符合软件与 AI 小团队可捕获范围。
+3. 五项准入闸门核验结论
+* 一层金钱证据：2026-12-12 至 2026-12-13 未见软件、云服务或 AI 平台发布新的一手收费入口、抽成变化或超预期付费迁移。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：本轮候选项均不满足全部五项闸门，维持 NO_SIGNAL 判定。
