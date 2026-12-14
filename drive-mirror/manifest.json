@@ -2102,6 +2102,20 @@
       "source_status": "present"
     },
     {
+      "id": "1LyNcXiWAsvlbZqI91y_0yyW3fLhb3gnsnxCiMe6Q968",
+      "title": "Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-20261214.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-14T09:48:48.901Z",
+      "drive_url": "https://docs.google.com/document/d/1LyNcXiWAsvlbZqI91y_0yyW3fLhb3gnsnxCiMe6Q968/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-2026--1LyNcXiWAsvlbZqI91y_0yyW3fLhb3gnsnxCiMe6Q968.txt",
+      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "source_status": "present"
+    },
+    {
       "id": "1M-srvOPfq-IJCSAhzPl-48n7tQcU6y1_Sk9s-dASFFU",
       "title": "UW-20261209-Homebuyer-TitleInsuranceReissueRate.md",
       "folder_path": [
@@ -4539,6 +4553,20 @@
       "source_status": "present"
     },
     {
+      "id": "1kV3SHBdibqNNnJ-OqdlLbtpZJ9opMcFUumuUT8ERJ3I",
+      "title": "Execution-Receipt-20261214.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-14T09:48:49.725Z",
+      "drive_url": "https://docs.google.com/document/d/1kV3SHBdibqNNnJ-OqdlLbtpZJ9opMcFUumuUT8ERJ3I/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261214.md--1kV3SHBdibqNNnJ-OqdlLbtpZJ9opMcFUumuUT8ERJ3I.txt",
+      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "source_status": "present"
+    },
+    {
       "id": "1kdH1J-JFdrrjneL7xyfheVUX8l3zw-gQxAFKIQlF2Fg",
       "title": "IBF-20261120-SharePoint-SP2010Workflow-InfoPath-July2027Removal.md",
       "folder_path": [
@@ -4861,6 +4889,20 @@
       "drive_url": "https://docs.google.com/document/d/1pUB9ECXe5Wcse0uB9EMr0aV1LUuzJPoyFI0Dc4xomDI/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261111-SmallBusiness-ZombieUCC1-TerminationDemandPacket--1pUB9ECXe5Wcse0uB9EMr0aV1LUuzJPoyFI0Dc4xomDI.txt",
       "sha256": "3921a9ed8755b56243cad39dc7a86b373acc80272fc1192729aac67cd9003058",
+      "source_status": "present"
+    },
+    {
+      "id": "1pUMUOUw0P0qnJGuCH_rl1zjgtJib2dADMW0F4NRwUPU",
+      "title": "UW-20261214-Homeowner-RecoverableDepreciationHoldback.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-14T09:48:49.492Z",
+      "drive_url": "https://docs.google.com/document/d/1pUMUOUw0P0qnJGuCH_rl1zjgtJib2dADMW0F4NRwUPU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261214-Homeowner-RecoverableDepreciationHoldback.md--1pUMUOUw0P0qnJGuCH_rl1zjgtJib2dADMW0F4NRwUPU.txt",
+      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
       "source_status": "present"
     },
     {
@@ -5811,5 +5853,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-14T03:39:00.832269+00:00"
+  "last_changed_at": "2026-12-14T12:40:19.004371+00:00"
 }
