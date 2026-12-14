@@ -728,7 +728,7 @@
       "mime_type": "text/markdown",
       "export_mime_type": null,
       "modified_at": "2026-10-20T00:30:55.803Z",
-      "drive_url": "https://docs.google.com/document/d/155hLYQCVoNLsO9KNHkRTtGzFrVG91fsW/edit?usp=drivesdk&rtpof=true&sd=true",
+      "drive_url": "https://docs.google.com/document/d/155hLYQCVoNLsO9KNHkRTtGzFrVG91fsW/edit?usp=drivesdk&ouid=107797452431442914276&rtpof=true&sd=true",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-20261014-B2B-QuoteToCash-ManualCollections.md--155hLYQCVoNLsO9KNHkRTtGzFrVG91fsW",
       "sha256": "80e23008b4021969b4f1a3a118af21e2fec50b9ab1aba2373916eeda5d8d67b3",
       "source_status": "present"
@@ -1580,7 +1580,7 @@
       "mime_type": "text/markdown",
       "export_mime_type": null,
       "modified_at": "2026-10-21T01:38:27.645Z",
-      "drive_url": "https://docs.google.com/document/d/1Fak1HXRDQR8aAFvBPxmEWGvGhtcfuluc/edit?usp=drivesdk&rtpof=true&sd=true",
+      "drive_url": "https://docs.google.com/document/d/1Fak1HXRDQR8aAFvBPxmEWGvGhtcfuluc/edit?usp=drivesdk&ouid=107797452431442914276&rtpof=true&sd=true",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-20261021-ClaudeCode-SubscriptionAuthHeadless.md--1Fak1HXRDQR8aAFvBPxmEWGvGhtcfuluc",
       "sha256": "582290b7995246db30fcfb4d153c3323c776f3aa177755cd62f9ee8d95b6a324",
       "source_status": "present"
@@ -1841,7 +1841,7 @@
       "mime_type": "text/markdown",
       "export_mime_type": null,
       "modified_at": "2026-10-23T01:38:49.737Z",
-      "drive_url": "https://docs.google.com/document/d/1HXRUV0j0Ba0f_NXff-Ic1N-r-8JEidqt/edit?usp=drivesdk&rtpof=true&sd=true",
+      "drive_url": "https://docs.google.com/document/d/1HXRUV0j0Ba0f_NXff-Ic1N-r-8JEidqt/edit?usp=drivesdk&ouid=107797452431442914276&rtpof=true&sd=true",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-Signals-2026-10-23.md--1HXRUV0j0Ba0f_NXff-Ic1N-r-8JEidqt",
       "sha256": "32e41ae138329f96e86c593edabc8727bee3393a5dfbee7ac4c73e5da70e6e74",
       "source_status": "present"
@@ -2481,7 +2481,7 @@
       "mime_type": "text/markdown",
       "export_mime_type": null,
       "modified_at": "2026-10-24T01:38:22.510Z",
-      "drive_url": "https://docs.google.com/document/d/1QkIgaob8pE_bb5x8vLk0u7D6oeCCkWlj/edit?usp=drivesdk&rtpof=true&sd=true",
+      "drive_url": "https://docs.google.com/document/d/1QkIgaob8pE_bb5x8vLk0u7D6oeCCkWlj/edit?usp=drivesdk&ouid=107797452431442914276&rtpof=true&sd=true",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-20261024-n8n-CredentialHandoverSetup.md--1QkIgaob8pE_bb5x8vLk0u7D6oeCCkWlj",
       "sha256": "0435c262b70b148327f731eb084d6d4d16d1a3b02147c7cbc4fab80855452ad5",
       "source_status": "present"
@@ -5853,5 +5853,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-14T18:36:13.471083+00:00"
+  "last_changed_at": "2026-12-14T21:29:55.423694+00:00"
 }
