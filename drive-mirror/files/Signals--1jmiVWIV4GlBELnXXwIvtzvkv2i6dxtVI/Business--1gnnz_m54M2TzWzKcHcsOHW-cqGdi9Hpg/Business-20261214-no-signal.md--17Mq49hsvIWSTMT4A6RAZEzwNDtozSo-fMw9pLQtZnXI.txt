@@ -1,0 +1,37 @@
+﻿Business Sensor Report — 2026-12-14
+属性
+	详情
+	Verdict
+	NO_SIGNAL
+	Role / Version
+	business-sensor@0.2.1
+	观察窗口 (Asia/Taipei, UTC+08:00)
+	2026-12-07 09:17:54 至 2026-12-14 09:17:54
+	生成时间 (Asia/Taipei, UTC+08:00)
+	2026-12-14 09:17:54
+	输出目录
+	Opportunity Runtime/Signals/Business/
+	1. 结论摘要
+本轮观察窗口（重点检索 2026-12-13 至 2026-12-14 新增定价、计费、抽成、预算迁移及平台商业规则变化）共评估 5 类候选事件，均未同时满足 Business Sensor 五项准入闸门（一层金钱证据、非单一新闻、结构性变化、持续性、3–5 人小团队可承接路径）。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 候选事件评估与排除原因
+A. Watch（持续观察）
+* YouTube Ads 通过 Universal Commerce Protocol 接入一键 Google Pay 结账（2026-12-10 上线，12-13 汇总提及）
+   * 事实摘要：Arrow AI 2026-12-13 汇总 提及 Google 于 2026-12-10 在美国市场为 YouTube 广告引入基于 Universal Commerce Protocol 的一键 Google Pay 结账功能。
+   * 排除原因：目前仅见第三方新闻简报（Level 3 线索），尚未核实到针对商户或开发者的独立抽成（take rate）、协议费率或外部小团队可切入的结算节点证据，纳入 Watch 观察后续官方商业条款公布。
+* 近期已公告待生效节点（持续追踪）
+   * Gemini 4 Argon 路由迁移：预计于 2026-12-15 触发，API 请求将转由 Gemini 4 Carbon 按 $4 / $20 费率处理（参见 Spectrum AI Labs 2026-12-13 追踪）。
+   * Gemini 3.8 Flash 优惠期结束：预计于 2026-12-31 结束，费率将由 $0.75 / $3.75 恢复至 $1.50 / $7.50。
+   * Google Gemini Agent 团队方案官方定价 与 CME Group 12-18 分析工具入墙节点。
+B. Ignore（已排除）
+* 美国总务署（GSA）FAS Catalog Platform 目录修改规则更新（2026-12-14 生效）
+   * 事实摘要：据 BUY.GSA.GOV 公告，FCP 平台自 2026-12-14 起实施新的目录修改业务校验规则，以减少 MAS 承包商提交错误与返工。
+   * 排除原因：属于政府采购门户的常规表单与合规校验流程优化，无新增收费节点或预算迁移。
+* 第三方 AI API 价格指数与 SaaS 费率盘点（2026-12-13）
+   * 事实摘要：包括 Spectrum AI Labs AI API 价格指数（确认 GPT-6.2 Astra/Sol、GPT-6.1 Terra/Sol、GPT-6 Luna 等价格无变化）、AI Pricing Guru、LiteLLM Claude Sonnet 5.5、AI Eating The World Codex 定价盘点 以及 SuperDupr Harvest 2026 定价拆解（Free $0 / Teams $9 / Enterprise $14 每席位月付）。
+   * 排除原因：均属第三方既有价目核对或指数快照（Level 3 资料），未揭示窗口内的新增定价变更。
+* 实体制造业与消费硬件调价（2026-12-14 生效）
+   * 事实摘要：Flint Group Packaging Solutions 自 2026-12-14 起上调北美包装油墨与涂料价格；Hypershell Halo 自 2026-12-14 起上调外骨骼硬件全球预售价。
+   * 排除原因：属于实体化工品与消费硬件调价，不符合软件/AI 轻资产与非重线下偏好约束。
+3. 五项准入闸门核验结论
+* 一层金钱证据：2026-12-13 至 2026-12-14 未见软件、云服务或 AI 平台发布新的一手收费入口、抽成变化或成本曲线结构性突变。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：本轮候选项均不满足全部五项闸门，维持 NO_SIGNAL 判定。

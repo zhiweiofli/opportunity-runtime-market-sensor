@@ -847,6 +847,21 @@
       "source_status": "present"
     },
     {
+      "id": "17Mq49hsvIWSTMT4A6RAZEzwNDtozSo-fMw9pLQtZnXI",
+      "title": "Business-20261214-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-14T01:19:02.499Z",
+      "drive_url": "https://docs.google.com/document/d/17Mq49hsvIWSTMT4A6RAZEzwNDtozSo-fMw9pLQtZnXI/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261214-no-signal.md--17Mq49hsvIWSTMT4A6RAZEzwNDtozSo-fMw9pLQtZnXI.txt",
+      "sha256": "abbe2c564b1fb40ad9d9dae1ce8c9c6fe61aae07541c67c383d37eeceb765225",
+      "source_status": "present"
+    },
+    {
       "id": "17NFaE9ddhiqlFrOprky_f7ixuw1_IItV",
       "title": "Friction-20261022-SubscriptionFailedPaymentRecovery-and-Shopify.md",
       "folder_path": [
@@ -5654,6 +5669,21 @@
       "source_status": "present"
     },
     {
+      "id": "1xx-DuArGHNYgv3gT4kTxSHV0a5M-xyvt",
+      "title": "Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-20261214.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-14T01:38:01.266Z",
+      "drive_url": "https://drive.google.com/file/d/1xx-DuArGHNYgv3gT4kTxSHV0a5M-xyvt/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-2026--1xx-DuArGHNYgv3gT4kTxSHV0a5M-xyvt",
+      "sha256": "811852448c36846050576d84d74db69bf6bea502b9bd165d72f4e6f292191862",
+      "source_status": "present"
+    },
+    {
       "id": "1yBek-BdbCbQzdj4ptrPYOS1NFv0OCdXOGxho46OFk7k",
       "title": "Research-Friction-2026-11-10-SCIM-Manual-Provisioning-Long-Tail.md",
       "folder_path": [
@@ -5781,5 +5811,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-13T18:34:31.399336+00:00"
+  "last_changed_at": "2026-12-14T03:39:00.832269+00:00"
 }
