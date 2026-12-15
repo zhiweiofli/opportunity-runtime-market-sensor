@@ -1,1 +1,52 @@
-﻿
+﻿UW-20261214-Homeowner-RecoverableDepreciationHoldback — R2 承保研究報告
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-15T17:00:33+08:00 (Asia/Taipei)
+* Source Signal IDs: UW-20261214-Homeowner-RecoverableDepreciationHoldback
+* Source Signal References: UW-20261214-Homeowner-RecoverableDepreciationHoldback.md（觀察時間：2026-12-14T01:15:00+08:00；來源感測器：uneconomic-work@0.1；Source File Modified At：2026-12-13T17:06:24.606Z）
+* Research Level: R2
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY
+1. Unknown Ledger
+* Known:
+   1. 標準重置成本（RCV）房屋保單（ISO HO 00 03）分兩筆賠付，首筆僅付實際現金價值（ACV），屋頂/風雹理賠常見扣留 $2,900 至 $10,000 美元可恢復折舊（2019–2023 年風雹屋頂平均賠付 $14,747 美元；實例包括 $14,500 屋頂扣留 $4,640、$18,000 屋頂扣留 $7,200、$30,000 屋頂扣留 $10,000），須於出險後 180 天（或 6–12 個月）內提交分項完工發票與完工證明，否則永久作廢（The Roofing Brief 2026-06-10、Lifetime Exteriors 2026-04-14）。
+   2. 佛羅里達州 SB 2-A（Fla. Stat. 627.7152(13)）自 2023 年起禁止住宅保單賠付權益轉讓（AOB），迫使房主自辦結案；而公共理賠師（Public Adjuster）按總賠付額收取 10%–20% 佣金（平均案約 $1,475–$2,950 美元），對已獲定損、僅需結案核銷折舊的常規案件極不划算（The Roofing Brief）。
+   3. 獨立施工方常不按保險公司 Xactimate 編碼開立發票，導致理賠員以「缺乏明細或與原核定範圍不符」退件拖延（For The Public Adjusters 2026-09-28）；現有軟體（如 CRM For Claims、AR Workflow、DumbRoof.ai、RoofGenius）均面向施工方或復原承包商，而非自辦結案的房主。
+* Unknown: 雇用非 Xactimate 獨立施工方的房主中，因發票格式不符遭退件/卡關（而非僅靠簡易完工證明 + 總價發票即順利放款）並願為 DIY 對帳結案包支付 $49–$99 美元的真實比例。
+* Decision-Critical Unknown: 房主在二期折舊核銷階段實際遭遇「Xactimate 口徑不符被拒付」的頻率與對 $49–$99 美元自助對帳工具包的付費意願，以及嚴守不觸犯各州無證公共理賠執業（UPPA）紅線的合規產品邊界。
+2. Gate Checks
+1. Money（付費意願與預算）: PASS — 單次案件扣留 $2,900–$10,000 美元可恢復折舊，錯過 180 天期限將永久歸零；相較於公共理賠師 10%–20%（$1,475–$2,950 美元）的高昂抽成，以 $49–$99 美元一次性費用解鎖數千美元放款具備極高經濟誘因。
+2. Mechanism（產品機制與 1–3 人團隊可行性）: PASS — 多模態 AI 解析房主自行上傳的 Xactimate 估損單 PDF、施工方普通發票/收據與完工照片，產出逐行對齊表（Line-Item Reconciliation Schedule）、完工證明（Certificate of Completion）檢核表、180 天截止倒數與書面延期申請函、州級人工費折舊合規初篩及按揭銀行背書指引。純軟體工作流、無需介入保險談判、無重資產或線下履約。
+3. Persistence（問題持續性）: PASS — ISO HO 00 03 兩段式（ACV → RCV）理賠結構為美國房屋保險長期標準，疊加佛州等州禁止 AOB 強制房主自辦、風雹災害頻發與小型獨立屋頂商不採購 Xactimate 的結構現況，需求具長期持續性。
+4. Capture（1–3 人團隊捕獲能力）: PASS — 1–3 人團隊可透過輕量 SaaS 交付，並精準鎖定兩條合規獲客路徑：（1）風災季高意圖搜尋流量（"recoverable depreciation invoice" / "claim recoverable depreciation"）與房主社群；（2）與無 Xactimate 授權的小型獨立屋頂商合作，作為協助客戶加速回款的增值結案工具（嚴格定位為 DIY 文書對帳工具，不代客談判以規避 UPPA 法規）。
+3. Evidence
+1. The Roofing Brief（2026-06-10） — 確認 ISO HO 00 03 兩段式賠付、$14,500 屋頂扣留 $4,640 折舊實例、180 天通知期、佛州 PA 費率上限（Fla. Stat. 626.854(11)(b) 10%–20%）與 SB 2-A 全面禁止 AOB（Fla. Stat. 627.7152(13)）。
+2. Lifetime Exteriors（2026-04-14） — 引述 III 2019–2023 風雹屋頂平均賠付 $14,747 美元、$18,000 屋頂扣留 $7,200 折舊實例、180 天申領時限及公共理賠師 10%–15% 費用。
+3. For The Public Adjusters（2026-09-28） — 確認 $30,000 屋頂扣留 $10,000 折舊實例，並詳列發票未逐行鏡像 Xactimate 估損單、錯過 6–12 個月期限及不當人工折舊（TN Lammert 判例）為四大拒付原因。
+4. AR Workflow（2026-12-07） 與 CRM For Claims — 證實業界對完工證明與折舊追蹤的工具皆面向 B2B 承包商/復原業者，缺乏面向 C 端房主的自助結案對帳工具。
+4. Counter Evidence
+1. 常規案件可能僅需簡易完工證明即可放款：部分保險公司在金額與原估損單相符時，僅憑屋主與施工方簽署的 Certificate of Completion 與一般總價發票即會放款（Valencia Remodeling 2025-11-18、Remi 2026-10-13），無須複雜逐行對帳。
+2. 無證公共理賠執業（UPPA）合規紅線：若工具宣稱「代辦索賠」或按追回金額抽成，將觸犯各州 UPPA 法規（Property Insurance Coverage Law 2024-07-16、DumbRoof.ai 條款），產品必須嚴格限定為固定售價的 DIY 文書整理與對帳輔助。
+5. Opportunity Hypothesis
+* Opportunity Hypothesis: 面向美國 RCV 屋主與小型房東的「可恢復折舊 DIY 結案核銷與 Xactimate 逐行對帳工具包」
+* Source Signal IDs: UW-20261214-Homeowner-RecoverableDepreciationHoldback
+* Source Signal References: UW-20261214-Homeowner-RecoverableDepreciationHoldback.md | 2026-12-14T01:15:00+08:00 | uneconomic-work@0.1 | Source File Modified At: 2026-12-13T17:06:24.606Z
+|---|---|獨立施工方的美國房主釋放被扣留的 $2,900–$10,000 美元可恢復折舊款，避免錯過 180 天期限作廢或支付公共理賠師 10%–20%（$1,475–$2,950 美元）高昂佣金。
+* Mechanism: 多模態 AI 讀取房主上傳的 Xactimate 估損單 PDF、施工方非標發票/收據與完工照片，自動生成逐行鏡像估損單的完工對帳表、完工證明檢核清單、180 天延期申請函、州級人工折舊檢核與按揭銀行放款文件包。
+* Capture: 以 $49–$99 美元固定單次售價提供純自助 DIY 文書對帳 SaaS（嚴格規避 UPPA 代客談判風險），透過風災理賠高意圖搜尋流量與獨立小型屋頂商轉介切入。
+* Durability: 源自 ISO HO 00 03 兩段式結構與佛州 SB 2-A 等 AOB 禁令，加上大量獨立小型承包商不採購 Xactimate 授權，問題長期存在。
+* Evidence:
+   1. The Roofing Brief（2026-06-10） — 確認兩段式扣留結構、$4,640 扣留實例與 SB 2-A 禁止 AOB。
+   2. Lifetime Exteriors（2026-04-14） — 確認風雹屋頂均案 $14,747 美元、$7,200 扣留實例與 180 天作廢死線。
+   3. For The Public Adjusters（2026-09-28） — 確認非 Xactimate 發票遭拒與 $10,000 扣留實例。
+   * Counter Evidence:
+   1. 許多常規案件僅憑簡易 Certificate of Completion 與總價發票即可放款（Valencia Remodeling）。
+   2. 產品須嚴格遵守各州 UPPA 法規，不得代客向保險公司交涉或按追回比例抽成（Property Insurance Coverage Law）。
+   * Critical Unknown: 在使用非 Xactimate 施工方的房主中，遭遇二期折舊發票退件卡關且願為 DIY 對帳結案包支付 $49–$99 美元的比例。
+   * Falsification: 在 r/homeowners、r/Insurance 或小型屋頂商社群對 10–15 位近期理賠房主訪談後，多數表示僅憑施工方一般發票與完工照即順利收到二期款項，無人願為逐行對帳工具付費。
+   * Next Test: 製作單頁脫敏樣本展示「Xactimate 估損單 vs. 普通發票逐行對帳包 + 延期函模板」，在 r/homeowners、r/Insurance 與 5 家無 Xactimate 授權的獨立屋頂商測試 10–15 位屋主的真實退件痛點與 $49–$99 美元預購意願（預算 <$20，7 天完成）。
+6. Stop Reason & Learning Summary
+   * Stop Reason: 四項 Gate 均已具備充分正反證據（條件 2），剩餘關鍵未知須透過房主與獨立屋頂商實測驗證（條件 3）。
+   * What became more likely: 以「固定價格 DIY 結案對帳包（$49–$99 美元）」切入非 Xactimate 獨立施工方場景，並嚴守 UPPA 不代客談判邊界，是可行的輕資產路徑。
+   * What became less likely: 按追回折舊百分比抽成（易觸犯 UPPA）或與 B2B 施工方補損軟體（RoofGenius/DumbRoof）正面競爭。
+   * What did we rule out: 排除了代客致電理賠員交涉或承接公共理賠代理業務的重人力合規高風險模式。

@@ -4929,10 +4929,10 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-14T09:48:49.492Z",
+      "modified_at": "2026-12-15T09:03:50.210Z",
       "drive_url": "https://docs.google.com/document/d/1pUMUOUw0P0qnJGuCH_rl1zjgtJib2dADMW0F4NRwUPU/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261214-Homeowner-RecoverableDepreciationHoldback.md--1pUMUOUw0P0qnJGuCH_rl1zjgtJib2dADMW0F4NRwUPU.txt",
-      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "sha256": "7aaec742b00cc29b670dd124293c7d1d865289b80bf07b40e155f10605ad55fa",
       "source_status": "present"
     },
     {
@@ -5883,5 +5883,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-15T03:36:55.319120+00:00"
+  "last_changed_at": "2026-12-15T09:34:45.715341+00:00"
 }
