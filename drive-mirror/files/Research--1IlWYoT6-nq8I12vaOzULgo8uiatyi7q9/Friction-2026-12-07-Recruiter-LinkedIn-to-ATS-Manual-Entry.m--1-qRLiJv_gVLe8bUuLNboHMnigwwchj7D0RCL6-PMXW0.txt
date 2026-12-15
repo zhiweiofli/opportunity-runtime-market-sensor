@@ -1,0 +1,28 @@
+﻿Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-15T17:00:33+08:00 (Asia/Taipei)
+* Source Signal IDs: Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry
+* Source Signal References: Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry.md（觀察時間：2026-12-15T09:38:00+08:00；來源感測器：friction-sensor@0.2.1；Source File Modified At：2026-12-15T01:38:28.989Z）
+* Research Level: R2
+* Stage Result: KILL
+* Final Status: KILL
+Gate Checks
+1. Money（付費意願與預算）: CONDITIONAL PASS — 招募團隊確實存在手動複製貼上工時成本（估算 5 人團隊每年約 175 小時、約 $6,400 美元工時），且市場上已有付費 Chrome 擴充功能（如 LinkMatch 每席每月 $5.99–$50.00 美元），但單席客單價偏低且原生 ATS 工具多已內建免費版本。
+2. Mechanism（產品機制與 1–3 人團隊可行性）: FAIL — 在瀏覽器端讀取並匯出 LinkedIn 個人檔案至外部 ATS 明確違反 LinkedIn 使用者協議（禁止機器人與抓取型擴充功能），已導致帳號受限與針對商業抓取商的訴訟（如 2025-01-24 LinkedIn 起訴 Proxycurl），同時在歐盟 GDPR 下亦曾引發高額罰款（如 CNIL 對 KASPR 裁罰），1–3 人小團隊無法承擔合規與平台封殺風險。
+3. Persistence（問題持續性）: FAIL — 主流 ATS 平台（如 Zoho Recruit Resume Extractor、Greenhouse Recruiting Chrome extension、Workable Extension、Teamtailor）已普遍提供自家的原生免費或內含 Chrome 擴充功能，持續壓縮獨立第三方外掛的生存空間。
+4. Capture（1–3 人團隊捕獲能力）: FAIL — 該賽道已屬高度紅海：不僅原生 ATS 擴充功能直接內嵌於既有用戶流程中，第三方成熟競品如 LinkMatch 亦已深耕多年並以 €15.99–€35.99/月（或 $5.99–$50/月）搶佔長尾，1–3 人新進團隊缺乏差異化與合規護城河。
+Unknown Ledger
+* [已解決] 獨立開發者能否以「LinkedIn 一鍵匯入 ATS Chrome 擴充功能」切出高毛利可持續市場？→ 否，該訊號原始文章本身即為商業外掛 LinkMatch 的導流行銷文，且原生 ATS 擴充功能已普及、LinkedIn 封號與 GDPR 訴訟風險極高。
+Evidence
+* 原始 Reddit 貼文（2026-12-07）與方法論部落格（LinkMatch 部落格 2026-11-20）基於 801 名 Zoho Recruit 用戶 12 個月匿名日誌，估算每位招募人員每月手動匯入約 20–70 名新候選人、每次約 2.5 分鐘，5 人團隊每年約耗費 175 小時（按中位時薪 $36.51 計約 $6,400 美元）。
+Counter Evidence
+* 訊號來源本身即為既有商用外掛商之行銷文：該日誌分析與部落格由 LinkMatch 發布，LinkMatch 本身即是成熟商用 LinkedIn-to-ATS Chrome 擴充功能，定價僅 $5.99–$50.00/user/month（Zoho Recruit 方案約 €15.99–€35.99/月，Greenhouse $50/月，Software Advice 2026 與 Zoho Marketplace）。
+* 主流 ATS 原生擴充功能已覆蓋該工作流：Zoho Recruit（Resume Extractor）、Greenhouse、Workable 與 Teamtailor 均已內建自家 Chrome 擴充功能供訂戶一鍵抓入候選人（The Undercover Recruiter 2026-09-18）。
+* 嚴重的 LinkedIn 協議與 GDPR 法律風險：LinkedIn 明確禁止瀏覽器抓取外掛並對商業抓取商提告（2025-01-24 起訴 Proxycurl），歐盟監管機構（CNIL）亦曾因未依 GDPR Art. 14 通知而重罰同類招募外掛 KASPR（Sprad.io 2026-11-21）。
+Stop Reason
+在 R2 階段確認訊號源於既有競品（LinkMatch）行銷文章、主流 ATS 已提供原生擴充功能、低客單價紅海競爭（Gate 3 Persistence 與 Gate 4 Capture FAIL），且高度暴露於 LinkedIn 封號訴訟與 GDPR 罰款風險（Gate 2 Mechanism FAIL），判定為 KILL。
+Learning Summary
+* What became more likely: 招募團隊將優先使用 ATS 原生擴充功能或既有低價外掛（如 LinkMatch）處理日常匯入。
+* What became less likely: 1–3 人獨立團隊能靠另一個 LinkedIn-to-ATS 瀏覽器擴充功能建立合規且可持續的收入池。
+* What did we rule out: 排除了開發 LinkedIn 個人檔案抓取／一鍵匯入 ATS Chrome 擴充功能的方向。

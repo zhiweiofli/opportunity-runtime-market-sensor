@@ -1,0 +1,133 @@
+﻿IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit
+1. 具体问题是什么？
+* 事实：Microsoft 宣布将于 2027-04-07 正式停用 Microsoft Entra Connect Sync 的传统服务账号密码登录方式；届时所有未升级至 v2.6.84.0 及以上版本 且未启用 Application-Based Authentication（ABA，基于 TPM/证书的应用身份认证） 的同步服务器（含 Staging 备用服务器）将全面停止目录同步（用户虽可继续凭已同步哈希登录，但新建账号、密码变更、属性与组权限变更全部中断）（E1, E2）。
+* 事实（三重隐性断层）：
+   1. 自动升级不会完成切换：自 2.6.84.0 起，自动升级仅覆盖部分 Express 安装且绝不会在后台将存量服务器从 ServiceAccount 切至 ABA；必须人工核查 Get-ADSyncEntraConnectorCredential 返回是否为 Application（E1, E2）。
+   2. 版本地雷：2.6.84.0 存在已知升级现有数据库失败错误（0xE0474352），2.6.91.0 存在 Pass-through Authentication 向导缺陷，一线管理员必须跳过它们直接部署 2.6.92.0+；同时 2.6.84+ 将内置 SQL LocalDB 从 2019 升至 2022、移除 VC++ 2013 与 PHS 自愈机制，2.6.91+ 新增 Graph 权限还可能触发针对 Microsoft.Azure.SyncFabric 的条件访问策略阻断（E1, E2）。
+   3. 社区认知混乱：r/entra 一线帖显示不少管理员误以为“只要收到提醒就必须强制迁往 Cloud Sync”或以为“点过升级按钮就已切至应用认证”（E3, E4）。
+2. 为什么可能有较高经济价值？
+* 明确外部报价锚点：Microsoft 认证伙伴 IT Partner（o365hq.com）公开披露，单台服务器迁移并切换 Entra Connect ABA 的固定价格项目（3 天工期）报价为 $900/项目，多站点域控迁移起价 $12,500（8 周）（E1）。
+* 硬性停服后果：2027-04-07 后所有 AD→Entra ID 同步静默或硬中断，新员工入职无法开通 M365、离职无法及时回收权限，且若服务器仍跑在即将停服的 Windows Server 2016 或旧版域控上还必须做跨机 Staging 切换（E1, E2）。
+3. 我具体可以为谁做什么？
+* 目标客户（推断）：仍自管本地 Active Directory + Entra Connect Sync（含 Staging 节点）的中小企业 IT 管理员，以及管理数十家混合身份客户租户的 MSP。
+* 主参与路径（低资本只读审计包，个人适配 Good）：交付 《Entra Connect 2027-04-07 退场只读预检与 ABA 切换包》：
+   1. 只读 PowerShell 预检脚本：核查当前版本（标出 1.x / <2.6.84 / 2.6.84 踩坑版）、Get-ADSyncEntraConnectorCredential 身份类型、TPM 2.0 / Hyper-V Gen 2 就绪状态、.NET 4.7.2 / TLS 1.2、Microsoft.Azure.SyncFabric 条件访问冲突及 PHS/回写标志；
+   2. 产出物：按环境自动分流为“原地升 2.6.92.0+ 开 ABA”或“新建 Server 2025 Staging 切换”，附 90 天证书轮换监控（Event 1011/1012）与回滚窗口清单（2027-04-07 前可逆）。
+* 收费假设（待验证商业假设）：单组织自助预检与切换 Runbook 包 $99，MSP 多客户版 $249（不替代客户登录生产服务器执行操作）。
+* 客户入口：r/entra、r/sysadmin、r/msp 中关于 2.6.84+ 升级报错、2027-04-07 通知及 Cloud Sync 选型混淆的讨论帖。
+4. 下一步怎样低成本验证？
+* 动作与产物：在本地实验环境或基于公开 cmdlet 文档编写只读 PowerShell 预检脚本（1–2 小时），并向 5 位 r/msp / r/entra 管理员提供免费只读自检输出样例。
+* 继续条件：至少 3 位管理员反馈“原本漏查了 Staging 节点/TPM/条件访问或 2.6.84 DB 报错”，并认可 $99–$249 预检包的节省工时价值。
+* 放弃条件：绝大多数目标客户已被 MSP 全托管包干或直接免费一键切至 Entra Cloud Sync，对独立预检包无付费意愿。
+* 关键未知：中小企业混合环境中不支持 Entra Cloud Sync（必须留在 Connect Sync）且仍停留在旧版或 ServiceAccount 的真实占比。
+
+
+________________
+
+
+
+
+signal_id: IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Microsoft 将于 2027-04-07 彻底停用 Entra Connect Sync 的传统服务账号登录，所有服务器（含 Staging）必须升至 2.6.84.0+ 并切换为 Application-Based Authentication (ABA)，否则全部目录同步中断。2026 Q3-Q4 实测暴露多重摩擦：自动升级不会切换存量服务器认证模式；2.6.84.0 存在数据库升级失败 Bug（0xE0474352），须直上 2.6.92.0+；且移除了 PHS 自愈、新增 Graph 权限易触及条件访问策略。
+money: 涉及全球混合 AD + Microsoft 365 组织。Microsoft 合作伙伴 o365hq.com 公开披露单台服务器切换与迁移固定报价为 $900/项目（3 天工期），多站点域控迁移起价 $12,500（E1）。若未切换导致 2027-04-07 同步中断，将造成入离职账号、密码与权限同步停摆。
+evidence:
+  - id: E1
+    source: https://o365hq.com/blog/entra-connect-application-based-authentication-by-7-april-2027-what-changes-and-how-to-switch
+    source_date: '2026-12-09'
+    accessed_at: '2026-12-15T17:50:00+08:00'
+    fact: 全文核实：确认 2027-04-07 死线、2.6.84.0 升级既有库可报 0xE0474352 失败、2.6.91.0 存在 PTA 向导缺陷须装 2.6.92.0+、自动升级不切 ABA、2.6.84+ 移除 PHS 自愈及 2.6.91+ 需核查 Microsoft.Azure.SyncFabric 条件访问；同时披露合作伙伴固定项目报价（单机 $900/3天，多站点 $12,500 起）。
+  - id: E2
+    source: https://www.reddit.com/r/entra/comments/1yclboh/update_required_entra_connect_sync/
+    source_date: '2026-12-04'
+    accessed_at: '2026-12-15T17:52:00+08:00'
+    fact: 全文核实：社区提醒 2027-04-07 后同步全面停止；一线管理员反馈即便刚升级至最新版且以前见过 App Registration，更新时仍要求交互登录并需核对服务主体登录日志确认。
+  - id: E3
+    source: https://www.reddit.com/r/entra/comments/1wy2vke/what_does_this_mean_for_our_company_where_and_how/
+    source_date: '2026-10-05'
+    accessed_at: '2026-12-15T17:52:00+08:00'
+    fact: 全文核实：多名管理员对收到的升级通知产生理解混淆，误以为必须立刻迁移至 Cloud Sync 或不知从何核查当前认证方式。
+mechanism: 事实：Entra Connect 2027-04-07 认证切换存在“版本陷阱（2.6.84 报错）+ 自动升级不改认证模式 + TPM/Gen2/条件访问前置条件”三重断裂（E1, E2）。推断：大量中小 IT 管理员缺乏专职身份架构师，在手动点击升级后误以为已完成合规，或因版本/环境隐患不敢动生产同步服务器；纯只读预检脚本与分流 Runbook 可低成本消除“升级变中断”的恐惧。
+persistence: Structural
+next_question: 在仍运行 Entra Connect Sync 的中小企业与 MSP 客户中，有多少比例虽开启了自动升级但 Get-ADSyncEntraConnectorCredential 仍停留在 ServiceAccount 且缺乏 TPM 2.0？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-15T18:00:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 混合云身份目录同步基础设施
+  brand: Microsoft
+  model: Microsoft Entra Connect Sync (<2.6.84.0 / Legacy ServiceAccount -> 2.6.92.0+ ABA)
+friction:
+  type: 原厂认证机制退场与升级路径暗坑
+  symptom: 2027-04-07 停用服务账号同步；自动升级不切 ABA，2.6.84.0 易升级失败，依赖 TPM 2.0/Gen 2/条件访问核查且移除 PHS 自愈
+installed_base:
+  estimate: 全球仍在运行本地 Active Directory 与 Entra Connect Sync 的数以十万计 M365 混合身份企业与 MSP 租户（精确服务器数待核实）
+  basis: Entra Connect Sync 为企业混合 AD 事实标准组件，2026 Q4 社区集中出现退场通知与升级求助（E1, E2, E3）。
+current_solution:
+  description: 1) 聘请微软合作伙伴做固定价迁移项目（$900 单机 / $12,500 多站点）；2) 管理员自行对照微软文档升级并手工排错（易踩 2.6.84 报错或漏掉 Staging/条件访问）。
+  oem_part_price: null
+  technician_repair_price: 900.0
+  currency: USD
+  basis: E1 披露单台服务器迁移切换合作伙伴固定报价为 $900（3 天工期）。
+alternative:
+  description: 交付只读 PowerShell 预检脚本 + 2.6.92.0+ ABA 切换与 90 天证书监控/回滚 Runbook 包
+  estimated_solution_cost: 99.0
+  currency: USD
+  basis: 待验证商业假设：单组织自助审计包 $99，MSP 多客户版 $249。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: 微软及合作伙伴多提供人工咨询项目（$900+）或分散文档，缺乏针对 TPM/2.6.84 陷阱/条件访问/Staging 一键自检的轻量只读预检工具包。
+signals:
+  recurrence: high
+  urgency: high
+  diy_activity: high
+  basis: 距 2027-04-07 不到 4 个月，r/entra 近期置顶与求助帖活跃（E2, E3）。
+assessment:
+  installed_base: {value: high, basis: 混合 AD + M365 企业存量极高}
+  friction_rate: {value: medium, basis: 凡未手动切过 ABA 或跑在旧 Server/非 TPM 环境、含 Staging 节点的团队均命中}
+  failure_cost: {value: high, basis: 2027-04-07 后全部账号/密码/权限同步中断}
+  support_gap: {value: high, basis: 旧认证彻底停服且自动升级不代切}
+  switching_cost: {value: medium, basis: 涉及数据库升级、TPM 校验与可选跨机 Staging 迁移}
+  vendor_repair_speed: {value: low, basis: 属于强制安全架构退场，不会延期保留密码账号}
+repair_leverage:
+  ratio: 9.09
+  baseline_cost: 900.0
+  solution_cost: 99.0
+  currency: USD
+  scope: 外部伙伴单机迁移切换固定项目报价（$900，含人工实施）对比自助只读预检与 Runbook 包假设定价（$99，不含人工施工）
+  basis: 基于 E1 公开报价 $900 ÷ 假设定价 $99 = 9.09（注：二者包含人工实施范围不同，仅作决策门槛参考）。
+opportunity_durability:
+  value: medium
+  basis: 2026-12 至 2027-04-07 为硬性冲刺窗口，之后需求快速回落至补救迁移。
+economic_value:
+  level: High
+  payer: 中小企业 IT 管理员、以及服务数十家混合 AD 客户的 MSP（推断）
+  economic_anchor: 合作伙伴单机切换固定报价 $900（多站点 $12,500+）（E1）与 2027-04-07 同步断服风险
+  capture_mechanism: 用 $99 只读预检脚本帮内部 IT/MSP 5 分钟扫清版本/TPM/条件访问地雷，避开 $900 外包或升级事故
+  repeatability: PowerShell 预检脚本与 2.6.92.0+ Runbook 可 100% 跨 Windows/M365 租户复用
+  basis: 存在明确 $900 外部人工报价锚点，百元级自助工具具备清晰替代/前置价值（待验证）。
+personal_actionability:
+  fit: Good
+  route: 开发并交付只读 PowerShell 预检脚本与 Entra Connect 2.6.92.0+ ABA 切换 Runbook 包
+  target_customer: 运行本地 AD + Entra Connect Sync 的 20–500 人企业 IT 及中小 MSP
+  deliverable: 只读预检脚本（版本/ABA/TPM/CA 冲突/PHS 标志）+ 分流迁移与 90 天证书告警 Checklist
+  pricing_hypothesis: $99/组织 或 $249/MSP（待验证商业假设）
+  customer_entry: r/entra、r/sysadmin、r/msp 社区讨论帖
+  fit_basis: 纯只读 PowerShell 脚本与文档交付，无需接入客户内网、无库存与售后责任
+  prerequisites: 熟悉 Entra Connect cmdlet 与条件访问排查逻辑；需验证本地测试覆盖度
+  first_test: 编写只读预检脚本并向 5 位 r/entra 或 r/msp 管理员提供免费样本自检
+  time_budget: 1.5 小时
+  success_signal: 至少 3 名管理员确认发现漏查隐患并愿意为完整包付费
+  kill_signal: 多数受访者已被 MSP 包干或已一键无痛切换
+  key_unknown: 不支持 Cloud Sync 且仍滞留在 ServiceAccount 的中小企业真实占比
+risks:
+  - 窗口期集中于未来 3.5–4 个月，属阶段性政策驱动需求
+  - 大量免费社区脚本与博客教程可能压低纯粹检查工具的付费意愿
+

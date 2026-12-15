@@ -218,6 +218,20 @@
       "source_status": "present"
     },
     {
+      "id": "1-qRLiJv_gVLe8bUuLNboHMnigwwchj7D0RCL6-PMXW0",
+      "title": "Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-15T09:58:44.928Z",
+      "drive_url": "https://docs.google.com/document/d/1-qRLiJv_gVLe8bUuLNboHMnigwwchj7D0RCL6-PMXW0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry.m--1-qRLiJv_gVLe8bUuLNboHMnigwwchj7D0RCL6-PMXW0.txt",
+      "sha256": "88e6ddb39703e369d30195248112d60bb53c4cee748177ce98a41d6f650a27aa",
+      "source_status": "present"
+    },
+    {
       "id": "1-rXpiIJ_h6HbudDHHgxHdTfkzxlUQsp_LKfTCR3T5CA",
       "title": "UW-20261116-AutoFinance-EarlyPayoff-GAPUnearnedPremiumClawback.md",
       "folder_path": [
@@ -544,6 +558,20 @@
       "drive_url": "https://docs.google.com/document/d/13bVKnEDaWDdCK_ng8UQtwxpZfXi-KRgjvlmblKcYgCg/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261120-no-signal.md--13bVKnEDaWDdCK_ng8UQtwxpZfXi-KRgjvlmblKcYgCg.txt",
       "sha256": "1e15a061f5ed43d8ef18a9a7745238787f7977b1df37730efb6a4eea5fcb1911",
+      "source_status": "present"
+    },
+    {
+      "id": "13vztl9jjDCckBYZq0EH_SdVLriGkqDFCetnx5JsjxB4",
+      "title": "IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-15T09:54:28.395Z",
+      "drive_url": "https://docs.google.com/document/d/13vztl9jjDCckBYZq0EH_SdVLriGkqDFCetnx5JsjxB4/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit.md--13vztl9jjDCckBYZq0EH_SdVLriGkqDFCetnx5JsjxB4.txt",
+      "sha256": "bbe1ae200bc7460c4245654160f589d2e10d380ecca3c618326e6bd2ab2099c4",
       "source_status": "present"
     },
     {
@@ -2132,6 +2160,20 @@
       "source_status": "present"
     },
     {
+      "id": "1LwrGmSxZHV2gjczXFVQiOsfzfEQMb0GFswK6fPdkhFk",
+      "title": "Execution-Receipt-20261215.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-15T09:59:19.561Z",
+      "drive_url": "https://docs.google.com/document/d/1LwrGmSxZHV2gjczXFVQiOsfzfEQMb0GFswK6fPdkhFk/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261215.md--1LwrGmSxZHV2gjczXFVQiOsfzfEQMb0GFswK6fPdkhFk.txt",
+      "sha256": "5720ab16a65385f76c79f333c112f0fb8533e1e70e3d257d0adc9e1cc8b56645",
+      "source_status": "present"
+    },
+    {
       "id": "1LyNcXiWAsvlbZqI91y_0yyW3fLhb3gnsnxCiMe6Q968",
       "title": "Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-20261214.md",
       "folder_path": [
@@ -2139,10 +2181,10 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-14T09:48:48.901Z",
+      "modified_at": "2026-12-15T09:57:27.651Z",
       "drive_url": "https://docs.google.com/document/d/1LyNcXiWAsvlbZqI91y_0yyW3fLhb3gnsnxCiMe6Q968/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-2026--1LyNcXiWAsvlbZqI91y_0yyW3fLhb3gnsnxCiMe6Q968.txt",
-      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+      "sha256": "c98ab3b187a2b1e67c8551c1e694066fff10d26bd9212dda60edffdc40c630a0",
       "source_status": "present"
     },
     {
@@ -4155,6 +4197,20 @@
       "source_status": "present"
     },
     {
+      "id": "1fx9ZkjW4UwqsKqMYWxpDTsq3FXwAV8ek2797gxoLH6o",
+      "title": "IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-15T09:54:29.082Z",
+      "drive_url": "https://docs.google.com/document/d/1fx9ZkjW4UwqsKqMYWxpDTsq3FXwAV8ek2797gxoLH6o/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit.md--1fx9ZkjW4UwqsKqMYWxpDTsq3FXwAV8ek2797gxoLH6o.txt",
+      "sha256": "c27d3ad3d2ca2d3e03af04fca03e60d68b18683529ffb2d6767743016f947e7e",
+      "source_status": "present"
+    },
+    {
       "id": "1g4wE3ZYw-LDbfYAIKmOQ9i0Juh5R290PusKN-onR_UY",
       "title": "Research-Friction-2026-11-24-lemonsqueezy-migration.md",
       "folder_path": [
@@ -5623,6 +5679,20 @@
       "source_status": "present"
     },
     {
+      "id": "1x0YNcymmciNaTh3f9_b1M7IRCFtCDYMxJGgah4YLHfw",
+      "title": "IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-15T09:54:27.718Z",
+      "drive_url": "https://docs.google.com/document/d/1x0YNcymmciNaTh3f9_b1M7IRCFtCDYMxJGgah4YLHfw/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit.md--1x0YNcymmciNaTh3f9_b1M7IRCFtCDYMxJGgah4YLHfw.txt",
+      "sha256": "8611ef18baf8e58cc9dea9a13a328ce8f202d16e4a5d85f1e2bbad893db6a638",
+      "source_status": "present"
+    },
+    {
       "id": "1x4tJXNFgRF4dc8d5Eyz8oWmCyPxqiauC",
       "title": "Friction-2026-12-05-cross-border-payment-entity-setup.md",
       "folder_path": [
@@ -5883,5 +5953,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-15T09:34:45.715341+00:00"
+  "last_changed_at": "2026-12-15T12:39:47.122905+00:00"
 }

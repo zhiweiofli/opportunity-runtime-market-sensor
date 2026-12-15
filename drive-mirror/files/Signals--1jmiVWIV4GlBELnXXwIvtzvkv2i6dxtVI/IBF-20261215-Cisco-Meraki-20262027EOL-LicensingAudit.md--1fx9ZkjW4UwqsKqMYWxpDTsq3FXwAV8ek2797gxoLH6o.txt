@@ -1,0 +1,129 @@
+﻿IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit
+1. 具体问题是什么？
+* 事实（硬件支持与停售密集到期）：Cisco Meraki 多款主力多站点网络设备正集中到达退市节点：MX84 防火墙已于 2026-10-31 停止支持；MX100 将于 2027-02-01（仅剩 48 天）停止支持；MX64/MX64W 将于 2027-07-26 停止支持；同时 MR36 / MR44 / MR46 Wi-Fi 6 室内 AP 将于 2026-12-31（仅剩 16 天）停止销售（支持至 2031-12-31），MT 传感器已于 2026-11-10 停售，MV Gen 2 摄像头已于 2025-12-31 停售（E1, E2）。
+* 事实（授权模式同步切换摩擦）：Meraki Subscription（ATO）已于 2026-11-19 停售，转向整合 Wireless、Switching 与 WAN 的 Cisco Networking Subscription（Co-term vs. Subscription vs. Networking Subscription 续费对齐复杂）；与此同时，Catalyst 9200/9300/9500/IE3500 凭借有效 DNA 许可可在 Meraki 面板免费云管至 2029-02-01（而旧版 Cloud Monitoring for Catalyst 已于 2026-03-31 终止）（E2）。
+2. 为什么可能有较高经济价值？
+* 断保与续费错配风险：Meraki 采用强订阅制，且 MX84 已断保、MX100 仅剩 48 天断保，医疗、金融与多分支零售网络若未在预算周期前完成型号清点与替换规划，将直接触发合规/网络保险审计不通过（E2）。此外，部分多站点团队在 2026-12-31 停售前盲目按老习惯囤 MR36 或续订旧制授权，容易错过 Cisco Networking Subscription 对齐与 Catalyst 2029 免费云管红利（E1, E2）。
+3. 我具体可以为谁做什么？
+* 目标客户（推断）：管理 5–100 个分支站点（诊所、连锁店、学校、物流仓）的内部 IT 经理、以及服务多租户 Meraki 网络的中小 MSP。
+* 主参与路径（只读 API 盘点与授权决策包，个人适配 Good）：交付 《Meraki 多站点只读 API 资产退市与授权对齐审计包》：
+   1. 只读 Meraki Dashboard API 采集脚本：1 分钟拉取全组织全部站点序列号与型号，自动标出 已断保（MX84 / MS210 等）、48 天内断保（MX100）、16 天内停售（MR36/44/46） 及各设备剩余质保/支持日期；
+   2. 替换与授权路线图：自动匹配官方接替型号（MX85/95/105、Cisco 8000、Wi-Fi 7 CW9172I/76I）的 PoE 预算与上行口校验项，并对比 Co-term vs. Cisco Networking Subscription 续费对齐方案与 Catalyst DNA 2029 免费云管资格。
+* 收费假设（待验证商业假设）：按单组织只读扫描与决策报告包 $149（MSP 多组织版 $349），不代售 Cisco 硬件或授权。
+* 客户入口：r/meraki、r/msp、r/networking 社区关于 MX84/MX100 替换、MR36 停售及 Co-term 改 Subscription 困惑的讨论帖。
+4. 下一步怎样低成本验证？
+* 动作与产物：基于公开 Meraki Dashboard API v1 端点（getOrganizationDevices / getOrganizationLicenses）与 Cisco EOL 日历编写只读 Python/PowerShell 审计脚本（1.5 小时），生成 1 份脱敏多站点示例审计报告。
+* 继续条件：向 5 位 r/meraki 或 r/msp 工程师展示后，至少 3 位反馈“跨站点手工整理 MX/MR/MS 退市日期与 Co-term/Subscription 对齐太耗时”，并愿意尝试 $149 只读审计包。
+* 放弃条件：大多数客户依赖 Cisco 代理商免费提供的完整生命周期盘点，对独立只读脚本无付费意愿。
+* 关键未知：中小多站点客户中，其现有 Cisco/Meraki 代理商未主动提供跨 MX/MR/Catalyst 与新旧授权对比细粒度清单的比例。
+
+
+________________
+
+
+
+
+signal_id: IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Cisco Meraki 多款主力硬件与授权正密集触及 2026 Q4–2027 EOL 节点：MX84 已于 2026-10-31 停止支持，MX100 将于 2027-02-01（仅剩 48 天）停止支持，MX64/MX64W 将于 2027-07-26 停止支持；MR36/MR44/MR46 Wi-Fi 6 AP 将于 2026-12-31（仅剩 16 天）停售，MT 传感器已于 2026-11-10 停售；同时 Meraki Subscription (ATO) 已于 2026-11-19 停售并全面切向 Cisco Networking Subscription。
+money: 涉及全球运营多分支站点（医疗诊所、连锁零售、教育、物流）的企业 IT 与 MSP 托管商。MX84 已断保、MX100 仅剩 48 天断保，直接威胁合规与网络保险审计；同时 Co-term、停售的 ATO 与新版 Networking Subscription 之间存在续费日期对齐与 PoE/上行带宽错配浪费风险（E1, E2）。外部独立审计服务统一报价未公开，置为 null。
+evidence:
+  - id: E1
+    source: https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/meraki-wi-fi-6-indoor-access-points-eol.html
+    source_date: '2026-03-30'
+    accessed_at: '2026-12-15T17:50:00+08:00'
+    fact: 仅读取搜索摘要（Cisco 官方 EOL15855 公告）：确认 Meraki Wi-Fi 6 室内 AP（含相关型号）最后下单停售日为 2026-12-31，最终支持日为 2031-12-31。局限：未读取完整公告页。
+  - id: E2
+    source: https://www.btigroup.com/resources/cisco-meraki-modernization-guide/
+    source_date: '2026-10'
+    accessed_at: '2026-12-15T17:58:00+08:00'
+    fact: 全文核实（援引 2026-10-11 Cisco EOL 清单）：确认 MX84 支持已于 2026-10-31 结束、MX100 将于 2027-02-01 结束、MX64 将于 2027-07-26 结束；MR36/MR44/MR46 于 2026-12-31 停售；MT 传感器于 2026-11-10 停售；Meraki Subscription ATO 于 2026-11-19 停售并转向 Cisco Networking Subscription；Catalyst 9200/9300/9500/IE3500 凭 DNA 许可可在 Meraki 面板免费云管至 2029-02-01。
+  - id: E3
+    source: https://www.reddit.com/r/meraki/comments/1xrxbcn/psa_cisco_meraki_mt_sensors_reach_endofsale/
+    source_date: '2026-11-09'
+    accessed_at: '2026-12-11T17:58:00+08:00'
+    fact: 全文核实：一线 r/meraki 管理员确认 MT 传感器 2026-11-10 停售带来的突发备货/替换（如迁往 UniFi）困扰。
+mechanism: 事实：Meraki 多产品线在 2026 Q4–2027 上半年同时叠加硬件 EOS/EOSupport 与授权体系（Co-term/ATO->Networking Subscription）重构，且 Wi-Fi 7 换代伴随 PoE 与上行链路需求变化（E1, E2）。推断：管理数十个分点的中小 IT 或 MSP 极难在面板内一眼看清所有站点的断保倒计时、已停售备件风险及最省钱的授权对齐方式，通过只读 API 自动拉取全组织设备与许可状态生成审计报告，可快速辅助采购与预算立项。
+persistence: Structural
+next_question: 在管理 5–100 个分支站点的 Meraki 企业 IT 与 MSP 中，有多少比例尚未完成 MX84/MX100/MR36 跨站点 EOL 盘点与新旧授权体系对比？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-15T18:00:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 企业多站点 SD-WAN、Wi-Fi 与物联网网络基础设施
+  brand: Cisco Meraki
+  model: MX84 / MX100 / MX64 / MR36 / MR44 / MR46 / MT Sensors & ATO Licensing
+friction:
+  type: 硬件分批断保停售与订阅授权体系切换摩擦
+  symptom: MX84 已断保、MX100 仅剩 48 天断保、MR36 等 16 天内停售，叠加 ATO 停售转向 Cisco Networking Subscription 与 Wi-Fi 7 PoE/上行升级校验
+installed_base:
+  estimate: 全球使用 Cisco Meraki 管理多分支门店、诊所、学校与办公网的中大型/中型企业与 MSP 客户（精确设备数待核实）
+  basis: Meraki 为全球多站点云管网络主力品牌，2026 Q4 代理商与社区频繁出现 EOL 清点与授权困惑（E2, E3）。
+current_solution:
+  description: 1) 在 Meraki 面板手工翻看各网络设备并对照 Cisco 多份 EOL PDF 核对；2) 完全依赖 Cisco 代理商报价（易倾向整网推新而非保留可用 Catalyst/对齐许可）；3) 拖延至 MX84/MX100 断保影响合规审计。
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: 公开资料未披露独立“Meraki 只读生命周期与授权审计”固定服务报价，置为 null。
+alternative:
+  description: 交付基于 Meraki Dashboard 只读 API 的多站点 EOL 断保倒计时、PoE/上行校验与授权对齐审计包
+  estimated_solution_cost: 149.0
+  currency: USD
+  basis: 待验证商业假设：单组织版 $149，MSP 多组织版 $349。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: 代理商（如 BTI）通常以免费咨询换取硬件与续约大单；市场上缺乏中立、基于只读 API 自动输出跨 MX/MR/MS/Catalyst 精确倒计时与授权最省路径的独立小工具包。
+signals:
+  recurrence: high
+  urgency: high
+  diy_activity: medium
+  basis: MR36/44/46 距停售仅剩 16 天，MX100 距断保仅剩 48 天，MX84 已断保（E2）。
+assessment:
+  installed_base: {value: high, basis: 全球多分支机构云管网络主力存量}
+  friction_rate: {value: high, basis: 凡部署了 MX84/100/64、MR36/44/46 或 MT/ATO 的多站点组织均命中}
+  failure_cost: {value: high, basis: 断保防火墙触及合规/网络保险红线，或误续高价/错配授权}
+  support_gap: {value: high, basis: 硬件按期停售断保且旧订阅机制退市}
+  switching_cost: {value: medium, basis: 同品牌替换配置迁移较顺，但跨站点施工、PoE 升级与授权对齐复杂}
+  vendor_repair_speed: {value: low, basis: Cisco 明确按硬件生命周期推进 Wi-Fi 7 与新订阅体系}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 149.0
+  currency: USD
+  scope: 缺少同口径独立审计服务外部公开报价，置为 null
+  basis: 遵循同口径原则，置为 null。
+opportunity_durability:
+  value: high
+  basis: 从 2026-12（MR 停售）延续至 2027-02（MX100）、2027-07（MX64）及 2029-02（Catalyst DNA 期限），具备 1–2 年滚动窗口。
+economic_value:
+  level: High
+  payer: 管理 5–100 个分支站点的企业 IT 经理、以及服务多客户的 MSP（推断）
+  economic_anchor: 多站点防火墙断保引发的合规与网络保险审计风险、以及跨站点硬件/订阅对齐错配成本（E2）
+  capture_mechanism: 用只读 API 脚本替代数小时人工翻面板核对 EOL 日期，中立输出最省授权与升级优先级清单
+  repeatability: Meraki Dashboard API v1 与 Cisco EOL 日历完全标准化，脚本可 100% 跨组织复用
+  basis: 面对多站点续约与换代预算，百元级中立只读审计包具备明确前置决策价值（待验证）。
+personal_actionability:
+  fit: Good
+  route: 开发基于 Meraki 只读 API 的多站点 EOL 与授权对齐审计脚本包
+  target_customer: 5–100 个分支站点的企业 IT 经理及中小 MSP
+  deliverable: 全站点硬件退市倒计时表 + 替代型号 PoE/上行校验表 + Co-term/Networking Subscription 对齐建议
+  pricing_hypothesis: $149/组织 或 $349/MSP（待验证商业假设）
+  customer_entry: r/meraki、r/msp、r/networking 社区讨论帖
+  fit_basis: 纯只读 API 脚本，无需修改任何网络配置、无硬件库存与施工责任
+  prerequisites: 需持续维护 Cisco EOL 日历 JSON 映射表；客户需提供只读 API Key
+  first_test: 编写只读 API 扫描脚本并制作 1 份模拟多站点报告，向 5 位 r/meraki/r/msp 工程师验证
+  time_budget: 1.5 小时
+  success_signal: 至少 3 位工程师认可跨站点手工核对耗时且愿意试用/购买
+  kill_signal: 客户已完全依赖代理商免费生命周期工具且无中立复核需求
+  key_unknown: 中小多站点客户中，代理商未覆盖细粒度 EOL 与授权最省路径对比的真实比例
+risks:
+  - Cisco 代理商普遍以免费资产盘点作为销售漏斗前端，压缩纯盘点工具付费空间
+  - 需及时跟踪 Cisco EOL 日期变更以免误报
+

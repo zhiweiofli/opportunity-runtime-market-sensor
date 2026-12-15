@@ -1,1 +1,48 @@
-﻿
+﻿Friction-2026-11-18-LemonSqueezy-ForcedMigration — R2 增量續研報告（2026-12-14 觀測更新）
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-15T17:00:33+08:00 (Asia/Taipei)
+* Source Signal IDs: Friction-2026-11-18-LemonSqueezy-ForcedMigration
+* Source Signal References:
+   * 本輪新增觀測：Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-20261214.md（觀察時間：2026-12-14T09:45:00+08:00；來源感測器：friction-sensor@0.2.1；Source File Modified At：2026-12-14T01:38:01.266Z）
+   * 既有完整研究：Research-Friction-2026-11-18-LemonSqueezy-ForcedMigration.md（2026-11-18T17:56:28+08:00，HYPOTHESIS_READY）與 Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md（2026-11-30T17:15:00+08:00，HYPOTHESIS_READY）
+* Research Level: R2（增量續研）
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY
+1. Unknown Ledger（增量更新）
+* Known（2026-12-07 至 2026-12-14 新增驗證）:
+   1. 官方 Stripe Managed Payments（SMP）遷移工具已於 2026-12-02 正式上線，且官方文件明確確認 PayPal 訂閱無法遷移（"No—the existing PayPal subscription can’t migrate"），SMP 仍不支援 license keys、文件交付、下載連結、storefront 與 affiliates，完整遷移可達 4–8 週，建議 2027 年 1 月中旬前啟動（Lemon Squeezy Migration Guide 與 Eligibility）。
+   2. Storeleads 2026-12-04 數據顯示目前仍有 1,225 家活躍商店運行於 Lemon Squeezy（與 11 月的 1,206 家幾乎持平，顯示大量存量商家尚未完成遷出，Storeleads 報告）。
+   3. 獨立開發者社群（Indie Hackers 與 X 2026-12-14 貼文）持續回報遷移阻力，特別是 PayPal 訂閱無法自動轉移；同時第三方（如 LicenseManager 與 Paddle 協助遷移）已開始搶佔授權碼匯出/匯入與卡訂閱搬運。
+* Unknown: 在這 1,225 家存量商店中，於 12-02 官方工具上線後仍卡在「PayPal 訂閱挽回」與「LS License API 端點相容層」且願付費 $99–$299 美元的商家比例。
+* Decision-Critical Unknown: 12-02 工具上線後，針對「PayPal 訂閱一鍵重綁挽回流 + LS License API 零改碼相容代理」的付費轉換率（相較於免費使用 Polar/Paddle/LicenseManager 自行重構）。
+2. Gate Checks（增量複核）
+1. Money: PASS — 1,225 家活躍商店面臨 2027-03-31 硬停服，官方估計 4–8 週工時與 PayPal MRR 流失風險持續存在。
+2. Mechanism: PASS — 12-02 工具上線後並未補齊 PayPal、License Keys 與文件交付；相容 api.lemonsqueezy.com/v1/licenses/* 的 Drop-in 代理與 PayPal 挽回自動化依然成立。
+3. Persistence: PASS（急性窗口至 2027-03-31）— 距 2027-03-31 停服剩約 3.5 個月，且官方建議 1 月中旬前啟動，接下來 4–8 週為最高峰。
+4. Capture: PASS（收窄定位）— 單純「CSV 匯出匯入 License Key」已有 LicenseManager 等指南競爭，需將捕獲點收窄至「LS API 零改碼相容代理 + PayPal 訂閱自動挽回漏斗」。
+3. Evidence & Counter Evidence（增量補充）
+* Evidence:
+   1. Lemon Squeezy 官方遷移指南 與 Eligibility — 證實 12-02 工具已上線，PayPal 仍不可遷移，需 4–8 週。
+   2. Storeleads 2026-12-04 報告 — 確認仍有 1,225 家活躍商店在線。
+   3. Indie Hackers 討論串 — 證實 PayPal 無法自動遷移並已出現針對性重訂工具需求。
+* Counter Evidence:
+   1. LicenseManager 2026-11-19 指南 與 Paddle 協助遷移 已覆蓋基礎授權碼匯入與合格卡訂閱搬運，壓縮純搬運工具空間。
+4. Opportunity Hypothesis（沿用並微調收斂）
+* Opportunity Hypothesis: Lemon Squeezy 退場「LS License API 零改碼相容代理 + PayPal 訂閱自動挽回套件」（R2 增量定錨）
+* Source Signal IDs: Friction-2026-11-18-LemonSqueezy-ForcedMigration
+* Source Signal References: Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-20261214.md | 2026-12-14T09:45:00+08:00 | friction-sensor@0.2.1 | Source File Modified At: 2026-12-14T01:38:01.266Z
+|---|---|家存量 Lemon Squeezy 商店在 2027-03-31 停服前保住無法自動遷移的 PayPal 訂閱 MRR，並省去重寫桌面/外掛客戶端 License API 與履約層的 4–8 週工時。
+* Mechanism: 提供兼容 api.lemonsqueezy.com/v1/licenses/* 回應格式的 Drop-in 代理端點（銜接 Stripe Managed Payments / Polar Webhook）與自動化 PayPal 訂閱戶老價重綁（Grandfathered Checkout）挽回郵件流。
+* Capture: 以 $99–$299 美元遷移套件或 $29–$79/月履約託管形式交付，1–2 人小團隊基於 Cloudflare Workers 即可維運。
+* Durability: 2027-03-31 硬停服前的最後 3.5 個月衝刺窗口，以及 Stripe Managed Payments 永久不含履約層帶來的後續留存。
+* Evidence: 見第 3 節（LS Migration Guide、Storeleads 1,225 stores、Indie Hackers）。
+* Counter Evidence: 見第 3 節（LicenseManager 與 Paddle 已提供部分替代方案）。
+* Critical Unknown: 12-02 工具上線後，仍需 PayPal 自動挽回與 API 零改碼相容層的商家佔比。
+* Falsification: 接觸 10 位尚未完成遷移的 Storeleads/IH 商家後，多數表示已透過 SMP/Polar + 手動發信解決，無人願付費購買挽回與相容套件。
+* Next Test: 針對 Indie Hackers 與 X 上正在討論 12-02 遷移的 10 位 LS 商家，測試「PayPal 一鍵挽回流 + LS License API 代理」預購意願（7 天內完成）。
+5. Stop Reason & Learning Summary
+   * Stop Reason: 既有 HYPOTHESIS_READY 假設經 12-02 工具上線後之新證據複核仍成立（條件 2），無須重複整套研究，下一步轉為針對 1,225 家未遷出商店的實測驗證（條件 3）。
+   * What became more likely: 純「License Key 匯入」已呈紅海，唯有結合「LS API 零改碼相容代理 + PayPal 訂閱挽回流」才具差異化。
+   * What became less likely: 12-02 官方工具會順帶解決 PayPal 或履約交付問題。
+   * What did we rule out: 排除了與 Paddle/Polar 正面競爭標準信用卡訂閱搬運。

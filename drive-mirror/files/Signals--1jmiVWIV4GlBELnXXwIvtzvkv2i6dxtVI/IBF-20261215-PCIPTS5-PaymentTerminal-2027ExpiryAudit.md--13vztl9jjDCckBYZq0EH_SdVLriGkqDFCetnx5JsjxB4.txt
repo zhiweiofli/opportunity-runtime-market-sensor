@@ -1,0 +1,132 @@
+﻿IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit
+1. 具体问题是什么？
+* 事实：PCI PTS 5.x 支付终端安全认证将于 2027-04-30 到期。截至 2026-10-10 的 PCI SSC 官方清单中，1,478 条现役获批记录里有 495 条（33%）为 5.x 版本，涉及 PAX（A920 原版、IM30 旧版、S920、SP20）、Verifone（P400 旧版、M400、V400m、e285）、Ingenico（Desk/1500/3500、Lane/3000/5000/7000/8000、Move/5000、Self/2000/4000/5000）等大量在网 POS 与自助终端（E1）。
+* 事实（三重复杂性摩擦）：
+   1. 同型号跨版本混杂：同一型号常存在多个硬件修订版——例如 PAX IM30、Verifone P400、Ingenico Lane/3000/5000 均有 5.x（2027-04-30 到期，如 4-30371/4-10239） 与 6.x/7.x（至 2032/2035） 两个版本，仅看机壳型号无法判断，必须核对机身标签上的 4-xxxxx PCI 审批号（E1）。
+   2. 到期不等于全网停机，但收单行规则各异：PCI 审批到期本身不会关停机器，是否必须立刻替换由各卡组织、处理商（Processor）和收单行（Acquirer）自行决定（部分允许现有设备运行至 2029 年 4 月，但 2027-04-30 后禁止新商户入网/新部署）（E1, E3）。
+   3. 硬件替换与密钥灌装陷阱：如自助终端 PAX IM30 PCI 5 升至 PCI 6，单台硬件参考价 $798.57，外加密钥灌装（Debit PIN $20/台、RKI $35/台、老机返厂灌装 $60/台，Datacap 加载 $55–$95/台），且一旦灌装/编程后退货需扣 25% 补货费；同时 OS 从 Android 7.1 升至 10、电源输入与防水等级（IP54→IP65）均变化（E2）。
+2. 为什么可能有较高经济价值？
+* 明确硬件与试错锚点：单台自助或高阶 POS 终端更换成本达 $800–$900+/台（含密钥灌装），百台规模的自动售货机/洗车/停车场/连锁餐饮运营商若误判全部换新或提前错购不兼容收单行的已灌装机器，将白花数万至十万美元，或承担每台 25% 的退货损失（E1, E2, E3）。
+3. 我具体可以为谁做什么？
+* 目标客户（推断）：拥有 10–200 台无人值守自助终端（自动售货、停车场、自助洗车、Kiosk）或多门店连锁 POS 的运营商、以及服务小商户的独立 ISO/POS 经销商。
+* 主参与路径（纯数据/盘点审计，无硬件库存，个人适配 Good）：交付 《PCI PTS 5.x 存量终端到期盘点与收单行替换分流审计包》：
+   1. 资产标签解析与比对工具：引导客户上传设备型号、4-xxxxx 审批号照片或采购清单，自动比对 PCI SSC 公开核准/过期清单，精准拆出“已过期 4.x / 2027-04-30 到期 5.x / 2032+ 长期有效 6.x”三类；
+   2. 替换选型与防错核对单：输出每款 5.x 机型的官方替代型号、接口/开孔/电源/OS 变更预警（如 MDB/RS232/Android 7→10），以及致收单行/处理商确认函模板（先确认是否允许延用至 2029 再下单，避免白买或触发 25% 灌装退货费）。
+* 收费假设（待验证商业假设）：按单次资产盘点与分流报告包 $149（50 台以内）或 ISO 多商户批量版 $299。
+* 客户入口：自助售货/洗车/停车运营论坛、ISO/商户服务社区、以及 POS 硬件经销商评论与支持咨询。
+4. 下一步怎样低成本验证？
+* 动作与产物：用 1–2 小时抓取 PCI SSC 公开 PTS 清单并结合 Allstar Tracker 建立 4-xxxxx 审批号→到期日→替代型号→物理接口变更的 CSV 查询表，并生成 1 份模拟 30 台混合终端（含 PAX IM30 / Verifone P400 / Ingenico Lane/3000）的样本审计报告。
+* 继续条件：向 5 家多台终端运营商或独立 ISO 展示样本后，至少 3 家无法凭肉眼区分现役机器的 5.x vs 6.x 修订号，且认可先核清“收单行是否真要求 2027 年换机”可帮其推迟或省下数千美元资本开支。
+* 放弃条件：目标运营商的收单行/POS 软件商已主动免费下发全套序列号级换机通知与补贴。
+* 关键未知：中小自助终端运营商与独立 ISO 中，未建立设备级 4-xxxxx 台账且尚未收到处理商明确截止日期的真实比例。
+
+
+________________
+
+
+
+
+signal_id: IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: PCI PTS 5.x 支付终端安全认证将于 2027-04-30 到期，目前 PCI SSC 现役获批清单中 33%（495/1,478 条）为 5.x 设备，涵盖 PAX、Verifone、Ingenico 大量 POS 与无人值守自助终端。同型号常混有 5.x 与 6.x 硬件修订版，必须核对机身 4-xxxxx 审批号；且 PCI 到期不代表直接停机，是否强制换机取决于各收单行/处理商政策（部分允许存量用至 2029-04）。同时新旧代际在 OS（Android 7.1->10）、电源与密钥灌装（错购扣 25% 退货费）上存在显性摩擦。
+money: 涉及全球拥有无人值守自助终端（售货机/停车/洗车/Kiosk）与多门店 POS 的运营商及独立 ISO。以 PAX IM30 实查零售基准为例，单台硬件 $798.57 + 密钥灌装/Datacap 加载 $20–$95/台（返厂灌装 $60/台），且已灌装设备退货扣收 25% 补货费（E2）。错判换机范围或买错处理器密钥集将带来每台近千美元无效资本开支与退货损失；外部独立合规盘点服务统一报价未知，置为 null。
+evidence:
+  - id: E1
+    source: https://allstarterminals.com/blogs/hardware-insights/pci-pts-expiry-tracker
+    source_date: '2026-10-29'
+    accessed_at: '2026-12-15T17:55:00+08:00'
+    fact: 全文核实：基于 2026-10-10 PCI SSC 官方清单统计，1,478 条获批记录中 495 条（33%）为 5.x 且于 2027-04-30 到期；列明 PAX IM30、Verifone P400、Ingenico Lane/3000 等同型号多修订版冲突，须按机身 4-xxxxx 核对；明确过期为 PCI 状态而非自动停机，最终替换规则由支付品牌、处理商与收单行决定。
+  - id: E2
+    source: https://allstarterminals.com/products/pax-im30-im30-0aa-rd5-02a0
+    source_date: '2026-10'
+    accessed_at: '2026-12-15T17:51:00+08:00'
+    fact: 全文核实：PAX IM30 PCI 5（2025-03-19 停产通知，2027-04-30 到期）参考价 $798.57/台；Debit PIN 灌装 $20/台、RKI $35/台、自备机灌装 $60/台、Datacap 加载 $55–$95/台，已灌装设备退货收取 25% 补货费；升级至 PCI 6（2032-04-30）涉及 Android 7.1->10、电源输入与 IP54->IP65 变更。
+  - id: E3
+    source: https://www.adyen.com/knowledge-hub/pci-pts-6-technical-guide
+    source_date: '2025-09-02'
+    accessed_at: '2026-12-15T17:53:00+08:00'
+    fact: 仅读取搜索摘要（Adyen 官方指南）：确认 PCI PTS 5 于 2027-04-30 退场，现有终端可在特定条件下继续运行至 2029 年 4 月，但 2027 年后所有新部署终端须为 PCI PTS 6。局限：未读取全文。
+mechanism: 事实：大量在网支付终端仅凭外壳型号无法区分 5.x（2027 到期）与 6.x（2032 到期），且“PCI 过期日期”与“收单行强制停用日期”之间存在 0–24 个月的政策灰区，加上灌装密钥与退货 25% 罚金，使得多机位运营商极易在恐慌下提前换新或买错配置（E1, E2, E3）。推断：独立中小运营商与 ISO 缺乏一套按 4-xxxxx 审批号自动归类资产、区分“可留用 vs 必换新”并校验接口/电源/密钥灌装规格的轻量级盘点工具，导致盲目采购或临期被动停机。
+persistence: Structural
+next_question: 在拥有 10–200 台在网终端的无人值守运营商与独立 ISO 中，有多少比例未按 4-xxxxx 审批号建账，且愿意为一次性盘点分流与收单行确认包付费？
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-15T18:00:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: 实体商用 POS 与无人值守自助支付硬件终端
+  brand: PAX / Verifone / Ingenico / Castles 等主流支付终端
+  model: PCI PTS 5.x 系列（如 PAX IM30 rev5 / A920, Verifone P400 rev5 / M400, Ingenico Lane/3000 rev5）
+friction:
+  type: 合规认证到期与硬件修订版/收单行政策不透明
+  symptom: 2027-04-30 PTS 5.x 认证到期；同型号跨版本混杂难分辨，收单行替换期限不一，换代伴随 Android/电源变更及 $20–$95 密钥灌装与 25% 退货扣费风险
+installed_base:
+  estimate: 全球数百万台仍在柜台、餐厅、自动售货机、洗车场与停车场服役的 PCI PTS 5.x 支付终端（33% 现役获批清单条目将于 2027-04-30 到期）（E1）
+  basis: PCI SSC 2026-10-10 官方清单明确 495/1,478 条获批记录为 5.x，覆盖行业主力机型（E1）。
+current_solution:
+  description: 1) 等待处理商/收单行发函催促后高价紧急换新；2) 凭机型名粗略统计并整批提前下单（易漏掉 6.x 无需更换机器或买错密钥集）；3) 人工逐台登录 PCI SSC 官网查询 4-xxxxx 编号。
+  oem_part_price: 798.57
+  technician_repair_price: null
+  currency: USD
+  basis: E2 核实 PAX IM30 硬件单价 $798.57（另加灌装 $20–$95）；外部独立“PCI PTS 盘点审计”服务统一报价未公开，technician_repair_price 置 null。
+alternative:
+  description: 交付“PCI PTS 5.x 存量终端 4-xxxxx 识别盘点、收单行确认与替代防错审计包”（无硬件、纯数据与清单交付）
+  estimated_solution_cost: 149.0
+  currency: USD
+  basis: 待验证商业假设：面向 10–200 台终端运营商销售一次性资产盘点与分流审计包（$149），或 ISO 多商户版（$299）。
+gap:
+  vendor_support: discontinued
+  availability: medium
+  competition: medium
+  basis: 硬件经销商（如 Allstar）提供静态查询页以推销新硬件，但缺乏面向运营商现有混杂资产的“4-xxxxx 批量建账 + 收单行延用确认函 + 接口/电源/灌装防错”中立决策包。
+signals:
+  recurrence: high
+  urgency: medium
+  diy_activity: medium
+  basis: 2027-04-30 距今约 4.5 个月，大型连锁与 ISO 已进入 2026 Q4–2027 Q1 预算盘点与试点换代期（E1）。
+assessment:
+  installed_base: {value: high, basis: 占 PCI SSC 现役清单 33%，覆盖零售餐饮与自助设备主流机型}
+  friction_rate: {value: high, basis: 几乎所有 2018–2024 年采购的混杂终端车队均需逐台核验 4-xxxxx 修订号}
+  failure_cost: {value: high, basis: 单台替换成本 $800+ 且灌装错购扣 25% 退货费，超期遭停机则直接损失营业额}
+  support_gap: {value: high, basis: 5.x 到期不可逆，原厂已陆续发布 5.x EOL 转向 6.x/7.x}
+  switching_cost: {value: medium, basis: 部分机型可原位插拔，但自助设备涉及 MDB/RS232/开孔/IP 等级与密钥重灌}
+  vendor_repair_speed: {value: low, basis: PCI PTS 生命周期为全球刚性安全标准，5.x 不会延期认证}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: 149.0
+  currency: USD
+  scope: 缺少外部独立 PCI 终端盘点审计服务的公开报价基准，不将单台硬件售价直接作为审计服务的杠杆分母
+  basis: 遵循同口径原则，置为 null。
+opportunity_durability:
+  value: high
+  basis: 2026-12 至 2027-04-30 为新部署截断窗口，且收单行对存量设备的强换窗口延续至 2029-04（约 2 年持续需求）。
+economic_value:
+  level: High
+  payer: 拥有 10–200 台自助终端的运营商（售货/停车/洗车/Kiosk）、多门店餐饮老板及独立 ISO（推断）
+  economic_anchor: 单台 $798.57 + $20–$95 灌装替换成本与 25% 退货罚金（E2），每避免误换 1 台 6.x 设备即省下近 $900
+  capture_mechanism: 通过 4-xxxxx 精准建账与收单行延用确认，帮客户推迟非必换机器的资本开支并零失误下单必换新机
+  repeatability: PCI SSC 清单结构、4-xxxxx 编号映射与主流机型替代矩阵 100% 标准化，可跨所有商户复用
+  basis: 仅核出 1 台无需提前替换的 6.x 机器或避免 1 次灌装买错退货，即可覆盖 $149 审计成本数倍（待验证）。
+personal_actionability:
+  fit: Good
+  route: 交付基于 PCI SSC 清单的 4-xxxxx 存量终端识别盘点、替代接口核对与收单行确认审计包
+  target_customer: 10–200 台自助终端运营商、连锁零售/餐饮 IT 及独立 ISO
+  deliverable: 4-xxxxx 资产分级台账 + 官方替代型号/接口变更预警表 + 致收单行延用确认函模板
+  pricing_hypothesis: $149/运营商 或 $299/ISO 批量版（待验证商业假设）
+  customer_entry: 自助售货/洗车/停车运营论坛、ISO 社区及 POS 经销商咨询评论
+  fit_basis: 纯公开数据清洗与资产盘点交付，不经手硬件库存、不承担密钥灌装与 PCI 合规签字责任
+  prerequisites: 需整理并定期同步 PCI SSC Approved/Expired 清单；需明确声明非合规法律意见
+  first_test: 抓取 PCI SSC 清单建 CSV 查询表，制作 30 台混合终端样本审计报告并测试 5 家运营商/ISO 反馈
+  time_budget: 1.5 小时
+  success_signal: 至少 3 家受访者无法肉眼区分 5.x/6.x 且认可先确认收单行政策可省下/推迟数千美元开支
+  kill_signal: 目标客户已由收单行免费下发序列号级换机清单与补贴
+  key_unknown: 中小运营商与 ISO 未建 4-xxxxx 细粒度台账且未获处理商明确截止日的真实比例
+risks:
+  - 大型支付处理商（如 Adyen/Stripe/Square）可能通过后台序列号自动推送换机通知，挤压其直客空间（长尾集中在传统多收单行 ISO 与自助 Kiosk）
+  - 需严格规避提供正式 PCI 合规法律认证的责任边界
+

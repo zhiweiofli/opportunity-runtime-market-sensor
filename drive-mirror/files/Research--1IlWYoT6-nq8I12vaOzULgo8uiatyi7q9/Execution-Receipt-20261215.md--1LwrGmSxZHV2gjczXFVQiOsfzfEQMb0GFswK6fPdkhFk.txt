@@ -1,0 +1,35 @@
+﻿Execution-Receipt-20261215
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-15T17:00:33+08:00 (Asia/Taipei)
+* Batch Cutoff: 2026-12-15T17:00:33+08:00 (Asia/Taipei)
+* Prior Baseline: Execution-Receipt-20261213.md（截至 2026-12-13T17:37:42+08:00，累計 153 筆不重複 Signal / 154 筆觀測；Batch 2026-12-14 因工具執行中斷而未完成持久寫入，該批 2 筆觀察已由本輪完整接續結算）
+目錄讀取覆蓋
+* Signals 根目錄（Signals）：完整列舉並篩檢 2026-12-13T17:00:00Z 以後更新項目，發現 1 筆合格 Signal（UW-20261214-Homeowner-RecoverableDepreciationHoldback.md）。
+* Business 輸入目錄（Business）：完整列舉並篩檢新增項目，僅發現 2 份 NO_SIGNAL 運行報告（2026-12-14 與 2026-12-15）。
+* Friction 輸入目錄（Friction）：完整列舉並篩檢新增項目，發現 2 筆合格觀察（LemonSqueezy 2026-12-14 增量更新與 Recruiter LinkedIn-to-ATS 2026-12-15 觀察）。
+* Market 輸入目錄（Market）：完整列舉，目錄為空（0 份檔案）。
+* Research 輸出目錄（Research）：完整列舉並核對歷史覆蓋紀錄。
+本輪摘要
+* 本輪處理合格 Signal 數: 3 筆觀測（含 2 筆新增不重複 Signal + 1 筆既有 Signal 增量續研，依觀察時間先後處理）
+* 本輪判定結果:
+   * HYPOTHESIS_READY: 2 筆（1 筆新假設 + 1 筆增量續研維持 HYPOTHESIS_READY）
+   * KILL: 1 筆
+* 排除項目（Operational Non-Signal）:
+   * Business-20261214-no-signal.md（business-sensor@0.2.1，2026-12-14 09:17:54+08:00，Verdict: NO_SIGNAL）
+   * Business-20261215-no-signal.md（business-sensor@0.2.1，2026-12-15 09:29:16+08:00，Verdict: NO_SIGNAL）
+* 等待恢復 / 待核對歷史或衝突 / 待保存 / 剩餘項 / 失敗: 無
+* 累計覆蓋總計: 155 筆不重複 Signal / 157 筆觀測（截至 2026-12-15T17:00:33+08:00）
+本輪輸出清單（依觀察時間排序）
+1. UW-20261214-Homeowner-RecoverableDepreciationHoldback — HYPOTHESIS_READY（R2）
+   * 來源：UW-20261214-Homeowner-RecoverableDepreciationHoldback.md（2026-12-14T01:15:00+08:00）
+   * 輸出報告：UW-20261214-Homeowner-RecoverableDepreciationHoldback.md
+2. Friction-2026-11-18-LemonSqueezy-ForcedMigration（2026-12-14 增量續研）— HYPOTHESIS_READY（R2）
+   * 來源：Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-20261214.md（2026-12-14T09:45:00+08:00）
+   * 輸出報告：Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-20261214.md
+3. Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry — KILL（R2）
+   * 來源：Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry.md（2026-12-15T09:38:00+08:00）
+   * 輸出報告：Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry.md
+備註
+* 所有 Signals 原始輸入檔案均維持唯讀、未經修改。
+* 本輪所有 R2 評估與增量續研皆已完成獨立反證查核並寫入對應 Google Doc。
