@@ -1003,6 +1003,21 @@
       "source_status": "present"
     },
     {
+      "id": "19KGWhYWBqLXAgH0NlEkXKv-5cpDfEiYF",
+      "title": "Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-15T01:38:28.989Z",
+      "drive_url": "https://drive.google.com/file/d/19KGWhYWBqLXAgH0NlEkXKv-5cpDfEiYF/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry.m--19KGWhYWBqLXAgH0NlEkXKv-5cpDfEiYF",
+      "sha256": "8584f509c72b0cc450a92b50c60efdb1a6ee76942017bc0fcb2b6214d6dddfa0",
+      "source_status": "present"
+    },
+    {
       "id": "19PzoXzgN0ylNWrkGoXODzZe0hhxZrY--XBTDppwdHC0",
       "title": "IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit.md",
       "folder_path": [
@@ -1900,6 +1915,21 @@
       "drive_url": "https://docs.google.com/document/d/1IOdwG9HKqxJNT74VbsJmVrs2jXCLj11WVzrcxoCggjs/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261029.md--1IOdwG9HKqxJNT74VbsJmVrs2jXCLj11WVzrcxoCggjs.txt",
       "sha256": "64d9f5b69198f0d287f7eee3582e4c37f8203cbe4525c190e9e0111ed4ab1c43",
+      "source_status": "present"
+    },
+    {
+      "id": "1IPJ1ht2uZPhlojO-xDQ-sVtQWMNEQ3ISZDQ_t5D89Ac",
+      "title": "Business-20261215-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-15T01:30:32.527Z",
+      "drive_url": "https://docs.google.com/document/d/1IPJ1ht2uZPhlojO-xDQ-sVtQWMNEQ3ISZDQ_t5D89Ac/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261215-no-signal.md--1IPJ1ht2uZPhlojO-xDQ-sVtQWMNEQ3ISZDQ_t5D89Ac.txt",
+      "sha256": "4c6b28ad42c63f5c7ec5db7f881da488e0b22b63132584ec87a9de1e55b0b8e8",
       "source_status": "present"
     },
     {
@@ -5853,5 +5883,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-14T21:29:55.423694+00:00"
+  "last_changed_at": "2026-12-15T03:36:55.319120+00:00"
 }

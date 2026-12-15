@@ -1,0 +1,23 @@
+Signal ID: Friction-2026-12-07-Recruiter-LinkedIn-to-ATS-Manual-Entry
+Type: Friction
+What Changed: 招聘机构与独立招聘人员已付费使用 ATS（如 Zoho Recruit）与 LinkedIn（含付费 Recruiter 座位），仍需手动将候选人资料从 LinkedIn 复制粘贴至 ATS。证据于 2026-12-07 公开，基于 12 个月匿名日志。
+Friction: Discovery / Manual operation / Integration。具体受阻：打开 LinkedIn 档案 → 切换标签 → 在 ATS 创建记录 → 逐字段粘贴姓名、职位、URL 等（每候选人约 2-3 分钟）。无原生一键同步覆盖所有场景。
+Money: 招聘公司/招聘人员已为 ATS 订阅与 LinkedIn 访问付费，仍手动处理候选人导入与部分更新。关联 labor/time cost（直接工时浪费）。未知具体 ATS 年费，但日志显示高频重复。
+Evidence:
+1. Reddit 原帖（2026-12-07）：https://www.reddit.com/r/RecruitmentAgencies/comments/1yepni6/manual_linkedintoats_entry_costs_a_5recruiter_desk_about_175_hours_a_year/ — 作者基于 801 名 Zoho Recruit 用户 12 个月匿名日志，计算手动版成本：典型招聘人员每月 20 新候选人，平均 70；手动 2.5 分钟/人；5 人团队平均约 175 小时/年，约 $6,400（按 $36.51/hr US median）。
+2. 配套方法论博客（2026-11-20，被上述帖引用）：https://linkmatch.com/blog/recruitment-tips/how-much-time-do-recruiters-spend-on-admin/ — 12 个月 719k+ saves，新候选人占 47.9%；手动新候选人部分约 14,400 小时（801 人），约 $524k 工时；更新与对话另计。
+3. 补充（窗口外但支持）：https://linkmatch.com/blog/recruitment-tips/add-linkedin-candidates-to-ats/ 描述手动流程无去重、易错、耗时数分钟。
+Mechanism: 已付费的 ATS + 社交平台工作流在候选人导入环节断裂。手动复制成为“人肉集成层”，直接消耗招聘人员可计费或高价值时间（sourcing/沟通），降低每小时产出。推断：未自动化导致机会成本与潜在招聘延迟。
+Current Workaround: 手动复制粘贴；或使用第三方浏览器扩展/一键工具（如 LinkMatch 等，依据帖文与博客）。成本：手动为直接工时（已量化）；工具为额外订阅（未知具体价格，但存在付费解决方案）。部分依赖 LinkedIn Recruiter 原生同步（需付费座位 + 支持 ATS）。
+Payer: 招聘机构老板或团队负责人（已为 ATS/LinkedIn 付费者）。依据：量化工时成本高（单团队数千美元/年），且已有第三方工具被使用，表明愿意为消除摩擦付费以释放时间。
+Economic Effect: labor / time（主要）；潜在 conversion / revenue（若延迟候选人跟进导致丢单，未知比例）
+Friction Value: 频率 = 高（典型每月数十次/人，团队持续）；单次经济影响 ≈ 2.5 分钟工时（~$1.5 @ $36.51/hr）+ 错误/重复风险；可回收比例：高（一键导入可回收大部分工时）。依据：日志统计的 801 用户活动与时间测算。精确全行业规模未知。
+Persistence: Structural（LinkedIn 与主流 ATS 之间无普遍零摩擦原生同步；手动习惯长期存在，工具需求持续）。
+Next Question: 除 Zoho Recruit 外，其他主流 ATS（Greenhouse、Lever 等）的实际手动导入比例如何？招聘团队是否已为类似一键工具付费，价格区间？手动错误导致的重复记录或跟进延迟有无量化损失？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-15T09:38:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-08 00:00 至 2026-12-15 09:38 Asia/Taipei（本轮实际可核实资料截止时点往前 7 天；证据帖为 2026-12-07，紧邻窗口）。已有 Signal 索引：无（首次试跑声明；Drive 中无此主题历史条目）。
+无法访问平台：无特殊披露（使用了 Web、Reddit）。
+输出位置：Opportunity Runtime/Signals/Friction/（实际文件夹已确认可读）。
