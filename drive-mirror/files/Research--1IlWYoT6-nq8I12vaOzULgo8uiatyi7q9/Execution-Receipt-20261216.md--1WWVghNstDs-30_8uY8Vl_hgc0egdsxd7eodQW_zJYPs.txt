@@ -1,0 +1,40 @@
+﻿Execution-Receipt-20261216
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-16T17:45:45+08:00 (Asia/Taipei)
+* Batch Cutoff: 2026-12-16T17:45:45+08:00 (Asia/Taipei)
+* Prior Baseline: Execution-Receipt-20261215.md（截至 2026-12-15T17:00:33+08:00，累計 155 筆不重複 Signal / 157 筆觀測）
+目錄讀取覆蓋
+* Signals 根目錄（Signals）：完整列舉並篩檢 2026-12-15T01:00:00Z 以後更新項目，發現 4 筆合格 Signal（3 筆 installed-base-friction@0.2 與 1 筆 uneconomic-work@0.1）。
+* Business 輸入目錄（Business）：完整列舉並篩檢新增項目，僅發現 1 份 NO_SIGNAL 運行報告（2026-12-16）。
+* Friction 輸入目錄（Friction）：完整列舉並篩檢新增項目，發現 1 筆合格 Signal（GitHub Sponsors 撥款凍結）。
+* Market 輸入目錄（Market）：完整列舉，目錄為空（0 份檔案）。
+* Research 輸出目錄（Research）：完整列舉並核對歷史覆蓋紀錄。
+本輪摘要
+* 本輪處理合格 Signal 數: 5 筆（5 筆觀測，依觀察時間先後處理）
+* 本輪判定結果:
+   * HYPOTHESIS_READY: 4 筆
+   * KILL: 1 筆
+* 排除項目（Operational Non-Signal）:
+   * Business-20261216-no-signal.md（business-sensor@0.2.1，2026-12-16 09:53:37+08:00，Verdict: NO_SIGNAL）
+* 等待恢復 / 待核對歷史或衝突 / 待保存 / 剩餘項 / 失敗: 無
+* 累計覆蓋總計: 160 筆不重複 Signal / 162 筆觀測（截至 2026-12-16T17:45:45+08:00）
+本輪輸出清單（依觀察時間排序）
+1. IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit — HYPOTHESIS_READY（R2）
+   * 來源：IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit.md（2026-12-15T18:00:00+08:00）
+   * 輸出報告：IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit.md
+2. IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit — HYPOTHESIS_READY（R2）
+   * 來源：IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit.md（2026-12-15T18:00:00+08:00）
+   * 輸出報告：IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit.md
+3. IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit — HYPOTHESIS_READY（R2）
+   * 來源：IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit.md（2026-12-15T18:00:00+08:00）
+   * 輸出報告：IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit.md
+4. UW-20261216-SmallImporter-ExpressCourierDutyDisputePacket — HYPOTHESIS_READY（R2）
+   * 來源：UW-20261216-SmallImporter-ExpressCourierDutyDisputePacket.md（2026-12-16T01:30:00+08:00）
+   * 輸出報告：UW-20261216-SmallImporter-ExpressCourierDutyDisputePacket.md
+5. Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold — KILL（R2）
+   * 來源：Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold.md（2026-12-16T09:45:00+08:00）
+   * 輸出報告：Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold.md
+備註
+* 所有 Signals 原始輸入檔案均維持唯讀、未經修改。
+* 本輪所有 R2 評估皆已完成獨立反證查核並寫入對應 Google Doc。

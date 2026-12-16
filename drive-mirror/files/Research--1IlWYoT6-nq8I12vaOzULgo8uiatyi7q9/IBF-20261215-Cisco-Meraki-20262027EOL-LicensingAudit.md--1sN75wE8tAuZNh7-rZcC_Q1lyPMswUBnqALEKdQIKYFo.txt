@@ -1,0 +1,47 @@
+﻿IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit — R2 承保研究報告
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-16T17:45:45+08:00 (Asia/Taipei)
+* Source Signal IDs: IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit
+* Source Signal References: IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit.md（觀察時間：2026-12-15T18:00:00+08:00；來源感測器：installed-base-friction@0.2；Source File Modified At：2026-12-15T09:54:29.082Z）
+* Research Level: R2
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY
+1. Unknown Ledger
+* Known:
+   1. Cisco Meraki 多款主力硬體與授權密集到達退市節點：MX84 已於 2026-10-31 停止支援；MS225-24/48 將於 2026-12 停止支援；MR36/MR44/MR46 Wi-Fi 6 AP 將於 2026-12-31（僅剩 15 天）停止銷售；MX100 將於 2027-02-01（僅剩 47 天）停止支援；MX64/MX64W 將於 2027-07-26 停止支援；MT 感測器已於 2026-11-10 停售（Stratus Information Systems 2026 Guide、BTI Modernization Guide 2026-10、Meraki RMA & EOL 文件 2026-12-08）。
+   2. 授權制度同步重構：Meraki Subscription (ATO) 已於 2026-11-19 停售（Cisco EOL15886），全面轉向 Cisco Networking Subscription；同時 Catalyst 9200/9300/9500/IE3500 憑有效 DNA 許可可在 Meraki 面板免費雲管至 2029-02-01，且部分企業曾誤為即將斷保的 MX84 續購 3 年許可造成授權價值擱淺（Stratus 案例）。
+   3. 代理商與 MSP（如 Stratus、BTI、Purple）普遍以「免費生命週期評估」作為銷售硬體與續約的獲客漏斗（Purple 指南 2026-10-06），但對客戶而言往往帶有整網推新誘因，而非中立揭露「哪些設備可保留（如 MR36 支援至 2031-12-31、Catalyst 免費雲管至 2029-02-01）」。
+* Unknown: 管理 5–100 個分支站點的企業 IT 經理與中小 MSP 中，尚未取得中立跨站點 EOL 與授權最省對齊報告、且願為只讀 API 審計包支付 $149/$349 美元的比例。
+* Decision-Critical Unknown: 中小多站點客戶對於「中立只讀 Meraki API 生命週期與授權省錢審計包（$149/組織、$349/MSP）」相較於 Cisco 代理商免費盤點的付費意願。
+2. Gate Checks
+1. Money（付費意願與預算）: PASS — 防火牆斷保（MX84 已斷保、MX100 僅剩 47 天）直接觸發 HIPAA/PCI/網路保險合規風險，且誤為臨期設備續購 3 年授權會造成數千美元擱淺浪費；對管理 5–100 站點的 IT 團隊而言，$149 美元中立復核成本極低。
+2. Mechanism（產品機制與 1–3 人團隊可行性）: PASS — 利用標準 Meraki Dashboard API v1（getOrganizationDevices / getOrganizationLicenses）搭配維護的 Cisco EOL JSON 日曆，1 分鐘內自動輸出全站點斷保倒數清單、替換型號 PoE/上行鏈路（Cat5e vs Cat6/6A）校驗、Co-term vs. Networking Subscription 對齊建議與 Catalyst 2029 免費雲管資格核對。
+3. Persistence（問題持續性）: PASS — 橫跨 2026-12（MR36/MS225）、2027-02（MX100）、2027-07（MX64）、2028-11（ATO 續約截止）至 2029-02（Catalyst DNA 期限），形成超過 2 年的滾動生命週期與授權對齊窗口。
+4. Capture（1–3 人團隊捕獲能力）: PASS — 純只讀 API 腳本交付，不經手 Cisco 硬體轉售或施工、無庫存與重售後負擔，透過 r/meraki、r/msp、r/networking 針對「中立避坑、防止授權擱淺」切入。
+3. Evidence
+1. Cisco ATO EOL15886 公告（2026-08-18 更新） — 官方確認 Meraki Subscription ATO 已於 2026-11-19 停售、2028-11-19 停止續約。
+2. Stratus Information Systems 2026 EOL 指南 — 證實 MX84（2026-10-31）、MS225（2026-12）、MR33/72 等密集退市與「授權價值擱淺（Stranded License Value）」真實痛點。
+3. BTI Modernization Guide（2026-10） — 證實 MX100（2027-02-01）、MX64（2027-07-26）、MR36/44/46（2026-12-31 停售，2031-12-31 停援）及 Catalyst DNA 免費雲管至 2029-02-01。
+4. Purple Wi-Fi 6 to Wi-Fi 7 指南（2026-10-06） — 確認 MR36/9100AX 停售日不等於停援，企業無須恐慌整批更換，須先盤點 PoE 與佈線。
+4. Counter Evidence
+1. Cisco 代理商（VAR）免費盤點替代：多數 Cisco 合作夥伴（如 Stratus、BTI）免費提供「End-of-support lookup」與年度續約規劃服務以換取硬體訂單（Stratus），可能壓縮純盤點工具的付費意願，必須主打「中立反推銷、避免授權擱淺」才具區隔。
+2. Meraki Dashboard 內建庫存與 EOL 頁面：官方文件持續更新 RMA 與 EOL 清單（Meraki 文件 2026-12-08），小規模單站點用戶可自行人工對照。
+5. Opportunity Hypothesis
+* Opportunity Hypothesis: Meraki 多站點只讀 API 退市盤點與中立授權對齊審計包
+* Source Signal IDs: IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit
+* Source Signal References: IBF-20261215-Cisco-Meraki-20262027EOL-LicensingAudit.md | 2026-12-15T18:00:00+08:00 | installed-base-friction@0.2 | Source File Modified At: 2026-12-15T09:54:29.082Z
+|---|---|Money: 幫助 5–100 個分支站點的企業 IT 經理與中小 MSP 避免 MX84/MX100 斷保合規風險、防止為臨期設備誤續多年授權造成擱淺浪費，以及避免被代理商過度推銷整網換新，以 $149/組織（$349/MSP）中立審計包換取數千美元預算節省。
+* Mechanism: 透過只讀 Meraki Dashboard API v1 腳本 1 分鐘拉取全組織設備與許可，比對 Cisco EOL 日曆輸出斷保倒數、PoE/上行鏈路校驗、Co-term vs. Networking Subscription 最省對齊方案與 Catalyst 2029 免費雲管清單。
+* Capture: 1–2 人純腳本與報表交付，不涉足硬體轉售與現場佈線，維持完全中立立場。
+* Durability: 2026-12 至 2029-02 多波次硬體與授權退市節點構成逾 2 年滾動需求。
+* Evidence: 見第 3 節（Cisco ATO EOL15886、Stratus 指南、BTI 指南）。
+* Counter Evidence: 見第 4 節（Cisco VAR 提供免費 EOL 盤點以換取硬體訂單、單站點可手查官方清單）。
+* Critical Unknown: 多站點 Meraki IT 團隊與 MSP 對「中立第三方只讀審計包（$149/$349）」相較於免費 VAR 盤點的真實付費轉換率。
+* Falsification: 向 5 位 r/meraki / r/msp 工程師展示樣本報告後，多數表示其代理商已免費提供令人滿意的跨站點 EOL 與授權對齊分析，無人願付費購買中立復核。
+* Next Test: 用 1.5 小時編寫 Meraki Dashboard API v1 只讀掃描腳本並產出 1 份多站點模擬審計報告，向 5 位 r/meraki / r/msp 工程師測試付費意願與最痛授權錯配點。
+6. Stop Reason & Learning Summary
+   * Stop Reason: 四項 Gate 均具備充分正反證據（條件 2），剩餘關鍵未知須透過實測驗證（條件 3）。
+   * What became more likely: 以「中立防授權擱淺（Stranded License）+ Catalyst 2029 免費雲管核查」區隔利益綁定的 VAR 免費盤點，是關鍵切入點。
+   * What became less likely: 靠單純列印設備型號清單收取費用。
+   * What did we rule out: 排除了介入 Cisco 硬體轉售或現場網路施工的重資產模式。

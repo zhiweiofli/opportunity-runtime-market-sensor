@@ -1,0 +1,47 @@
+﻿IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit — R2 承保研究報告
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-16T17:45:45+08:00 (Asia/Taipei)
+* Source Signal IDs: IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit
+* Source Signal References: IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit.md（觀察時間：2026-12-15T18:00:00+08:00；來源感測器：installed-base-friction@0.2；Source File Modified At：2026-12-15T09:54:27.718Z）
+* Research Level: R2
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY
+1. Unknown Ledger
+* Known:
+   1. Microsoft 將於 2027-04-07 強制停用 Microsoft Entra Connect Sync 的傳統服務帳號（ServiceAccount）登入；所有同步伺服器（含 Staging 備援節點）必須升至 v2.6.84.0+ 並啟用 Application-Based Authentication（ABA，基於 TPM/憑證），否則全部目錄同步將全面中斷（Microsoft Learn 2026-09-23、o365hq.com 2026-12-09）。
+   2. 存量環境存在三重升級斷層：自動升級不會將存量伺服器從 ServiceAccount 切至 ABA；2.6.84.0 存在既有資料庫升級失敗（0xE0474352），2.6.91.0 存在 PTA 精靈缺陷，必須跳過並直上 2.6.92.0+；且 2.6.84+ 移除了 PHS 自癒機制、將 LocalDB 升至 2022 並可能觸發 Microsoft.Azure.SyncFabric 條件存取策略阻斷（o365hq.com 2026-12-09）。
+   3. 外部微軟認證夥伴已公開固定價格專案報價：單台伺服器遷移與 ABA 切換固定報價為 $900/專案（3 天工期），多站點域控遷移起價 $12,500（o365hq.com 2026-12-09）。
+* Unknown: 仍運行本地 AD + Entra Connect Sync 的中小企業與 MSP 客戶中，無法直接改用 Entra Cloud Sync（必須留在 Connect Sync）且仍滯留於 ServiceAccount 或缺乏 TPM 2.0 的真實比例。
+* Decision-Critical Unknown: 中小企業 IT 與 MSP 對於 $99/組織（或 $249/MSP）的純只讀 PowerShell 預檢與分流 Runbook 包的付費轉換率（相較於免費參考 Microsoft Learn 文件自行排查）。
+2. Gate Checks
+1. Money（付費意願與預算）: PASS — 明確存在 $900/單機、$12,500+/多站點的外部實施報價錨點，且 2027-04-07 後目錄同步停擺將直接影響入離職帳號、密碼與權限；以 $99/$249 預檢包提前掃清版本/TPM/條件存取地雷具清晰 ROI。
+2. Mechanism（產品機制與 1–3 人團隊可行性）: PASS — 交付純只讀 PowerShell 預檢腳本（檢測版本、Get-ADSyncEntraConnectorCredential 身份類型、TPM 2.0 / Hyper-V Gen 2、.NET 4.7.2 / TLS 1.2、SyncFabric 條件存取衝突、Staging 節點與 PHS 標誌）搭配「原地升 2.6.92.0+ 開 ABA vs. 新建 Server 2025 Staging 切換」分流 Runbook 與 90 天憑證監控清單（Event 1011/1012），完全免登入客戶生產環境。
+3. Persistence（問題持續性）: PASS — 2026-12 至 2027-04-07 為 4 個月剛性強制切換窗口；2027-04-07 後仍有部分遺漏/停擺組織需要補救遷移與憑證輪換監控。
+4. Capture（1–3 人團隊捕獲能力）: PASS — 1–2 人即可用 1.5 小時完成只讀 PowerShell 腳本與 Runbook，零資安託管風險、零庫存與重售後負擔，透過 r/entra、r/sysadmin、r/msp 一線求助討論串精準觸達。
+3. Evidence
+1. o365hq.com（2026-12-09） — 確認 2027-04-07 死線、2.6.84.0（0xE0474352）與 2.6.91.0 缺陷須直上 2.6.92.0+、自動升級不切 ABA，以及單機 $900 / 多站點 $12,500 起之固定報價。
+2. Microsoft Learn 版本歷史（2026-09-23） — 官方確認 2027-04-07 停用舊認證、2.6.84.0+ 強制門檻、TPM 憑證驗證與 SQL LocalDB 2022 變更。
+3. Microsoft Learn 前置需求文件（2026-01-16） — 確認 .NET 4.7.2、TLS 1.2 與控制面伺服器安全基線要求。
+4. Reddit r/entra 討論（2026-12-04） 與 r/entra 討論（2026-10-05） — 證實一線管理員對更新後是否已切 ABA 及是否須遷 Cloud Sync 普遍混淆。
+4. Counter Evidence
+1. 官方免費文件與社群腳本替代：Microsoft Learn 提供免費前置檢查文件與 Get-ADSyncEntraConnectorCredential 指令，部分免費部落格亦分享簡易檢查片段，可能壓低純檢查腳本的定價天花板。
+2. Entra Cloud Sync 免費替代：架構單純的小企業可直接免費遷移至輕量級 Entra Cloud Sync，無須維運本地 Connect Sync 與 ABA 憑證。
+5. Opportunity Hypothesis
+* Opportunity Hypothesis: Entra Connect 2027-04-07 退場只讀預檢與 2.6.92.0+ ABA 切換 Runbook 包
+* Source Signal IDs: IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit
+* Source Signal References: IBF-20261215-Microsoft-EntraConnect-2027ABA-SyncAudit.md | 2026-12-15T18:00:00+08:00 | installed-base-friction@0.2 | Source File Modified At: 2026-12-15T09:54:27.718Z
+|---|---|對標微軟夥伴 $900/單機（$12,500+/多站點）遷移固定報價與 2027-04-07 同步中斷風險，向企業 IT 與 MSP 銷售 $99/組織（$249/MSP）的只讀預檢與分流 Runbook 包。
+* Mechanism: 只讀 PowerShell 腳本在 5 分鐘內掃描版本（標示 2.6.84/2.6.91 地雷）、ABA 狀態、TPM 2.0/Gen 2、.NET/TLS、SyncFabric 條件存取衝突及 Staging 節點，輸出原地升級或跨機 Staging 切換 Runbook 與 90 天憑證輪換監控腳本。
+* Capture: 1–2 人純數位交付（腳本 + Runbook），零登入客戶生產環境、零重客服或施工責任。
+* Durability: 2026-12 至 2027-04-07 為集中強制切換窗口，且混合 AD + Connect Sync 為企業長期基礎設施。
+* Evidence: 見第 3 節（o365hq.com、Microsoft Learn 版本歷史、r/entra 討論）。
+* Counter Evidence: 見第 4 節（免費官方指令與社群文件、單純環境可改用免費 Entra Cloud Sync）。
+* Critical Unknown: 無法使用 Cloud Sync 且仍滯留於 ServiceAccount/舊版的混合 AD 企業對 $99–$249 預檢包的真實付費意願。
+* Falsification: 向 5 位 r/entra / r/msp 管理員展示免費預檢範例後，多數表示已透過 MSP 包干或已免費改用 Cloud Sync，無人願付費購買預檢包。
+* Next Test: 編寫只讀 PowerShell 預檢腳本與範例報告，在 r/entra 與 r/msp 向 5 位正在處理 2027-04-07 通知的管理員提供免費自檢樣本，驗證是否發現漏查 Staging/TPM/CA 問題及對 $99/$249 包的購買意願（1.5 小時完成）。
+6. Stop Reason & Learning Summary
+   * Stop Reason: 四項 Gate 均具備充分正反證據（條件 2），剩餘關鍵未知須透過目標管理員實測驗證（條件 3）。
+   * What became more likely: 將「跨機 Staging + TPM 2.0 + 2.6.84/2.6.91 避坑 + SyncFabric 條件存取」打包為一站式只讀預檢，比單純提醒 2027-04-07 日期更具差異化。
+   * What became less likely: 靠人工遠端代操作 Entra Connect 升級與 MSP 正面搶單。
+   * What did we rule out: 排除了接入客戶生產網域執行現場實施的重人力服務模式。

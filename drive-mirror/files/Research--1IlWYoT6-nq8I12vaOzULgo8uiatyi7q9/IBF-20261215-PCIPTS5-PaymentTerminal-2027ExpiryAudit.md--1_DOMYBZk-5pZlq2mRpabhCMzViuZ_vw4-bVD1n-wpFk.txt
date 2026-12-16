@@ -1,0 +1,47 @@
+﻿IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit — R2 承保研究報告
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-16T17:45:45+08:00 (Asia/Taipei)
+* Source Signal IDs: IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit
+* Source Signal References: IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit.md（觀察時間：2026-12-15T18:00:00+08:00；來源感測器：installed-base-friction@0.2；Source File Modified At：2026-12-15T09:54:28.395Z）
+* Research Level: R2
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY
+1. Unknown Ledger
+* Known:
+   1. PCI PTS 5.x 支付終端安全認證將於 2027-04-30 到期。截至 2026-10-10 的 PCI SSC 官方清單中，1,478 條現役獲批紀錄有 495 條（33%） 為 5.x 版本，涵蓋 PAX（A920 原版、IM30 舊版、S920）、Verifone（P400、M400、V400m、e285）與 Ingenico（Desk/Lane/Move/Self 系列）（Allstar Terminals 2026-10-29、Mollie 2026-02-26）。
+   2. 同一機型名稱常混雜 5.x（2027-04-30 到期）與 6.x（2032-04-30 到期）硬體修訂版，必須核對機身標籤的 4-xxxxx PCI 審批號；且審批到期不等於自動停機，是否允許存量繼續交易（部分卡組織與收單行允許延用至 2029 年 4 月）取決於各收單行/處理商政策（ZCS POS 2026-10-15、Adyen 2025-09-02）。
+   3. 單台自助終端換代成本極高：PAX IM30 PCI 6 參考價 $798.57/台，外加密鑰灌裝 $20–$95/台，且已灌裝設備退貨收取 25% 補貨費，同時伴隨 Android 7.1→10、電源與防水等級（IP54→IP65）變更（Allstar IM30 頁面）。
+* Unknown: 擁有 10–200 台設備的無人值守自助終端運營商（售貨機、洗車、停車、Kiosk）與獨立 ISO 中，尚未建立 4-xxxxx 細粒度台帳且未獲處理商明確截止日通知的真實比例。
+* Decision-Critical Unknown: 中小自助運營商與多收單行 ISO 對於 $149（單運營商）/ $299（ISO 批量版）中立盤點與收單行延用確認審計包的付費轉換率。
+2. Gate Checks
+1. Money（付費意願與預算）: PASS — 單台終端含灌裝置換成本近 $900 美元（且錯購已灌裝設備退貨扣 25%），對 10–200 台運營商而言，僅核出 1 台無須提前更換的 6.x 設備或避免 1 次錯買，即可覆蓋 $149 審計費數倍。
+2. Mechanism（產品機制與 1–3 人團隊可行性）: PASS — 以公開 PCI SSC 核准/過期清單建立 4-xxxxx 審批號映射庫，結合用戶上傳的設備標籤照片或型號清單，輸出「已過期 4.x / 2027-04-30 到期 5.x / 2032+ 有效 6.x」資產台帳、官方替代型號接口/電源/OS 變更預警表，以及致收單行延用確認函模板。純數據清洗與文件交付，零硬體庫存與金鑰灌裝責任。
+3. Persistence（問題持續性）: PASS — 2027-04-30 為新部署與入網截斷線，而收單行對存量 5.x 終端的強換窗口延續至 2029 年 4 月，構成約 2 年的持續盤點與分流需求。
+4. Capture（1–3 人團隊捕獲能力）: PASS — 1–2 人小團隊可快速建立標準化 4-xxxxx 查詢與審計模板，避開硬體經銷商推銷新機的利益衝突，以中立「先查清收單行政策再採購」定位切入自助設備與獨立 ISO 長尾市場。
+3. Evidence
+1. Allstar Terminals PCI PTS 到期追蹤（2026-10-29） — 證實 2026-10-10 PCI SSC 清單中 495/1,478 條（33%）為 5.x、同型號多修訂版須靠 4-xxxxx 區分，且到期不自動停機。
+2. Allstar PAX IM30 PCI 5 產品頁 — 證實單機 $798.57、灌裝費 $20–$95/台、已灌裝退貨扣 25% 補貨費及 Android/電源/IP 等級變更。
+3. Mollie PCI 合規指南（2026-02-26） — 確認 Verifone/Ingenico 等 5.x 將於 2027-04-30 到期，且收單行多允許存量運行至 2029 年 4 月。
+4. ZCS POS PCI PTS 驗證指南（2026-10-15） — 確認須同時比對 7 項欄位與收單行書面政策，單看外殼型號不足以決策。
+4. Counter Evidence
+1. 大型集成處理商的自動化後台推送：Adyen、Stripe、Square 等一體化平台通常在後台直接追蹤商戶序列號並推送換機通知與優惠方案（Mollie），壓縮該部分直客市場，長尾機會集中於傳統多收單行 ISO 與無人值守自助設備商。
+2. 合規責任邊界風險：工具必須明確聲明僅做公開 PCI SSC 清單比對與資產整理，不構成正式 PCI DSS/PTS 合規認證或法律意見。
+5. Opportunity Hypothesis
+* Opportunity Hypothesis: PCI PTS 5.x 存量終端 4-xxxxx 識別盤點與收單行替換分流審計包
+* Source Signal IDs: IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit
+* Source Signal References: IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit.md | 2026-12-15T18:00:00+08:00 | installed-base-friction@0.2 | Source File Modified At: 2026-12-15T09:54:28.395Z
+|---|---|台無人值守自助終端運營商與獨立 ISO 避免誤換 6.x 機器或錯購已灌裝設備（單台 $798.57 + $20–$95 灌裝與 25% 退貨罰金），以 $149（運營商）/ $299（ISO）審計包節省數千至數萬美元資本支出。
+* Mechanism: 基於 PCI SSC 公開清單建立 4-xxxxx 審批號→到期日→替代型號→MDB/電源/Android/IP 變更映射庫，為客戶資產清單產出「可延用至 2029 vs. 必換新」分流台帳與致收單行書面確認函模板。
+* Capture: 純數據盤點與文件交付，零硬體庫存、零金鑰灌裝風險，以中立顧問工具身份透過自助售貨/洗車/停車論壇與 ISO 社群切入。
+* Durability: 2027-04-30 新機截斷與 2029-04 存量汰換構成約 2 年持續窗口。
+* Evidence: 見第 3 節（Allstar Tracker、Allstar IM30、Mollie 指南）。
+* Counter Evidence: 見第 4 節（Adyen/Stripe/Square 內建序列號通知、須嚴守非合規認證免責邊界）。
+* Critical Unknown: 無人值守終端運營商與獨立 ISO 中，未建 4-xxxxx 台帳且未獲處理商明確截止通知的比例。
+* Falsification: 訪談 5 家多機位自助運營商或獨立 ISO 後，多數表示其處理商/POS 軟體商已免費下發完整序列號級換機清單與補貼，無需第三方盤點。
+* Next Test: 用 1.5 小時整理 PCI SSC 公開清單建立 CSV 查詢表，產出 1 份 30 台混合終端樣本審計報告，向 5 家自助運營商或獨立 ISO 展示測試付費意願。
+6. Stop Reason & Learning Summary
+   * Stop Reason: 四項 Gate 均具備充分正反證據（條件 2），剩餘關鍵未知須透過運營商/ISO 實測驗證（條件 3）。
+   * What became more likely: 避開已被 Stripe/Square 覆蓋的單店零售商，專攻多收單行 ISO 與無人值守自助終端（MDB/開孔/IP 等級差異痛點極高）更具商業價值。
+   * What became less likely: 靠硬體經銷商模式（需墊資庫存與承擔灌裝退貨風險）切入。
+   * What did we rule out: 排除了涉入實體 POS 硬體轉售、金鑰灌裝代工或出具正式 PCI 合規簽證的模式。

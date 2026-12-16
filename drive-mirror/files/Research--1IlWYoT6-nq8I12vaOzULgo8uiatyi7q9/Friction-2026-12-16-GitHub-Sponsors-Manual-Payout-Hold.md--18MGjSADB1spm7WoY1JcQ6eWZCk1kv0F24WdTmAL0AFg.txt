@@ -1,0 +1,27 @@
+﻿Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-16T17:45:45+08:00 (Asia/Taipei)
+* Source Signal IDs: Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold
+* Source Signal References: Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold.md（觀察時間：2026-12-16T09:45:00+08:00；來源感測器：friction-sensor@0.2.1；Source File Modified At：2026-12-16T01:38:10.080Z）
+* Research Level: R2
+* Stage Result: KILL
+* Final Status: KILL
+Gate Checks
+1. Money（付費意願與預算）: FAIL — 雖有開源維護者遭遇撥款延遲（公開案例累計 >A$5,553，單案數百至數千美元），但受影響對象為無償或小額贊助之個人開源維護者，本身即為資金被卡方，缺乏為第三方「撥款監控工具」額外付費的預算；而擁有撥款控制權的 GitHub/Microsoft 屬於內部客服/風控佇列問題，不會採購外部 SaaS。
+2. Mechanism（產品機制與 1–3 人團隊可行性）: FAIL — 該問題的根因在於 GitHub 內部將 Stripe Connect 帳戶靜默維持在 payments.payouts.schedule.interval = manual 等待人工審核；外部第三方工具既無權限讀取或修改 GitHub 內部審查佇列，也無法代為解除 Stripe Connect 凍結狀態（僅 GitHub Support 有權切換回月結自動撥款）。
+3. Persistence（問題持續性）: FAIL — 屬於單一平台（GitHub Sponsors）內部的審核積壓與狀態顯示缺失，而非跨行業可複用工作流；GitHub 社群管理員已於 2026-12-14 在 Hacker News 引爆（HN 50888574）約 8 小時後公開承認積壓並承諾清理所有待審帳戶（同期的 6% 費用錯置 Bug 亦在 24 小時內修復）。
+4. Capture（1–3 人團隊捕獲能力）: FAIL — 1–3 人外部團隊完全無法介入 GitHub 與 Stripe Connect 之間的內部設定；且開源維護者若不信任 GitHub Sponsors，已有免費或成熟的替代收款管道（如 Open Collective、Liberapay、Polar、直接 Stripe 收款），無需為中間監控工具付費。
+Unknown Ledger
+* [已解決] 外部 1–3 人團隊能否針對「GitHub Sponsors 靜默轉手動撥款凍結」開發可收費的工具或服務？→ 否，該問題屬於單一平台內部審核佇列與 Stripe Connect 權限控制，外部團隊無寫入/解凍權限，且維護者可直接使用既有免費替代收款平台。
+Evidence
+* Tadhg Lewis 於 2026-12-14 揭露其 Tailscale 首筆 A$750 贊助被延遲 131 天始獲撥款，並彙整 13 位開發者公開未付/延遲金額逾 A$5,553，主因是帳戶通過審核後 Stripe Connect 仍被靜默保留於 manual 撥款模式且儀表板無任何警示（見 GitHub Discussion #180328 與 KaelZhang 彙整 2026-12-15）。
+Counter Evidence
+* 單一平台內部積壓已獲官方公開回應：GitHub 社群管理員 Cassidy Williams 於 2026-12-14（HN 50888574 發布約 8 小時後）公開承認「審核存在積壓（a backlog in those reviews）」並承諾清理所有未建單之待審帳戶；同日曝光的另一項 6% 費用反轉 Bug 亦於 24 小時內修復（見 GitHub Discussion #180328 與 KaelZhang 彙整 2026-12-15）。
+* 外部無可控節點且已有免費替代通道：外部軟體無法修改 GitHub 的 Stripe Connect manual 標記，且開源維護者早已可免費切換至 Open Collective、Liberapay 或 Polar 等替代贊助平台，符合 Friction Sensor 規範中「單一平台內部問題且外部無可捕獲節點」之排除特徵。
+Stop Reason
+在 R2 階段確認該事件為單一平台（GitHub Sponsors）內部審核積壓與配置缺陷（GitHub 已公開承認並處理），外部團隊既無權限介入解除凍結（Gate 2 Mechanism FAIL）、也缺乏付費買方與可捕獲節點（Gate 1 Money 與 Gate 4 Capture FAIL），判定為 KILL。
+Learning Summary
+* What became more likely: GitHub 在輿論壓力下會加速清理積壓的人工審核佇列，部分開源維護者則轉向 Open Collective / Polar 等既有免費替代通道。
+* What became less likely: 第三方開發者能針對「特定平台內部客服審核積壓」建立可收費的外部工具。
+* What did we rule out: 排除了針對 GitHub Sponsors 撥款凍結開發監控或申訴代辦產品的方向。

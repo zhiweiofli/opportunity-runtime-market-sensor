@@ -1,0 +1,47 @@
+﻿UW-20261216-SmallImporter-ExpressCourierDutyDisputePacket — R2 承保研究報告
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-16T17:45:45+08:00 (Asia/Taipei)
+* Source Signal IDs: UW-20261216-SmallImporter-ExpressCourierDutyDisputePacket
+* Source Signal References: UW-20261216-SmallImporter-ExpressCourierDutyDisputePacket.md（觀察時間：2026-12-16T01:30:00+08:00；來源感測器：uneconomic-work@0.1；Source File Modified At：2026-12-15T17:24:48.634Z）
+* Research Level: R2
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY
+1. Unknown Ledger
+* Known:
+   * 美國取消 $800 美元以下小額免稅（de minimis，2025-08-29 生效、2026-06 延續）後，FedEx、UPS、DHL 對每票小額包裹進行清關與墊稅；2026 年 1 月起 FedEx 更將墊付手續費上調至最低 $15 美元或稅額 2%，清關費 $9.75–$19.50 美元（Tariffs Tool 2026-07-16）。
+   * 快遞清關帳單頻繁出現三大可爭議錯誤：HTSUS 稅號錯歸（如書籍 49019900 被重歸類為皮鞋 6403.20.000）、Chapter 99 / Section 232 互斥關稅誤疊加（$67 輪轂蓋被同時疊加多層關稅共 $41.88，多徵約 $25.13；另有 $1,400 德國配件與 $1,041 西班牙手袋異常稅單），以及 DDP 結帳已含稅卻重複扣徵（Moneywise 2026-03-08、r/FedEx 2026-07-07）。
+   * 傳統持牌報關行提交 Post Summary Correction（PSC）收費 $150 美元/票且常設 200+ 票起接門檻（Strix 2026-08）；同時 FedEx 明確警告若爭議被判定屬「客戶原因」，將收取 $90–$150 美元爭議處理費（r/Neokyo 2026-02-10、Moneywise），形成不對稱申訴威懾。
+* Unknown: 收到異常快遞關稅帳單的小微進口商與買家中，能順利向海外賣家與快遞客服取得商業發票及 Entry Detail（CBP 7501），且提交結構化書面舉證包後免收 $90–$150 爭議費並成功沖減/退稅的真實比率。
+* Decision-Critical Unknown: 提交本工具產出的 HTSUS/Chapter 99 舉證包後，FedEx/UPS 實際受理修正並免收 $90–$150 爭議費的成功率，以及小微買家對 $29/票（或 $99/月）預審工具的付費轉換率。
+2. Gate Checks
+* Money（付費意願與預算）: PASS — 單票誤徵常見 $25–$1,400+ 美元，持牌報關行 PSC 收費 $150/票且設 200+ 票門檻，快遞爭議費風險高達 $90–$150 美元；以 $29 美元固定低成本先做「責任定性 + 罰金風險預審 + 條文舉證包」具備清楚風險對沖價值。
+* Mechanism（產品機制與 1–3 人團隊可行性）: PASS — 多模態解析快遞帳單 PDF、訂單收據與商業發票，交叉比對公開 USITC HTSUS 稅則與 Chapter 99/Section 232 排他規則，區分「發件人漏標（高罰金風險，建議勿硬申訴）」vs.「快遞擅自重歸類或重複疊稅（低罰金風險）」，並自動產出《Post-Entry Correction 書面舉證包》與《索取 Entry Detail 聲明函》。無需報關牌照或對接 CBP ACE。
+* Persistence（問題持續性）: PASS — 美國 de minimis 免稅取消於 2026-06 確認無限期延續，疊加 Section 232 與 Chapter 99 疊加規則高頻變動，小微跨境採購商與海淘買家的錯稅摩擦屬長期結構性問題。
+* Capture（1–3 人團隊捕獲能力）: PASS — 純輕量級文件解析與規則庫工作流，無需報關行牌照或線下履約，可透過 r/FedEx、r/UPS、r/Tariffs、r/dropshipping 高頻求助帖精準獲客。
+3. Evidence
+* Moneywise（2026-03-08） — 實例證實 $67 輪轂蓋遭疊加多層關稅共 $41.88（多徵 $25.13），以及 FedEx 對客戶原因爭議收取 $90–$150 美元爭議費導致放棄申訴。
+* Tariffs Tool 指南（2026-07-16） — 確認 2026 年 1 月起 FedEx 墊付費升至 $15 或 2%、清關費 $9.75–$19.50，並確認三大常見錯稅類型與 Post-Entry Correction 流程。
+* Strix PSC 指南（2026-08） — 持牌報关行公開 PSC 收費 $150/票、設有 200+ 票修正起接門檻，單票處理需 1–2 小時。
+* Reddit r/Neokyo（2026-02-10） 與 r/FedEx（2026-07-07） — 佐證一線用戶收到 $90–$150 爭議費警告及書籍被錯歸為皮鞋的真實錯歸案例。
+4. Counter Evidence
+* 原始憑證取得障礙：若海外賣家未提供規範商業發票，或快遞公司拒絕無條件提供原始 CBP 7501 / Entry Detail，單憑帳單摘要難以完成舉證（r/FedEx）。
+* 免費計算器與自助表單存在：Tariffs Tool 等網站已提供免費稅率估算與文字教學，產品必須靠「逐行帳單核對 + 罰金風險定性 + 客製書面舉證包」建立差異化，並嚴守不代客向 CBP ACE 申報的合規邊界。
+5. Opportunity Hypothesis
+* Opportunity Hypothesis: 美國小微進口商「快遞關稅錯徵預審、$90–$150 爭議費避險與 Post-Entry 舉證包」
+* Source Signal IDs: UW-20261216-SmallImporter-ExpressCourierDutyDisputePacket
+* Source Signal References: UW-20261216-SmallImporter-ExpressCourierDutyDisputePacket.md | 2026-12-16T01:30:00+08:00 | uneconomic-work@0.1 | Source File Modified At: 2026-12-15T17:24:48.634Z
+|---|---|$100–$1,400+ 美元異常 FedEx/UPS/DHL 關稅帳單的小微進口商與買家，在不冒 $90–$150 美元爭議罰金且無須負擔報關行 $150/票（200+ 票起接）門檻的前提下，以 $29/票（或 $99/月）預審並追回錯徵稅款。
+* Mechanism: 多模態解析快遞帳單 PDF、訂單截圖與商業發票，比對 USITC HTSUS 與 Chapter 99/Section 232 互斥規則，先行判斷責任歸屬與罰金風險，再一鍵生成 Post-Entry Correction 舉證包與索取 Entry Detail 聲明函。
+* Capture: 「免費錯稅與罰金風險初測 + $29 解鎖完整舉證包（或小微賣家 $99/月）」自助 SaaS，1–2 人小團隊即可維運，不碰 CBP ACE 代理申報。
+* Durability: 美國 de minimis 取消常態化與高頻變動的 Chapter 99 疊加規則使快遞錯歸類持續發生。
+* Evidence: 見第 3 節（Moneywise、Tariffs Tool、Strix PSC 指南、r/Neokyo）。
+* Counter Evidence: 見第 4 節（賣家發票或快遞 Entry Detail 取得受阻風險、免費稅率計算器僅供估算）。
+* Critical Unknown: 取得商業發票與 Entry Detail 後，提交結構化舉證包獲得快遞方免爭議費修正的真實成功率。
+* Falsification: 對 5 位 r/FedEx / r/UPS / r/Tariffs 真實求助者提供免費預審舉證包後，多數因拿不到 Entry Detail 或快遞方一律強制先收 $90–$150 爭議費而無法推進。
+* Next Test: 收集近 30 天 10 筆公開錯稅案例建立 HTS/Chapter 99 校驗集，並在 r/FedEx / r/UPS / r/Tariffs 向 5 位真實發帖人免費提供預審風險評估與舉證包，追蹤其提交後的快遞回覆（4–6 小時，預算 <$20）。
+6. Stop Reason & Learning Summary
+   * Stop Reason: 四項 Gate 均具備充分正反證據（條件 2），剩餘關鍵未知須透過真實案例提交測試驗證（條件 3）。
+   * What became more likely: 「先判別罰金風險（發件人錯 vs. 快遞錯）再決定是否申訴」比單純幫人寫申訴信更具商業價值。
+   * What became less likely: 僅靠提供通用 HTS 稅率查詢即能收費。
+   * What did we rule out: 排除了取得報關行牌照並代客接入 CBP ACE 系統申報的重資產合規路徑。
