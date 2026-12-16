@@ -319,6 +319,21 @@
       "source_status": "present"
     },
     {
+      "id": "113wvqNgvY_1GSlcLDZI4sJ35u1-h5fB1",
+      "title": "Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-16T01:38:10.080Z",
+      "drive_url": "https://drive.google.com/file/d/113wvqNgvY_1GSlcLDZI4sJ35u1-h5fB1/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold.md--113wvqNgvY_1GSlcLDZI4sJ35u1-h5fB1",
+      "sha256": "0e410ecc86bf39fd7f69666edd7dbc8645c6813e0c91c73c0515b29cbe6dc0c8",
+      "source_status": "present"
+    },
+    {
       "id": "11F420ngseJd4Gjf2n773utoQPv5x2Of-",
       "title": "Research-Business-20261014-autodesk-aps-passthrough-billing.md",
       "folder_path": [
@@ -1200,6 +1215,21 @@
       "drive_url": "https://docs.google.com/document/d/1BGWMQaXXtLy5pAMzswzJOXQHfp0vMBBP_4BIXqRMvFo/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261106-Atlassian-JCMA-JSM-AssetsRelationalSchemaLoss.m--1BGWMQaXXtLy5pAMzswzJOXQHfp0vMBBP_4BIXqRMvFo.txt",
       "sha256": "b5df5c807b7a58f7f9f8f74471435b58e2fb1ddd8af1092479e1c7e4604c1a94",
+      "source_status": "present"
+    },
+    {
+      "id": "1BI7oCu35viy3o6k4CeV9MvNnyhFLrvrws1Hrf8vdLTo",
+      "title": "Business-20261216-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-16T01:54:49.301Z",
+      "drive_url": "https://docs.google.com/document/d/1BI7oCu35viy3o6k4CeV9MvNnyhFLrvrws1Hrf8vdLTo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261216-no-signal.md--1BI7oCu35viy3o6k4CeV9MvNnyhFLrvrws1Hrf8vdLTo.txt",
+      "sha256": "b2064754a7df7c9bdb9df142b970b070df22bdc5994275a9de26022b9b2213b6",
       "source_status": "present"
     },
     {
@@ -5967,5 +5997,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-15T18:37:13.331336+00:00"
+  "last_changed_at": "2026-12-16T03:28:46.067675+00:00"
 }
