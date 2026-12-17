@@ -1557,6 +1557,21 @@
       "source_status": "present"
     },
     {
+      "id": "1EKtQwzi7hH-P11nJQfmbBHT7M1-cYCfV",
+      "title": "Friction-2026-12-17-Signals.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-17T01:39:09.903Z",
+      "drive_url": "https://drive.google.com/file/d/1EKtQwzi7hH-P11nJQfmbBHT7M1-cYCfV/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-17-Signals.md--1EKtQwzi7hH-P11nJQfmbBHT7M1-cYCfV",
+      "sha256": "58a0f059a113a5726cb79f39f0af1e6eb703a6ce2f8d852acab82e3a01b70b2e",
+      "source_status": "present"
+    },
+    {
       "id": "1EqqkcnBsddx-9C7rDUAh0GkcUG3L6eh1VI5m_AtuXy8",
       "title": "Research-Business-20261023-vercel-deployment-storage-toll.md",
       "folder_path": [
@@ -2657,6 +2672,21 @@
       "drive_url": "https://docs.google.com/document/d/1QvKuITfhK6ZCpGbQpr5vKMwexDDpAxy0MeYB6Js7m4Q/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-Friction-20261111-agency-multisass-onboarding.md--1QvKuITfhK6ZCpGbQpr5vKMwexDDpAxy0MeYB6Js7m4Q.txt",
       "sha256": "1b5397ad670b3e739796bcdcacd493e129994475f6813e3558fc019381516822",
+      "source_status": "present"
+    },
+    {
+      "id": "1R1ooqpMrXHwnW8wmts-WSkm7p-X3iv97ufLUqO7owZc",
+      "title": "Business-20261217-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-17T01:55:22.083Z",
+      "drive_url": "https://docs.google.com/document/d/1R1ooqpMrXHwnW8wmts-WSkm7p-X3iv97ufLUqO7owZc/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261217-no-signal.md--1R1ooqpMrXHwnW8wmts-WSkm7p-X3iv97ufLUqO7owZc.txt",
+      "sha256": "164d41671448a4507113d2a8d5adec2339a8b63d3ae1cf9bf79e6ffbb7c3d33a",
       "source_status": "present"
     },
     {
@@ -6081,5 +6111,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-17T00:41:29.436899+00:00"
+  "last_changed_at": "2026-12-17T03:28:18.678352+00:00"
 }

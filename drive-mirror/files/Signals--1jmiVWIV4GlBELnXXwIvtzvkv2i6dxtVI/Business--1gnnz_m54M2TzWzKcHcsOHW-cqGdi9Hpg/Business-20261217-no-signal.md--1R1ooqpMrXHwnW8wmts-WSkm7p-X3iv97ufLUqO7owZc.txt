@@ -1,0 +1,37 @@
+﻿Business Sensor Report — 2026-12-17
+元数据项
+	属性值
+	Verdict
+	NO_SIGNAL
+	Role / Version
+	business-sensor@0.2.1
+	观察窗口 (Asia/Taipei, UTC+08:00)
+	2026-12-10 09:54:28 至 2026-12-17 09:54:28
+	生成时间 (Asia/Taipei, UTC+08:00)
+	2026-12-17 09:54:28
+	输出目录
+	Opportunity Runtime/Signals/Business/
+	1. 结论摘要
+本轮观察窗口（重点检索 2026-12-16 至 2026-12-17 新增定价、计费、抽成、预算迁移及平台商业规则变化）共评估 5 类候选事件，均未同时满足 Business Sensor 五项准入闸门（一层金钱证据、非单一新闻、结构性变化、持续性、3–5 人小团队可承接路径）。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 候选事件评估与排除原因
+A. Watch（持续观察）
+* 近期已公告待生效节点（持续追踪）
+   * CME Group 12-18 分析工具入墙节点（免费注册墙后是否转向商业数据授权）。
+   * Gemini 3.8 Flash 12-31 优惠期结束节点（恢复 $1.50 / $7.50 费率）。
+   * OpenAI 自助微调停服倒计时（2027-01-14 停用 gpt-4o/gpt-4.1 微调推理） 与 Google Gemini Agent 团队方案官方定价。
+B. Ignore（已排除）
+* 1. 平台原生免费化：Gemini Computer Use 取消付费墙与 AWS Security Hub 核心能力免费（2026-12-15 至 12-16）
+   * 事实摘要：据 AI News December 16, 2026 转引 9to5Google 报道，Google 于 2026-12-15 在美国、印度、日本和韩国将 Gemini 的电脑操作代理（Computer Use）从 Google AI 付费订阅移至免费层级；此外 AWS Security Hub 公告 于 2026-12-16 起将核心安全能力设为不额外收费。
+   * 排除原因：属于大平台原生免费打包（快速 Kill：平台很快原生吃掉、价格降至 $0），压缩而非创造外部小团队的独立收费空间。
+* 2. OpenAI Skydive 发布与高管/融资动态（2026-12-16）
+   * 事实摘要：OpenAI 发布 Mac 语音操控代理 Skydive（ChatGPT Plus 及以上可用，Fastest 模式限 $500 Pro 档，参见 AI News December 16, 2026 与 Fortune 报道）。
+   * 排除原因：属于 ChatGPT 消费级原生功能叠加与一级市场融资新闻，无新的外部结算通道或小团队可切入节点。
+* 3. 超大云基建合同与企业一次性安全赔付（2026-12-15 至 12-16）
+   * 事实摘要：AI News December 16, 2026 披露 Oracle Q2 营收增 38% 至 $22.1B（Google 与 Meta 签署 $42B 新基建合同）；Allstate 于 2026-12-15 提交的 SEC 文件确认感恩节宕机源于 AI 驱动的网络攻击，向受影响保险代理人每名赔付 $500–$15,000。
+   * 排除原因：前者属超大规模云基建资本开支（重资产、非小团队范围），后者属单次安全事件赔付，不构成持续利润池。
+* 4. AWS ECS 配置更新与第三方价目盘点（2026-12-16）
+   * 事实摘要：AWS 发布 Amazon ECS Managed Instances 支持配置 EBS 卷类型与 IOPS；第三方站点发布 SuperDupr HubSpot vs Salesforce 2026 对比 与 nOps Anthropic API 价目核验。
+   * 排除原因：分别为常规基础设施配置更新与第三方现有价目整理（Level 3 资料），未揭示窗口内的新增收费节点。
+3. 五项准入闸门核验结论
+* 一层金钱证据：2026-12-16 至 2026-12-17 仅见大平台将既有功能免费打包（Gemini Computer Use、AWS Security Hub 核心功能）及超大规模云基建签约，未出现可供 3–5 人小团队承接的新收费入口或正向预算迁移。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：本轮候选项均不满足全部五项闸门，维持 NO_SIGNAL 判定。

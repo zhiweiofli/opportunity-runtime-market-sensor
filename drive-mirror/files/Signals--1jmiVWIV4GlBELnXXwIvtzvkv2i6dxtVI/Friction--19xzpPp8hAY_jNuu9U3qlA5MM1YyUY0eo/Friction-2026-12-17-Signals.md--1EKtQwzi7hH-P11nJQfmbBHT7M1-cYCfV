@@ -1,0 +1,69 @@
+Signal ID: Friction-2026-12-17-Stripe-Card-Testing-Amex-CVC
+Type: Friction
+What Changed: 小型 SaaS 已使用 Stripe Checkout 收取订阅/付款（已有付费流程），于 2026-12 上旬遭遇突发 card-testing 攻击（100+ 尝试/90 分钟），其中 7 笔 Amex 因 CVC 失败仍被批准，需立即退款并手动干预。
+Friction: Payment（Checkout 阶段 card testing / fraud 攻击，Amex CVC check 失败仍可过账）
+Money: 已付费的 SaaS 商户（solo founder）通过 Stripe 收取真实订阅，但仍需手动退款 7 笔欺诈交易、关闭 Amex、设定行为锁定、部署 watcher script；关联 revenue loss（退款）、labor cost、潜在 failed transaction / 真实客户 decline rate 上升。Radar Standard 费用约 £0.04/交易（攻击日可能超过实际损失）。精确单次损失金额未知。
+Evidence:
+1. Reddit r/SaaS 帖文 “New site got hit with 100+ card-testing attempts in an hour”（约 2026-12-10/11）：solo founder 描述 Stripe Checkout 零失败一个月后突然 100+ 尝试，7 笔 US Amex CVC 失败仍通过，立即退款并终止订阅/trial；IP 封锁无效；禁用 Amex、行为锁定、Claude Code 辅助 24/7 watcher script 轮询并过期 flagged checkout。URL: https://www.reddit.com/r/SaaS/comments/1yhjv6i/new_site_got_hit_with_100_cardtesting_attempts_in/
+2. 同帖及后续讨论：攻击者切换卡品牌（prepaid Mastercard、UnionPay、Visa 等）；Radar 费用考量。
+3. 第三方总结（2026-12-11）：card testing 导致真实客户 decline rate 上升、dispute 风险；建议退款防 dispute、开启 CVC/postal rule。URL: https://uxcontinuum.com/answers/card-testing-attack-on-my-stripe-checkout-what-to-do
+4. 支持事实：Stripe 文档与其他历史帖确认 card testing 常见，高 decline 可影响后续 legitimate 交易。
+Mechanism: 攻击者用盗卡测试 checkout，部分通过产生欺诈收费→商户必须退款（直接 revenue loss + 潜在 dispute 费用）并投入人工/脚本监控；持续高失败率可能提升银行/ Stripe 对商户风险评分，导致真实付费客户被拒，阻断后续钱流。推断：未主动防护的小型 checkout 易成目标。
+Current Workaround: 禁用 Amex、行为锁定未付款账户、自定义 watcher script 快速过期 checkout、Radar 规则。成本：创始人时间（中途需离开监控）、脚本开发/维护、可能 Radar 费用；依据为当事人原话。未知是否长期有效。
+Payer: 小型 SaaS 创始人/商户（已为 Stripe 付费仍需额外 labor 与工具），或为更好防护/自动化监测付费；依据为当事人已投入脚本与配置时间，且 Radar 有明确费用考量。
+Economic Effect: revenue（退款）、labor、failed transaction / 潜在 conversion loss（真实客户 decline）、cost（Radar/dispute 风险）
+Friction Value: 频率：突发高（单次 100+ 尝试），行业常见但单商户不连续；单次经济影响：至少 7 笔退款 + 时间成本（未知精确金额）；可回收比例：部分（通过规则与脚本可降低未来成功欺诈，但无法完全消除）；依据当事人描述与公开建议。未知精确频率与金额。
+Persistence: Structural（card testing 为持续存在的欺诈模式，非单一 bug；平台有 Radar 但小型商户仍需手动配置与监控）
+Next Question: 类似 solo/small SaaS 在过去 30 天遭遇 card testing 的频率、成功欺诈平均金额、以及因 decline rate 上升导致真实客户流失的量化案例。
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-17T09:37:00+08:00
+Role Spec Status: reviewed
+
+---
+
+Signal ID: Friction-2026-12-17-Web-to-App-Handoff-Activation-Leak
+Type: Friction
+What Changed: App 开发者已通过 web checkout 成功收取付款（已有付费），但约 32% 使用 Redemption Link 的买家从未进入 App，导致激活失败（2026-12-16 RevenueCat 数据发布）。
+Friction: Cross-platform / Onboarding / Activation（web 付款后到 App 的 handoff：用户不知是 App、不知下一步、未及时下载、App 不识别或需重新开始）
+Money: 已通过 web 支付的买家（钱已流入商户），但仍未激活使用；关联 conversion loss（未成为长期用户）、revenue（更高 churn/refund/chargeback）、CAC 浪费。RevenueCat 示例：7000 web trials/月将 drop-off 从 16% 降至 10% 可多获约 $9k 首月付款。精确商户级损失未知。
+Evidence:
+1. RevenueCat 博客 “Web-to-App Handoff: Why Buyers Never Open Your App”（2026-12-16）：典型 App 中发送 Redemption Link 的 web 买家约 1/3（32%）从未进入 App；top quartile 仅 ≤4%。Checkout 漏斗：100 人开始，85 到付款表，仅约 25 付费；匿名 Redemption Link 激活 68%，account-checkout 达 97-99%。URL: https://www.revenuecat.com/blog/growth/web-to-app-handoff
+2. 同文原因：用户未预期是 App、无清晰下一步（缺 QR/邮件）、未立即动机、App 不识别或重启 onboarding。
+3. X 帖（RevenueCat @RevenueCat 2026-12-16）：“32% of paying web users never make it to the app.” 并线程说明四点原因。
+4. 支持数据：Jan–Nov 2026 RevenueCat 中位数据；案例显示优化可显著提升。
+Mechanism: Web 付款成功后 handoff 摩擦导致用户未安装/打开 App → 无法体验价值 → 更高试用取消、退款、chargeback，钱流虽已进入但未转化为可持续 revenue。推断：store fee 回避促使 web 销售，但激活缺口抵消部分收益。
+Current Workaround: 更好的 success page、QR code、确认邮件、account-first checkout、立即价值展示。成本：开发与优化时间；依据文章建议。未知各 App 实际投入。
+Payer: 使用 web funnel 的 App 开发者/团队（已为获取 web 付款付 CAC，愿为提升激活付工具或咨询以减少流失）；依据 RevenueCat 数据与优化价值计算。
+Economic Effect: conversion、revenue、churn、cost（CAC 浪费、chargeback）
+Friction Value: 频率：典型 App 约 32% 付费 web 买家；单次经济影响：流失的 LTV（示例中优化可回收显著首月 + 续费）；可回收比例：高（top apps 降至 4%，显示可大幅改善）；依据 RevenueCat 聚合数据。
+Persistence: Structural（web-to-app 为常见架构，handoff 摩擦持续存在，非平台即将原生解决）
+Next Question: 具体 App 类别中实际 refund/chargeback 比例因 handoff 失败而上升的案例，以及开发者愿为 activation 工具支付的价格点。
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-17T09:37:00+08:00
+Role Spec Status: reviewed
+
+---
+
+Signal ID: Friction-2026-12-17-Course-Platform-API-Retirement-Dependency
+Type: Friction
+What Changed: 已达约 $12k MRR、130 客户的 course creators 报告工具，核心依赖单一大课程平台 API 拉取数据；平台于约 2026-12 初宣布 90 天后退休现有 API，改为 $2k/年 partner program + usage pricing + 审批（可能数周）且限制 “competing analytics features”。
+Friction: Integration（平台 API 退休与 partner 门槛，导致依赖集成的付费客户服务中断风险）
+Money: 客户已为报告工具付费（$12k MRR），70% 使用该集成；失去集成可能砍半 revenue。workaround 包括 CSV 手动上传（客户可能不接受）、申请 partner（额外费用 + 控制权丧失）、自建其他平台集成（solo + 兼职承包商需至少 3 个月）。精确客户流失金额未知。
+Evidence:
+1. Reddit r/SaaS 帖文 “The platform my whole product plugs into just announced it's cutting API access in 90 days, and 70% of my customers use that integration”（约 2026-12-16）：22 个月产品、$12k MRR、130 客户；平台公告退休 API，partner 费 $2k/年 + 审批 + 竞争功能限制；邮件自动回复 “10 个工作日”。70% 客户依赖，失去则 revenue 约半。URL: https://www.reddit.com/r/SaaS/comments/1ymb6yq/the_platform_my_whole_product_plugs_into_just/
+2. 同帖：建议 CSV import 被作者视为 bandage；担心客户习惯 live sync 后不接受；尚未通知客户以免提前流失。
+3. 支持事实：平台依赖为常见风险，其他帖讨论单一渠道/API 政策变更可一夜影响产品。
+Mechanism: 平台单方面改变 API 访问条件 → 依赖集成的付费产品无法继续自动同步 → 客户体验下降或需手动 → 直接 revenue loss 或客户流失；创始人需投入大量 labor 迁移或付费进入 partner。推断：早期选择单一平台降低开发成本，但形成锁定。
+Current Workaround: CSV 上传（手动、客户侧成本高）、申请 partner program（$2k + 时间 + 不确定性）、开发其他平台集成（高 labor）。依据当事人描述。
+Payer: 报告工具创始人（已有 MRR 仍面临半收入风险，愿为迁移工具、多平台抽象层或合规咨询付费）；或受影响的 course creators 工具用户。依据为已有收入与明确经济威胁。
+Economic Effect: revenue、labor、churn、cost（partner 费、迁移时间）
+Friction Value: 频率：单事件但影响 70% 客户；单次经济影响：潜在 ~$6k MRR 损失 + 数月 labor；可回收比例：中（通过多平台支持或部分 partner 可保留部分）；依据当事人估算。未知精确客户留存意愿。
+Persistence: Structural（平台 API 政策与 partner 门槛为结构性依赖风险，非临时 bug；类似平台锁定常见）
+Next Question: 该课程平台具体名称与公告原文、类似依赖单一 LMS/课程平台 API 的其他工具受影响规模，以及客户对 CSV vs live sync 的实际接受度。
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-17T09:37:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-10 00:00 至 2026-12-17 09:37（Asia/Taipei）。实际可核实资料以搜索与公开网页为准。
+无法直接完整抓取部分 Reddit 帖（网络策略阻断），依赖搜索摘要与可访问页面。X 本轮相关最新帖较少直接匹配。
+未发现足够证据的其他方向保持未输出。以上三条具备已有付费、重复/结构性摩擦、经济损失关联与潜在 payer。
