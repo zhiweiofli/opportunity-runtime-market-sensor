@@ -5592,6 +5592,20 @@
       "source_status": "present"
     },
     {
+      "id": "1tFmwGtQ4kuFXy7FPA1CkSiJWQMyGdtUsZtDZjk5SzKU",
+      "title": "UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-17T16:38:08.686Z",
+      "drive_url": "https://docs.google.com/document/d/1tFmwGtQ4kuFXy7FPA1CkSiJWQMyGdtUsZtDZjk5SzKU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute.md--1tFmwGtQ4kuFXy7FPA1CkSiJWQMyGdtUsZtDZjk5SzKU.txt",
+      "sha256": "60766b4e7e3a511f07cd0ab75877746630931d465ef170955ad95da74b22fcdc",
+      "source_status": "present"
+    },
+    {
       "id": "1tvqDrlRw8Kj1jC7vW4DoRf3ahapd7EBJwBdabofI_T4",
       "title": "Business-20261119-no-signal.md",
       "folder_path": [
@@ -6167,5 +6181,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-17T12:32:27.173012+00:00"
+  "last_changed_at": "2026-12-17T18:28:12.746592+00:00"
 }
