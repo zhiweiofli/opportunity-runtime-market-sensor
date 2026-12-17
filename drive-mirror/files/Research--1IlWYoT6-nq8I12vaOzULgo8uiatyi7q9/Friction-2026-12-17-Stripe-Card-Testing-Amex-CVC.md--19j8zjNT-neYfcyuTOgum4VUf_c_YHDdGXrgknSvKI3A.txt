@@ -1,0 +1,40 @@
+﻿Friction-2026-12-17-Stripe-Card-Testing-Amex-CVC
+* Source Signal IDs: Friction-2026-12-17-Stripe-Card-Testing-Amex-CVC
+* Source Signal References:
+   * Signal ID: Friction-2026-12-17-Stripe-Card-Testing-Amex-CVC | Generated At: 2026-12-17T09:37:00+08:00 | 来源 Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-12-17-Signals.md | Source File Modified At: 2026-12-17T01:39:09.903Z
+|---|---|---|Underwriting
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-17T17:51:07+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known:
+   * 小型 SaaS 独立开发者在 Stripe Checkout 遭遇 90 分钟 100+ 次盗卡测试（card testing），其中 7 笔 US Amex 在 CVC 校验失败下仍获批准；当事人手动退款后实际总直接手续费损失仅 $3.37，被拦截与拒付尝试成本为 $0，无争议费用（dispute）。
+   * Stripe 原生 Radar Lite 自 2026 年起已免费包含在标准收款费率内，直接提供 AI 防盗卡测试（card-testing protection）与欺诈告警；付费 Radar Standard 为 $10/月（含 200 笔筛查），或按量约 $0.05/笔（英国账户示例 £0.04/笔）。
+   * Stripe Checkout 原生提供免费防盗卡措施：自动无感 CAPTCHA、强制登录/邮箱验证、禁用特定卡品牌（如 Amex）及速率限制。
+   * Unknown:
+   * 因持续高失败率导致 Stripe 账户被风控封禁或合法客户拒付率飙升的跨商户真实统计比例。
+   * Decision-Critical Unknown:
+   * 小型 SaaS 商户是否愿意在免费 Radar Lite 与 $10/月 Radar Standard 之外，额外为第三方独立防盗卡监控工具付费（当前直接损失仅 $3.37，缺乏正向付费证据）。
+Gate Checks
+   * Money: 未通过。当事人单次攻击 7 笔成功欺诈退款的直接手续费损失仅 $3.37；虽存在潜在账户风控风险，但并无独立第三方工具的真实付费预算证据。
+   * Mechanism: 通过。盗卡测试攻击确实会利用无验证/未启规则的 Checkout 入口产生小额欺诈收费与人工响应成本，并可能影响商户后续拒付率。
+   * Persistence: 未通过（被平台原生吸收）。Stripe 在 2026 年已将 card-testing protection 纳入免费的 Radar Lite 层级，并提供免费原生 CAPTCHA 与邮箱验证前置防线，独立痛点空间持续收窄。
+   * Capture: 未通过。1–3 人小团队无法与 Stripe 免费 Radar Lite、$10/月 Radar Standard 及官方免费防护文档竞争；若提供轻量化代维/应急脚本，又易沦为一次性配置服务或被 AI 编程助手（当事人已用 Claude Code 自行部署 24/7 watcher script）直接替代。
+Evidence
+   1. Reddit r/SaaS 原始帖文 New site got hit with 100+ card-testing attempts in an hour（2026-12-10）：原帖链接 — 确认单次 100+ 尝试中 7 笔退款的 Stripe 总直接损失仅 $3.37，其余拦截/拒付费用为 $0，当事人通过免费禁用 Amex、行为锁定与自建脚本即止损。
+   2. Stripe 官方防盗卡测试文档（2026）：Protect yourself from card testing — 明确列出 Stripe Checkout 自动 CAPTCHA、登录/会话校验、IP/账户速率限制与 Radar 内置 CVC 规则。
+   3. Stripe Radar 官方定价页（2026）：Stripe Radar Pricing — 确认 Radar Lite（含 AI 盗卡测试防护与欺诈告警）免费包含在标准费率中。
+Counter Evidence
+   1. 直接经济损失极低：实际 7 笔欺诈退款损失仅 $3.37，且拦截尝试成本为 $0，远不足以支撑独立的第三方 SaaS 订阅定价。
+   2. 原生免费替代已覆盖核心需求：2026 年 Stripe 已将盗卡测试防护下放至免费 Radar Lite，付费 Radar Standard 也仅 $10/月（含 200 笔筛查），Dodo Payments 定价解析 亦确认标准商户按量仅 $0.05/笔。
+   3. 自建防线门槛极低：当事人在攻击发生期间直接借助 Claude Code 几小时内即部署好 5 秒轮询脚本与 24 小时行为锁定，证明该场景极易被开发者用免费工具与 AI 自行解决。
+Stop Reason
+已满足停止条件 1（存在足够强反证可 KILL）。原生免费工具（Radar Lite + Checkout CAPTCHA/禁用卡种）与 AI 辅助自建脚本已覆盖核心防护，单次攻击直接损失仅 $3.37，独立小团队无可持续捕获空间。
+Resume Condition
+N/A（Final Status 为 KILL，仅当未来出现针对 Stripe 账户封禁损失量化赔付或平台取消免费 Radar Lite 防护时再作重新评估）。
+Hypothesis Space Update
+   * What became more likely: 小型 SaaS 面对 card testing 的主流解法是启用免费 Radar Lite、前置邮箱验证/CAPTCHA 与简易规则，而非采购独立第三方安全 SaaS。
+   * What became less likely: 存在一个可由 1–3 人团队切入、高客单价的 Stripe 防盗卡测试独立工具市场。
+   * What did we rule out: 排除「Amex CVC 失效绕过」构成可长期收费的独立软件产品机会。

@@ -1,0 +1,36 @@
+﻿Execution-Receipt-20261217
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-17T17:51:07+08:00 (Asia/Taipei)
+* Batch Cutoff: 2026-12-17T17:51:07+08:00 (Asia/Taipei)
+* Prior Baseline: Execution-Receipt-20261216.md（截至 2026-12-16T17:45:45+08:00，累计 160 笔不重复 Signal / 162 笔观测）
+目录读取覆盖
+* Signals 根目录（Signals）：已核查 modifiedTime > '2026-12-16T01:00:00Z'，无新增文件。
+* Business 输入目录（Business）：已核查 modifiedTime > '2026-12-16T01:00:00Z'，发现 1 份新 NO_SIGNAL 报告（Business-20261217-no-signal.md）及上轮已排除的 Business-20261216-no-signal.md。
+* Friction 輸入目录（Friction）：已核查 modifiedTime > '2026-12-16T01:00:00Z'，发现 1 份新合集文件（Friction-2026-12-17-Signals.md，含 3 笔合格 Signal）及上轮已处理的 Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold.md。
+* Market 输入目录（Market）：完整列举，目录为空（0 份文件）。
+* Research 输出目录（Research）：已核查并读取 Execution-Receipt-20261216.md 确认覆盖基线。
+本轮摘要
+* 本轮处理合格 Signal 数: 3 笔（3 笔观测，均来自 Friction-2026-12-17-Signals.md，Generated At: 2026-12-17T09:37:00+08:00）
+* 本轮判定结果:
+   * KILL: 2 笔
+   * BLOCKED: 1 笔（等待恢复条件满足）
+   * HYPOTHESIS_READY: 0 笔
+* 排除项（Operational Non-Signal）:
+   * Business-20261217-no-signal.md（business-sensor@0.2.1，2026-12-17 09:54:28+08:00，Verdict: NO_SIGNAL）
+* 已处理跳过: 本轮窗口内重复列出的 2026-12-16 批次文件（Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold.md 已为 KILL，Business-20261216-no-signal.md 已排除）。
+* 待核对历史或冲突 / 待保存 / 剩余项 / 失败: 无
+* 累计覆蓋总计: 163 笔不重复 Signal / 165 笔观测（截至 2026-12-17T17:51:07+08:00；其中新增 1 笔 BLOCKED 处于持久等待状态）
+本轮输出清单
+1. Friction-2026-12-17-Stripe-Card-Testing-Amex-CVC — KILL（R2）
+   * 来源：Friction-2026-12-17-Signals.md（2026-12-17T09:37:00+08:00）
+   * 输出报告：Friction-2026-12-17-Stripe-Card-Testing-Amex-CVC.md
+2. Friction-2026-12-17-Web-to-App-Handoff-Activation-Leak — KILL（R2）
+   * 来源：Friction-2026-12-17-Signals.md（2026-12-17T09:37:00+08:00）
+   * 输出报告：Friction-2026-12-17-Web-to-App-Handoff-Activation-Leak.md
+3. Friction-2026-12-17-Course-Platform-API-Retirement-Dependency — BLOCKED（R2）
+   * 来源：Friction-2026-12-17-Signals.md（2026-12-17T09:37:00+08:00）
+   * 输出报告：Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md
+备注
+* 所有 Signals 原始输入文件均维持唯读、未修改。
+* 本轮所有 R2 评估已完成独立反证核查并写入对应 Google Doc。

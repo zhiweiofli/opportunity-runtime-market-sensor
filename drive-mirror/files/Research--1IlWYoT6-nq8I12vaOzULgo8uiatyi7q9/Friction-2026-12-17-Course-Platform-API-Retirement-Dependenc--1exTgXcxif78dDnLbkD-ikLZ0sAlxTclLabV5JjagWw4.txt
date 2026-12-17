@@ -1,0 +1,42 @@
+﻿Friction-2026-12-17-Course-Platform-API-Retirement-Dependency
+* Source Signal IDs: Friction-2026-12-17-Course-Platform-API-Retirement-Dependency
+* Source Signal References:
+   * Signal ID: Friction-2026-12-17-Course-Platform-API-Retirement-Dependency | Generated At: 2026-12-17T09:37:00+08:00 | 来源 Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-12-17-Signals.md | Source File Modified At: 2026-12-17T01:39:09.903Z
+|---|---|---|Level**: R2 — Economic Underwriting
+   * Stage Result: WATCH（因关键事实与官方公告缺失，本轮停止并转为 BLOCKED）
+   * Final Status: BLOCKED
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-17T17:51:07+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known:
+   * 一名匿名 Reddit 开发者（u/cloudytoastyz，帖文已被锁定）于 2026-12-16 称其运营 22 个月的课程创作者报告工具达 ~$12k MRR、130 名付费客户，其中 70% 依赖某大型课程平台 API；该平台公告 90 天后退休旧 API，改为 $2k/年 partner program + 用量计费 + 数周人工审批，并限制 competing analytics。
+   * 社区高赞建议集中在低成本自救路线：同时提交 partner 申请与联系现有客户导出/缓存历史数据、向客户透明同步时间表、开发 CSV 导入作为兜底、只集中构建 1 个替代平台集成。
+   * Unknown:
+   * 该大型课程平台的真实名称与官方 API 退休公告原文 URL；competing analytics 条款的准确法律表述；是否还有其他 5+ 家付费 SaaS 工具同样受此公告影响。
+   * Decision-Critical Unknown:
+   * 这一 API 退休事件究竟是单一匿名开发者遭遇的个案平台锁定，还是某主流 LMS/课程平台生态内大批付费独立工具同步面临停服的结构性迁移窗口。
+Gate Checks
+   * Money: 通过（个案层面）。该工具已有 ~$12k MRR、130 客户，70% 依赖该集成（潜在暴露 ~$6k MRR），说明痛点挂钩真实付费收入。
+   * Mechanism: 通过。平台收紧 API 并设置 $2k/年门槛与反竞争条款，确实造成集成断链、历史数据流失与迁移人力成本。
+   * Persistence: 未知。缺乏具名平台与官方政策文件，无法判断是单一平台一次性收紧（类似 Reddit API 事件），还是可跨 LMS 生态复用的持续性需求。
+   * Capture: 未知。在不知道受影响平台名称与同类工具规模前，无法评估小团队是否能以「历史数据导出/归档 + 多平台抽象层/迁移工具」形成可复用商业模式，而非一次性外包救火。
+Evidence
+   1. Reddit r/SaaS 原始帖文 The platform my whole product plugs into just announced it's cutting API access in 90 days（2026-12-16，已锁定）：原帖链接 — 证实匿名开发者报告 ~$12k MRR、130 客户、70% 依赖单一 API、90 天退休与 $2k/年 partner 门槛。
+   2. Reddit 社区同帖高赞回复（2026-12-16）：同上链接 — 指出核心风险不在 $2k/年费用，而在「competing analytics」条款审批被拒与客户历史数据丢失；建议并行缓存历史数据、申请 partner 并只做 1 个备选集成。
+Counter Evidence
+   1. 单点匿名来源且缺少官方政策依据：原帖未披露课程平台名称，也未附带官方公告 URL，目前无法独立交叉验证政策细节、豁免条件或生效日期。
+   2. 现成低成本 workaround 已清晰：对单家年收入 ~$144k 的 SaaS 而言，$2k/年 partner 费仅占收入 ~1.4%，且社区已给出明确的免费/内部自救步骤（导出缓存历史数据 + CSV 兜底），外部第三方工具未必有足够高的付费优先级。
+   3. 单一平台政策风险难以产品化：若平台明确禁止 competing analytics，第三方工具同样无法绕过合规限制提供自动同步（除非走高摩擦的浏览器插件或违反 ToS 的逆向抓取）。
+Stop Reason
+已满足停止条件 3（剩余关键未知只能通过官方公告/结构化生态数据核验解决）且关键输入信息缺失（未具名课程平台与官方公告原文），无法完成四 Gate 充分论证，故停止并标为 BLOCKED。
+Resume Condition
+需补充以下最小输入后方可恢复研究：
+
+
+   1. 该课程平台的确切名称与官方 API 退休/Partner Program 条款原文 URL（确认 competing analytics 具体条款与截止日期）；
+   2. 至少 5 家以上公开可核验、同样受该平台 API 退休影响的付费第三方工具/商户案例，以证明存在可复用而非个案化的迁移市场。
+Hypothesis Space Update
+   * What became more likely: 该事件目前表现为典型的单一平台锁定风险（类似历史上的平台 API 收紧），受影响开发者最迫切的动作是内部止损而非购买新 SaaS。
+   * What became less likely: 外部 1–3 人团队能仅凭该单一匿名帖文直接切入高毛利的跨课程平台 API 迁移产品。
+   * What did we rule out: 排除在未确认官方公告与受影响平台名称前将该信号直接升級为 HYPOTHESIS_READY。

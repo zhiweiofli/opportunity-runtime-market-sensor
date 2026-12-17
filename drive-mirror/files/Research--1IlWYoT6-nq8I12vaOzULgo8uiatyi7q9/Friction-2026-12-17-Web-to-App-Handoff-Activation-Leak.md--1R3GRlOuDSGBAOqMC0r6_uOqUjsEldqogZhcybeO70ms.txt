@@ -1,0 +1,41 @@
+﻿Friction-2026-12-17-Web-to-App-Handoff-Activation-Leak
+* Source Signal IDs: Friction-2026-12-17-Web-to-App-Handoff-Activation-Leak
+* Source Signal References:
+   * Signal ID: Friction-2026-12-17-Web-to-App-Handoff-Activation-Leak | Generated At: 2026-12-17T09:37:00+08:00 | 来源 Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-12-17-Signals.md | Source File Modified At: 2026-12-17T01:39:09.903Z
+|---|---|---|
+   * Stage Result: KILL
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-17T17:51:07+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known:
+   * RevenueCat 2026-12-16 报告指出，使用匿名 Redemption Link 的典型 App 中约 32% 网页付费买家从未进入 App，而头部四分位 App 流失率仅 ≤4%，account-checkout（先建账再结账）激活率可达 97–99%。
+   * RevenueCat Funnels 已于 2026-03-17 进入公测，原生整合了无代码 Web-to-App 漏斗、Redemption Links、UTM 追踪与流失分析看板。
+   * 延展深链（Deferred Deep Linking）与 QR/智能跳转基础设施已高度商品化：Singular（15k 免费转化含延展深链）、Kochava（10k 免费）、Linkrunner（25k 免费）、Airbridge（$40/月起）、Branch（Intro $39/月起）与 AppsFlyer OneLink 均已提供成熟 SDK 与免费/低价层级。
+   * Unknown:
+   * 因 handoff 流失导致的各品类 App 实际退款/拒付率，以及开发者愿在现有 RevenueCat + MMP 之外额外支付的第三方审计客单价。
+   * Decision-Critical Unknown:
+   * 在 RevenueCat 原生 Funnels 与 account-checkout 已给出明确标准答案、且低价/免费延展深链 SDK 极为拥挤的背景下，1–3 人小团队是否还存在可独立捕获且可复用的付费节点（当前证据显示否）。
+Gate Checks
+   * Money: 通过。App 开发者确实为 Web 获客支付了 CAC，且 32% 未激活买家直接对应真实流失的 LTV 与退款/拒付风险。
+   * Mechanism: 通过。匿名 Redemption Link 缺少账户绑定、即时引导与跨端状态同步，导致付款后到打开 App 之间发生严重断层。
+   * Persistence: 未通过。平台自身（RevenueCat Funnels + account-checkout 标准最佳实践）正在主动吸收并收敛该痛点，头部 App 已借由现成方案将激活率提升至 97–99%。
+   * Capture: 未通过。基础设施层已被 Branch、AppsFlyer、Singular、Linkrunner 与 RevenueCat 原生工具完全覆盖（含大额免费额度）；若改为人工 CRO/漏斗优化咨询，则违背小团队低客服/非重交付偏好。
+Evidence
+   1. RevenueCat 博客摘录与转引（2026-12-16）：蘑菇hot 摘要 与原信号引用 URL https://www.revenuecat.com/blog/growth/web-to-app-handoff — 确认发送 Redemption Link 的典型 App 中约 1/3（32%）网页买家从未进入 App。
+   2. RevenueCat 官方 Redemption Links 文档：Redeem web purchases in your mobile app 与 Web Paywalls 产品页 — 提供标准一次性 60 分钟有效期深链与自动授权方案。
+   3. RevenueCat Funnels 公测公告（2026-03-17）：Build web-to-app funnels to convert more traffic — 原生提供无代码 Web-to-App 漏斗、Redemption Links 集成与流失分析看板。
+   4. 第三方延展深链定价与竞品盘点（2026-11-05）：8 Best Deep Linking Tools (2026) — 证实市场高度拥挤且免费额度充足。
+Counter Evidence
+   1. 平台原生功能已直接吞噬核心场景：RevenueCat 在 2026 年 3 月已推出 RevenueCat Funnels，并已公开 account-checkout（97–99% 激活）作为官方标准解法。
+   2. 工具层价格战与免费化严重：Linkrunner 2026 深链对比 与 AppsFlyer OneLink 定价页 显示，Singular（15k 免费）、Kochava（10k 免费）、Linkrunner（25k 免费）及 Branch（$39/月起）已覆盖 QR、延展深链与归因分析。
+   3. 信号本质为平台教育内容：RevenueCat 发布此报告的核心目的是推广自家 Web Billing / Funnels 与 account-checkout 能力，而非暴露一个无人填补的市场空白。
+Stop Reason
+已满足停止条件 1（存在足够强反证可 KILL）。虽有真实经济损失，但解法已是公开标准最佳实践（account-checkout）且被 RevenueCat 原生 Funnels 与低价/免费 MMP 深链生态充分覆盖，不符合 1–3 人小团队可持续捕获要求。
+Resume Condition
+N/A（Final Status 为 KILL）。
+Hypothesis Space Update
+   * What became more likely: 32% 激活流失是「尚未采用 account-checkout 或现有 Funnel/MMP 工具」的执行落差，而非工具供给空白。
+   * What became less likely: 独立第三方 Web-to-App Handoff SDK 或小型诊断工具能在此领域形成高留存订阅生意。
+   * What did we rule out: 排除「重做一套 Web-to-App 跳转/Redemption Link SaaS」作为可行机会。
