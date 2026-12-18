@@ -1331,6 +1331,21 @@
       "source_status": "present"
     },
     {
+      "id": "1BlkEsCvume0Qu4_jvNamTPZR1r86HD7zPPmZxjNbgug",
+      "title": "Business-20261218-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T01:35:37.351Z",
+      "drive_url": "https://docs.google.com/document/d/1BlkEsCvume0Qu4_jvNamTPZR1r86HD7zPPmZxjNbgug/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261218-no-signal.md--1BlkEsCvume0Qu4_jvNamTPZR1r86HD7zPPmZxjNbgug.txt",
+      "sha256": "a34a7ab05e380757c5dcb027c9496eaa70059457b9dfd711e6c6a7f2f71e4503",
+      "source_status": "present"
+    },
+    {
       "id": "1BmIQL5SO7DyIeykm6tkB8fvJYLlNYsESqgKZY34YHYg",
       "title": "Friction-2026-12-01-MultiClient-Social-Posting-Manual.md",
       "folder_path": [
@@ -2144,6 +2159,21 @@
       "drive_url": "https://docs.google.com/document/d/1KEsN2hzuhQGNBgYSBjYpSqRiqkc4st7ibVS_aoTJVZI/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261001-whatsapp-service-message-toll.md--1KEsN2hzuhQGNBgYSBjYpSqRiqkc4st7ibVS_aoTJVZI.txt",
       "sha256": "686f1627281380e1f3fa07a407331d41c55cad95d546ef7bce84ce09621bff81",
+      "source_status": "present"
+    },
+    {
+      "id": "1KGjCwX6U9cmPTNxrkGYuIl1tJ8kTVNUH",
+      "title": "Friction-2026-12-18-Indian-Shopify-MultiCurrency-Checkout.txt",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-18T01:38:11.624Z",
+      "drive_url": "https://drive.google.com/file/d/1KGjCwX6U9cmPTNxrkGYuIl1tJ8kTVNUH/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-18-Indian-Shopify-MultiCurrency-Checkout.tx--1KGjCwX6U9cmPTNxrkGYuIl1tJ8kTVNUH",
+      "sha256": "05cf6d495df709790882d86c46962f29647ec6c8985aaccc2d50b3737af8644c",
       "source_status": "present"
     },
     {
@@ -6181,5 +6211,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-17T18:28:12.746592+00:00"
+  "last_changed_at": "2026-12-18T03:29:08.536858+00:00"
 }
