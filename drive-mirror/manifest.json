@@ -4733,7 +4733,7 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-18T09:26:44.901Z",
+      "modified_at": "2026-12-18T09:26:45.750Z",
       "drive_url": "https://docs.google.com/document/d/1iOl7TA8y3TO6R-xZ54oMinXP6sSdZDme7IjSRuYwwfI/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit.md--1iOl7TA8y3TO6R-xZ54oMinXP6sSdZDme7IjSRuYwwfI.txt",
       "sha256": "658e2755bfc03e4bcc3c38cc9063a41500ca0c1948701686773969820a8b7bb5",
@@ -5342,7 +5342,7 @@
       ],
       "mime_type": "application/vnd.google-apps.document",
       "export_mime_type": "text/plain",
-      "modified_at": "2026-12-18T09:27:25.801Z",
+      "modified_at": "2026-12-18T09:27:26.564Z",
       "drive_url": "https://docs.google.com/document/d/1qBH65EbcakAJ3nhlWgWjgKhElZUy323tnoz97yhzdhc/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit.m--1qBH65EbcakAJ3nhlWgWjgKhElZUy323tnoz97yhzdhc.txt",
       "sha256": "3960a65d52e82b30837fca0a71e3018bcd61e731a4648f611ee911caa6e48174",
@@ -6337,5 +6337,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-18T09:28:29.086393+00:00"
+  "last_changed_at": "2026-12-18T12:33:22.784484+00:00"
 }
