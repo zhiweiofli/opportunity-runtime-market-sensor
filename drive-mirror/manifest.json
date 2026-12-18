@@ -791,6 +791,20 @@
       "source_status": "present"
     },
     {
+      "id": "15bNRUzgko8mVEjLOtcxVLLmH9kwFIhi999SEQM8FeaY",
+      "title": "Execution-Receipt-20261218.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:28:02.949Z",
+      "drive_url": "https://docs.google.com/document/d/15bNRUzgko8mVEjLOtcxVLLmH9kwFIhi999SEQM8FeaY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261218.md--15bNRUzgko8mVEjLOtcxVLLmH9kwFIhi999SEQM8FeaY.txt",
+      "sha256": "da195837d59471b0210e5734173d975287b6188a63c898d602b77167cea4ce32",
+      "source_status": "present"
+    },
+    {
       "id": "15dwY3-0a1q3fhoYcPq2oURy8bFrfOQDa_kmoVcHTmoM",
       "title": "UW-20261109-SmallBusiness-EIDLLienSubordination-BankLoanPacket.md",
       "folder_path": [
@@ -1214,6 +1228,20 @@
       "drive_url": "https://docs.google.com/document/d/1AMcoKS1zSHqm-RbwFnXrUOPCMVmYO55ikdIpqmBFacA/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md--1AMcoKS1zSHqm-RbwFnXrUOPCMVmYO55ikdIpqmBFacA.txt",
       "sha256": "ace13a35b12a4f94f7eee313552a76ce21f378d00c1d8fb5db9673ba70ce9a94",
+      "source_status": "present"
+    },
+    {
+      "id": "1ANsRse1Hidl56ax86MyFbWfTi0hr7SsNze7UBooiWDU",
+      "title": "Friction-2026-12-18-Indian-Shopify-MultiCurrency-Checkout.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:24:45.719Z",
+      "drive_url": "https://docs.google.com/document/d/1ANsRse1Hidl56ax86MyFbWfTi0hr7SsNze7UBooiWDU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-18-Indian-Shopify-MultiCurrency-Checkout.md--1ANsRse1Hidl56ax86MyFbWfTi0hr7SsNze7UBooiWDU.txt",
+      "sha256": "a6a080a384e2dae1c92a87346a8dbaa1a95ce0e8d111a6c37bcb07a12429827a",
       "source_status": "present"
     },
     {
@@ -2191,6 +2219,20 @@
       "source_status": "present"
     },
     {
+      "id": "1KJqnmKLZh6n_cF9GnWw2ehRQbAPWQla3o2dJN-gxXE8",
+      "title": "IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:21:22.405Z",
+      "drive_url": "https://docs.google.com/document/d/1KJqnmKLZh6n_cF9GnWw2ehRQbAPWQla3o2dJN-gxXE8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit.m--1KJqnmKLZh6n_cF9GnWw2ehRQbAPWQla3o2dJN-gxXE8.txt",
+      "sha256": "30ebb02f6b791b67717247301226a9a02faa082b1c02de03364d4b1a48f8a8b0",
+      "source_status": "present"
+    },
+    {
       "id": "1KyXrLYilW-Jk1RyVSH1PEnGHC6YvoMLGTFW38GB_mOM",
       "title": "Business-20261028-github-enterprise-copilot-dollar-entitlement.md",
       "folder_path": [
@@ -2344,6 +2386,20 @@
       "drive_url": "https://docs.google.com/document/d/1M0CNAgx1G7ULJ7ghRtFJ1gIj7bK6gJPcIw8T2CUJ434/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-UW-20261106-Subcontractor-72HourExtraWork-PCOFieldD--1M0CNAgx1G7ULJ7ghRtFJ1gIj7bK6gJPcIw8T2CUJ434.txt",
       "sha256": "dd2f20ba737c8f33937fcf2cf016e593a6264fb7246f074870b95e7cbb85031f",
+      "source_status": "present"
+    },
+    {
+      "id": "1MNQJyAy466MXyzK4AuV9NNIZaWVa9lhp6rGy8ZrnUzM",
+      "title": "UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:24:13.519Z",
+      "drive_url": "https://docs.google.com/document/d/1MNQJyAy466MXyzK4AuV9NNIZaWVa9lhp6rGy8ZrnUzM/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute.md--1MNQJyAy466MXyzK4AuV9NNIZaWVa9lhp6rGy8ZrnUzM.txt",
+      "sha256": "41505e8b3c416d165396ceb015959765103809b48e8939be17269f987d01b83a",
       "source_status": "present"
     },
     {
@@ -3700,6 +3756,20 @@
       "source_status": "present"
     },
     {
+      "id": "1YBVzeuZWonmhAiw3ZkFeKK8wOHXaTF0OKfTTvFm8sgo",
+      "title": "IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:26:10.410Z",
+      "drive_url": "https://docs.google.com/document/d/1YBVzeuZWonmhAiw3ZkFeKK8wOHXaTF0OKfTTvFm8sgo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit.m--1YBVzeuZWonmhAiw3ZkFeKK8wOHXaTF0OKfTTvFm8sgo.txt",
+      "sha256": "246e1c8687ca455a0cba180fef1a649756510b43c5f09ea0af02b838323f264b",
+      "source_status": "present"
+    },
+    {
       "id": "1YErM8XCC_xORIakcHW-SONgoTUenvQTW9uqQzh2Hzng",
       "title": "Research-UW-20261116-CommercialTenant-CivCode19507-SecurityDepositClawback.md",
       "folder_path": [
@@ -4656,6 +4726,20 @@
       "source_status": "present"
     },
     {
+      "id": "1iOl7TA8y3TO6R-xZ54oMinXP6sSdZDme7IjSRuYwwfI",
+      "title": "IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:26:44.901Z",
+      "drive_url": "https://docs.google.com/document/d/1iOl7TA8y3TO6R-xZ54oMinXP6sSdZDme7IjSRuYwwfI/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit.md--1iOl7TA8y3TO6R-xZ54oMinXP6sSdZDme7IjSRuYwwfI.txt",
+      "sha256": "658e2755bfc03e4bcc3c38cc9063a41500ca0c1948701686773969820a8b7bb5",
+      "source_status": "present"
+    },
+    {
       "id": "1iWn7C1s1mykjrQnaBKJUKEHjihVz39tWpyklteNY-40",
       "title": "Research-IBF-20261110-Windows11-24H2-SMBSigning-ScanToFolderLockout.md",
       "folder_path": [
@@ -5248,6 +5332,20 @@
       "drive_url": "https://drive.google.com/file/d/1q35s6263gCUrg5GMQAu3Z1dW_ApxRPiI/view?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Wor--1q35s6263gCUrg5GMQAu3Z1dW_ApxRPiI",
       "sha256": "1ceab81e400e7a409aef69affde958cd31ea8652c84e3119f9638fdf9f6caffa",
+      "source_status": "present"
+    },
+    {
+      "id": "1qBH65EbcakAJ3nhlWgWjgKhElZUy323tnoz97yhzdhc",
+      "title": "IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:27:25.801Z",
+      "drive_url": "https://docs.google.com/document/d/1qBH65EbcakAJ3nhlWgWjgKhElZUy323tnoz97yhzdhc/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit.m--1qBH65EbcakAJ3nhlWgWjgKhElZUy323tnoz97yhzdhc.txt",
+      "sha256": "3960a65d52e82b30837fca0a71e3018bcd61e731a4648f611ee911caa6e48174",
       "source_status": "present"
     },
     {
@@ -6140,6 +6238,20 @@
       "source_status": "present"
     },
     {
+      "id": "1y_-YX1Ggs5td-OsSO6BF06VA86dFeLKcXySfOOG22a0",
+      "title": "IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:20:57.496Z",
+      "drive_url": "https://docs.google.com/document/d/1y_-YX1Ggs5td-OsSO6BF06VA86dFeLKcXySfOOG22a0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit.md--1y_-YX1Ggs5td-OsSO6BF06VA86dFeLKcXySfOOG22a0.txt",
+      "sha256": "89aebc9ce91c696caaa23c1ee6804cfc7b1746c090702ea3750aa16a28242da3",
+      "source_status": "present"
+    },
+    {
       "id": "1yf8oct9FrU1eRn4s-Kfsph8eHzvBpCdJP5CpCnpk67s",
       "title": "UW-20261130-SmallFleet-OffRoadFuelTaxCredit.md",
       "folder_path": [
@@ -6165,6 +6277,20 @@
       "drive_url": "https://docs.google.com/document/d/1yzZ2GaMwnLgiKDHp2UK1NF-OBKM3yFc2-CqC_d0e-uI/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-UW-20261028-DentalClinic-Sub50Denial-BatchReconside--1yzZ2GaMwnLgiKDHp2UK1NF-OBKM3yFc2-CqC_d0e-uI.txt",
       "sha256": "28d68c22e2860d450866800b2a52e18ce8079dc45c70cb07d0ec41153c85eb18",
+      "source_status": "present"
+    },
+    {
+      "id": "1z-W3V-uvOzV5j_FK0ukDnjCRrsibEc-ltDbEGhUfxN8",
+      "title": "IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-18T09:20:55.044Z",
+      "drive_url": "https://docs.google.com/document/d/1z-W3V-uvOzV5j_FK0ukDnjCRrsibEc-ltDbEGhUfxN8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit.m--1z-W3V-uvOzV5j_FK0ukDnjCRrsibEc-ltDbEGhUfxN8.txt",
+      "sha256": "d33a9fff4176e3ed3165f887cf2aace35af12a28b6b3df1d17c216556187b084",
       "source_status": "present"
     },
     {
@@ -6211,5 +6337,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-18T03:29:08.536858+00:00"
+  "last_changed_at": "2026-12-18T09:28:29.086393+00:00"
 }

@@ -1,0 +1,67 @@
+﻿IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit
+* 信号 ID：IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 发现日期（Asia/Shanghai）：2026-12-18
+* 参与形态偏好：Data/Intelligence > Automated Ops > Full Product（只读盘点与成本核算包，零库存、无生产变更责任）
+1. 具体问题是什么？
+PostgreSQL 14 已于 2026 年 11 月 12 日迎来社区最终小版本（EOL），不再接收社区新 CVE 安全补丁与崩溃/数据损坏修复。紧接着三大公有云将在 2027 年 2–3 月把未升级的托管 PostgreSQL 14 实例自动转入付费 Extended Support（扩展支持），按 vCPU/小时在常规实例费用之外额外叠加计费，且第 3 年费率翻倍，到期后强制升级：
+
+
+* Google Cloud SQL：2027-02-01 开始计费（美东 N. Virginia 单区 $0.0749/vCPU-h，高可用双倍 $0.1498/vCPU-h；伦敦单区 $0.084/vCPU-h，高可用 $0.168/vCPU-h），2030-02-01 强制升级至默认主版本。
+* Azure Database for PostgreSQL (Flexible Server)：标准支持 2027-01-31 结束，2027-02-01 开始自动计费（美东 $0.07/vCore-h、北欧 $0.1001/vCore-h、英国南 $0.0875/vCore-h），无法仅通过开关退出（唯一退出路径是升级），2029-11-11 扩展支持结束。
+* Amazon RDS / Aurora PostgreSQL：标准支持 2027-02-28 结束，2027-03-01 开始计费（美东 N. Virginia $0.100/vCPU-h，第 3 年翻倍至 $0.200/vCPU-h；爱尔兰 $0.112→$0.224；伦敦 $0.118→$0.235），Multi-AZ 备用节点及只读副本全部按运行 vCPU 计费，且预留实例（RI）/承诺使用折扣不抵扣该附加费。通过 CLI/API/CloudFormation 创建的实例默认勾选自动启用扩展支持（仅控制台创建默认关闭）。
+
+
+同时，直接停留在 PG 14 面临审计风险；而若草率升级到 PG 15，将在 2027 年 11 月 11 日（社区 EOL）/ 2028 年 3 月（RDS 计费）再次面临同样账单，需评估跨版本升至 PG 17 或 18 时的扩展兼容性（如 PostGIS、pg_partman、TimescaleDB）与执行计划变化。
+2. 为什么可能有较高经济价值？
+* 直接、可量化的现金流失血点：按 Oreon IT 基于三大云公开价目表的测算示例，一个典型的 4 vCPU + Multi-AZ 备用（共 8 billable vCPU）数据库，仅 Extended Support 附加费每年在 RDS（美东）就需约 $7,008/年（伦敦 $8,269/年），第 3 年翻倍；3 年周期合计可高达 $28,051–$33,030（未含实例、存储本身费用）。多账号/多区域中小团队往往因默认开启且单独出账而漏检。
+* 硬截止时间紧迫：距离 Cloud SQL 与 Azure 计费（2027-02-01）不足 7 周，距离 AWS RDS/Aurora 计费（2027-03-01）约 10 周。
+* 明确的付费锚点（市场参考）：已有海外小型云咨询商（Oreon IT）公开标价固定评估包 $1,500、单库升级 $3,000 起（仅作竞品定价锚点，需 Researcher 进一步核实本地成交率与毛利）。
+3. 我具体可以为谁做什么？
+* 目标客群：运行 3–30 个 AWS RDS/Aurora、GCP Cloud SQL 或 Azure Flexible Server PostgreSQL 14（及存量 PG 12/13、MySQL 8.0）实例的中小 SaaS/电商/技术团队、CTO、FinOps/平台负责人。
+* 最小交付物（Data/Intelligence 形态，不接管生产变更）：
+   1. 跨账号/跨区域的 只读 CLI/脚本盘点包（基于 aws rds describe-db-instances、gcloud asset list、az postgres flexible-server list），导出所有将触发 Extended Support 的实例、版本、EngineLifecycleSupport 默认状态、Multi-AZ/副本放大后的 billable vCPU 数。
+   2. 2027–2030 附加费现金流账本（按区域对照 Extended Support 成本 vs 立即升级窗口风险；标注 PG 12 在 2027-03-01 即将翻倍的次生炸弹）。
+   3. 升级阻塞清单（通过 SELECT version(); 与 SELECT extname, extversion FROM pg_extension; 汇总高风险扩展与客户端 SCRAM-SHA-256 兼容性核查，给出“先买短期 Extended Support 缓冲 vs 直升 PG 17/18”的决策矩阵）。
+* 定价假设（待验证商业假设）：固定费用 $299–$799 的自助/轻顾问盘点报告（远低于传统咨询商 $1,500+ 起步价），或作为免费计算器/开源扫描脚本引流至按库升级合作方分成。
+4. 下一步怎样低成本验证？
+1. 发布一个零依赖、开源只读的 跨云 PG 14 Extended Support 费用与开关检查脚本（覆盖 AWS/GCP/Azure，输出 CSV 与 3 年翻倍成本曲线），并在 AWS Builder / Hacker News / r/devops / V2EX 分发。
+2. 观察 14 天内是否出现真实咨询留资（目标：≥5 个带真实实例数量/区域参数的团队主动询问“如何排查 Multi-AZ 计费”或“是否值得直升 PG 17/18”）。
+3. 联系 2–3 家现成做数据库升级的小型咨询团队，验证是否愿意承接盘点后的升级线索分成。
+5. 关键事实与证据来源（已全文读取）
+* AceMQ（Updated 2026-10-09）：Postgres EOL: PostgreSQL End of Life Dates by Version — 确认 PG 14 社区 EOL 为 2026-11-12、PG 15 为 2027-11-11；RDS/Aurora 标准支持至 2027-02-28；Azure PG 11–13 已于 2026-08-01 自动入组、2026-09-01 计费且不可退订；Cloud SQL PG 14 于 2027-02-01 进入付费扩展支持。
+* Oreon IT（2026-11-27）：RDS Extended Support Cost vs Cloud SQL and Azure (2027) — 完整跨云单价表（RDS/Aurora 美东 $0.100→$0.200、伦敦 $0.118→$0.235；Cloud SQL 单区/HA；Azure Flexible Server）、日期表、CLI 盘点命令及 $1,500 评估/$3,000 单库升级竞品参考价。
+* AWS Builder Center（2026-11-30）：RDS Extended Support: which of your databases are paying, and how much — 确认 Multi-AZ/副本全额计费、RI 不抵扣、暂停实例 7 天后会被 AWS 自动重启、禁用入组会触发自动主版本升级，以及 Cost Explorer USAGE_TYPE 核查方式。
+6. 未知项与待 Researcher 核实
+* 待核实：AWS Price List 在 2026-11-26 尚未单独发布 provisioned PG 14 行项（上述单价基于 PG 11/12/13 与 MySQL 5.7/8.0 一致费率外推），需在计费生效前复核 AWS 官方定价页。
+* 待核实：Azure 官方文档未明确说明 PostgreSQL Flexible Server 高可用备库是否像 MySQL 一样双倍计费。
+* 未知：目标中小企业实际愿意为独立只读盘点报告支付的金额、本地化/中文云（阿里云/腾讯云 RDS PG）是否跟进同类附加费政策（unknown）。
+7. 结构化 YAML
+id: IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit
+sensor: installed-base-friction@0.2
+run_date: "2026-12-18"
+timezone: Asia/Shanghai
+lead_status: LEAD
+research_eligible: true
+asset_type: managed_cloud_database
+target_asset: "PostgreSQL 14 on AWS RDS/Aurora, Google Cloud SQL, Azure Flexible Server"
+friction_type: eol_auto_billed_extended_support
+hard_deadlines:
+  community_eol: "2026-11-12"
+  azure_standard_support_end: "2027-01-31"
+  azure_and_gcp_billing_start: "2027-02-01"
+  aws_rds_standard_support_end: "2027-02-28"
+  aws_rds_billing_start: "2027-03-01"
+participation_mode: data_intelligence_audit
+low_capex: true
+no_inventory: true
+support_burden: low
+evidence_urls:
+  - "https://acemq.com/blogs/postgresql-end-of-life/"
+  - "https://www.oreonit.com/managed-database-extended-support-cost-rds-cloud-sql-azure/"
+  - "https://builder.aws.com/content/3MhdRlpIYM9EqwWyzEH5QwpX6HU/rds-extended-support-which-of-your-databases-are-paying-and-how-much"
+market_size_usd: null
+willingness_to_pay_verified: false
+competitor_anchor_note: "Oreon IT advertises $1,500 fixed assessment and single DB upgrade from $3,000 (not verified transaction volume)."
+

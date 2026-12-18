@@ -1,0 +1,57 @@
+﻿IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit
+* Source Signal IDs: IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit
+* Source Signal References:
+   * Signal ID: IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit | Generated At: 2026-12-18（源文件创建时间 2026-12-18T09:20:53.921Z / 17:20:53+08:00） | 来源 Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit.md | Source File Modified At: 2026-12-18T09:20:55.044Z
+|---|---|---|Underwriting
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-18T17:22:37+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known:
+   * PostgreSQL 14 社区版已于 2026-11-12 正式 EOL。
+   * 三大公有云将于 2027-02-01（Google Cloud SQL & Azure Flexible Server）与 2027-03-01（AWS RDS / Aurora）自动将未升级 PG 14 实例纳入付费 Extended Support，且第 3 年费率翻倍；预留实例（RI）/承诺使用折扣不抵扣该附加费。
+   * 典型 4 vCPU + Multi-AZ 备用（8 billable vCPU）数据库，仅 Extended Support 附加费首年即达 ~$7,008/年（AWS 美东）至 ~$8,269/年（AWS 伦敦），3 年周期最高达 $28,051–$33,030。
+   * 已有云咨询商（Oreon IT）公开标价固定评估包 $1,500、单库升级 $3,000 起。
+   * Unknown:
+   * AWS 官方 Price List 对 provisioned PG 14 的独立最终行项价格（目前依据 PG 11/12/13 与 MySQL 8.0 一致费率 $0.100→$0.200/vCPU-h 外推）；Azure PostgreSQL Flexible Server 高可用备库是否双倍计费。
+   * Decision-Critical Unknown:
+   * 拥有 3–30 个托管 PG 14 实例的中小技术团队，是否愿意为固定费用 $299–$499 的跨云只读成本核算与升级阻塞清单付费（而非自行运行免费 AWS/GCP CLI 脚本）。
+Gate Checks
+   * Money: 通过。2027-02/03 起三大云自动扣费，单台 4 vCPU Multi-AZ 首年额外支出 $7,008–$8,269，多实例团队面临数万美元预算泄漏，且已有 $1,500 评估 / $3,000 升级的明确市场定价锚点。
+   * Mechanism: 通过。通过 CLI/API/CloudFormation 创建的 RDS 实例默认勾选自动加入 Extended Support 且独立出账；若草率升至 PG 15 又将在 2027-11 再次遭遇 EOL，因此需要跨账号 billable vCPU 盘点与 PG 17/18 扩展兼容性矩阵。
+   * Persistence: 通过。不仅有眼前的 PG 14（2027-02/03），紧随其后还有 PG 12 第三年翻倍（2027-03-01）与 PG 15（2027-11-11 社区 EOL / 2028-03 RDS 计费），构成年度滚动的存量基础设施合规周期。
+   * Capture: 通过。1–3 人团队可以「零生产写入权限、纯只读跨云 CLI 盘点脚本 + 2027–2030 附加费现金流账本 + 扩展风险矩阵」交付固定费体检包（$299–$499），并可向下游数据库升级顾问导流分成，完全符合轻资产与低售后约束。
+Evidence
+   1. AceMQ Postgres EOL 汇总（Updated 2026-10-09）— 确认 PG 14 社区 EOL 2026-11-12、PG 15 2027-11-11 及三大云进入付费扩展支持日期。
+   2. Oreon IT 2027 跨云对比与价目表（2026-11-27）— 提供完整跨云单价表、Multi-AZ 放大后的 3 年成本与 $1,500 评估 / $3,000 升级竞品定价锚点。
+   3. AWS Builder Center（2026-11-30）— 确认 Multi-AZ/只读副本全额计费、RI 不抵扣、暂停实例 7 天自动重启及 USAGE_TYPE 核查方式。
+   4. Towards Dev RDS PG 14 解析（2026-12-07）— 独立交叉验证 EngineLifecycleSupport 默认状态、$0.100→$0.200/vCPU-h 翻倍示例及直升 PG 18 的策略优势。
+Counter Evidence
+   1. CLI 盘点本身可被内部运维脚本替代：AWS/GCP/Azure 原生命令与开源脚本即可导出版本与 EngineLifecycleSupport 状态，纯脚本难以长期收高价。
+   2. AWS PG 14 最终单价行项尚未独立挂网：截至 2026-11-26，AWS Price List 仍基于 PG 11–13 / MySQL 8.0 费率外推，需在 2027-03-01 前持续复核。
+   3. 重度需求集中在实施升级而非体检：部分团队真正愿付大钱的环节是零停机 Blue/Green 升级（涉及生产责任），若不与外部升级顾问合作分成，仅卖体检报告天花板有限。
+Opportunity Hypothesis
+   * Opportunity Hypothesis: 面向多账号 AWS/GCP/Azure 中小团队的 PostgreSQL 14 Extended Support 只读成本核查与 PG 17/18 升级阻塞审计包
+   * Source Signal IDs: IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit
+   * Source Signal References:
+   * IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit | Generated At: 2026-12-18 | installed-base-friction@0.2 | 源文件 | Modified At: 2026-12-18T09:20:55.044Z
+   * Money: 2027-02/03 起三大云自动扣除的 PG 14 Extended Support 附加费（单台 4 vCPU Multi-AZ 约 $7,008–$8,269/年，3 年最高 $28,051–$33,030）。
+   * Mechanism: 跨账号 CLI 自动启用陷阱 + 备库/只读副本全额计费 + RI 不抵扣 + 第 3 年翻倍规则叠加，使中小团队产生严重的预算意外支出；同时 PG 15 亦将在 2027-11 EOL，需精准规划直升 PG 17/18。
+   * Capture: 固定费 $299–$499 的纯只读多云盘点包（远低于 Oreon IT $1,500 评估价），输出 billable vCPU 账本与扩展兼容性决策矩阵；零生产变更责任，后端可对接数据库升级咨询商拿线索分成。
+   * Durability: 托管数据库主版本 EOL 每年滚动发生（2027 PG 14 & PG 12 翻倍，2028 PG 15，同期还有 MySQL 8.0），可复用同一套跨云审计脚手架。
+   * Evidence: 见上方 Evidence 1–4。
+   * Counter Evidence: 见上方 Counter Evidence 1–3。
+   * Critical Unknown: 拥有 3–30 个托管 PG 14 实例的团队对独立只读审计包（$299–$499）的直接成交率 vs 仅使用免费开源计算器。
+   * Falsification: 若开源免费计算器发布 14 天内带来 <5 个带真实实例数的咨询线索，或受访团队明确拒绝为非实施型只读报告付费，则转为纯免费引流工具 + 升级线索分成或放弃。
+   * Next Test: 发布零依赖、开源只读的跨云 PG 14 附加费与 EngineLifecycleSupport 扫描脚本至 r/devops / Hacker News / AWS Builder，观察 14 天真实留资并测试 $299 完整审计包转化率。
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-18T17:22:37+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+已满足停止条件 2（四 Gate 均具备充分公开依据）与 3（剩余关键未知需真实开源分发与留资转化验证）。
+Hypothesis Space Update
+   * What became more likely: 2027-02-01 与 2027-03-01 是明确的高紧迫度、高确定性现金流扣费悬崖，多云只读体检与升级导流具备清晰商业逻辑。
+   * What became less likely: 独立小团队直接承接生产库零停机升级符合低售后约束。
+   * What did we rule out: 排除单纯卖静态文档攻略，改为可执行只读 CLI 扫描器 + 3 年现金流账本 + 顾问导流双路径。

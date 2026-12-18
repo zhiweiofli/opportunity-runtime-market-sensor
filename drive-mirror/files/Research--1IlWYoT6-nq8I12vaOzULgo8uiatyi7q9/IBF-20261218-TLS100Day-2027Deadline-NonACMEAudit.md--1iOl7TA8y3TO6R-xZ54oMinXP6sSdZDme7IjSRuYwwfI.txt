@@ -1,0 +1,56 @@
+﻿IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit
+* Source Signal IDs: IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit
+* Source Signal References:
+   * Signal ID: IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit | Generated At: 2026-12-18（源文件创建时间 2026-12-18T09:20:56.233Z / 17:20:56+08:00） | 来源 Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit.md | Source File Modified At: 2026-12-18T09:20:57.496Z
+|---|---|---|Level**: R2 — Economic Underwriting
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-18T17:22:37+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known:
+   * CA/Browser Forum Ballot SC-081v3（2025-04-11 通过）强制压缩公开信任 TLS 证书最长有效期：200 天（2026-03-15 已生效）→ 100 天（2027-03-15 生效，距今不足 3 个月） → 47 天/DCV 10 天（2029-03-15）。
+   * 100 天有效期叠加提前续期缓冲，意味着约每 90 天（每年 4 次）续期一次；按 Codegic 测算（1 小时/次，1,800 工时/年），250 张证书 ≈ 0.6 FTE、500 张 ≈ 1.1 FTE、1,000 张 ≈ 2.2 FTE。
+   * 企业级 CLM 门槛极高：DigiCert Trust Lifecycle Manager 公开定价最低 25 席位 × $40/席位/月 = $1,000/月（$12,000/年），面向大型企业而非 SMB/MSP。
+   * Unknown:
+   * 不同行业中小企业中，真正无法用 ACME 或云托管证书（ACM/Cloudflare）替代的"非标准端点"（ADFS/Exchange/SQL/RDP/F5/FortiWeb）精确占比。
+   * Decision-Critical Unknown:
+   * 管理 50–1,000 张证书的 SMB 与 MSP 是否愿意为不托管私钥的"只读 100 天非 ACME 端点普查 + 脚本路线图体检包"（$499–$999）付费，而非继续用表格人工扛过 2027-03-15。
+Gate Checks
+   * Money: 通过。硬合规节点（2027-03-15）将人工续期工作量推高至 0.6–2.2+ FTE（250–1,000 张证书），且企业级 CLM（DigiCert TLM）起购门槛高达 $12,000/年，存在明确的 SMB/MSP 预算替代锚点。
+   * Mechanism: 通过。NGINX/IIS 易用 ACME 自动化，但 ADFS、Exchange、SQL Server、RDP、FortiWeb/F5 等遗留/非标准端点仍依赖手工导证与重载，极易因周期减半发生漏续与静默失效。
+   * Persistence: 通过。SC-081v3 是阶梯式刚性标准：2027-03-15 降至 100 天后，2029-03-15 还将进一步压至 47 天（DCV 复用仅 10 天），人工运维彻底不可持续。
+   * Capture: 通过。1–3 人小团队不托管私钥、不碰生产证书签发，仅以「只读扫描器 + 非 ACME 高危端点普查 + FTE 成本测算 + 脚本化路线图」（$499–$999 固定包）切入 SMB/MSP，完全符合零库存、低安全责任与轻资产约束。
+Evidence
+   1. DigiCert 官方博客（2025-05-16）— 确认 Ballot SC-081v3 时间表（200/100/47 天）。
+   2. Codegic 2027-03 100 天证书解析（2026-08-24）— 给出 FTE 工时膨胀测算，点名 FortiWeb、ADFS、SQL Server、Exchange、RDP 等非 ACME 重灾区。
+   3. DigiCert Trust Lifecycle Manager 定价页（accessed 2026-12-18）— 核实最低 25 席位起购、$40/席位/月（$12,000/年）。
+   4. Imperva 47 天准备指南（2026-10-05）与 LSG Tech 过渡时间表（2026-11-20）— 独立交叉验证 2027-03-15 节点及企业普遍从"清点库存 + 识别非 SNI/人工端点"起步的刚需。
+Counter Evidence
+   1. 开源免费扫描工具较多：底层发现能力（如 TLS 端口探测与到期解析）可用现成开源脚本完成，客户为纯扫描器付费意愿有限，必须打包成"非 ACME 分型路线图 + FTE 账本 + MSP 交付报告"。
+   2. 大型 CA 正在向下捆绑基础功能：DigiCert、Sectigo、Cloudflare 与 AWS ACM 正持续强化基础续期与盘点能力；若客户全量上云，非 ACME 存量端点会逐步萎缩。
+   3. 私钥托管与生产签发责任红线：若业务蔓延至代管私钥或自动下发生产证书，安全责任与售后成本将急剧上升。
+Opportunity Hypothesis
+   * Opportunity Hypothesis: 面向 SMB 与 MSP 的 2027-03-15 百日 TLS 证书只读非 ACME 端点普查与脚本化就绪体检包
+   * Source Signal IDs: IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit
+   * Source Signal References:
+   * IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit | Generated At: 2026-12-18 | installed-base-friction@0.2 | 源文件 | Modified At: 2026-12-18T09:20:57.496Z
+   * Money: 2027-03-15 起因 100 天周期导致人工续期暴增（250–1,000 张证书需 0.6–2.2 FTE），同时 DigiCert TLM 等企业 CLM 起购高达 $12,000/年。
+   * Mechanism: 非标准/遗留端点（ADFS/Exchange/SQL/RDP/F5/FortiWeb）无法直接套用 Certbot，团队往往直到过期故障才发现隐形证书；只读扫描与自动化可行性映射可在零风险下提前暴露缺口。
+   * Capture: $499–$999 固定费"100 天合规就绪体检包"（客户自跑只读脚本 + MSP 可转售白标报告 + ACME/API/反代分型路线图），严守不碰私钥边界。
+   * Durability: SC-081v3 将在 2027-03（100 天）与 2029-03（47 天 / DCV 10 天）两度加码，存量遗留系统替代周期远长于 2 年。
+   * Evidence: 见上方 Evidence 1–4。
+   * Counter Evidence: 见上方 Counter Evidence 1–3。
+   * Critical Unknown: MSP/SMB 对"非 ACME 端点白标体检包"（$499–$999）的真实采购意愿与复购率。
+   * Falsification: 若在 r/msp / r/sysadmin 发布只读扫描模板后 14 天内回收 <5 家带有真实非 ACME 端点清单的咨询，或普遍表示已有免费工具足够应付 2027-03，则推翻假设。
+   * Next Test: 发布零私钥风险的只读 TLS 100-Day Readiness 扫描脚本（重点覆盖 443/636/1433/3389 与遗留 398 天证书识别）与 FTE 计算表，向 5–10 家 MSP 测试白标报告付费意愿。
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-18T17:22:37+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+已满足停止条件 2（四 Gate 均已获充分依据支持）与 3（剩余关键未知需真实社区分发与 MSP 访谈验证）。
+Hypothesis Space Update
+   * What became more likely: $12,000/年的 DigiCert TLM 门槛使 50–1,000 证书区间存在清晰的轻量只读盘点与 MSP 白标报告定价空间。
+   * What became less likely: 1–3 人团队适合涉足生产级 CLM 或代管私钥 SaaS。
+   * What did we rule out: 排除私钥托管与自动签发路线，锁定只读发现与分型路线图。

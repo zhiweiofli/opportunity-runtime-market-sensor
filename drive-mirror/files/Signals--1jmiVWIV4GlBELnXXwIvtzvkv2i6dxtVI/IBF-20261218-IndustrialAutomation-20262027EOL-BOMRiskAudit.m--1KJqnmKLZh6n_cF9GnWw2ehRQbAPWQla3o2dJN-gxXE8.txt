@@ -1,0 +1,71 @@
+﻿IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit
+* 信号 ID：IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 发现日期（Asia/Shanghai）：2026-12-18
+* 参与形态偏好：Data/Intelligence > Automated Ops > Full Product（只读 BOM 生命周期核查与非直代替换映射报告，零备件库存、无现场接线与安全责任）
+1. 具体问题是什么？
+工业自动化领域多家头部厂商（Siemens、Schneider Electric、Rockwell Automation）的主力存量备件在 2026 Q4 至 2027 年底进入集中退市/停产（PM400/PM410/Discontinued/EOS）窗口，且官方继任型号通常并非机械/电气/软件直代（drop-in replacement）：
+
+
+* Siemens SIMATIC S7-1200 第一代（G1）：官方公告（Entry ID 109996314，2026-06-30）宣布 2026-11-01 正式启动退市（phase-out）；新件可订购至 2027-09-30（注：第三方 MRO 汇总站 KKM Solutions 误写为 2027-10-31，以西门子官方公告 2027-09-30 为准）；停产后备件供应预计延续 9 年（至约 2036 年）。继任者为 S7-1200 G2（需经 TIA Portal 迁移工具评估）。
+* Siemens SIMATIC Comfort HMI 面板：2026 年 1 月宣布退市，新件订购至 2027 年 12 月底；继任者为 Unified Comfort 面板。
+* Siemens SINAMICS V90 伺服驱动器：2025-10-01 宣布停产，2026-10-01 取消产品（中国以外地区）；继任者为 SINAMICS S200 + SIMOTICS S-1FL2 电机。
+* Schneider Electric TeSys T 电机控制器（示例型号 LTMR100MFM）：2026-10-30 停产，2027-01-31 停止服务（EOS）；继任者为 TeSys Tera。
+* Schneider Electric Harmony XPS MC 安全控制器（示例型号 XPSMC16Z）：2026-12-18 停产，2027-12-30 EOS；继任者为 Modicon MCM。
+* Rockwell Automation PowerFlex 70 变频器：列为 End of Life，2027 年按具体订货号陆续停产（示例 20AD040C3AYNAEC1 为 2027-07-01）。
+
+
+中小企业工厂与 OEM 设备商通常把“系列名”当成统一日期，忽略同一家族内部不同订货号、不同区域的退市日期差异，以及继任型号在开孔尺寸、接线、通讯协议与工程软件上的改造工作量，导致在最后采购窗口（Last-Time Buy）关闭后才被动面临产线停机或高价溢价备件。
+2. 为什么可能有较高经济价值？
+* 产线停机与非计划改造代价远高于盘点成本：一旦关键 PLC、HMI 或安全继电器在 EOS 后故障且无备件，中小工厂面临停产损失、紧急寻源溢价及临时改造风险。
+* 硬信息差与多源口径冲突：同一系列不同订货号/地区的退市日期分散在 Siemens/Rockwell/Schneider 各自独立的门户中（如本轮实测即发现 KKM Solutions 汇总日期与 Siemens 官方公告相差 1 个月），且厂商不会主动替中小 OEM 汇总跨品牌 BOM 风险。
+* 无需囤货的轻量切入点：直接做 MRO 贸易需要垫资和仓储售后，而“只读 BOM 生命周期核查 + 最后采购截止日预警 + 继任型号非直代差异清单”属于纯信息/数据服务，零库存、零电气安全责任。
+3. 我具体可以为谁做什么？
+* 目标客群：仍大量使用 Siemens S7-1200 G1 / Comfort HMI / V90、Schneider TeSys T / XPS MC 或 Rockwell PowerFlex 70 的中小型 OEM 设备制造商、系统集成商（SI）及工厂 MRO/采购负责人。
+* 最小交付物（Data/Intelligence 形态，不卖货、不代改电路）：
+   1. 订货号级 BOM 生命周期审计表：客户上传 Excel/CSV 备件清单（完整订货号 + 固件版本 + 所属产线/设备），逐条核对厂商官方门户的真实停产/EOS 日期、区域差异与官方继任型号。
+   2. 2027 窗口期分级决策矩阵：按“新件最后订购剩余时间”和“继任型号是否需要开孔/接线/软件改造”分为 立刻锁最后备件 / 规划迁移 / 观察备件期 三档。
+   3. 交叉核验来源快照：每条日期附官方公告 URL 或 Entry ID，避免依赖过时第三方表。
+* 定价假设（待验证商业假设）：按 BOM 条目分档的固定费“退市风险体检包” $199–$599（≤100 个订货号），或与独立 MRO 贸易商/系统集成商合作按高危替换清单导流分成。
+4. 下一步怎样低成本验证？
+1. 构建一个公开可读的 “2026–2027 跨品牌工业控制核心备件退市速查表”（覆盖本轮已核实的 S7-1200 G1、Comfort HMI、V90、TeSys T、XPS MC、PowerFlex 70，明确标注“第三方汇总 vs 官方日期差异”），提供免费 CSV 模板供用户提交订货号样本。
+2. 在工业自动化论坛（r/PLC、工控网/知乎相关话题、LinkedIn 自动化群组）分发，观察 14 天内是否收到 ≥5 份真实工厂/OEM BOM 核查咨询。
+3. 访谈 2–3 家小型 MRO 备件商或 SI，验证他们是否愿意为“客户提前 6 个月整理的准确退市清单”付费或合作分成。
+5. 关键事实与证据来源（已全文读取）
+* Siemens Industry Online Support 官方公告（Entry ID 109996314，2026-06-30）：Advance notice of product discontinuation S7-1200 — 官方确认 SIMATIC S7-1200 (G1) 于 2026-11-01 启动退市、新件可订购至 2027-09-30、备件供应预计延续 9 年，并推荐 S7-1200 G2 及 TIA Portal 迁移工具。
+* KKM Solutions 技术文章（2026-11-10）：Industrial Parts Going Obsolete in 2026 and 2027 — 汇总 Siemens（V90、S7-1200 G1、Comfort HMI）、Rockwell（PowerFlex 70）、Schneider（TeSys T、Harmony XPS MC）的 2026–2027 里程碑与继任型号，并说明厂商间术语差异（PM400/410/490 等）与“非直代”风险。注：该文将 S7-1200 G1 新件截止日列为 Oct 31, 2027，与 Siemens 官方公告 Sep 30, 2027 存在 1 个月冲突，已按官方公告修正。
+6. 未知项与待 Researcher 核实
+* 待核实：Comfort HMI、V90、TeSys T、XPS MC、PowerFlex 70 的具体官方公告页面链接及中国区差异日期（尤其是 V90 在中国区与海外区域的退市节奏是否不同）。
+* 待核实：S7-1200 G1 → G2 在具体现场总线/安全模块/旧版 TIA Portal 项目上的实际迁移工时与常见报错。
+* 未知：中小 OEM 与工厂 MRO 对纯数据级“BOM 退市审计报告”的独立付费意愿（传统上他们习惯免费向经销商索取选型建议）（unknown）。
+7. 结构化 YAML
+id: IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit
+sensor: installed-base-friction@0.2
+run_date: "2026-12-18"
+timezone: Asia/Shanghai
+lead_status: LEAD
+research_eligible: true
+asset_type: industrial_automation_hardware
+target_asset: "Siemens S7-1200 G1, Comfort HMI, SINAMICS V90; Schneider TeSys T, Harmony XPS MC; Rockwell PowerFlex 70"
+friction_type: hardware_obsolescence_non_drop_in_replacement
+hard_deadlines:
+  sinamics_v90_cancelled_ex_china: "2026-10-01"
+  schneider_tesys_t_discontinued: "2026-10-30"
+  siemens_s7_1200_g1_phase_out_start: "2026-11-01"
+  schneider_xps_mc_discontinued: "2026-12-18"
+  schneider_tesys_t_eos: "2027-01-31"
+  siemens_s7_1200_g1_last_new_order_official: "2027-09-30"
+  siemens_comfort_hmi_last_new_order: "2027-12-31"
+  schneider_xps_mc_eos: "2027-12-30"
+participation_mode: data_intelligence_audit
+low_capex: true
+no_inventory: true
+support_burden: low
+evidence_urls:
+  - "https://support.industry.siemens.com/cs/document/109996314/advance-notice-of-product-discontinuation-s7-1200?dti=0&lc=en-MW"
+  - "https://kkmsolutions.com/blog/industrial-parts-going-obsolete-2026-2027/"
+market_size_usd: null
+willingness_to_pay_verified: false
+competitor_anchor_note: "MRO distributors provide free ad-hoc part lookup as a sales funnel; standalone cross-vendor BOM audit willingness to pay is unverified."
+

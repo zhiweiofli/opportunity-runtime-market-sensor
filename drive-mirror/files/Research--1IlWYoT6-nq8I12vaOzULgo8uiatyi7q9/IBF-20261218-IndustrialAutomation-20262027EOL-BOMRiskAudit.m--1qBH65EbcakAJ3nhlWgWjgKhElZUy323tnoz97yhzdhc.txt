@@ -1,0 +1,60 @@
+﻿IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit
+* Source Signal IDs: IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit
+* Source Signal References:
+   * Signal ID: IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit | Generated At: 2026-12-18（源文件创建时间 2026-12-18T09:21:21.274Z / 17:21:21+08:00） | 来源 Task Version: installed-base-friction@0.2 | Source File URL: IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit.md | Source File Modified At: 2026-12-18T09:21:22.405Z
+|---|---|---|
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-18T17:22:37+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known:
+   * 多家工业自动化龙头（Siemens、Schneider Electric、Rockwell Automation）主力存量备件在 2026 Q4 至 2027 年底集中进入退市/EOS 窗口：
+   * Siemens SIMATIC S7-1200 (G1)（官方 Entry ID 109996314，2026-06-30）：2026-11-01 启动退市，新件可订购至 2027-09-30（第三方汇总站 KKM Solutions 误写为 2027-10-31，相差 1 个月），备件供应预计延续 9 年，继任者为 S7-1200 G2。
+   * Siemens Comfort HMI：新件订购至 2027-12-31，继任者 Unified Comfort。
+   * Siemens SINAMICS V90：2026-10-01 取消产品（中国以外地区），继任者 S200 + S-1FL2。
+   * Schneider TeSys T：2026-10-30 停产、2027-01-31 EOS；Harmony XPS MC：2026-12-18 停产、2027-12-30 EOS。
+   * Rockwell PowerFlex 70：2027 年按具体订货号陆续停产（示例 20AD040C3AYNAEC1 为 2027-07-01）。
+   * 厂商官方查询门户（Siemens Industry Online Support、Rockwell e-tools）虽免费，但彼此割裂、术语不统一（PM400/410/490 等），且官方继任型号多为非直代替换（涉及开孔尺寸、接线、通讯协议与 TIA Portal 迁移）。
+   * Unknown:
+   * 中小 OEM 与工厂 MRO 对纯数据级"跨品牌 BOM 退市风险体检包"的独立付费意愿（传统习惯向 MRO 经销商免费索取选型建议）。
+   * Decision-Critical Unknown:
+   * 目标客户更愿意直接为 $199–$599 的跨品牌 BOM 审计报告付费，还是应作为免费工具引流并由独立 MRO 备件贸易商/系统集成商（SI）按高危清单成交分成。
+Gate Checks
+   * Money: 通过。关键 PLC/HMI/安全继电器一旦错过最后采购期（LTB）并在 EOS 后故障，工厂面临产线停机损失与高溢价紧急寻源；备件锁单与改造预算真实存在。
+   * Mechanism: 通过。跨品牌官方退市日期分散在独立门户且存在第三方汇总错误（如本轮实测 S7-1200 G1 差 1 个月），且继任型号往往非直代，单靠系列名估算会漏判具体订货号与区域差异。
+   * Persistence: 通过。工业自动化设备生命周期长达 10–20 年，主力产线型号每年均有批次进入 PM400/EOL，形成持续的跨品牌 BOM 核查需求。
+   * Capture: 通过。1–3 人团队不做 MRO 备件垫资贸易、不承担现场电气接线责任，仅提供「订货号级官方交叉核验 BOM 审计表 + 非直代差异矩阵 + 官方快照链接」（$199–$599/≤100 SKU），完全契合 Data/Intelligence 轻资产偏好。
+Evidence
+   1. Siemens Industry Online Support 官方公告 109996314（2026-06-30）— 核实 S7-1200 G1 2026-11-01 退市、新件可订至 2027-09-30、备件 9 年及 S7-1200 G2 迁移工具。
+   2. Siemens 官方公告法语镜像 109996314（2026-06-30）— 交叉确认 September 30, 2027 新件订购截止日。
+   3. KKM Solutions 2026–2027 退市汇总（2026-11-10）— 汇总 Siemens/Rockwell/Schneider 跨品牌 2026–2027 里程碑及非直代风险，并暴露出第三方汇总将 S7-1200 G1 错写为 2027-10-31 的口径冲突。
+   4. Industrial Monitor Direct Allen-Bradley 指南（2026-09-08）与 PLC 生命周期核验指南（2026-09-10）— 确认必须按完整订货号在官方门户（Siemens SIOS / Rockwell e-tools）逐条核实。
+Counter Evidence
+   1. 官方门户与分销商查件免费：Datasheets.com、Siemens SIOS、Rockwell e-tools 均提供免费单品查询，MRO 贸易商也常为拿订单免费帮客户查替代型号。
+   2. 数据抓取与时效维护成本：多厂商区域日期存在差异（如 V90 中国区 vs 海外），若缺乏自动化抓取与官方公告人工抽检，容易出现与 KKM 类似的 1 个月误差。
+   3. 独立报告付费习惯较弱：中小工厂采购更习惯为实体备件付费，因此「审计免费/低价 + MRO/SI 导流分成」可能比纯卖 PDF 报告更易变现。
+Opportunity Hypothesis
+   * Opportunity Hypothesis: 面向中小 OEM 与工厂 MRO 的 2026–2027 跨品牌工业控制备件（Siemens/Rockwell/Schneider）订货号级退市风险与非直代映射审计包
+   * Source Signal IDs: IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit
+   * Source Signal References:
+   * IBF-20261218-IndustrialAutomation-20262027EOL-BOMRiskAudit | Generated At: 2026-12-18 | installed-base-friction@0.2 | 源文件 | Modified At: 2026-12-18T09:21:22.405Z
+   * Money: 工厂与 OEM 为规避产线停机、高价紧急寻源与非计划改造而提前锁单备件（LTB）及规划迁移的预算。
+   * Mechanism: 跨品牌退市日期分散在各自门户、第三方表频发日期误差（实测差 1 个月）且继任型号多非直代；逐条订货号交叉核验与官方快照能消除盲区。
+   * Capture: $199–$599 固定费"退市风险体检包"（≤100 个订货号，附官方 URL/Entry ID 快照与三级决策矩阵），或免费速查表引流并向独立 MRO 贸易商/系统集成商导流分成。零备件库存、零现场接线责任。
+   * Durability: 存量工控设备服役期长达 10–20 年，主力系列持续滚动退市，信息差长期存在。
+   * Evidence: 见上方 Evidence 1–4。
+   * Counter Evidence: 见上方 Counter Evidence 1–3。
+   * Critical Unknown: 中小工厂/OEM 是愿意直接付费购买 $199–$599 纯数据 BOM 审计包，还是更倾向通过 MRO/SI 合作方间接买单。
+   * Falsification: 若公开跨品牌速查表发布 14 天内收到 <5 份真实 BOM 核查咨询，且受访 MRO/SI 均拒绝为提前 6 个月的精准退市清单付导流费，则推翻假设。
+   * Next Test: 发布带"官方 vs 第三方日期勘误"的 2026–2027 跨品牌核心备件退市速查表及免费 CSV 模板至 r/PLC / LinkedIn / 工控论坛，同步访谈 2–3 家独立 MRO 备件商测试导流意愿。
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-18T17:22:37+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+已满足停止条件 2（四 Gate 均具备公开依据支持）与 3（付费路径与导流意愿需真实行业测试验证）。
+Hypothesis Space Update
+   * What became more likely: 跨品牌官方口径交叉核验（纠错第三方表）与"非直代差异标注"是真实痛点，零库存信息服务可成立。
+   * What became less likely: 独立小团队需要亲自囤货卖备件才能变现。
+   * What did we rule out: 排除单纯搬运第三方汇总表作为可信数据源，要求每条日期必须锚定官方公告 Entry ID 或门户快照。

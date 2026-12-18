@@ -1,0 +1,69 @@
+﻿IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit
+* 信号 ID：IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 发现日期（Asia/Shanghai）：2026-12-18
+* 参与形态偏好：Data/Intelligence > Automated Ops > Full Product（端点盘点、自动化缺口评估与脚本模板，不承担线上生产证书签发/托管责任）
+1. 具体问题是什么？
+根据 CA/Browser Forum Ballot SC-081v3（2025 年 4 月 11 日表决通过）强制时间表，公开信任的 TLS 证书最长有效期与域名/IP 验证（DCV）复用期正在阶梯式压缩：
+
+
+* 2026-03-15 前：398 天（DCV 复用 398 天）
+* 2026-03-15 起（已生效）：200 天（DCV 复用 200 天）
+* 2027-03-15 起（距今不足 3 个月）：100 天（DCV 复用 100 天）
+* 2029-03-15 起：47 天（DCV 复用仅 10 天）
+
+
+大量企业安全团队仍把“47 天”当成 2029 年的远期战略项目，忽略了 2027 年 3 月 15 日的 100 天硬节点就在当前财年与变更冻结窗口之内。由于运维需留出提前续期缓冲，100 天有效期实际上意味着约 每 90 天（每年 4 次） 续期一次。Web 服务器（NGINX/IIS）容易接入 ACME 自动化，但企业存量基础设施中大量长尾、非标准或“隐形”端点（如 FortiWeb、F5/Citrix NetScaler、ADFS、Exchange、Microsoft SQL Server、RDP、老旧网络设备控制台及自带密钥库的应用）仍依赖人工导入、服务重载与链校验，极易因人工遗忘或重载失败导致服务中断或安全检测设备静默失效（例如流量解密设备证书过期后无告警静默放行）。
+2. 为什么可能有较高经济价值？
+* 人力成本随周期呈倍数膨胀（官方与厂商测算锚点）：按 Codegic 在 2026-08-24 文章中的测算（假设每次续期含申请、安装、链更新、服务重载与验证耗时 1 小时，按每年 1,800 有效工时计）：
+   * 20 张证书：80 次/年，约 2 工作周
+   * 250 张证书：1,000 次/年，约 0.6 FTE
+   * 500 张证书：2,000 次/年，约 1.1 FTE
+   * 1,000 张证书：4,000 次/年，约 2.2 FTE
+   * 5,000 张证书：20,000 次/年，约 11 FTE （以上尚未计入私钥丢失、未重载、链不匹配、非工作时间变更窗口与过期故障响应。）
+* 硬合规驱动且不可豁免：只要使用公开信任 TLS 证书（DV/OV/EV），CA 必须按 SC-081v3 签发更短周期的证书；DigiCert 明确指出虽然单张年费不变，但人工重验与续期在 100 天周期下已不可持续。
+* 中小团队买不起重型 CLM：大型企业会采购 DigiCert Trust Lifecycle Manager、Keyfactor、Venafi 等昂贵平台，但拥有 50–500 个混合端点的中小企业、IT 外包商（MSP）及区域医疗/金融分支缺乏轻量级的“非 ACME 端点普查与脚本化补齐”方案。
+3. 我具体可以为谁做什么？
+* 目标客群：管理 50–1,000 张公共（及同步收紧的内部）TLS 证书的中小企业 IT/SecOps 团队、MSP（托管服务提供商），以及依赖 ADFS/Exchange/SQL/RDP/F5/FortiWeb 的传统行业 IT 部门。
+* 最小交付物（Data/Intelligence + 轻量自动化脚本模板）：
+   1. 只读 TLS 端点与到期/签发周期扫描报告：扫描外部域名、内网端口（443/636/1433/3389/管理口），识别仍处于 398 天遗留周期、将在 2027-03-15 后被迫切入 100 天循环的存量端点，标记未支持 ACME 的高危设备与“隐形”RDP/SQL/ADFS 证书。
+   2. 手工续期 FTE 成本与变更窗口压力测算表：按客户真实证书数量与类型，拆解 2027（100 天）与 2029（47 天）的工作量拐点。
+   3. 分型自动化路线图：哪些可直接切 ACME/ARI，哪些需通过 SSH/WinRM/厂商 API 脚本桥接，哪些老旧设备应置入反向代理后方或纳入淘汰清单。
+* 定价假设（待验证商业假设）：面向 MSP 或中小企业的固定价“100 天合规就绪体检包” $499–$1,200，或基于开源脚本的月度轻量监控订阅（非托管私钥）。
+4. 下一步怎样低成本验证？
+1. 制作一个可一键运行、只输出报告不碰私钥的 TLS 100-Day Readiness 静态扫描与工时测算工具/模板（基于现有 SSL 扫描逻辑导出 JSON/CSV 与 FTE 测算页），重点标注非标准端口（RDP/SQL/Exchange）与剩余有效期分布。
+2. 在 MSP 社区（r/msp、r/sysadmin）及中文运维社区（V2EX、掘金）发布“2027-03-15 百日证书倒计时：盘点那些不能直接跑 Certbot 的存量设备”案例指南。
+3. 收集 ≥5 家团队或 MSP 反馈其最难自动化的 top-3 设备/系统清单及愿否为一次性普查报告付费。
+5. 关键事实与证据来源（已全文读取）
+* DigiCert 官方博客（2025-05-16）：TLS Certificate Lifetimes Will Officially Reduce to 47 Days — 确认 CA/B Forum Ballot SC-081v3 于 2025-04-11 表决通过，以及 200 天（2026-03-15）、100 天（2027-03-15）、47 天/DCV 10 天（2029-03-15）的官方时间表与年度订阅不因换签次数加价的说明。
+* Codegic（2026-08-24）：100-Day TLS Certificates Arrive March 2027: What Changes — 确认大多数团队误盯 2029 年而忽略 2027-03-15 节点、提供完整续期工时/FTE 测算表，并点出 FortiWeb、ADFS、SQL Server、Exchange、RDP 等最易遗留手工续期与引发故障/静默失效的端点类型。
+6. 未知项与待 Researcher 核实
+* 待核实：不同行业中小客户中，真正无法用 ACME 或云托管证书（ACM/Cloudflare）替代的“非标准端点”占比究竟有多高。
+* 未知：客户对纯外部/内网盘点体检的付费意愿、国内信创/国产 CA 与企业内部 ADCS 是否在 2027 同步压缩生命周期（unknown）。
+* 风险提示：若业务延伸至代管私钥或自动下发生产证书，将显著拉高安全责任与售后负担，建议严格限定在“只读发现 + 路线图 + 客户自跑脚本”。
+7. 结构化 YAML
+id: IBF-20261218-TLS100Day-2027Deadline-NonACMEAudit
+sensor: installed-base-friction@0.2
+run_date: "2026-12-18"
+timezone: Asia/Shanghai
+lead_status: LEAD
+research_eligible: true
+asset_type: pki_tls_certificate_infrastructure
+target_asset: "Non-ACME legacy TLS endpoints (ADFS, Exchange, SQL Server, RDP, F5/FortiWeb, appliances)"
+friction_type: standards_mandated_lifecycle_compression
+hard_deadlines:
+  d200_live: "2026-03-15"
+  d100_effective: "2027-03-15"
+  d47_effective: "2029-03-15"
+participation_mode: data_intelligence_audit
+low_capex: true
+no_inventory: true
+support_burden: low
+evidence_urls:
+  - "https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days"
+  - "https://www.codegic.com/100-day-tls-certificates-march-2027/"
+market_size_usd: null
+willingness_to_pay_verified: false
+competitor_anchor_note: "Enterprise CLM vendors (DigiCert TLM, Codegic PKI Insights) target full lifecycle platforms; standalone SMB/MSP non-ACME inventory pricing is unverified."
+

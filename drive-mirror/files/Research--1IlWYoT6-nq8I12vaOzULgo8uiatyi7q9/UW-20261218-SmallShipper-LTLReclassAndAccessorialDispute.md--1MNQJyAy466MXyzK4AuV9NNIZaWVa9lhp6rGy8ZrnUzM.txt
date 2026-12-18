@@ -1,0 +1,58 @@
+﻿UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute
+* Source Signal IDs: UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute
+* Source Signal References:
+   * Signal ID: UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute | Generated At: 2026-12-18T00:45:00+08:00 | 来源 Task Version: uneconomic-work@0.1 | Source File URL: UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute.md | Source File Modified At: 2026-12-17T16:38:08.686Z
+|---|---|---|* Research Level: R2 — Economic Underwriting
+   * Stage Result: HYPOTHESIS_READY
+   * Final Status: HYPOTHESIS_READY
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-18T17:22:37+08:00
+   * Role Spec Status: reviewed
+Unknown Ledger
+   * Known:
+   * 传统绩效计费货运审计机构设有高准入门槛：ProfitLoss Recovery 公开要求 LTL/TL 年运费支出最低 $500,000（小包裹 $250,000），行业常规抽成 40%–50%。
+   * 美国国内 LTL 货运账单典型误差率为支出的 3%–6%（GoFreight 综合参考 3%–10%），单笔常见复称/附加费误差 $40–$150，NMFC 等级误分类常致费率高出 20%–40%；人工每张账单耗时 5–15 分钟，内部专职审计需月均 ≥500 张账单才经济。
+   * 年 LTL 支出 $200,000 的中小货主，按 3%–6% 误差率折算潜在年漏损约 $6,000–$12,000。
+   * 新兴 AI 审计代理 TransportOne Penny（2026-11 博客核实）已存在，采用 30% gainshare、30 天内上线模式，主要切入付前审计。
+   * Unknown:
+   * 自助上传证据包在各全国/区域 LTL 承运商门户的实际申诉通过率，以及客户愿意按批固定收费（$29–$49/批）还是月订阅（$99/月）付费。
+   * Decision-Critical Unknown:
+   * 在年 LTL 支出 $15,000–$400,000 的长尾中小货主样本中，无需复杂电话谈判即可靠 BOL/POD/尺寸照片通过的"硬错误"占比与单客 CAC 回收期。
+Gate Checks
+   * Money: 通过。中小货主每年真实流失 $6,000–$12,000 级别的超额运费/附加费（以 $200k 年支出计），且已有 30%–50% 绩效分成定价锚点。
+   * Mechanism: 通过。单笔 $40–$150 误差与 5–15 分钟人工多文档比对（Quote/BOL/POD/发票/NMFC 密度表）使小额账单经济倒挂；多模态 AI/OCR 可将比对压缩至秒级并大幅压低准入门槛。
+   * Persistence: 通过。美国国内 LTL 承运商（XPO、OD、Estes、ABF、Saia 等）附加费与 NMFC 密度重分类规则高度复杂且各异，跳过申诉会导致错误重复发生。
+   * Capture: 通过。传统机构拒绝 <$500k/年客户，而 Penny 等企业级 AI 审计仍以 30% gainshare + 30 天实施切入；1–3 人团队可以「自助上传历史 PDF/CSV + 即用型申诉证据包」轻资产切入长尾客群（零仓储、零垫资、零重客服）。
+Evidence
+   1. ProfitLoss Recovery 官网（accessed 2026-12-18）— 明确列示 LTL/TL/Intermodal 最低年支出门槛 $500,000。
+   2. ShipStation LTL Accessorial Fees（2026-10-30）— 确认附加费占比可达基础+燃油的 ~43%，并给出完整申诉对账单据清单。
+   3. GoFreight Freight Audit 指南（accessed 2026-12-18）— 3%–10% 账单含错、人工 5–15 分钟/张、第三方抽成 40%–50%、专职审计门槛 ≥500 张/月。
+   4. Direct Recovery Solutions Freight Audit（accessed 2026-12-18）— LTL 误差率 3%–6%、NMFC 误分类致费率高 20%–40%、回溯窗口 18–24 个月。
+   5. TransportOne Penny 博客（2026-11-12）— 证实 AI 审计产品采用 30% gainshare 与 <30 天上线节奏，验证市场付费意愿的同时也构成直接竞品参考。
+Counter Evidence
+   1. AI 竞品已出现：TransportOne Penny 已切入 AI 货运账单与附加费审计（30% gainshare），若其后续取消实施周期与最低支出门槛，将挤压自助工具定价空间。
+   2. 数据完整度依赖客户：若中小货主缺乏原始托盘尺寸照片或完整 BOL，重分类争议通过率将明显低于供应商宣称的 92%。
+   3. 单客回款金额偏小：年支出 $15k–$50k 的极小货主年潜在追回额仅 $450–$3,000，需精准锁定 $100k–$400k 区间以覆盖获客成本。
+Opportunity Hypothesis
+   * Opportunity Hypothesis: 面向年 LTL 支出 $100k–$400k 中小货主的轻量自助账单核对与承运商申诉证据包工具
+   * Source Signal IDs: UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute
+   * Source Signal References:
+   * UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute | Generated At: 2026-12-18T00:45:00+08:00 | uneconomic-work@0.1 | 源文件 | Modified At: 2026-12-17T16:38:08.686Z
+   * Money: 年 LTL 支出 $100k–$400k 货主每年被错收的 3%–6% 复称、重分类与未发生附加费（约 $3,000–$24,000/年/户），此前因低于 $500k 审计门槛而被迫放行。
+   * Mechanism: 多模态 AI/OCR 自动对齐 Quote、BOL、POD、尺寸/照片与最终发票，秒级输出异常清单与符合承运商字段的申诉证据包，消除 5–15 分钟/张的人工比对倒挂。
+   * Capture: 轻资产自助上传 SaaS / 按批审计包（$49–$99/批或 $99/月），不介入资金托管与重型 TMS 实施，聚焦长尾货主。
+   * Durability: LTL 多文档对账与 NMFC 分级规则长期存在且高度非标，未提出争议即付款会导致同一附加费错误在后续周期反复出现。
+   * Evidence: 见上方 Evidence 1–5。
+   * Counter Evidence: 见上方 Counter Evidence 1–3。
+   * Critical Unknown: 中小货主真实 LTL 账单样本中"纯文档即可通过"的硬错误占比及自助提交申诉后的实际回款率。
+   * Falsification: 若实测 50 票中小货主真实样本中可追回硬错误率 <1%，或纯文档证据包通过率 <40%，或 Penny 以零门槛低价直接覆盖该客群，则推翻本假设。
+   * Next Test: 向 5–10 家年 LTL 支出 $100k–$400k 的电商/制造客户免费收取近 90 天 PDF 发票与 BOL/POD 样本，用半自动脚本跑出异常账本并跟踪客户自助提交后的回款结果。
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-18T17:22:37+08:00
+   * Role Spec Status: reviewed
+Stop Reason
+已满足停止条件 2（四 Gate 均已获充分依据支持）与 3（剩余关键未知需真实账单样本与提交回款数据验证）。
+Hypothesis Space Update
+   * What became more likely: $100k–$400k/年 LTL 货主处于传统 $500k 门槛与企业级 AI 审计之间的明确真空地带。
+   * What became less likely: 极低支出（<$50k/年）货主能支撑高获客成本的独立 SaaS 订阅。
+   * What did we rule out: 排除需要资金托管或重型 TMS 集成的路线，限定在自助上传与证据包生成。
