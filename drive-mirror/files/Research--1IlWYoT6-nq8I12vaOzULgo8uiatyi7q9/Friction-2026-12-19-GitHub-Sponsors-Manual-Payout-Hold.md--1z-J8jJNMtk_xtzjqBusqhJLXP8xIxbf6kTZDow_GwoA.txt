@@ -1,0 +1,38 @@
+﻿Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold（增量复核）
+* Source Signal IDs: Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold（关联既有同事件信号：Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold）
+* Source Signal References:
+   * Signal ID: Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold | Generated At: 2026-12-19T09:37:00+08:00 | 来源 Task Version: friction-sensor@0.2.1 | Source File URL: Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold.md | Source File Modified At: 2026-12-19T01:38:15.133Z
+|---|---|---|既有已判定研究：Friction-2026-12-16-GitHub-Sponsors-Manual-Payout-Hold.md（2026-12-16T17:45:45+08:00，R2 / KILL）
+   * Research Level: R2 — Incremental Check
+   * Stage Result: KILL（维持 2026-12-16 判定，不重跑整套 R2）
+   * Final Status: KILL
+   * Task Version: researcher@0.2.2
+   * Generated At: 2026-12-19T17:36:00+08:00
+   * Role Spec Status: reviewed
+增量说明
+来源文件注明「首次试跑，无历史 Signal 索引」，因此重复上报了 2026-12-14 由 Tadhg Lewis 公开的同一事件（A$750 延迟 131 天、13 位开发者公开延迟/未付 >A$5,553、HN 50888574 及已修复的 fee-swap Bug）。
+Unknown Ledger
+   * Known:
+   * 2026-12-14 报告后，GitHub 工作人员已于同日承认存在 manual review backlog 并开始排查处理；2026-12-15 GitHub 邮件回复 Tadhg Lewis「We'll follow up as we learn more」。
+   * 独立第三方博客 DEV.to 2026-12-14 与 iMasters 2026-12-14 汇总了相同案例清单及 Stripe Connect 90 天持有期冲突（美国 2 年、泰国 10 天、多数地区 90 天），并建议开发者自行配置免费脚本检测 + 挂载备选赞助平台。
+   * Unknown:
+   * GitHub 内部究竟还有多少存量未建单账户仍停留在 manual 拨款模式。
+   * Decision-Critical Unknown:
+   * 外部 1–3 人团队是否仍无权限解除 GitHub 内部 Stripe Connect manual 冻结（是，结论未变）。
+Gate Checks（增量核验）
+   * Money: 未通过（受影响个人开发者为被欠款方，缺乏为第三方拨款监控工具付费的预算）。
+   * Mechanism: 未通过（仅 GitHub Support 可切换 Stripe Connect manual 状态）。
+   * Persistence: 未通过（单平台内部审核积压，GitHub 已公开承认并介入处理，同批次 fee-swap Bug 亦已 24 小时修复）。
+   * Capture: 未通过（外部团队无可控节点，且开源维护者可免费切至 Open Collective / Liberapay / Polar 或用免费脚本自查）。
+Evidence & Counter Evidence
+   1. Tadhg Lewis 原始报告（2026-12-14，含 2026-12-15 更新）— 新增确认 GitHub 邮件跟进，但未改变单平台内部工单属性。
+   2. GitHub Discussion #180328 与 HN 50888574（2026-12-14）— 确认 GitHub 官方已承认积压并排查未建单账户。
+   3. GIGAZINE 2026-12-15 与 Vapor.town 2026-12-14 — 交叉验证独立 fee-swap bug（<20 人、<$20,000）已快速修复。
+Stop Reason
+同事件重复观察（新观察键），经增量查核（2026-12-14 至 2026-12-19）无任何足以推翻 2026-12-16 KILL 判定的新证据，维持 KILL。
+Resume Condition
+N/A（Final Status 为 KILL）。
+Hypothesis Space Update
+   * What became more likely: 社区已通过免费检测脚本 + 切换备用赞助平台消化该风险。
+   * What became less likely: 存在可针对 GitHub Sponsors 人工审核积压构建独立付费工具的机会。
+   * What did we rule out: 排除因传感器无历史索引重报同一事件而重开整套 R2。

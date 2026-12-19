@@ -1403,6 +1403,20 @@
       "source_status": "present"
     },
     {
+      "id": "1BzR7XYERE9IGSyrm0rYkSsGQmcXAYRGDPFZRfmsn2Ng",
+      "title": "Execution-Receipt-20261219.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-19T09:38:53.299Z",
+      "drive_url": "https://docs.google.com/document/d/1BzR7XYERE9IGSyrm0rYkSsGQmcXAYRGDPFZRfmsn2Ng/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261219.md--1BzR7XYERE9IGSyrm0rYkSsGQmcXAYRGDPFZRfmsn2Ng.txt",
+      "sha256": "a2406a8cfc712d97f7deb46fedba89f0bfaa97901fbb0e82c848e81d68be764a",
+      "source_status": "present"
+    },
+    {
       "id": "1C1wt-p6W6R0TGsHUxUKvcH89qZb-4fgEXuY1QyGjlRY",
       "title": "Research-Business-20261023-visa-b2b-embedded-payment-toll.md",
       "folder_path": [
@@ -6310,6 +6324,20 @@
       "source_status": "present"
     },
     {
+      "id": "1z-J8jJNMtk_xtzjqBusqhJLXP8xIxbf6kTZDow_GwoA",
+      "title": "Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-19T09:38:00.797Z",
+      "drive_url": "https://docs.google.com/document/d/1z-J8jJNMtk_xtzjqBusqhJLXP8xIxbf6kTZDow_GwoA/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold.md--1z-J8jJNMtk_xtzjqBusqhJLXP8xIxbf6kTZDow_GwoA.txt",
+      "sha256": "094393b8f257842f184ce48638e3d2f3e5310922ead6001c501a19068d3b304d",
+      "source_status": "present"
+    },
+    {
       "id": "1z-W3V-uvOzV5j_FK0ukDnjCRrsibEc-ltDbEGhUfxN8",
       "title": "IBF-20261218-PostgreSQL14-ManagedExtendedSupport-CostAudit.md",
       "folder_path": [
@@ -6367,5 +6395,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-19T03:28:34.505563+00:00"
+  "last_changed_at": "2026-12-19T12:29:52.717293+00:00"
 }
