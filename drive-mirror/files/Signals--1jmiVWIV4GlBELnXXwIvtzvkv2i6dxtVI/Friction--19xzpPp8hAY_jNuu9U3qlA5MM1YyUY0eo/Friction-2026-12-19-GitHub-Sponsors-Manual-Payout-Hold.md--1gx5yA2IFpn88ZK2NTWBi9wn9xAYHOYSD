@@ -1,0 +1,23 @@
+Signal ID: Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold
+Type: Friction
+What Changed: GitHub Sponsors（开源开发者赞助平台）持续出现已批准账户被静默锁定在 manual payout 模式，导致赞助款项在超过官方 60 天 Terms of Service 窗口后仍未自动打款；2026 年 12 月中旬因公开投诉与 Hacker News 热帖被广泛报道，GitHub 承认存在 manual review backlog。同时存在独立的 one-time sponsorship fee-swap bug（已快速修复）。
+Friction: Payment / Payout / Manual review hold。赞助者已成功付款，资金进入 Stripe Connect，但 GitHub 侧未触发自动 payout，账户无通知地停留在 manual payout pending review 状态；仪表盘显示无 estimated next payout，支持工单常被忽略。
+Money: 开源项目维护者（已接受赞助的开发者）损失已支付的赞助收入。赞助者已为支持开源付费，但款项未顺利流向维护者。损失类型：failed/delayed transaction（收入延迟或未收到）、labor cost（反复开票、公开跟进、联系支持与 Stripe）。已知公开跟踪金额至少 A$5,553（约 13 名开发者），实际可能更高；单例包括 A$750 延迟 131 天、组织数千美元延迟 105–116 天、约 $1,000–$2,000 未付案例。未知精确总规模。
+Evidence:
+1. Tadhg Lewis 原始报告（2026-12-14）：自身 A$750 赞助于 2025-07-24 发起，131 天后才在支持跟进后到账；支持回复确认“profile remained on manual payouts pending a manual review”；跟踪至少 13 名开发者类似问题，公开金额 >A$5,553。https://tadhglewis.dev/github-sponsors-not-paid/ 及 GitHub Discussion #180328。
+2. GitHub Community Discussions（多条，如 #180328、#187512、#208563）：开发者报告 Stripe 确认账户为 manual、GitHub 需触发 payout、仪表盘无估计日期、支持无响应；Serial Labs 组织案例首笔赞助 2025-11-06，105+ 天后仍未发起，后经第二工单修复。https://github.com/orgs/community/discussions/180328 等。
+3. Hacker News 讨论与报道（2026-12-14 前后）：帖子获高互动；GitHub 工作人员（Cassidy Williams 等）在评论中承认“backlog in those reviews delayed some GitHub Sponsors payouts”，并表示正在处理包括未联系支持的维护者。https://news.ycombinator.com/item?id=50888574。
+4. 独立 fee-swap bug 报道（2026-12-10–12）：OpenFreeMap 维护者 Zsolt Ero 报告 one-time 赞助被记为费用（$1,000 捐赠仅收到约 $60 或 $0），GitHub 确认 <20 名维护者、<$20,000 受影响并已修复退款。https://techradar.com 相关报道及开发者博客。
+Mechanism: 赞助资金进入 Stripe，但 GitHub 的 entitlement/payout 逻辑依赖人工 review 与状态切换；账户在 probation 或 integrity review 后未自动转为 automatic payout，且无主动通知。支持响应依赖公开升级，导致钱流在“已支付”与“已收到”之间结构性卡顿。推断：manual review 流程设计与 backlog 处理不足是根因（GitHub 已部分承认）。
+Current Workaround: 维护者开 GitHub Support ticket、在 Community Discussions 公开投诉、联系 Stripe 确认 manual 状态、在 X/HN 升级。成本：数周至数月时间投入、机会成本（资金被占用）、部分案例最终到账但严重延迟。依据：多条原始讨论与 Lewis 汇总。
+Payer: 主要是受影响的开源维护者（通过时间成本）和赞助者（信任受损可能减少未来赞助）。消除摩擦的潜在付费方：GitHub 自身（修复流程以降低支持成本与声誉风险）；第三方审计/监控工具提供商（维护者或赞助组织为可见性付费）；替代赞助平台。依据：现有公开投诉规模与 GitHub 对病毒式事件的快速响应。
+Economic Effect: revenue（延迟/未收到的赞助收入）、labor/time（支持跟进）、failed transaction（payout 未发起）、潜在 churn（维护者减少对平台依赖或赞助者信任下降）。
+Friction Value: 频率 ≈ 已知至少 13+ 公开案例（自 2025 年起，2026 年持续），实际未知但高于公开数；单次经济影响 ≈ 数百至数千美元延迟（已知案例 A$750、$1k+、组织数千）；可回收比例 ≈ 高（多数经投诉后到账，但延迟成本不可回收）。依据：Lewis 跟踪表与社区讨论。精确频率与总损失未知。
+Persistence: Structural。依据：问题自 2025 年报告以来持续，GitHub 承认 manual review backlog，账户可静默锁定且需人工干预；非单次 bug（fee-swap 已修，但 manual hold 模式独立存在）。
+Next Question: 当前仍有多少账户处于 manual payout 且超过 60/90 天未发起 payout？GitHub 是否已系统扫描并主动释放所有 backlog，还是仍依赖投诉？Stripe Connect 持有期与 GitHub ToS 的实际合规差距有多大？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-19T09:37:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-12 至 2026-12-19（Asia/Taipei），基于最新可核实公开资料（Tadhg Lewis 2026-12-14 报告及同期讨论）。首次试跑，无历史 Signal 索引。
+无法访问的平台：无特别限制；主要依赖 Web、GitHub Discussions、Hacker News、X。

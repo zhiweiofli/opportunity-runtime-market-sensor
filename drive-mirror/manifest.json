@@ -1274,6 +1274,21 @@
       "source_status": "present"
     },
     {
+      "id": "1BFGD750sbzkcMDOAYvncHvZ1z-Ay5ZeuZdt9O5eK-VU",
+      "title": "Business-20261219-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-19T01:18:24.140Z",
+      "drive_url": "https://docs.google.com/document/d/1BFGD750sbzkcMDOAYvncHvZ1z-Ay5ZeuZdt9O5eK-VU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261219-no-signal.md--1BFGD750sbzkcMDOAYvncHvZ1z-Ay5ZeuZdt9O5eK-VU.txt",
+      "sha256": "5b99c66436eae818d833f27acbfff0ea3468443625b59aa05eacae593fdb6ee9",
+      "source_status": "present"
+    },
+    {
       "id": "1BGWMQaXXtLy5pAMzswzJOXQHfp0vMBBP_4BIXqRMvFo",
       "title": "IBF-20261106-Atlassian-JCMA-JSM-AssetsRelationalSchemaLoss.md",
       "folder_path": [
@@ -4626,6 +4641,21 @@
       "source_status": "present"
     },
     {
+      "id": "1gx5yA2IFpn88ZK2NTWBi9wn9xAYHOYSD",
+      "title": "Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-19T01:38:15.133Z",
+      "drive_url": "https://drive.google.com/file/d/1gx5yA2IFpn88ZK2NTWBi9wn9xAYHOYSD/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold.md--1gx5yA2IFpn88ZK2NTWBi9wn9xAYHOYSD",
+      "sha256": "2a7874ab40907e4f39af607daf4df769ca094ecae40c78105a8d29a7ef1869ba",
+      "source_status": "present"
+    },
+    {
       "id": "1hIs1VRai_pMyQciNY_qxvHEQI8El4bdt",
       "title": "Friction-2026-11-15-stripe-webhook-provisioning-leak.md",
       "folder_path": [
@@ -6337,5 +6367,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-18T12:33:22.784484+00:00"
+  "last_changed_at": "2026-12-19T03:28:34.505563+00:00"
 }

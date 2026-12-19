@@ -1,0 +1,39 @@
+﻿Business Sensor Report — 2026-12-19
+属性
+	详情参数
+	Verdict
+	NO_SIGNAL
+	Role / Version
+	business-sensor@0.2.1
+	观察窗口 (Asia/Taipei, UTC+08:00)
+	2026-12-12 09:17:14 至 2026-12-19 09:17:14
+	生成时间 (Asia/Taipei, UTC+08:00)
+	2026-12-19T09:17:14+08:00
+	输出目录
+	Opportunity Runtime/Signals/Business/
+	1. 结论摘要
+本轮观察窗口（重点检索 2026-12-18 至 2026-12-19 新增定价、计费、抽成、预算迁移及平台商业规则变化）共评估 5 类候选事件，均未同时满足 Business Sensor 五项准入闸门（一层金钱证据、非单一新闻、结构性变化、持续性、3–5 人小团队可承接路径）。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 候选事件评估与排除原因
+A. Watch（持续观察）
+* 近期已公告待生效节点（持续追踪）
+   * Gemini 3.8 Flash 12-31 优惠期结束节点（恢复 $1.50 / $7.50 费率）。
+   * OpenAI 自助微调停服倒计时（2027-01-14 停用 gpt-4o/gpt-4.1 微调推理） 与 Google Gemini Agent 团队方案官方定价。
+B. Ignore（已排除）
+* Google Gemini Helium 发布与定价（2026-12-18）
+   * 事实摘要：据 CellCog 2026-12-18 拆解 与 Fello AI 报道，Google 于 2026-12-18 在 AI Studio、Gemini API 及 Gemini 应用正式发布 Gemini Helium 取代 Gemini 4 Hydrogen，标准定价维持 $1.50 输入 / $7.50 输出（每 1M tokens），Flex/Batch 为 $0.75 / $3.75，Priority 为 $2.70 / $13.50，缓存输入 $0.075。
+   * 排除原因：属于同价位（$1.50 / $7.50）模型一对一迭代替代，未产生新的收费节点或结构性成本曲线突变。
+* Anthropic Claude Code 与 Enterprise 现行定价核验（2026-12-18）
+   * 事实摘要：OptScale 2026-12-18 指南 与 GoSearch 核验 汇总了 Anthropic 既有价目（Pro $20/月、Max $100/月、Ultra $200/月、Team Standard $20/$25 席位、Team Premium $100/$125 席位、Enterprise $20/席位年付 + API 用量，20 席位起），并提及 2026-12-07 起购买的 usage credits 有效期为 12 个月。
+   * 排除原因：属于第三方既有价目整理与用量测算（Level 3 资料），窗口内无新增官方调价或结算结构变化。
+* OpenAI API 与 GitHub Copilot 模型价目快照（2026-12）
+   * 事实摘要：BenchLM OpenAI API 价格表 与 LiteLLM GitHub Copilot 模型清单 汇总了现行模型单价（如 GPT-6.3 Astra $8/$40，12-11 生效；GPT-6.2 Sol $2/$10；GPT-6 Luna $0.10/$0.50）。
+   * 排除原因：属于既有费率快照，无 2026-12-18 至 2026-12-19 新增商业变动。
+* AWS 常规基础设施更新（2026-12-18）
+   * 事实摘要：AWS 发布 RDS for Oracle 支持 2026 年 12 月推荐补丁集 与 EC2 G7 实例扩展至更多区域。
+   * 排除原因：属于常规补丁维护与算力实例地域扩展，无新增定价模型或外部收费节点。
+* 实体电商退货政策与工业建材调价（2026-12-18 生效）
+   * 事实摘要：Genbook Amazon 假日退货政策指南 涉及 2026-12-18 生效的卖家自发货退货规则；United Pipe 宣布自 2026-12-18 起上调金属支架（strut）目录价。
+   * 排除原因：属于实体电商退货与工业五金建材调价，不符合软件/AI 轻资产与非重线下偏好约束。
+3. 五项准入闸门核验结论
+* 一层金钱证据：2026-12-18 至 2026-12-19 未见软件、云服务或 AI 平台发布新的一手收费入口、抽成变化或超预期付费迁移。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：本轮候选项均不满足全部五项闸门，维持 NO_SIGNAL 判定。
