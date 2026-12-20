@@ -1,0 +1,33 @@
+﻿Execution-Receipt-20261220
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-20T17:54:39+08:00 (Asia/Taipei)
+* Batch Cutoff: 2026-12-20T17:54:39+08:00 (Asia/Taipei)
+* Prior Baseline: Execution-Receipt-20261219.md（截至 2026-12-19T17:36:00+08:00，累计 168 笔不重复底层事件 / 169 个独立 Signal ID / 171 笔观测）
+目录读取覆盖
+* Signals 根目录（Signals）：已核查 modifiedTime > '2026-12-19T01:00:00Z'，无新增文件。
+* Business 输入目录（Business）：已核查 modifiedTime > '2026-12-19T01:00:00Z'，发现 1 份新 NO_SIGNAL 报告（Business-20261220-no-signal.md）及上轮已排除的 Business-20261219-no-signal.md。
+* Friction 输入目录（Friction）：已核查 modifiedTime > '2026-12-19T01:00:00Z'，发现 1 份新观察键文件（Friction-2026-12-20-GitHub-Sponsors-Payout-Friction.md，系 2026-12-16 与 2026-12-19 已 KILL 同一事件的第 3 次重报）及上轮已处理的 Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold.md。
+* Market 输入目录（Market）：完整列举，目录为空（0 份文件）。
+* Research 输出目录（Research）：已核查并读取 Execution-Receipt-20261219.md。
+本轮摘要
+* 本轮新增观察键数: 1 笔（同事件第 3 次重报，无全新独立事件）
+* 本轮判定结果:
+   * KILL（跳过重搜、维持既有同事件判定）: 1 笔
+   * HYPOTHESIS_READY: 0 笔
+   * BLOCKED: 0 笔
+* 等待恢复（延续自 2026-12-17）:
+   * Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md（仍缺具名课程平台与官方 API 退休公告原文 URL，恢复条件未满足，本轮不重搜）
+* 排除项（Operational Non-Signal）:
+   * Business-20261220-no-signal.md（business-sensor@0.2.1，2026-12-20T09:46:06+08:00，Verdict: NO_SIGNAL）
+* 已处理跳过: 上轮已处理的 Friction-2026-12-19-GitHub-Sponsors-Manual-Payout-Hold.md 与已排除的 Business-20261219-no-signal.md。
+* 待核对历史或冲突 / 待保存 / 剩余项 / 失败: 无
+* 累计覆盖总计: 168 笔不重复底层事件（170 个独立 Signal ID） / 172 笔观测（截至 2026-12-20T17:54:39+08:00）
+本轮输出清单
+1. Friction-2026-12-20-GitHub-Sponsors-Payout-Friction — KILL（重复观察 / 维持 2026-12-16 判定）
+   * 来源：Friction-2026-12-20-GitHub-Sponsors-Payout-Friction.md（2026-12-20T09:37:00+08:00）
+   * 既有同事件判定：2026-12-16 报告 / 2026-12-19 复核
+   * 本轮增量记录：Friction-2026-12-20-GitHub-Sponsors-Payout-Friction.md
+备注
+* 所有 Signals 原始输入文件均维持唯读、未修改。
+* 强烈建议为 friction-sensor@0.2.1 接入历史 Signal/事件去重索引（已连续 3 次上报 GitHub Sponsors 同一事件）。

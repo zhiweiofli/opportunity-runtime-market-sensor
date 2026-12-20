@@ -633,6 +633,20 @@
       "source_status": "present"
     },
     {
+      "id": "14-oXr_s-v5DO6aelPyBNscDM3XWneJMqWxHeIJOC7rE",
+      "title": "Execution-Receipt-20261220.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-20T09:56:43.997Z",
+      "drive_url": "https://docs.google.com/document/d/14-oXr_s-v5DO6aelPyBNscDM3XWneJMqWxHeIJOC7rE/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261220.md--14-oXr_s-v5DO6aelPyBNscDM3XWneJMqWxHeIJOC7rE.txt",
+      "sha256": "03d525b3d99d2e1bd1b702a9fa2256ce8590d131f65790ca56a6added37cb891",
+      "source_status": "present"
+    },
+    {
       "id": "14EMwf5m-08co-jzHGRnmcAyNnme6J01d5oc-SeXoVp8",
       "title": "Execution-Receipt-20261210.md",
       "folder_path": [
@@ -2743,6 +2757,20 @@
       "drive_url": "https://docs.google.com/document/d/1QLV1yFIL50r4mQek-2hgWp0QwPgZDPeDthG7UmG6sJI/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-Friction-20261117-paid-not-provisioned.md--1QLV1yFIL50r4mQek-2hgWp0QwPgZDPeDthG7UmG6sJI.txt",
       "sha256": "4ad6b286ed76e7fde3680eab3fd7445dbb7447ecf43ff7affe6259992bceb26c",
+      "source_status": "present"
+    },
+    {
+      "id": "1QM-MhQzZSXsCjwWjSGcAepV2AkYV03mJpquSd9Hp2TM",
+      "title": "Friction-2026-12-20-GitHub-Sponsors-Payout-Friction.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-20T09:56:11.223Z",
+      "drive_url": "https://docs.google.com/document/d/1QM-MhQzZSXsCjwWjSGcAepV2AkYV03mJpquSd9Hp2TM/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-20-GitHub-Sponsors-Payout-Friction.md--1QM-MhQzZSXsCjwWjSGcAepV2AkYV03mJpquSd9Hp2TM.txt",
+      "sha256": "36592b389d9a6c4ea3901be0f3f5dbfb0ffedf4a13097186ffd1d86b7a498860",
       "source_status": "present"
     },
     {
@@ -6425,5 +6453,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-20T03:29:25.996822+00:00"
+  "last_changed_at": "2026-12-20T12:31:18.593478+00:00"
 }
