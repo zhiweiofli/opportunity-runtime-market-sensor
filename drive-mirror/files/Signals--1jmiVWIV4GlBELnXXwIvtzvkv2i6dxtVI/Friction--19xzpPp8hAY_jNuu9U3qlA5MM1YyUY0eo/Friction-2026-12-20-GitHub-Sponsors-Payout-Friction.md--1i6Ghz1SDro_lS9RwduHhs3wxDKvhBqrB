@@ -1,0 +1,26 @@
+Signal ID: Friction-2026-12-20-GitHub-Sponsors-Payout-Friction
+Type: Friction
+What Changed: GitHub Sponsors 已有赞助付款流程在 2026 年 12 月出现两类公开摩擦：其一为一次性赞助金额与手续费被错误记账（部分被当作费用），其二为已批准账户被静默置于手动 payout 模式，导致超期未汇出。主要公开事件集中在 2026-12-10 至 2026-12-14。
+Friction: Payment / Manual operation。赞助款已由赞助者支付，但因账单 bug 或手动审核 backlog 无法按预期自动流向维护者。
+Money: 赞助者已为 GitHub Sponsors 一次性或持续赞助付款；维护者仍需手动跟进支持票、社区讨论与公开渠道才能触发或确认汇出。关联 failed transaction 与延迟现金流入。GitHub 官方称一次性 bug 影响少于 20 名维护者、总额略低于 20,000 美元；另一位开发者公开追踪至少 A$5,553 涉及多名开发者的延迟或未付金额。精确总量与仍未解决个案未知。
+Evidence:
+1. Zsolt Ero（OpenFreeMap）2026-12-10 博客/讨论：一次性赞助被记为费用，例如组织 1,000 美元赞助仅汇出约 60 美元，个人赞助汇出 0；累计约 5,400 美元未达项目。GitHub 随后确认并修复。来源：TechRadar 2026-12-18/19 报道、The Register、GitHub 讨论及 Cassidy Williams / Ashley Wolf 公开回应。
+2. Tadhg Lewis 及相关社区讨论（#180328 等）：账户在审核后仍被置于 manual payout，首笔赞助延迟至 131 天；Lewis 追踪多名开发者类似情况，总额下限 A$5,553。GitHub 于 2026-12-14 左右承认 manual review backlog。来源：App Developer Magazine 2026-12-16、GIGAZINE、GitHub Community Discussions。
+3. GitHub 官方回应（Cassidy Williams 等）：一次性金额 bug 已修复，受影响款项已通过 Stripe 支付；manual review 存在 backlog，正在处理。来源：公开 X 与讨论回复。
+4. 多次独立社区讨论（如 #187512、#208563）显示相同 manual payout 模式，支持票长期无响应，直到公开跟进后才切换为自动。
+Mechanism: 赞助资金进入 GitHub / Stripe Connect 体系后，因账单逻辑错误或账户被留在 manual review 状态，自动 payout 未触发。维护者无法自行释放资金，必须依赖支持人工介入。推断：合规/反欺诈手动审核与工程 bug 叠加，阻断已收款项的及时分配。
+Current Workaround: 维护者开支持票、在 GitHub Community 发帖、在 X/Hacker News 公开跟进；部分在数周至数月后获得手动触发或模式切换。成本为时间（数天至数月跟进）与现金延迟；具体人力成本未知。依据为多篇公开讨论与报道中的时间线。
+Payer: 主要损失方为依赖 Sponsors 收入的开源维护者（收入延迟或暂时缺失）。潜在付费消除摩擦者可能是希望更可靠 payout 的维护者或平台本身，但目前证据显示用户以公开施压而非付费第三方工具为主。无明确第三方收费 workaround 报价。
+Economic Effect: failed transaction / revenue（维护者侧）/ time / labor。赞助者侧付款已完成，但接收方未及时获得资金。
+Friction Value: 频率——公开报告显示至少十余名维护者受 manual 问题影响，一次性 bug 少于 20 人；单次经济影响——个别案例数百至数千美元，累计公开追踪数千美元级别；可回收比例——一次性 bug 已大部分补发，manual 案例在跟进后多数解决，但回收需人工介入且延迟。精确频率与总损失未知，不编造。
+Persistence: Structural。manual review 作为完整性保护机制长期存在，且多次讨论显示账户可能被静默留在 manual 模式；一次性金额 bug 虽已修复，但类似记账与审核摩擦反复出现。依据为 2025 年起多条讨论与 2026-12 官方承认 backlog。
+Next Question: 当前仍有多少已批准 Sponsors 账户处于 manual payout 且超过 60/90 天未汇出？GitHub 是否已系统清除 backlog 并防止新账户被静默留在 manual 模式？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-20T09:37:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-13 至 2026-12-20（Asia/Taipei），实际使用资料截止至本轮搜索可核实的 2026-12-19/20 报道与讨论更新。已有 Signal 索引：输入标注为无，本轮未声称跨历史去重；Drive 目录中存在更早 Friction 文件，但未在本轮全文核对。
+
+无法访问或未深入的平台：部分完整 Hacker News 线程原文、所有支持票内部记录。本轮以公开 Web、GitHub Community Discussions 与新闻报道为主。
+
+未升级为 Opportunity。待人工确认后由 Researcher 评估。
