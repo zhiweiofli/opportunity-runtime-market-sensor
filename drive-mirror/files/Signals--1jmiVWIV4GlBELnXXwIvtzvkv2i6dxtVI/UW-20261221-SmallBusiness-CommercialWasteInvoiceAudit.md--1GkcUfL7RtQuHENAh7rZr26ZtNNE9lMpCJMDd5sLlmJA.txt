@@ -1,0 +1,101 @@
+﻿signal_id: UW-20261221-SmallBusiness-CommercialWasteInvoiceAudit
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: "截至2026年12月核实（P3 Cost Analysts现行公开准入门槛页、Stellar Waste 2026-08、JunkCrusher 2026-09指南及Reddit 2026-11用户反馈），北美商业垃圾与回收清运（Commercial Waste & Recycling）账单普遍叠加基础拖运费、燃油附加费、环境回收费（实为清运商利润项而非法定政府税费）、行政费以及缺照片/地磅单支撑的污染费（contamination）与超载费（overage），并常绑定自动续约（evergreen）条款。然而专业风险代理审计机构（如P3 Cost Analysts）明确设定年支出至少24,000美元的最低门槛，导致年支出低于24,000美元的单店餐饮、零售、小型办公楼与HOA无人代理核查。"
+money: "涉及北美大量年垃圾清运支出在2,400–20,000美元区间的独立餐饮店、小型零售、诊所/办公室及社区物业。P3 Cost Analysts公开披露其垃圾清运审计平均节省幅度达30%–40%（E1）；单笔无凭证污染费在用户反馈中常见38–44美元（E4）；若错过合同终止通知期触发自动续约或提前解约，在月费900美元、剩余24个月的场景下可能面临五位数违约退出成本（E3）。因单笔异常金额偏小且需逐行核对合同条款与账单，中小商户常默认自动扣款放行。"
+evidence:
+  - id: E1
+    source: "https://www.costanalysts.com/who-we-help/"
+    source_date: null
+    accessed_at: "2026-12-21T01:25:00+08:00"
+    fact: "全文读取（google:browse）：P3 Cost Analysts（版权标注2026）在首页明确列示风险代理成本审计的最低年支出门槛（Minimum Annual Spend）：Waste and Recycling为24,000美元/年（平均节省30%–40%），同时说明设置门槛的原因是确保自身与客户时间回报最大化（'best return on investment for our time and our clients' time'）。局限：仅为单家北美成本审计机构的公开准入线，未覆盖小型地方顾问报价。"
+  - id: E2
+    source: "https://www.stellar-waste.com/blog/waste-invoice-fees-explained"
+    source_date: "2026-08-28"
+    accessed_at: "2026-12-21T01:26:00+08:00"
+    fact: "仅读取搜索摘要（google:search，google:browse无法访问该页）：拆解商业垃圾清运发票全部常见收费项，明确指出环境/回收费（Environmental/recovery fee）通常是清运商利润项而非法定税费、行政费（Administrative fee）常在合同期内无通知新增且可协商减免、燃油附加费可能被错误套用于整张发票而非仅基础拖运费、污染费（Contamination）与超载费（Overage）常在缺少照片/日期/地磅单的情况下开出。局限：未读全文，待核验具体示例比例与谈判细节。"
+  - id: E3
+    source: "https://www.junkcrusher.com/post/how-to-lower-commercial-waste-hauling-fees"
+    source_date: "2026-09-28"
+    accessed_at: "2026-12-21T01:26:00+08:00"
+    fact: "仅读取搜索摘要（google:search，google:browse无法访问该页）：强调商业垃圾清运合同中的自动续约（Evergreen）条款、自动涨价、终止通知窗口与高额违约退出费（示例：月费900美元且剩24个月可导致五位数退出成本），建议每季度将账单逐行比对合同与地磅单并对任何无合同依据的附加费提出异议。局限：未读全文，待核验不同清运商通知窗口分布。"
+  - id: E4
+    source: "https://www.reddit.com/r/RichmondCA/comments/1xwf9w0/republic_services_garbage_collection_fee/"
+    source_date: "2026-11-14"
+    accessed_at: "2026-12-21T01:27:00+08:00"
+    fact: "仅读取搜索摘要（google:search）：多名用户反馈遭遇Republic Services收取38–44美元污染费及箱盖未合严罚款，其中一位用户称致电要求出示凭证后客服直接回复'未看到凭证，将为您退款'（'oh I dont see any proof so will refund you'），反映出明显的'不核查就扣款、查到凭证缺失即退'摩擦。局限：该帖偏向住宅/混合社区语境，未全文读取评论树，商业账户的污染费举证与退款规则需进一步核实。"
+mechanism: "事实：商业垃圾清运账单存在多达十余类浮动与隐性收费项（燃油、环境回收、行政、污染、超载、设备租赁等）及自动续约条款（E2, E3），传统专业审计机构因人工核对成本设定24,000美元/年的最低支出门槛（E1），而部分无凭证罚金在用户主动索要证据后可直接获退（E4）。推断：年支出2,400–20,000美元的单店小商户没有专人每季度逐行核对合同与历史PDF账单，也容易错过合同到期前的解约通知窗口。多模态AI可通过解析用户上传的历史12个月PDF发票与签约合同，自动抽出基价变动轨迹、燃油/环境费占基价比例、无凭证污染/超载费、未授权行政费以及自动续约/解约截止日，并生成《费用异常清单 + 致清运商凭证索要与退费函 + 解约日历提醒》，有望将人工需数小时的跨账单合同比对成本降至分钟级。"
+persistence: Structural
+next_question: "在年垃圾清运支出低于24,000美元的北美独立餐饮、零售与小型物业中，有多少比例的实际账单存在无合同依据的涨价/无凭证附加费，以及清运商对书面索证退费函的响应率如何？"
+task_version: uneconomic-work@0.1
+generated_at: "2026-12-21T01:28:00+08:00"
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: "年垃圾清运支出低于24,000美元的中小商户每季度核对商业清运合同与PDF账单（基价涨幅、燃油附加费计算基数、环境/行政费合规性、污染/超载费照片与地磅单凭证）并盯守自动续约终止窗口，对异常费用发起书面异议索赔"
+  structure: "微价值×海量 / 注意力瓶颈 / 规则遵从 / 厌恶工作"
+  abandoned_value: "按E1行业节省参考30%–40%测算，年支出10,000美元商户潜在优化空间可能达数千美元；单笔无凭证污染费常见38–44美元（E4）；错过解约窗口则触发高额续约锁定或违约金（E3）。实际中小商户净可回收均值Unknown。"
+  human_failure_reason: "传统风险代理审计机构明确排除年支出低于24,000美元的客户（E1），理由是小客户投入产出比不足以覆盖人工分析师时间；中小商户自身缺乏精力逐行对照多页合同与月度账单（E2, E3）。"
+ai_unlock:
+  changed_cost: "降低多月历史PDF发票与签约合同的逐行比对、浮动附加费基数拆解、异常涨价识别、到期提醒追踪及书面异议函起草的人工成本"
+  capability_basis: "PDF多模态结构化抽取（发票行项与合同条款）+ 合同基价/涨幅/附加费公式校验规则 + 异常退费/索证函自动生成（E2, E3）"
+  limitations: "1）若客户丢失原始签约合同或清运商属于市政特许经营（franchise）强制单一供应商，议价与可退空间会显著下降；2）书面异议发出后的电话/邮件追讨与复杂续约谈判仍可能需人工介入；3）E2–E4目前仅读到搜索摘要，核心细节需在R1全文复核。"
+unit_economics:
+  unit: "1家年支出低于24,000美元中小商户的12个月历史账单与合同审计、解约提醒及异议退费包生成"
+  currency: USD
+  region_and_date: "北美商业垃圾清运市场 / 2026年12月"
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: "AI全流程成本应涵盖多月PDF发票与合同解析推理、规则校验脚本、失败重试、异常人工抽检复核、文档交付维护及分摊获客成本（CAC）"
+  excluded_or_unknown_costs: "未获取中小商户人工内部审计工时实测、AI复核接管率、实际平均每户可追回金额与获客成本（CAC），均无法同口径核算，严格置为null"
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: "E1证实了24,000美元/年的明确供给门槛与30%–40%节省参考区间，E2–E4（摘要级）描述了无凭证附加费与自动续约摩擦，AI解析标准发票/合同生成异议包具备清晰机制；但缺乏同口径人工/AI全流程成本与中小商户实测追回率，故全部数值置为null，reversal标为Plausible。"
+value_capture:
+  beneficiary: "年垃圾清运支出低于24,000美元的北美独立餐饮店、小型零售、诊所、写字楼租户、小型公寓与HOA"
+  payer: "中小商户老板/店长、小型物业经理（Property Manager）或服务上述商户的独立记账员（Bookkeeper）"
+  payment_evidence: "大中型客户已普遍接受成本审计机构的风险代理分成模式（E1），但低于24,000美元/年的小商户对固定价轻量审计包的实际付费意愿仍属待验证假设"
+  capture_node: "商户在收到明显涨价账单/污染罚金时，或物业经理/记账员在年度成本盘点与合同续签前夕切入"
+  pricing_hypothesis: "待验证假设：免费上传1份账单+合同识别潜在风险项；完整12个月账单审计+解约窗口日历+定制索证退费函包收取49–99美元一次性费用（或年度轻量监控订阅）"
+  customer_net_benefit: "在不被24,000美元门槛拒之门外的前提下，低成本核查历史多收费、追回无凭证罚金并规避自动续约锁定；因实际净回收均值Unknown，无法承诺具体回报。"
+scale:
+  aggregation_unit: "单家中小商户/单个物业点位的年度垃圾清运合同与月度账单"
+  repeatability: "北美主流清运商（Waste Management、Republic Services等）发票行项与附加费名称高度相似，解析模板可跨餐饮/零售/物业复用"
+  reachable_volume: null
+  basis: "尚未检索到北美年垃圾清运支出2,400–24,000美元区间中小商户的精确统计口径，reachable_volume置为null。"
+action_loop:
+  observe: "用户自行上传最近6–12个月垃圾清运PDF发票、原始服务合同PDF（可选）及污染/超载通知照片"
+  judge: "逐期对比基础费率涨幅、燃油/环境费占基价比例、未授权新增行政费、缺照片/地磅单的污染或超载费，以及合同终止通知截止日"
+  act: "生成《异常费用与涨价明细表》、《致清运商凭证索要与退费异议函》及提前90/60天的《解约通知日历提醒》；复杂协商与最终提交由商户本人确认执行（仅描述机制，本Sensor不执行）"
+  verify: "检查清运商书面回复是否提供地磅单/现场照片凭证、下一期账单是否出现抵扣贷项（Credit）或费率回调"
+required_access:
+  resources: "商户自有PDF发票、签约合同PDF与通知邮件附件（无需接入清运商私有API或银行账号）"
+  availability: Available
+  authorizer: "中小商户负责人或授权物业经理/记账员"
+  authorization_status: "未取得真实客户文件；方案基于用户主动上传自有单据设计"
+  basis: "不依赖受限外部API或特许资质，数据由受益方直接提供。"
+defensibility:
+  basis: "跨清运商历史附加费率基准数据库（如地区实际特许费率对比、常见合同话术库）与到期预警留存可能形成一定积累，但单点文档解析门槛不高，壁垒尚未验证。"
+  alternatives_and_counterevidence: "传统风险代理审计机构（P3 Cost Analysts等）聚焦24,000美元/年以上客户；通用AI对话工具可被商户手动上传PDF临时提问替代；部分市政特许经营区域无替代清运商，降低客户议价筹码。"
+personal_actionability:
+  fit: Good
+  target_customer: "年垃圾清运支出低于24,000美元的北美独立餐饮店、小型零售及多点位小物业/HOA管理者"
+  deliverable: "一份《12个月垃圾清运账单体检报告 + 异常费用索证退费函 + 自动续约解约日历》"
+  customer_entry: "北美餐饮/小企业主/物业管理社群（如Reddit r/smallbusiness、r/restaurateur、r/PropertyManagement）及本地记账员合作网络"
+  prerequisites: "需要收集至少3–5份脱敏真实商业垃圾清运发票与合同样本校准解析准确率，并明确免责边界（非法律建议）"
+  basis: "纯文档与规则数据服务形态，零库存、零重资产、无需执照或高强度客服，个人或小团队即可快速验证原型。"
+seven_day_experiment:
+  critical_unknown: "在年支出低于24,000美元的商业垃圾清运账单中，实际存在无合同依据/无凭证可退费项目的比例及商户对49–99美元体检包的付费意愿"
+  test: "用公开样本发票与模拟合同搭建轻量审计原型模板（输出行项变化曲线、异常项标记与索证信），在公开社区发布匿名费用拆解对照案例并征集愿自愿提交脱敏账单做免费试检的小商户反馈（仅建议，本Sensor未执行）"
+  artifact: "脱敏测试样例的《垃圾清运账单体检报告》PDF/Markdown演示件 + 不少于5份真实潜在用户关于是否曾遇涨价/无凭证罚金及愿付金额的反馈记录"
+  time_and_cost_budget: "待确认（个人约4–8小时原型与内容制作，低成本验证）"
+  success_signal: "在收到反馈的商户中发现清晰的多收费/无凭证罚金或解约窗口痛点，且出现愿意为完整体检+申诉包支付49–99美元的明确意向"
+  kill_signal: "样本普遍属于市政固定费率几乎无可审计误差、商户表示可直接用免费聊天工具解决，或对体检包无任何付费意愿"

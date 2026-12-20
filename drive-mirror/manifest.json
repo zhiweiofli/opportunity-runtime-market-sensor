@@ -1976,6 +1976,20 @@
       "source_status": "present"
     },
     {
+      "id": "1GkcUfL7RtQuHENAh7rZr26ZtNNE9lMpCJMDd5sLlmJA",
+      "title": "UW-20261221-SmallBusiness-CommercialWasteInvoiceAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-20T17:21:57.883Z",
+      "drive_url": "https://docs.google.com/document/d/1GkcUfL7RtQuHENAh7rZr26ZtNNE9lMpCJMDd5sLlmJA/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261221-SmallBusiness-CommercialWasteInvoiceAudit.md--1GkcUfL7RtQuHENAh7rZr26ZtNNE9lMpCJMDd5sLlmJA.txt",
+      "sha256": "14f448079eff688bcf17eb9ed94b9bc6ec6af5d92e1e2327553417fac39351b1",
+      "source_status": "present"
+    },
+    {
       "id": "1Gq_xw3KvwhYYF4JmqVn9qbw_3xcTusBE",
       "title": "Friction-2026-10-26-SaaS-Scaling-Manual-Billing-Prorations-Usage.md",
       "folder_path": [
@@ -6453,5 +6467,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-20T12:31:18.593478+00:00"
+  "last_changed_at": "2026-12-20T18:30:22.952767+00:00"
 }
