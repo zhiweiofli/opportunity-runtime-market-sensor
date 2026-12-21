@@ -1,1 +1,22 @@
-﻿
+﻿Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Manual
+* Signal ID: Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Manual
+* Observation Key: Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Manual + 2026-12-21T09:37:00+08:00 + researcher@0.2.2
+* Source Sensor: friction-sensor@0.2.1（原始信号文档）
+* Underwritten At: 2026-12-21T17:05:46+08:00 (Asia/Taipei)
+* Stop Status: KILL（属平台内部配额/路由政策摩擦，已有官方文档化配置选项，且第三方软件无合规介入层与可捕获节点）
+R1 快速结构（Quick Structure）
+2026 年 12 月中旬，多位 ChatGPT Business 付费年付客户在 OpenAI 官方开发者社区反映：在执行 MCP/agentic 工作流（如自动开票）时，Instant 模型会停顿等待确认或自动升级至高消耗推理模型（GPT-6.2 Sol Medium），触发 5 小时与每周共享配额快速消耗，导致用户为保留额度而禁用自动化、退回人工开票。
+R2 经济承保与平台核验（四闸门核验）
+1. Money（痛点真实，但错配于平台内部）：
+   * OpenAI 开发者社区帖子 #1434125（2026-12-16）与 帖子 #1438937（2026-12-18）证实年付 Business 客户在常规工作首日即消耗 22% 共享额度（剩 78%），且因自动升级模型而退回人工处理。
+2. Mechanism（受平台条款与原生机制完全控制）：
+   * 据 OpenAI 官方帮助中心 ChatGPT Business models and limits 与 Choosing a model in ChatGPT：
+      * Instant 纯文本回复不占用共享额度；只有更高推理级别、工具调用、生图、Voice 与 deep research 与 Codex 共享同一配额。
+      * 官方已提供原生调节路径：用户可在 Settings → General → Higher Intelligence 管理自动切换；在模型选择器中显式锁定模型；从 Business Standard（5 小时 + 每周双限制）升级至 Business Premium（仅每周限制、无 5 小时窗口）；或购买工作区 Credits。
+      * 第三方不可介入：OpenAI 服务协议明确禁止通过自动化/程序化方式提取数据、共享账号或转售访问权，外部小团队无法在 ChatGPT Business UI 内重写其模型路由或绕过席位限额。
+3. Persistence（政策可控 / 可变）：
+   * 共享配额、5 小时窗口及推理升级策略均属 OpenAI 单方定价与算力管控变量（如 Fast mode 至 2026-12-31 前按 Standard 费率计费），平台随时可能调整。
+4. Capture（不通过）：
+   * 无合规的第三方软件"插件"或"外挂层"可解决 ChatGPT Business 内部额度消耗问题。企业对稳定开票/自动化的理性出路是将工作流迁出按席位限流的聊天界面，改为直接调用各家 API/MCP 或本地模型——这是常规工程选型，不构成针对该摩擦的独立 SaaS 捕获机会。
+终止结论（Kill Rationale）
+判定：KILL（平台内部配额/路由政策摩擦 + 已有原生调节路径 + 无第三方合规捕获层）。 该信号仅作为企业级 AI 工作流从"席位制聊天 UI"向"按量 API / 多模型编排"迁移的宏观背景观察记录，不立项开发独立产品。
