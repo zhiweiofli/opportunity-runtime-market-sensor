@@ -1,0 +1,21 @@
+﻿Friction-2026-12-21-PPP-Stripe-Manual-Coupons
+* Signal ID: Friction-2026-12-21-PPP-Stripe-Manual-Coupons
+* Observation Key: Friction-2026-12-21-PPP-Stripe-Manual-Coupons + 2026-12-21T09:37:00+08:00 + researcher@0.2.2
+* Source Sensor: friction-sensor@0.2.1（原始信号文档）
+* Underwritten At: 2026-12-21T17:05:46+08:00 (Asia/Taipei)
+* Stop Status: KILL（核心痛点已被现有玩家以免费至 12 美元/月的一键 Stripe Connect 方案彻底商品化，无独立新进入者切入空间）
+R1 快速结构（Quick Structure）
+原始信号称：SaaS 创始人在配置多国购买力平价（PPP）折扣时，需在 Stripe Dashboard 手动创建数十个国家优惠券与促销码，导致工具激活失败与用户流失（以 TierWise 12 美元/月套餐为例）。
+R2 经济承保与决定性反证（四闸门核验）
+* 1. Money（弱 / 已低价商品化）：
+   * 虽有独立创始人确认该摩擦导致月付用户流失（TierWise 创始人 2026-12-11 Reddit r/microsaas 复盘），但现有市场定价极低：TierWise 提供免费层与 12 美元/月（年付 115 美元）Pro 套餐；ParityDeals 提供免费层（5,000 API hits/月）及付费阶梯（最高 99 美元/月，参考 EvenDeals 2026 评测）。
+* 2. Mechanism（已被原生整合方案解决 — 关键反证）：
+   * 反证 1（Signal 来源自身已上线一键修复）：TierWise 官网明确提供 1-click Stripe Connect 自动生成并同步各国 PPP 优惠券、实时 PPP 营收归因、VPN 防护及一次性防泄漏优惠码，且免费层（500 次展示/月）即可直接使用一键 Stripe Connect。
+   * 反证 2（成熟老牌工具已在 Stripe 官方应用市场）：ParityDeals Stripe 集成页与 Stripe App Marketplace 官方页面均证实其支持授权后一键在 Stripe 账户内自动生成各国折扣券、定时刷新防泄码、VPN/代理检测与 135+ 货币展示，且已上线多年（参考 ParityDeals 官网）。
+   * 此外，TierWise 官方说明亦提到可与 Stripe Adaptive Pricing 搭配使用（Stripe 负责本地货币展示，工具负责区域折扣码）。
+* 3. Persistence（弱化 / 趋于消失）：
+   * "手动逐国创建优惠券"的摩擦目前仅存在于未使用上述连接器的历史配置或自建脚本场景；对新用户而言，一键 OAuth/Stripe Connect 已是行业标配。
+* 4. Capture（不通过）：
+   * 面对已在免费层提供一键 Stripe Connect 的 TierWise（0–12 美元/月）与入驻 Stripe App Marketplace 的成熟竞品 ParityDeals（0–99 美元/月），新团队缺乏差异化切入节点、定价空间与防守壁垒。
+终止结论（Kill Rationale）
+判定：KILL（红海 / 痛点已被 0–12 美元/月既有方案彻底解决）。 建议后续不再围绕"Stripe PPP 自动建券"重复立项；除非未来观察到 Stripe Adaptive Pricing 或 MoR 平台（如 Paddle/Lemon Squeezy/Kelviq）出现新的跨税区/反套利计费政策突变。

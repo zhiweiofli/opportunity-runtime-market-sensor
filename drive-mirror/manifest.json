@@ -591,6 +591,20 @@
       "source_status": "present"
     },
     {
+      "id": "13tDCJ5kyxuDofnnvIzDyeU6hlqoe9K3LNSlpwExSP1c",
+      "title": "UW-20261221-SmallBusiness-CommercialWasteInvoiceAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-21T09:07:48.218Z",
+      "drive_url": "https://docs.google.com/document/d/13tDCJ5kyxuDofnnvIzDyeU6hlqoe9K3LNSlpwExSP1c/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261221-SmallBusiness-CommercialWasteInvoiceAudit.md--13tDCJ5kyxuDofnnvIzDyeU6hlqoe9K3LNSlpwExSP1c.txt",
+      "sha256": "02471b60ac9232b10a09e2072a88f0dbb116fa9ecdd0dc6c401929278fdf9a5b",
+      "source_status": "present"
+    },
+    {
       "id": "13vztl9jjDCckBYZq0EH_SdVLriGkqDFCetnx5JsjxB4",
       "title": "IBF-20261215-PCIPTS5-PaymentTerminal-2027ExpiryAudit.md",
       "folder_path": [
@@ -1728,6 +1742,20 @@
       "drive_url": "https://drive.google.com/file/d/1Et7lXBsaVhAfjUFYy3UjOLVlYS5FkRfD/view?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-08-payment-integration-billing-sync.md--1Et7lXBsaVhAfjUFYy3UjOLVlYS5FkRfD",
       "sha256": "ad8097ff50cf802a497016ef2b4e17e213d3b39265426a99c798f7e9110f3d7e",
+      "source_status": "present"
+    },
+    {
+      "id": "1F06l-LU8mXdm9HynZLVVMLDq5Ko2yhn_rSkly4nx7rU",
+      "title": "Execution-Receipt-20261221.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-21T09:07:02.758Z",
+      "drive_url": "https://docs.google.com/document/d/1F06l-LU8mXdm9HynZLVVMLDq5Ko2yhn_rSkly4nx7rU/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261221.md--1F06l-LU8mXdm9HynZLVVMLDq5Ko2yhn_rSkly4nx7rU.txt",
+      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
       "source_status": "present"
     },
     {
@@ -3996,6 +4024,20 @@
       "drive_url": "https://docs.google.com/document/d/1ZNzeeQF0jCwQeSGgeM6NQKppX_eu5vkDHJUFt2V8fSA/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-Business-20261125-google-workspace-mcp-api-toll.md--1ZNzeeQF0jCwQeSGgeM6NQKppX_eu5vkDHJUFt2V8fSA.txt",
       "sha256": "4bede18994bfc48cf051ec653fa53c3424dd3d2c92a2b796dc6d582309a45b26",
+      "source_status": "present"
+    },
+    {
+      "id": "1ZOVZQ2Zq59CAncMIpMEhvsDJ4xuKM7oSlTDa0lWbes4",
+      "title": "Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Manual.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-21T09:07:02.592Z",
+      "drive_url": "https://docs.google.com/document/d/1ZOVZQ2Zq59CAncMIpMEhvsDJ4xuKM7oSlTDa0lWbes4/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Man--1ZOVZQ2Zq59CAncMIpMEhvsDJ4xuKM7oSlTDa0lWbes4.txt",
+      "sha256": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
       "source_status": "present"
     },
     {
@@ -6498,6 +6540,20 @@
       "source_status": "present"
     },
     {
+      "id": "1zldW6Jp3f4dp1jYiDJFBKmGDCj20CMWKOgfjCfYdkZo",
+      "title": "Friction-2026-12-21-PPP-Stripe-Manual-Coupons.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-21T09:08:14.009Z",
+      "drive_url": "https://docs.google.com/document/d/1zldW6Jp3f4dp1jYiDJFBKmGDCj20CMWKOgfjCfYdkZo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-21-PPP-Stripe-Manual-Coupons.md--1zldW6Jp3f4dp1jYiDJFBKmGDCj20CMWKOgfjCfYdkZo.txt",
+      "sha256": "6073e2265ebd0d6252f8db1b572e7cd134efdcac4f3d00e7ab5fc3e3fb0d8310",
+      "source_status": "present"
+    },
+    {
       "id": "1zy7KXC7A2DDm0EZwz2UevNLs0eqx9DL4hRcrpqEJ5_Y",
       "title": "Execution-Receipt-20261128.md",
       "folder_path": [
@@ -6512,5 +6568,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-21T03:32:29.960188+00:00"
+  "last_changed_at": "2026-12-21T09:31:10.521888+00:00"
 }
