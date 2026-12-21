@@ -433,6 +433,21 @@
       "source_status": "present"
     },
     {
+      "id": "12TnqahOAl1IgPK-w-WLTBO1hepMmv7ze",
+      "title": "Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Manual.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-21T01:38:42.555Z",
+      "drive_url": "https://drive.google.com/file/d/12TnqahOAl1IgPK-w-WLTBO1hepMmv7ze/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Man--12TnqahOAl1IgPK-w-WLTBO1hepMmv7ze",
+      "sha256": "744a8007c1bc3b96fb73b3c59736dc7e56fc6cfbfeb29840db69b0f93bcdd0e1",
+      "source_status": "present"
+    },
+    {
       "id": "12cOkaJ4aJ-DmWVxQs3WVRF4RpT91IAnbbUm0aP_vYSU",
       "title": "UW-20261130-SmallBusiness-Notice972CGPenaltyWaiver.md",
       "folder_path": [
@@ -2799,6 +2814,21 @@
       "drive_url": "https://docs.google.com/document/d/1QNKxcy5HqmaKVOLUuHqcUk8k6pe85aMFZm6aW3otj2w/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261201-Microsoft-GraphSDK-PS51Retirement-ScriptAudit.m--1QNKxcy5HqmaKVOLUuHqcUk8k6pe85aMFZm6aW3otj2w.txt",
       "sha256": "9da2f27a8cc6c3081ec6be8b2d91bc454e103ae97418e0538fcec75dc2a06f30",
+      "source_status": "present"
+    },
+    {
+      "id": "1QOikPGmqDmcEYhgN0SXDoIl-GokDQay06h0E4DoJHXI",
+      "title": "Business-20261221-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-21T01:43:50.006Z",
+      "drive_url": "https://docs.google.com/document/d/1QOikPGmqDmcEYhgN0SXDoIl-GokDQay06h0E4DoJHXI/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261221-no-signal.md--1QOikPGmqDmcEYhgN0SXDoIl-GokDQay06h0E4DoJHXI.txt",
+      "sha256": "b0b3a7d89a8cca77eb504fc213101d55d438dcab3720402a81b82b6d588776e6",
       "source_status": "present"
     },
     {
@@ -5778,6 +5808,21 @@
       "source_status": "present"
     },
     {
+      "id": "1so6kyWRazoVMhexswFUjCBGSTmvlWAHD",
+      "title": "Friction-2026-12-21-PPP-Stripe-Manual-Coupons.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-21T01:38:42.068Z",
+      "drive_url": "https://drive.google.com/file/d/1so6kyWRazoVMhexswFUjCBGSTmvlWAHD/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-21-PPP-Stripe-Manual-Coupons.md--1so6kyWRazoVMhexswFUjCBGSTmvlWAHD",
+      "sha256": "2092e1bb860281aebfd0a8e6bb24233b0592ec930fb5d5973eb49c3df4613300",
+      "source_status": "present"
+    },
+    {
       "id": "1szvCi0RHJj7M5tESOLYrGRZgZdh58B-UK2-P8KfxKyQ",
       "title": "UW-20261207-STRHost-OccupancyTaxSplitAudit.md",
       "folder_path": [
@@ -6467,5 +6512,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-20T18:30:22.952767+00:00"
+  "last_changed_at": "2026-12-21T03:32:29.960188+00:00"
 }

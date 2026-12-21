@@ -1,0 +1,19 @@
+Signal ID: Friction-2026-12-21-PPP-Stripe-Manual-Coupons
+Type: Friction
+What Changed: SaaS founders paying for localization/PPP pricing tools or Stripe still face high setup friction when implementing multi-country purchasing-power-parity discounts; observed in Dec 2026 as a cause of activation failure and churn on a $12/mo tool.
+Friction: Setup / Configuration / Localization — manually creating dozens of country-specific coupons and promotion codes in Stripe Dashboard (or via scripts) before the pricing widget or checkout can deliver regional prices.
+Money: Paying SaaS customers (e.g., TierWise Pro at $12/mo or $115/yr) and the founders themselves still perform manual Stripe coupon creation for Brazil, India, Eastern Europe etc. This associates with conversion/activation loss and subsequent churn (revenue loss). Founder reports users get stuck on the manual step or never verify ROI, then cancel on the second $12 charge. Unknown exact per-user labor cost; founder treated it as primary reason for flatlined growth.
+Evidence:
+- Reddit r/SaaS post by TierWise founder (2026-12-11): “Setup friction was killing activation. Founders wanted PPP pricing for Brazil, India, or Eastern Europe, but hated manually creating dozens of country coupons in Stripe.” Follow-up comment: “a chunk of monthly users signed up, got stuck manually creating country coupons in Stripe ... and canceled as soon as the second $12 charge hit.” https://www.reddit.com/r/SaaS/comments/1yhtd7a/hit_3560_mrr_with_a_12mo_saas_this_year_then/
+- Founder X post same day confirming the same numbers and the manual-coupon pain as the reason for shipping 1-click Stripe Connect. https://x.com/andrlfv/status/2131131609726566711 (quoted in search results)
+- Existence of third-party tools (ParityDeals ~$29–99/mo, PriceWell, Leverprice) and open scripts (e.g., GitHub generate-stripe-coupons) shows ongoing demand for automation of this exact step; Stripe docs require Dashboard or API creation per coupon/promotion code with no native multi-country bulk PPP flow.
+Mechanism: (Inference) Manual coupon setup raises time-to-value. Users who already pay for a PPP widget or for Stripe itself abandon before seeing attributed revenue lift, producing logo churn and preventing expansion into lower-PPP markets. The friction sits between “I want regional pricing” (already paid intent) and “checkout actually applies the discount.”
+Current Workaround: Manually create coupons + promotion codes in Stripe Dashboard for each country/tier; or write/run custom scripts; or pay third-party PPP tools ($29+/mo). Cost basis: founder’s observed churn on $12 plan + existence of paid alternatives. Exact hours unknown.
+Payer: Small/mid SaaS and digital-product founders who already pay Stripe and want PPP without engineering time; evidence is TierWise’s own paying users + competing tools’ pricing. Also the tool vendors themselves who lose activation.
+Economic Effect: conversion / revenue (activation failure → churn) + labor/time
+Friction Value: Frequency — multiple founders per the TierWise 284-sub base and broader PPP tool market (unknown exact count). Economic loss per event — at least one lost $12–115 subscription plus uncaptured regional revenue (unknown magnitude). Recoverable rate — high for those who would complete setup if 1-click existed (evidenced by founder shipping the fix to break plateau). Unknown precise numbers; not fabricated.
+Persistence: Structural — Stripe’s coupon/promotion-code model has no first-class multi-country PPP bulk creation; third-party tools and scripts have existed for years; the Dec 2026 case shows the friction still produces measurable churn.
+Next Question: How many active Stripe-using SaaS currently maintain manual or scripted PPP coupon sets, and what is their measured conversion lift vs. time spent maintaining them?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-21T09:37:00+08:00
+Role Spec Status: reviewed

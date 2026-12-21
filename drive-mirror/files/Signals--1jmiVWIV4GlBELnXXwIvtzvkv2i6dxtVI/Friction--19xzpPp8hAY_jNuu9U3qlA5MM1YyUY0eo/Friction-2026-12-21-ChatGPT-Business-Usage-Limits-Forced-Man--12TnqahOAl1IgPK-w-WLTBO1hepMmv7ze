@@ -1,0 +1,19 @@
+Signal ID: Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Manual
+Type: Friction
+What Changed: Paying ChatGPT Business (including annual) customers who built agentic/MCP workflows are being forced back to manual operations in mid-Dec 2026 by usage-limit behavior and model auto-switching.
+Friction: Integration / Manual operation / Usage enforcement — Instant model stops after 1–2 tool calls and waits for “continue”; higher models auto-switch and consume limited allowance faster; 5-hour windows interrupt work even when weekly quota remains. Result: users disable automations to preserve capacity.
+Money: Paying Business customers (annual subscriptions purchased) still performing (or reverting to) manual tasks such as issuing invoices by hand. Direct quotes: “I am personally returning to issuing invoices manually.” “We are now disabling automations and returning to manual work simply to preserve enough allowance for essential operations.” Associated with labor cost and potential churn (explicit evaluation of alternative providers).
+Evidence:
+- OpenAI Developer Community post by allan.petersen (approx. 2026-12-18): Paying Business customer + IT architect describes Instant model repeatedly stopping after tool calls despite instructions for autonomous execution; suggested fix is higher model that consumes more allowance. https://community.openai.com/t/chatgpt-business-why-am-i-paying-for-an-ai-that-needs-constant-manual-supervision/1438937
+- Companion post (2026-12-16/17): Annual Business subscriber reports auto-switch to GPT-6.2 Sol Medium while selector still shows Instant; “We are now disabling automations and returning to manual work... I am personally returning to issuing invoices manually.” https://community.openai.com/t/pay-for-an-annual-subscription-and-then-avoid-using-it-what-is-happening-to-chatgpt-business/1434125
+- Earlier related complaint (2026-11) about 5-hour limit driving evaluation of alternatives. Multiple posts in same community show the pattern.
+Mechanism: (Inference) Opaque/auto model routing + tight short-window limits make previously automated workflows uneconomic or unreliable. Users who already paid for Business capacity rationally revert to manual processes or reduce usage, converting a paid automation tool back into a supervised chatbot and raising labor cost.
+Current Workaround: Manually type “continue”; switch models explicitly (consuming more quota); disable automations and return to manual invoicing/processes; evaluate other providers. Cost: lost automation ROI + ongoing subscription while under-utilizing. Exact hours unknown.
+Payer: ChatGPT Business customers (already paying annual/monthly) who want reliable autonomous execution within their paid allowance; evidence is the posters’ own statements and migration consideration. OpenAI could also be the payer if retention is threatened.
+Economic Effect: labor / time + potential churn / failed automation ROI
+Friction Value: Frequency — multiple independent Business users posting in Dec 2026 (at least two detailed threads). Economic loss per event — reversion of previously automated tasks (e.g., invoice issuance) plus risk of full subscription churn (unknown $ value). Recoverable rate — high if usage transparency or true autonomous Instant behavior is restored. Unknown precise numbers.
+Persistence: Structural for the current Business plan design (usage windows + model routing); Temporary if OpenAI adjusts limits or Instant autonomy soon. Recent posts treat it as ongoing product behavior, not a one-off bug.
+Next Question: What share of ChatGPT Business seats have disabled automations or reduced usage specifically because of the 5-hour / auto-model behavior, and what is the measured labor hours reclaimed vs. lost?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-21T09:37:00+08:00
+Role Spec Status: reviewed
