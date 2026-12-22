@@ -352,6 +352,10 @@
     }
   },
   "research_by_path": {
+    "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-22-web-to-app-handoff-revenue-leak.md--1R5cTTJLoLJbFerGxW4KXR5F8NsvE-KyRKyOw4MqliOY.txt": {
+      "title": "网页付费向 App 跳转流失（原生平台已覆盖）",
+      "summary": "RevenueCat 2026-12-16 数据（2026 年 1–11 月中位数）显示，通过匿名兑换链接引导的网页买家中 32% 从未进入 App（头部四分位不超过 4%，绑定既有账号到达率 97%–99%）；但 RevenueCat Funnels 已随 Pro 免费内置二维码、身份同步和 60 分钟过期链接重发，Superwall、web2wave 与 FunnelFox 也已提供全栈方案，独立小团队缺乏差异化收费空间（KILL）。"
+    },
     "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261221-SmallBusiness-CommercialWasteInvoiceAudit.md--13tDCJ5kyxuDofnnvIzDyeU6hlqoe9K3LNSlpwExSP1c.txt": {
       "title": "中小企业商业垃圾清运账单审计（年支出低于 $24,000）",
       "summary": "北美年垃圾清运支出低于 24,000 美元的独立餐饮、小型零售、诊所、写字楼和小型物业/HOA，被专业风险代理审计机构明确排除在外。账单普遍叠加基础拖运费、燃油附加费、环境回收费（实为利润项）、行政费及缺照片或地磅单支撑的污染费与超载费，并附带自动续约条款。"

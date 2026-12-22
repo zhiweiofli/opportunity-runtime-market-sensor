@@ -39,11 +39,27 @@
       heading.textContent = entry.title;
       var summary = document.createElement('p');
       summary.textContent = entry.summary || '暂无可提取的摘要，请查看原文。';
-      var link = document.createElement('a');
-      link.href = root + entry.path.split('/').map(encodeURIComponent).join('/');
-      link.target = '_blank'; link.rel = 'noopener noreferrer';
-      link.textContent = '查看原文 ↗';
-      item.append(meta, heading, summary, link); list.append(item);
+      var linkRow = document.createElement('div');
+      linkRow.className = 'link-row';
+      var ghUrl = root + entry.path.split('/').map(encodeURIComponent).join('/');
+      if ((entry.kind === 'research' || entry.kind === 'judge') && /^drive-mirror\/files\//.test(entry.path)) {
+        var readLink = document.createElement('a');
+        readLink.href = './doc.html?path=' + encodeURIComponent(entry.path);
+        readLink.textContent = '阅读报告';
+        var rawLink = document.createElement('a');
+        rawLink.href = ghUrl;
+        rawLink.className = 'link-muted';
+        rawLink.target = '_blank'; rawLink.rel = 'noopener noreferrer';
+        rawLink.textContent = 'GitHub 原文 ↗';
+        linkRow.append(readLink, rawLink);
+      } else {
+        var link = document.createElement('a');
+        link.href = ghUrl;
+        link.target = '_blank'; link.rel = 'noopener noreferrer';
+        link.textContent = '查看原文 ↗';
+        linkRow.append(link);
+      }
+      item.append(meta, heading, summary, linkRow); list.append(item);
     });
   }
 

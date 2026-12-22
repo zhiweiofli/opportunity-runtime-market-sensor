@@ -2,6 +2,7 @@
 """Build a browsable index from the repository's mirrored documents."""
 import json
 import re
+import shutil
 from pathlib import Path
 from drive_mirror import safe_existing
 
@@ -207,7 +208,30 @@ def build(root):
     return {'inventory_at': manifest.get('inventory_at'), 'mirror_last_changed_at': mirror.get('last_changed_at') if mirror else None, 'entries': entries}
 
 
+def export_docs(root, entries, docs_dir):
+    """Copy allowlisted research/judge text files for the static reader page."""
+    if docs_dir.exists():
+        shutil.rmtree(docs_dir)
+    copied = 0
+    for entry in entries:
+        if entry.get('kind') not in ('research', 'judge'):
+            continue
+        path = entry.get('path', '')
+        if not path.startswith('drive-mirror/files/'):
+            continue
+        src = safe_existing(root, path)
+        if not src:
+            continue
+        dest = docs_dir / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dest)
+        copied += 1
+    return copied
+
+
 if __name__ == '__main__':
+    data = build(ROOT)
     output = ROOT / 'site/data/archive.json'
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(build(ROOT), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    export_docs(ROOT, data['entries'], ROOT / 'site/data/docs')

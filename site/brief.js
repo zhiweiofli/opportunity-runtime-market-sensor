@@ -30,6 +30,11 @@
     return REPO_ROOT + path.split('/').map(encodeURIComponent).join('/');
   }
 
+  function docHref(path) {
+    if (typeof path !== 'string' || path.split('/').includes('..') || !SAFE_PATH.test(path)) return null;
+    return './doc.html?path=' + encodeURIComponent(path);
+  }
+
   function appendSafeLink(parent, path, label) {
     var href = safeHref(path);
     if (!href) return false;
@@ -38,6 +43,27 @@
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
     parent.append(a);
+    return true;
+  }
+
+  function appendDocLinks(parent, path, primaryLabel) {
+    var reader = docHref(path);
+    var raw = safeHref(path);
+    if (!reader && !raw) return false;
+    var row = el('div', 'link-row');
+    if (reader) {
+      var a = el('a', '', primaryLabel || '阅读报告');
+      a.href = reader;
+      row.append(a);
+    }
+    if (raw) {
+      var g = el('a', 'link-muted', 'GitHub 原文 ↗');
+      g.href = raw;
+      g.target = '_blank';
+      g.rel = 'noopener noreferrer';
+      row.append(g);
+    }
+    parent.append(row);
     return true;
   }
 
@@ -155,7 +181,7 @@
 
     if (!edition.parse_ok) {
       judgeEl.append(el('p', 'muted', '该期原文结构非标准，暂无法自动解析，请直接查看原文。'));
-      appendSafeLink(judgeEl, edition.path, '查看评审原文 ↗');
+      appendDocLinks(judgeEl, edition.path, '阅读评审全文');
       return;
     }
 
@@ -276,7 +302,7 @@
 
     var foot = el('div', 'judge-foot-links');
     foot.append(el('span', 'small', edition.title || ''));
-    appendSafeLink(foot, edition.path, '查看该期评审原文 ↗');
+    appendDocLinks(foot, edition.path, '阅读该期评审全文');
     judgeEl.append(foot);
   }
 
@@ -495,10 +521,10 @@
       var items = Array.isArray(h.items) ? h.items : [];
       if (!h.parse_ok) {
         tags.append(el('span', 'small', '格式不可解析'));
-        appendSafeLink(tags, h.path, '原文 ↗');
+        appendDocLinks(tags, h.path, '阅读全文');
       } else if (!items.length) {
         tags.append(el('span', 'small', '无决策条目'));
-        appendSafeLink(tags, h.path, '原文 ↗');
+        appendDocLinks(tags, h.path, '阅读全文');
       } else {
         items.forEach(function (item) {
           var full = cleanMd(item.title || '未命名');
@@ -548,7 +574,7 @@
       meta.append(codeTag(statusClass(g.status), 'status', g.status));
       meta.append(el('span', 'small', srcText(g.tags) + ' · ' + shortDate(g.modified)));
       li.append(meta, el('h4', '', g.title || '未命名'));
-      appendSafeLink(li, g.path, '查看原文 ↗');
+      appendDocLinks(li, g.path, '阅读报告');
       ul.append(li);
     });
     det.append(ul);
@@ -576,11 +602,11 @@
           ? '同源信号'
           : (Array.isArray(hit.matched) && hit.matched.length ? '共同词：' + hit.matched.join('、') : '');
         var label = (hit.title || '历史条目') + (hit.modified ? ' (' + shortDate(hit.modified) + ')' : '') + (why ? ' · ' + why : '');
-        if (!appendSafeLink(repBox, hit.path, label)) repBox.append(el('span', '', label));
+        var repHref = docHref(hit.path); if (repHref) { var ra = el('a', '', label); ra.href = repHref; repBox.append(ra); } else if (!appendSafeLink(repBox, hit.path, label)) { repBox.append(el('span', '', label)); }
       });
       li.append(repBox);
     }
-    appendSafeLink(li, entry.path, '查看原文 ↗');
+    appendDocLinks(li, entry.path, '阅读报告');
     return li;
   }
 
