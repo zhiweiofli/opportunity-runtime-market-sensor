@@ -1,0 +1,47 @@
+﻿Friction-2026-12-22-web-to-app-handoff-revenue-leak
+* Source Signal IDs: Friction-2026-12-22-web-to-app-handoff-revenue-leak
+* Source Signal References:
+   * Signal ID: Friction-2026-12-22-web-to-app-handoff-revenue-leak
+   * Generated At: 2026-12-22T09:37:00+08:00
+   * Source Task Version: friction-sensor@0.2.1
+   * Source File URL: Friction-2026-12-22-web-to-app-handoff-revenue-leak.md
+   * Source File Modified At: 2026-12-22T01:37:37.879Z
+* Research Level: R2 — Economic Underwriting
+* Stage Result: KILL
+* Final Status: KILL
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-22T17:22:06+08:00 (Asia/Taipei)
+* Role Spec Status: reviewed
+Unknown Ledger
+* Known: 典型通过匿名 Redemption Link 引导网页买家的订阅制 App 中，32% 的付费买家从未进入 App（排名前四分之一 App 流失不超过 4%；绑定既有 App 账号的买家到达率为 97%–99%）；使用自建结账的 App 中有 59%–78% 网页买家未出现在 RevenueCat 追踪设备上；RevenueCat Funnels（随 Pro 免费包含）、Superwall、web2wave 及 FunnelFox 均已原生内置二维码、深链兑换、身份同步与漏斗诊断。
+* Unknown: 在已接入上述原生平台但流失率仍高于 15% 的中腰部 App 中，有多少比例愿意额外采购独立的第三方跨端激活审计/恢复工具而非使用既有 Customer.io 或平台原生功能。
+* Decision-Critical Unknown: 在 RevenueCat Pro 免费内置 Funnels 及 Superwall/web2wave/FunnelFox 全栈覆盖下，独立小团队是否仍存在无需重定制客服即可捕获的差异化软件节点。
+Gate Checks（四闸门核验）
+1. Money（通过）：
+   * 据 RevenueCat 原文（2026-12-16）（2026 年 1–11 月中位数数据），约三分之一（32%）的匿名网页买家未完成 App 内兑换，直接损失首付、续费与获客成本（CAC）；按月新增 7,000 个试用、流失率从 16% 降至 10% 测算，仅首付即可多回收约 9,408 美元/月，并降低 Visa Acquirer Monitoring Program（VAMP）1.5% 拒付/欺诈预警阈值风险。RevenueCat State of Subscription Apps 2026 显示 41% 的头部 App 已通过网页获客变现。
+2. Mechanism（通过）：
+   * 原文归因四类断点：买家未意识到所购为 App、支付成功页缺乏清晰指引（桌面端无法点击手机端 Redemption Link）、即时下载动机不足、账号/登录摩擦（Apple Hide My Email 错配、邮箱拼写错误、60 分钟链接过期、密码墙与重复引导）。Nātal 案例通过 Customer.io 触发式多日邮件序列将激活率从 75% 提升至 82%（+7 个百分点，相对提升 9%）。
+3. Persistence（通过 — Structural）：
+   * iOS ATT 导致的跨端设备 ID 缺失、Apple Hide My Email 隔离以及企业内部增长团队（负责网页转化）与产品团队（负责 App 内留存）的权责割裂属长期结构性问题。
+4. Capture（未通过 — 决定性反证）：
+   * 原生平台免费捆绑与全栈红海：
+      * RevenueCat Funnels 已随 RevenueCat Pro 免费包含（零额外成本），原生提供 Purchase Redemption Rate（14 天窗口）、桌面端二维码、Firebase 漏斗内建账号及 60 分钟过期链接自动重发邮件（见 RevenueCat 原文）。
+      * Superwall Web Paywalls & Web2App 定价 0 美元（1 万 MAR 内）至 199 美元/月 + 1% MAR，原生提供 Stripe 网页结账与 willRedeemLink() / didRedeemLink() 免登录深链权益兑换。
+      * web2wave（公开定价 199 美元/月起，支持 RevenueCat/Adapty/Qonversion/Superwall/Apphud 同步）与 FunnelFox（服务 1,000+ App、内置 Firebase/Supabase/OAuth 认证与自有计费）已占据专业 web2app 全栈市场。
+   * 小团队低客服约束冲突：对剩余的"最后几公里"激活提升（如 Nātal 的分阶段生命期邮件文案与漏斗重排），本质上依赖定制化的 Customer.io 触发流与增长咨询，而非可低客服规模化的独立微 SaaS 收费站；对于未接入 SDK 的自建结账 App（59%–78% 不可见），第三方工具同样面临接入与归因障碍。
+Evidence（核心一手证据）
+1. RevenueCat Blog: Web-to-App Handoff (2026-12-16)：全文核验 32% 匿名链接流失率、≤4% 头部水平、97%–99% 既有账号到达率、59%–78% 自建结账盲区、VAMP 1.5% 拒付风险及 Nātal 75%→82% 案例。
+2. CueFully: FunnelFox vs web2wave vs CueFully (2026-12-06)：确认 RevenueCat Funnels 随 Pro 免费提供及各家 web2app 平台同步能力对比。
+3. web2wave vs Superwall (2026-11-11)：确认 web2wave（199 美元/月起）与 Superwall（0 / 49 / 199 美元/月 + 1% MAR）均内置跨端深链与 RevenueCat 集成。
+4. Superwall Web Paywalls & Web2App 官方方案页：确认免登录深链权益兑换与 Stripe Adaptive Pricing 原生集成。
+5. FunnelFox vs Web2Wave (2026)：确认 1,000+ App 采用、内置 Firebase/Supabase/OAuth 认证与 60+ 支付渠道。
+Counter Evidence（反证）
+* RevenueCat Pro 已免费捆绑 Funnels 监测、桌面二维码及过期 Redemption Link 自动重发，用户无需为"基础跨端衔接与监控"再付一份独立工具费。
+* web2wave、Superwall、FunnelFox 已形成高集成度全栈替代方案，新进入者缺乏切入节点与定价空间。
+* 邮件/SMS 召回本身可由既有 CRM（Customer.io 等）直接承接，剩余摩擦偏向定制增长服务与团队协作问题（高客服/咨询属性，违背轻运营约束）。
+Stop Reason
+已找到足够强的市场供给与原生捆绑反证推翻 Capture 闸门（满足停止条件 1 与 4）；继续泛搜不会改变"不适合小团队独立做通用工具"的结论。
+What became more likely / What became less likely / What did we rule out
+* What became more likely：头部与中腰部订阅 App 的 web2app 漏斗优化需求真实存在，但预算被 RevenueCat、Superwall、web2wave、FunnelFox 等全栈变现基础设施以及专业增长顾问吸收。
+* What became less likely：独立小团队仅靠"跨端激活监测/链接修复微 SaaS"能形成独立盈利产品并长期留存。
+* What did we rule out：排除了自建通用 web2app 漏斗、Redemption Link 修复插件或轻量跨端跳转工具的立项可能。

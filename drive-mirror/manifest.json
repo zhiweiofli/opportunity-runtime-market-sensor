@@ -2091,6 +2091,20 @@
       "source_status": "present"
     },
     {
+      "id": "1HFpeRDYWo3aasvJYqTh_U5lOOcQkcjLhb7GNHK1bfKI",
+      "title": "IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-22T09:24:31.347Z",
+      "drive_url": "https://docs.google.com/document/d/1HFpeRDYWo3aasvJYqTh_U5lOOcQkcjLhb7GNHK1bfKI/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md--1HFpeRDYWo3aasvJYqTh_U5lOOcQkcjLhb7GNHK1bfKI.txt",
+      "sha256": "6b4d61f6875983b7fd0ebb6029c3c5c7e435275df27e993ee275688b1c6aa9f5",
+      "source_status": "present"
+    },
+    {
       "id": "1HGNfAsTb3izCEGGeRk8TdbD7DpZXtgP9Xz4fvcInNyM",
       "title": "Business-20261203-no-signal.md",
       "folder_path": [
@@ -2515,6 +2529,20 @@
       "drive_url": "https://docs.google.com/document/d/1MNQJyAy466MXyzK4AuV9NNIZaWVa9lhp6rGy8ZrnUzM/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute.md--1MNQJyAy466MXyzK4AuV9NNIZaWVa9lhp6rGy8ZrnUzM.txt",
       "sha256": "41505e8b3c416d165396ceb015959765103809b48e8939be17269f987d01b83a",
+      "source_status": "present"
+    },
+    {
+      "id": "1MPiN6DUidJPL66arbVEc0MLcAvb5Eqk7mg4_Im9jBBQ",
+      "title": "IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-22T09:24:04.744Z",
+      "drive_url": "https://docs.google.com/document/d/1MPiN6DUidJPL66arbVEc0MLcAvb5Eqk7mg4_Im9jBBQ/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit.md--1MPiN6DUidJPL66arbVEc0MLcAvb5Eqk7mg4_Im9jBBQ.txt",
+      "sha256": "95a5a145acbaccba74fa28f7effbb49ab3c3e598fd047c739872a04815e4046b",
       "source_status": "present"
     },
     {
@@ -2945,6 +2973,20 @@
       "drive_url": "https://docs.google.com/document/d/1R3GRlOuDSGBAOqMC0r6_uOqUjsEldqogZhcybeO70ms/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-17-Web-to-App-Handoff-Activation-Leak.md--1R3GRlOuDSGBAOqMC0r6_uOqUjsEldqogZhcybeO70ms.txt",
       "sha256": "870c4c06039a5740e0e113a4026cc5f2a4303d0cb8fb9b465415cf2d3aa120dd",
+      "source_status": "present"
+    },
+    {
+      "id": "1R5cTTJLoLJbFerGxW4KXR5F8NsvE-KyRKyOw4MqliOY",
+      "title": "Friction-2026-12-22-web-to-app-handoff-revenue-leak.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-22T09:23:45.656Z",
+      "drive_url": "https://docs.google.com/document/d/1R5cTTJLoLJbFerGxW4KXR5F8NsvE-KyRKyOw4MqliOY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-22-web-to-app-handoff-revenue-leak.md--1R5cTTJLoLJbFerGxW4KXR5F8NsvE-KyRKyOw4MqliOY.txt",
+      "sha256": "9ad6186c0698e2446445c79a6d4dc99faed95a555fbbb383b6809fbf928510ca",
       "source_status": "present"
     },
     {
@@ -5227,6 +5269,20 @@
       "source_status": "present"
     },
     {
+      "id": "1lDz0gGV0tAr8TcYh7nrDBsqByIyZ-NtgbgeVfa0NBvg",
+      "title": "Execution-Receipt-20261222.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-22T09:23:21.456Z",
+      "drive_url": "https://docs.google.com/document/d/1lDz0gGV0tAr8TcYh7nrDBsqByIyZ-NtgbgeVfa0NBvg/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261222.md--1lDz0gGV0tAr8TcYh7nrDBsqByIyZ-NtgbgeVfa0NBvg.txt",
+      "sha256": "93a2f10005ff10bd6cee3bb4cbb8f5cf6619302938e7455001144456a4bd8b5a",
+      "source_status": "present"
+    },
+    {
       "id": "1lGiUevmLKIn7aikDdfsgP6uYYPHnptxokg39AMAfEW8",
       "title": "2026-10-26-0947-judge",
       "folder_path": [
@@ -6254,6 +6310,20 @@
       "source_status": "present"
     },
     {
+      "id": "1wvaE6fi6hEGeNDxHg-0ANSut2yMYz7ybFro_OeIsvlY",
+      "title": "IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-22T09:24:04.660Z",
+      "drive_url": "https://docs.google.com/document/d/1wvaE6fi6hEGeNDxHg-0ANSut2yMYz7ybFro_OeIsvlY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit.md--1wvaE6fi6hEGeNDxHg-0ANSut2yMYz7ybFro_OeIsvlY.txt",
+      "sha256": "29190e232bbfb46a87acb9daef55feca4a6b53b8806a29ec9c8d164b806b2348",
+      "source_status": "present"
+    },
+    {
       "id": "1wyKEybtkT0c3wa_Cqe5AI_7FcZ_chgRF-IqjvQjG2q8",
       "title": "IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md",
       "folder_path": [
@@ -6598,5 +6668,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-22T03:29:41.848928+00:00"
+  "last_changed_at": "2026-12-22T09:29:32.129639+00:00"
 }

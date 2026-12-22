@@ -1,0 +1,112 @@
+﻿IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit
+* 信号 ID：IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2026-12-22T17:26:00+08:00
+opportunity_card
+* 具体缺口：金蝶官方公告（2026-10-29）确认 s-HR Cloud V8.6 / V8.6.1（公有云、私有云、私有云并发制、私有云订阅）将于 2026-12-31 正式停止销售（距今仅 9 天）。对订阅制客户而言，停售日之后即停止接受软件新购、加站、加模、续费订单，以及标准/高级客户成功服务订单（仅保留金选成功服务）；公有云 V8.6/V8.6.1 将于 2027-12-31 停止维护/标服并全面停服，且替代方案不是版本小升，而是跨代迁移至“AI HR 公有云”；私有云 V8.6 则于 2027-12-31 停止维护/标服、2028-12-31 停服（替代为 V9.0）。同一时期金蝶产品生命周期总页亦密集推进 EAS V8.6/V8.6.1（2026-09-14）、s-HR/EAS V8.5（2026-04-01）、云·星空 V8.0（2026-06-30）等多线停售停服。
+* 价值等级及最强经济锚点：Medium — HR/组织架构/薪酬历史数据与下游 OA/考勤/财务接口切换成本高，且 2026-12-31 续费与加站/加模订单窗口即刻关闭；但缺乏公开活跃客户数与迁移实施报价锚点，故审慎评定为 Medium。
+* 个人适配等级：Conditional — 需目标企业提供当前 s-HR 版本、部署模式、启用模块与二开/外部接口清单，并核实迁移至 AI HR 公有云 vs V9.0 私有云的真实差异（不假定拥有金蝶伙伴资质或现成客户）。
+* 我可以为谁交付什么，如何收费：为仍在使用金蝶 s-HR Cloud V8.6 / 8.6.1 的中大型企业 IT/HR 系统负责人，交付《s-HR V8.6 停售停服风险与跨代迁移只读清单》（对应 7 个子版本的停售/停维/停服时间轴、订阅加站/续费锁死风险项、组织/人事/薪酬/考勤历史数据归档与外部接口盘点表、以及“跨代迁 AI HR vs 升私有云 V9.0 vs 并行期过渡”决策对照）。收费假设（待验证，无金额依据不编价）：按系统环境固定费用只读诊断报告，或与现有金蝶独立实施顾问合作导流。
+* 从哪里发现目标客户：金蝶生态实施社区、独立金蝶二开/实施顾问社群、知乎/掘金/CSDN/脉脉中讨论 s-HR V8.6 / V9.0 / AI HR 升级与续费的 HRIS/IT 负责人。
+* 一个验证动作、产物与时间：用 1–1.5 小时制作 1 份可传播的《金蝶 s-HR Cloud V8.6 / 8.6.1 七个子版本停售停服与续费锁死速查表》+ 1 页二开/接口迁移盘点 CSV 模板，供目标客户对照。
+* 继续条件、放弃条件：若 14 天内 ≥3 家企业 HRIS/IT 或独立金蝶实施顾问反馈面临 V8.6 加站/续费或二开迁移阻塞并希望使用盘点模板，则继续；若客户完全由金蝶原厂客户经理包办且对第三方中立盘点无需求，则放弃。
+* 一个关键未知：现有 s-HR Cloud V8.6/8.6.1 公有云及私有云客户中，有多少比例因定制二开/薪酬核算规则/数据驻留要求无法直接平滑迁移至 AI HR 公有云或 V9.0，以及他们是否愿意向非原厂/非金牌伙伴的独立第三方采购只读盘点。
+
+
+signal_id: IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Kingdee announced on 2026-10-29 that s-HR Cloud V8.6/8.6.1 (public, private, concurrent, subscription) ends sales on 2026-12-31 (blocking new purchases, seat/module add-ons, renewals, and standard/advanced CSS for subscription editions), with public cloud full EOL on 2027-12-31 (pushing cross-gen move to AI HR public cloud) and private cloud EOL on 2028-12-31 (V9.0).
+money: Unknown public migration quote; business impact anchored in imminent 2026-12-31 renewal/expansion cutoff, forced cross-generation move to AI HR (public cloud) or V9.0 (private cloud), and HR/payroll/interface switching friction.
+evidence:
+  - id: E1
+    source: https://m.kingdee.com/dxqycp/62561
+    source_date: 2026-10-29
+    accessed_at: 2026-12-22
+    fact: Official Kingdee announcement sets 2026-12-31 end-of-sale for 6 s-HR Cloud V8.6/8.6.1 editions (growth edition V8.6 ends sales 2027-12-31). For subscription editions, EOS stops new sales, seat/module add-ons, renewals, and standard/advanced CSS orders (only Gold CSS remains). Public cloud V8.6/8.6.1 ends maintenance/standard support/service on 2027-12-31 and recommends migrating to AI HR public cloud; private cloud V8.6 ends maintenance/standard support on 2027-12-31 and service on 2028-12-31 (recommends V9.0).
+  - id: E2
+    source: https://m.kingdee.com/plc
+    source_date: null
+    accessed_at: 2026-12-22
+    fact: Kingdee's official product lifecycle hub shows a systemic 2026 sunset cadence across lines (s-HR V8.6/8.6.1 2026/10/29, EAS V8.6/8.6.1 2026/09/14, s-HR/EAS V8.5 2026/04/01, Xinghan/Cangqiong V3.0-V5.0 2026/01/08, Cloud Galaxy V8.0 2026/06/30).
+mechanism: Tight end-of-sale window stops seat/module expansion and standard renewals for subscription users, pushing enterprises from a familiar version onto either AI HR public cloud or V9.0 private cloud before legacy support ends (inference).
+persistence: Structural
+next_question: How many s-HR Cloud V8.6/8.6.1 deployments carry custom workflows, payroll rules, or ERP/OA integrations that complicate moving to AI HR public cloud or V9.0, and who owns the migration scoping budget?
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-22T17:26:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: chinese_enterprise_hr_saas_and_private_cloud
+  brand: Kingdee (金蝶)
+  model: s-HR Cloud V8.6 / V8.6.1
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: End of sale 2026-12-31 halts subscription renewals and seat/module add-ons; public cloud service ends 2027-12-31 with cross-gen push to AI HR; private cloud ends maintenance 2027-12-31 and service 2028-12-31.
+installed_base:
+  estimate: unknown
+  basis: Official product line widely served mid-to-large Chinese enterprises (E1/E2), but active V8.6/8.6.1 tenant count is unpublished.
+current_solution:
+  description: Contact Kingdee account manager to migrate public cloud to AI HR public cloud or upgrade private cloud to s-HR Cloud V9.0, or purchase Gold Customer Success Service where eligible.
+  oem_part_price: null
+  technician_repair_price: null
+  currency: CNY
+  basis: Quote-only vendor/partner pricing; no public migration quote found.
+alternative:
+  description: Unknown independent third-party migration or read-only scoping tool; manual export of HR/payroll data and interface inventories.
+  estimated_solution_cost: null
+  currency: CNY
+  basis: No verified third-party package pricing retrieved.
+gap:
+  vendor_support: ending_2027_to_2028
+  availability: eos_2026_12_31
+  competition: unknown
+  basis: Official Kingdee service partners cover implementation, but vendor-neutral pre-migration gap scoping availability and pricing are unknown.
+signals:
+  recurrence: recurring_version_sunsets
+  urgency: high
+  diy_activity: unknown
+  basis: Official lifecycle hub shows repeated V8.2→V8.5→V8.6 sunset waves (E2); community DIY evidence not yet retrieved.
+assessment:
+  installed_base: {value: unknown, basis: "Major domestic HR product line, exact V8.6/8.6.1 customer count unknown."}
+  friction_rate: {value: unknown, basis: "No public denominator for upgrade blockers or dissatisfied renewals."}
+  failure_cost: {value: medium_to_high, basis: "Subscription renewal/expansion freeze after 2026-12-31 and payroll/org-data migration risk (E1)."}
+  support_gap: {value: medium, basis: "Vendor recommends contacting account managers for cross-gen AI HR or V9.0 migration (E1); neutral scoping gap needs verification."}
+  switching_cost: {value: high, basis: "HR, payroll, org hierarchy, attendance, and downstream ERP/OA integrations create high switching friction (inference based on asset class)."}
+  vendor_repair_speed: {value: forced_forward_migration, basis: "No renewal/add-on path post-EOS for subscriptions; pushes forward to AI HR / V9.0 (E1)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: CNY
+  scope: "Neutral scoping/inventory audit vs full implementation project or renewal disruption"
+  basis: "No verified currency figures on either side."
+opportunity_durability:
+  value: medium
+  basis: "Multi-year Kingdee lifecycle sunset cadence (E2: V8.2→V8.5→V8.6, EAS/Cloud Galaxy lines) creates recurring migration assessment waves."
+economic_value:
+  level: Medium
+  payer: "Mid-to-large Chinese enterprises running Kingdee s-HR Cloud V8.6/8.6.1, or independent Kingdee implementation consultants (hypothesis)"
+  economic_anchor: "Immediate 2026-12-31 EOS halting subscription renewals and seat/module add-ons, with 2027-12-31 public cloud shutdown (E1)."
+  capture_mechanism: "Vendor-neutral read-only migration scoping checklist (modules, custom fields, interfaces, archive plan) prior to committing vendor upgrade quote (inference)."
+  repeatability: "Reusable across s-HR V8.6, growth edition (2027-12-31 EOS), and EAS V8.6/8.6.1 waves (E1/E2)."
+  basis: "Clear hard deadline and high switching cost, tempered by missing public pricing and unverified openness to non-partner third parties."
+personal_actionability:
+  fit: Conditional
+  route: "数据/情报服务：金蝶 s-HR V8.6 停售停服风险与跨代迁移只读清单"
+  target_customer: "Chinese mid-to-large enterprise HRIS/IT leads on s-HR Cloud V8.6/8.6.1 (especially public cloud facing AI HR migration or private cloud with customizations)."
+  deliverable: "7-edition EOS/EOL timeline mapping, renewal/add-on freeze checklist, and HR/payroll/interface inventory CSV template for vendor-quote comparison."
+  pricing_hypothesis: "按企业环境固定费用只读诊断报告或与独立实施顾问合作导流（无公开锚点，不编金额）。"
+  customer_entry: "知乎/掘金/脉脉/CSDN 金蝶生态讨论及独立实施顾问社群（潜在渠道，非已有客户）。"
+  fit_basis: "Pure documentation/checklist/data-inventory scope without touching production HR databases or needing official partner status."
+  prerequisites: "Enterprise-supplied module/version/integration inventory; access to s-HR V9.0 / AI HR official migration notes; zero liability for data migration execution."
+  first_test: "Create a concise 7-edition s-HR V8.6/8.6.1 lifecycle comparison table + 1-page interface/customization scoping CSV template."
+  time_budget: "1–2 hours"
+  success_signal: ">=3 real V8.6 enterprise IT/HRIS leads or independent consultants request the scoping template or report concrete migration blockers within 14 days."
+  kill_signal: "Buyers strictly defer scoping to official Kingdee account managers/partners with zero appetite for neutral third-party checklists."
+  key_unknown: "Whether Chinese enterprise buyers will pay an independent party for neutral pre-migration scoping instead of relying exclusively on Kingdee partners."
+

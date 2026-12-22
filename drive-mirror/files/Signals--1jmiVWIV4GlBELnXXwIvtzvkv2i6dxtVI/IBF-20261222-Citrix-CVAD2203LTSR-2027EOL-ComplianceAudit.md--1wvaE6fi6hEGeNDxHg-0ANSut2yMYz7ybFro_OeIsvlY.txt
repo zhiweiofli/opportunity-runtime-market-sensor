@@ -1,0 +1,122 @@
+﻿IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit
+* 信号 ID：IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2026-12-22T17:25:00+08:00
+opportunity_card
+* 具体缺口：Citrix Virtual Apps and Desktops（CVAD）2203 LTSR 与 Federated Authentication Service（FAS 10.13） 将于 2027 年 3 月 23 日 到达 EOL（距今约 3 个月）。官方政策（Product Matrix + CTX205549）存在两个极易踩中的“合规与延保资格陷阱”：(1) 混合部署了 Current Release (CR) 与 LTSR 组件的站点立即丧失 LTSR 合规性及扩展支持（Extended Support）资格；(2) 使用 Citrix DaaS 的客户无法为过期 LTSR VDA 购买扩展支持。同时，独立版 CVAD 已无法单独续订或扩容，必须切入 Citrix for Private Cloud / Universal Hybrid Multi-Cloud / Platform License 订阅包。
+* 价值等级及最强经济锚点：Medium — 明确存在合规断档、失去扩展支持资格与底层 Windows Server OS 生命周期叠加（如 Server 2019/2022 需在 StoreFront 分组、DDC、MCS/PVS 间同步重建或迁移）的切换成本；但 Citrix 扩展支持与新订阅均采用询价制，无公开金额锚点，故审慎评定为 Medium。
+* 个人适配等级：Conditional — 需客户本地运行官方 LTSR Assistant（CTX209577）或导出组件版本清单，并具备 Citrix 组件依赖（DDC/StoreFront/FAS/PVS/MCS/Workspace app）核查能力。
+* 我可以为谁交付什么，如何收费：为仍运行 CVAD 2203 LTSR（或混合 DaaS/On-Prem、FAS 10.13）的医疗、金融、制造等中型企业 IT 团队，交付《CVAD 2203 LTSR 合规与跨代迁移评估包》（标出导致失去延保资格的混合组件/Exclusion、OS/SQL/Hypervisor 叠加淘汰点、以及 2402 LTSR vs 2507 LTSR 目标路径对照）。收费假设（待验证，不编造金额）：按站点/交付组固定收费的只读合规评估报告。
+* 从哪里发现目标客户：r/Citrix、r/sysadmin 中讨论 2203 LTSR / 2402 LTSR / 2507 LTSR 升级与混合部署困惑的管理员，以及依赖 Citrix LTSR 的区域医疗/金融 MSP。
+* 一个验证动作、产物与时间：用 1.5 小时制作 1 份基于 CTX205549 与官方 Product Matrix 的《CVAD 2203 LTSR 延保资格与 2402/2507 迁移决策表》样本（列明组件版本校验项、DaaS 禁忌、StoreFront 同 OS 组限制与订阅切换提示）。
+* 继续条件、放弃条件：若 14 天内 ≥3 个运行 2203 LTSR 的团队主动询问混合部署合规性或 2402 vs 2507 选型，则继续；若客户均已绑定大型 Citrix 黄金合作伙伴免费做全套评估，则放弃。
+* 一个关键未知：目标中型企业在 2027-03-23 前真正倾向于升级至 2402/2507 LTSR、购买原厂延保，还是借续费节点直接迁移离开 Citrix（如转向 AVD/Horizon/其他方案）。
+
+
+signal_id: IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Citrix Virtual Apps and Desktops 2203 LTSR and FAS 10.13 reach EOL on 2027-03-23; Citrix standalone CVAD renewals/expansions are closed in favor of bundled subscriptions, while DaaS LTSR VDAs and mixed CR/LTSR sites are ineligible for Extended Support.
+money: Unknown public pricing (Citrix Extended Support and new subscription bundles are quote-only); risk anchored in loss of support/extended-support eligibility, compliance pressure, and multi-tier on-prem OS/StoreFront/DDC/MCS/PVS rebuild effort.
+evidence:
+  - id: E1
+    source: https://www.citrix.com/support/product-lifecycle/product-matrix
+    source_date: 2025-02-26
+    accessed_at: 2026-12-22
+    fact: CVAD 2203 LTSR and FAS 10.13 reach EOL on 23-Mar-27 (optional EOES only for eligible customers); standalone CVAD can no longer be renewed or expanded and is folded into Private Cloud / Universal Hybrid Multi-Cloud / Platform License subscriptions.
+  - id: E2
+    source: https://support.citrix.com/article/CTX205549
+    source_date: 2025-08-27
+    accessed_at: 2026-12-22
+    fact: Mixing CR and LTSR components disqualifies a site from LTSR benefits including Extended Support; Citrix DaaS does NOT support LTSR VDAs beyond EOL with an extended support contract; OS support ends when Microsoft ends OS support.
+  - id: E3
+    source: https://www.reddit.com/r/Citrix/comments/1jri4kr/upgrading_2203_ltsr_to_2402_ltsr/
+    source_date: 2025-04-04
+    accessed_at: 2026-12-22
+    fact: On-prem admins express confusion distinguishing Cloud/DaaS vs On-Prem upgrade guides and managing Windows Server 2019→2022 upgrades across Delivery Controllers, StoreFront server groups (same OS required), FAS, MCS, and PVS.
+  - id: E4
+    source: https://daysdynamics.com/guides/technology-end-of-life-dates-2027
+    source_date: 2026-11-10
+    accessed_at: 2026-12-22
+    fact: Independent 2027 IT EOL calendar confirms March 23, 2027 as CVAD 2203 LTSR EOL alongside stacked Windows Server 2016/2019 dependencies.
+mechanism: Hard 2027-03-23 EOL interacts with strict LTSR compliance rules (disqualifying mixed/DaaS deployments from paid extensions) and forced subscription bundling, creating a pre-renewal diagnostic gap (inference).
+persistence: Structural
+next_question: Are mid-market 2203 LTSR sites budgeting for an LTSR upgrade (2402/2507), paying for Extended Support, or exiting Citrix entirely during their 2027 renewal?
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-22T17:25:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: enterprise_vdi_and_virtual_apps
+  brand: Citrix
+  model: CVAD 2203 LTSR & FAS 10.13
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: EOL on 2027-03-23; mixed CR/LTSR components or DaaS usage disqualify extended support; standalone renewals retired; stacked OS/StoreFront/MCS/PVS upgrade dependencies.
+installed_base:
+  estimate: unknown
+  basis: Widely deployed in regulated/on-prem industries (healthcare, finance, manufacturing per E2 positioning), but exact active 2203 LTSR count is unknown.
+current_solution:
+  description: Upgrade in-place or side-by-side to 2402 LTSR (EOL 2029-04-15) or 2507 LTSR (EOL 2028-08-18), or purchase separate Extended Support contract if fully compliant and on-prem.
+  oem_part_price: null
+  technician_repair_price: null
+  currency: null
+  basis: Quote-only vendor/partner pricing; not publicly listed.
+alternative:
+  description: Run Citrix LTSR Assistant (CTX209577) + community guides (e.g. Carl Stalhood) to audit components manually, or migrate off Citrix.
+  estimated_solution_cost: null
+  currency: null
+  basis: Free tools exist, but cross-checking OS/SQL/FAS/DaaS eligibility and StoreFront OS-group constraints still requires manual interpretation.
+gap:
+  vendor_support: ending_mar_2027
+  availability: subscription_bundle_only
+  competition: unknown
+  basis: Citrix partners actively sell full migration projects; lightweight vendor-neutral pre-renewal compliance audit pricing/supply is unknown.
+signals:
+  recurrence: recurring_ltsr_cycle
+  urgency: high
+  diy_activity: medium
+  basis: Ongoing r/Citrix threads comparing LTSR upgrades and hybrid vs on-prem documentation confusion (E3).
+assessment:
+  installed_base: {value: unknown, basis: "Major enterprise VDI product, no public 2203 LTSR count."}
+  friction_rate: {value: unknown, basis: "No denominator for how many sites lose LTSR compliance due to mixed components."}
+  failure_cost: {value: medium_to_high, basis: "Compliance exposure, loss of support/security fixes, and potential forced bundle/hardware upgrade costs (E1/E2)."}
+  support_gap: {value: medium, basis: "Official CTX209577 scanner and eDocs exist, but hybrid/DaaS/OS-layer interpretation creates friction (E2/E3)."}
+  switching_cost: {value: high, basis: "Multi-component rebuild across DDC, StoreFront (same-OS groups), FAS, MCS/PVS, and OS layers (E2/E3)."}
+  vendor_repair_speed: {value: slow_for_legacy, basis: "No extensions for CR or DaaS LTSR VDAs; standalone renewals removed (E1/E2)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: null
+  scope: "Read-only compliance audit vs full partner-led migration or forced extended support contract"
+  basis: "No verified currency quotes on either side."
+opportunity_durability:
+  value: medium
+  basis: "LTSR cycles rotate annually (2507 EOL 2028-08-18, 2402 EOL 2029-04-15, 2607 EOL 2029-08-17), sustaining periodic audit needs."
+economic_value:
+  level: Medium
+  payer: "Mid-market regulated IT teams (healthcare, finance, manufacturing) running CVAD 2203 LTSR on-prem or hybrid (hypothesis)"
+  economic_anchor: "Loss of Extended Support eligibility for mixed/DaaS sites and mandatory subscription-tier restructuring documented in E1/E2."
+  capture_mechanism: "Fixed-fee read-only LTSR compliance & OS-dependency readiness report prior to vendor renewal negotiation (inference)."
+  repeatability: "Standardizable template reusable across 2203→2402/2507/2607 LTSR waves, though narrower buyer pool than Veeam."
+  basis: "Strong compliance trigger, but quote-only pricing and existing Citrix partner channel dilute standalone capture until researched."
+personal_actionability:
+  fit: Conditional
+  route: "数据/情报服务：CVAD 2203 LTSR 合规与跨代迁移只读评估包"
+  target_customer: "Mid-market IT teams running CVAD 2203 LTSR / FAS 10.13 (especially hybrid DaaS or mixed CR/LTSR deployments)."
+  deliverable: "Component compliance matrix (flagging EOES disqualifiers), OS/SQL/StoreFront group upgrade sequence, and 2402 vs 2507 target comparison."
+  pricing_hypothesis: "按站点或交付组固定费用只读评估（无公开成交价锚点，暂不编造金额）。"
+  customer_entry: "r/Citrix、r/sysadmin 社区及独立 VDI 顾问生态（潜在渠道，非已有客户）。"
+  fit_basis: "Pure info deliverable with no production access or licensing resale; requires solid Citrix LTSR matrix reading."
+  prerequisites: "Client-provided LTSR Assistant (CTX209577) export and component version list; no liability for cutover execution."
+  first_test: "Produce a 1-page sample CVAD 2203 LTSR EOES-eligibility & 2402/2507 decision checklist mapping E1/E2 traps."
+  time_budget: "1–2 hours"
+  success_signal: ">=3 real 2203 LTSR admins request help interpreting mixed-deployment or DaaS/OS upgrade eligibility within 14 days."
+  kill_signal: "Target buyers exclusively rely on existing Citrix platinum partners providing free pre-sales assessments."
+  key_unknown: "Whether mid-market buyers will pay an independent party for pre-renewal assessment rather than getting free scoping from a Citrix VAR."
+

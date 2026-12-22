@@ -1,0 +1,122 @@
+﻿IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit
+* 信号 ID：IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2026-12-22T17:25:00+08:00
+opportunity_card
+* 具体缺口：Veeam Backup & Replication 12（含 12.0–12.3.x）将于 2027 年 2 月 到达 End of Support and Security Fix（距今约 2 个月）。但官方升级路径（KB2053）要求旧版多跳升级（12.0–12.3 → 12.3.2 → 13.2），且租户版本不得高于其 Veeam Cloud Service Provider；更关键的是，v13 移除了对 Windows Server 2008/2008 R2、2012/2012 R2、Windows 7/8/8.1 及所有 32 位 Windows OS 的 Agent/应用感知备份支持，且 2026-12 社区集中报告了升级 13.2 后出现的 Nutanix AHV v4 API 限流（PLAT-10003）、CDP 故障、磁带任务从 5 天拖慢至 8 天、Proxmox worker 失效、SQL Express→PostgreSQL 分步失败、盘空间需 35GB 及 Epyc 重启卡死等问题。大量依赖老旧设备系统或云备服务商的中小企业被迫面临“不升失去安全补丁、升则踩雷破坏 RPO”的夹心缺口。
+* 价值等级及最强经济锚点：High — 最强行为/业务锚点来自 2026-12-08 与 2026-04-13 r/Veeam 真实生产反馈：备份窗超 RPO（5 天→8 天）、AHV/CDP 故障、气隙制造/实验室环境无法升级旧 OS 而只能评估拆分许可保留 v12。无公开统一升级报价，故不编造金额。
+* 个人适配等级：Conditional — 需客户导出只读环境清单并具备 Veeam 版本/兼容性矩阵核查能力；严格不碰生产备份服务器。
+* 我可以为谁交付什么，如何收费：为运行 Veeam B&R 12（含混合老 OS/VMware/Proxmox/AHV/Cloud Connect）的中小企业 IT 管理员或 MSP，交付《VBR 12→13 升级阻塞与拆分保留审计包》（含精确版本多跳路径、被 v13 弃用 OS 清单、Cloud Connect/VCSP 对齐项、已公开 13.2 已知雷区对照及隔离/替代方案矩阵）。收费假设（待验证，无金额依据不编价）：按站点/实例分档的固定费用只读审计报告。
+* 从哪里发现目标客户：r/Veeam、r/sysadmin、r/msp 中讨论 VBR 12 EOL / 13.2 upgrade / legacy OS 的管理员，以及连接 VCSP 的中小托管客户。
+* 一个验证动作、产物与时间：用 1.5 小时整理 1 份可下载的只读 PowerShell/清单采集表 + 《VBR 12→13.2 升级前 12 项雷区自查表》（覆盖 KB2053 多跳路径、老 OS 弃用、SQL Express、AHV/CDP、Cloud Connect），作为样本检验是否覆盖真实踩雷项。
+* 继续条件、放弃条件：若在社区分享自查表后 14 天内 ≥5 个真实 v12 环境反馈存在未解决阻塞（如老 OS/VCSP/AHV/SQL Express）并询问诊断帮助，则继续；若多数 SMB 已无痛直升 13.2 或免费工具/官方升级中心已覆盖全部排查需求，则放弃。
+* 一个关键未知：中小 Veeam v12 存量客户中，究竟有多少比例同时存在“必须保留被 v13 弃用的老旧 OS”或“VCSP 未升级到 13.x”的硬阻塞，以及他们是否愿为独立只读体检付费而非直接找原经销商/Veeam Support。
+
+
+signal_id: IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Veeam Backup & Replication 12 reaches End of Support and Security Fix in February 2027; KB2053 updated 2026-12-01 documents multi-hop upgrade paths to 13.2, while Dec 2026 r/Veeam threads report 13.2 upgrade regressions (AHV API throttling, CDP, Proxmox workers, tape job slowdowns) and legacy Windows OS drops.
+money: Unknown monetary upgrade quote; concrete operational risk anchored in Dec 2026 r/Veeam production reports (tape jobs growing from 5 to 8 days past RPO, AHV backup failures, CDP outage, loss of security fixes after Feb 2027).
+evidence:
+  - id: E1
+    source: https://www.veeam.com/kb2053
+    source_date: 2026-12-01
+    accessed_at: 2026-12-22
+    fact: Veeam B&R v12 reaches End of Support and Security Fix in February 2027; 12.0-12.3 require multi-hop upgrade via 12.3.2 to 13.2, and tenants cannot run a newer version than their Veeam Cloud Service Provider.
+  - id: E2
+    source: https://www.reddit.com/r/Veeam/comments/1yfgsj6/veeam_132_what_is_the_consensus/
+    source_date: 2026-12-08
+    accessed_at: 2026-12-22
+    fact: Multiple admins report v13.2 regressions (Nutanix AHV v4 API PLAT-10003 rate limit, CDP takeover failure on Windows-to-VSA migration, Proxmox worker breaks, disk space requirement jump to ~35GB, Cloud Connect missing in Web UI, tape job duration increasing from 5 to 8 days, Epyc reboot hang); OP concludes staying on 12.3.2 as long as possible.
+  - id: E3
+    source: https://www.reddit.com/r/Veeam/comments/1skcgxh/veeam_br_version_12_eol_upcoming_and_how_to_keep/
+    source_date: 2026-04-13
+    accessed_at: 2026-12-22
+    fact: Veeam v13 drops agent and application-aware backup support for Windows Server 2008/2008 R2, 2012/2012 R2, Windows 7/8/8.1, and any 32-bit Windows OS, forcing manufacturing/lab environments with air-gapped legacy OSes to consider retaining v12.
+  - id: E4
+    source: https://daysdynamics.com/guides/technology-end-of-life-dates-2027
+    source_date: 2026-11-10
+    accessed_at: 2026-12-22
+    fact: Cross-checks February 2027 as Veeam B&R 12 End of Support and Security Fix (last month service is offered) and November 2028 for v13.
+mechanism: Hard Feb 2027 EOS deadline collides with major Windows-to-Linux/V4-API architectural changes and dropped legacy OS support in v13, creating an urgent pre-flight compatibility and rollback-planning gap (inference).
+persistence: Structural
+next_question: What share of SMB/MSP Veeam v12 environments hit a hard v13 blocker (legacy OS, VCSP version lock, SQL Express, AHV/Proxmox) and will pay for a read-only readiness audit before Feb 2027?
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-22T17:25:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: enterprise_backup_and_disaster_recovery
+  brand: Veeam
+  model: Veeam Backup & Replication 12 (12.0–12.3.2)
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: V12 reaches EOS & security fix end in Feb 2027; v13 requires multi-hop upgrade, drops legacy Windows OS backup support, locks against VCSP version, and exhibits documented v13.2 regressions.
+installed_base:
+  estimate: unknown
+  basis: Veeam states 550,000+ customers worldwide on KB2053 page (company-wide, not v12-specific); active v12 share is unknown.
+current_solution:
+  description: Upgrade in-place via KB2053 multi-hop path to 13.2 (or Windows-to-Linux VSA migration), or remain on unsupported v12 for legacy OSes.
+  oem_part_price: null
+  technician_repair_price: null
+  currency: null
+  basis: Licensing is version-agnostic per community thread (VUL/sub), but migration consulting/labor pricing is unknown.
+alternative:
+  description: Split licensing / keep isolated v12 Community or legacy host for unsupported OSes while moving main workloads to v13; manual appsettings.json workarounds for AHV v4 throttling.
+  estimated_solution_cost: null
+  currency: null
+  basis: Community workarounds documented in E2/E3; labor cost unquantified.
+gap:
+  vendor_support: closing_feb_2027
+  availability: upgrade_only
+  competition: unknown
+  basis: Support ends Feb 2027; official upgrade center exists, while community reports degraded L1 support quality (unverified quantitatively) and missing cross-stack blocker checklists.
+signals:
+  recurrence: high_within_upgrade_cohort
+  urgency: high
+  diy_activity: high
+  basis: Active Dec 2026 r/Veeam thread sharing custom appsettings.json patches, registry keys for updater suppression, and SQL-to-Postgres rollback steps.
+assessment:
+  installed_base: {value: high_proxy_unknown_exact, basis: "550,000+ Veeam customers globally (E1), exact v12 subset unknown."}
+  friction_rate: {value: unknown, basis: "No denominator for failure rate across all upgrades; multiple distinct regression reports in Dec 2026 thread (E2)."}
+  failure_cost: {value: high, basis: "Backup jobs exceeding RPO (5→8 days), CDP outage, AHV backup failures, and post-EOS unpatched CVE exposure (E2/E3)."}
+  support_gap: {value: medium_to_high, basis: "Official docs/KB exist, but multi-hop dependencies, VCSP locks, dropped legacy OSes, and rapid v13.2 regressions leave SMBs hesitant (E1/E2/E3)."}
+  switching_cost: {value: high, basis: "Backup repositories, SQL Express→Postgres migration, Cloud Connect alignment, and tape/immutable configs require careful cutover (E1/E2)."}
+  vendor_repair_speed: {value: medium, basis: "Veeam patches actively (13.1/13.2/hotfixes) but v12 itself exits support Feb 2027 (E1/E2)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: null
+  scope: "Audit vs failed upgrade / ransomware exposure / alternative backup platform migration"
+  basis: "No verified comparable currency figures on both sides."
+opportunity_durability:
+  value: medium_temporary_wave
+  basis: "Strong urgency peaking around Feb 2027 EOS, followed by recurring major-version transitions (v13 EOS Nov 2028 per E4)."
+economic_value:
+  level: High
+  payer: "SMB/mid-market IT admins or MSPs managing Veeam v12 deployments (hypothesis)"
+  economic_anchor: "Backup/DR RPO breaches (5→8 day tape window), AHV/CDP failures, and mandatory Feb 2027 security-fix cutoff documented in E1/E2/E3."
+  capture_mechanism: "Fixed-fee read-only pre-upgrade blocker audit and legacy-OS split architecture memo before IT commits a change window (inference)."
+  repeatability: "Standardizable checklist/script reusable across hundreds of v12 sites and MSP client fleets; time-boxed wave through Q1–Q2 2027."
+  basis: "High consequence of botched backup upgrade relative to low delivery burden of read-only audit; exact willingness to pay unverified."
+personal_actionability:
+  fit: Conditional
+  route: "数据/情报服务：只读 VBR 12→13 升级阻塞与拆分保留审计包"
+  target_customer: "Running Veeam B&R 12 on SMB/mid-market Windows/VMware/Proxmox/AHV or manufacturing/lab sites with legacy OSes or VCSP links."
+  deliverable: "Read-only CSV/Markdown pre-flight audit: exact KB2053 hop path, dropped OS hits, VCSP version gate, SQL Express/disk check, and documented 13.2 regression flags."
+  pricing_hypothesis: "按站点或实例规模的固定费用只读审计（无可靠市场成交锚点，暂不编造具体金额）。"
+  customer_entry: "r/Veeam、r/msp、r/sysadmin 社区讨论及 Veeam VCSP 服务商生态（潜在渠道，非已有客户）。"
+  fit_basis: "Pure info/script-assisted deliverable with zero hardware/inventory and no production write access; requires solid Veeam compatibility-matrix reading."
+  prerequisites: "Veeam B&R version/component export from client; familiarity with PowerShell read-only inspection and Veeam KB matrices; no liability for executing production upgrades."
+  first_test: "Draft a read-only 12-point VBR 12→13.2 pre-flight checklist + sample audit template mapping KB2053, dropped OSes, and Dec 2026 known regressions."
+  time_budget: "1–2 hours"
+  success_signal: ">=5 real v12 admins share sanitized blocker setups or ask for customized pre-flight review within 14 days."
+  kill_signal: "Most SMBs report smooth direct upgrade to 13.2 via official Upgrade Center and see no value in third-party pre-flight checks."
+  key_unknown: "Whether MSPs/SMBs will pay separately for a read-only pre-flight audit instead of relying on their reseller or Veeam support."
+
