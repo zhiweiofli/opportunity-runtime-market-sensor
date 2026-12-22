@@ -495,5 +495,63 @@ class TrendsAndCoverageTest(unittest.TestCase):
         self.assertEqual(bb.compute_coverage_gaps([rec], []), [])
 
 
+class WeeklyDecisionSyncTest(unittest.TestCase):
+    def test_parse_judge_2026_12_01_board_patterns_and_tz_generated_at(self):
+        text = (
+            'Opportunity Runtime Judge | 2026-12-01T20:09:25+08:00\n\n'
+            'A. 本轮结论\n'
+            '聚焦 Lemon Squeezy 迁移只读核验。\n\n'
+            'B. 决策看板（读者无需看原 Research 即可理解）\n'
+            '优先级 | 机会及变化 | 钱在哪里 | 最大未知 | Judge\n'
+            '1 | Lemon Squeezy 退出支付 | 存量 MRR 流失 | 剩余缺口大小 | NOW（仅建议只读核验）\n'
+            '2 | NetSuite OAuth2 迁移 | 顾问改造成本 | 付费意愿 | NEXT\n\n'
+            'D. 二阶模式\n'
+            'Installed-base Friction：平台迁出时用户仍想保留存量资产。\n'
+            'Agent-era FinOps：存在新收费站不等于独立收费机会。\n\n'
+            'H. 审计\n'
+            'Generated At (Asia/Taipei): 2026-12-01T20:09:25+08:00\n'
+        )
+        parsed = parse_judge(text, '2026-12-01-2009-judge')
+        self.assertTrue(parsed['parse_ok'])
+        self.assertEqual(parsed['title'], 'Opportunity Runtime Judge | 2026-12-01T20:09:25+08:00')
+        self.assertEqual(parsed['generated_at'], '2026-12-01T20:09:25+08:00')
+        self.assertEqual([(i['rank'], i['verdict']) for i in parsed['items']], [(1, 'NOW'), (2, 'NEXT')])
+        self.assertEqual(len(parsed['patterns']), 2)
+        self.assertIn('Installed-base Friction', parsed['patterns'][0])
+
+    def test_parse_judge_numbered_blocks_and_legacy_status_blocks(self):
+        numbered = (
+            'Opportunity Runtime — Weekly Judge\n\n'
+            'A. 本周结论\n'
+            '优先验证 Cloudflare。\n\n'
+            'B. 本周决策看板\n'
+            '1) 优先级：1\n'
+            '机会：Cloudflare AI Search 成本优化\n'
+            '钱为什么变化：按量计费生效\n'
+            'Judge：NOW。\n\n'
+            'C. 重点机会\n'
+        )
+        p1 = parse_judge(numbered, '2026-11-01-judge')
+        self.assertTrue(p1['parse_ok'])
+        self.assertEqual([(i['rank'], i['title'], i['verdict']) for i in p1['items']], [
+            (1, 'Cloudflare AI Search 成本优化', 'NOW'),
+        ])
+
+        legacy = (
+            'Opportunity Runtime — Weekly Judge\n\n'
+            'Attention queue\n'
+            'NOW: 1 — QuickBooks converter.\n\n'
+            'NOW\n'
+            'Status: NOW\n'
+            'Opportunity: Validate QuickBooks CSV to IIF converter.\n'
+            'Why now: High fit.\n'
+        )
+        p2 = parse_judge(legacy, '2026-10-26-judge')
+        self.assertTrue(p2['parse_ok'])
+        self.assertEqual(len(p2['items']), 1)
+        self.assertEqual(p2['items'][0]['verdict'], 'NOW')
+        self.assertIn('QuickBooks', p2['items'][0]['title'])
+
+
 if __name__ == '__main__':
     unittest.main()

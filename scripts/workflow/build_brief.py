@@ -166,6 +166,84 @@ def _extract_section(lines, start_re, stop_re):
     return collected
 
 
+def _parse_numbered_blocks(section_lines):
+    """Parse numbered key-value blocks like 2026-11-01 (1) 优先级：1 / 机会：... / Judge：NOW)."""
+    items = []
+    current = None
+    for raw_line in section_lines:
+        stripped = raw_line.strip()
+        if not stripped:
+            continue
+        start_match = re.match(r'^(\d+)\)\s*(.*)$', stripped)
+        if start_match:
+            rank = int(start_match.group(1))
+            current = {
+                'rank': rank,
+                'title': '',
+                'verdict': None,
+                'verdict_note': '',
+                'cells': [],
+                'details': [],
+            }
+            items.append(current)
+            continue
+        if current is None:
+            continue
+        kv = re.match(r'^([^：:]{1,16})[：:]\s*(.+)$', stripped)
+        if kv:
+            key = kv.group(1).strip()
+            val = re.sub(r'\s+', ' ', kv.group(2)).strip()
+            if key == '机会':
+                current['title'] = val
+            elif key.lower() == 'judge':
+                vm = _VERDICT_RE.search(val)
+                current['verdict'] = vm.group(0) if vm else None
+                current['verdict_note'] = val.rstrip('。.')
+            elif key in ('钱为什么变化', '最大未知', '为什么现在', '可能如何捕获价值'):
+                current['cells'].append(f'{key}：{val}')
+            elif key != '优先级' and len(current['details']) < MAX_ITEM_DETAILS:
+                current['details'].append(f'{key}：{val}')
+    return [item for item in items if item['title'] or item['verdict']]
+
+
+def _parse_legacy_status_blocks(lines):
+    """Fallback parser for early Judge docs using Status: NOW/NEXT/WATCH/DROP + Opportunity: blocks."""
+    items = []
+    current = None
+    rank = 0
+    for raw_line in lines:
+        stripped = raw_line.strip()
+        if not stripped:
+            continue
+        st = re.match(r'^Status\s*[:：]\s*(NOW|NEXT|WATCH|DROP)\b(.*)$', stripped, re.I)
+        if st:
+            rank += 1
+            verdict = st.group(1).upper()
+            note = st.group(2).strip(' —–-:')
+            current = {
+                'rank': rank,
+                'title': '',
+                'verdict': verdict,
+                'verdict_note': f'{verdict} {note}'.strip(),
+                'cells': [],
+                'details': [],
+            }
+            items.append(current)
+            continue
+        if current is None:
+            continue
+        opp = re.match(r'^Opportunity\s*[:：]\s*(.+)$', stripped, re.I)
+        if opp and not current['title']:
+            current['title'] = re.sub(r'\s+', ' ', opp.group(1)).strip()
+            continue
+        for prefix in ('Why now', 'Critical unknown', 'Next action'):
+            m = re.match(rf'^{prefix}\s*[:：]\s*(.+)$', stripped, re.I)
+            if m and len(current['cells']) < 3:
+                current['cells'].append(re.sub(r'\s+', ' ', m.group(1)).strip())
+                break
+    return [item for item in items if item['title']]
+
+
 def _parse_judge_items(section_lines):
     items = []
     current = None
@@ -199,20 +277,47 @@ def _parse_judge_items(section_lines):
             cleaned = re.sub(r'\s+', ' ', stripped).strip()
             if cleaned and len(current['details']) < MAX_ITEM_DETAILS:
                 current['details'].append(cleaned)
+    if not items:
+        items = _parse_numbered_blocks(section_lines)
     return items
+
+
+def _extract_patterns(lines):
+    pattern_lines = _extract_section(
+        lines,
+        re.compile(r'^\s*[DＤ][.、．]\s*(?:机会结构\s*/\s*)?二阶(?:模式|洞察)'),
+        re.compile(r'^\s*[E-HＥ-Ｈ][.、．]\s'),
+    )
+    paragraphs = []
+    buf = []
+    for raw in pattern_lines:
+        cleaned = re.sub(r'\s+', ' ', raw).strip()
+        if not cleaned:
+            if buf:
+                paragraphs.append(' '.join(buf))
+                buf = []
+            continue
+        if buf and re.match(r'^(?:Pattern\s+\d+|[-*•]|[A-Za-z\u4e00-\u9fff][A-Za-z0-9\u4e00-\u9fff\s/-]{1,28}[：:])', cleaned):
+            paragraphs.append(' '.join(buf))
+            buf = [cleaned]
+        else:
+            buf.append(cleaned)
+    if buf:
+        paragraphs.append(' '.join(buf))
+    return paragraphs[:6]
 
 
 def parse_judge(text, fallback_title):
     """Parse Judge document text into structured summary fields."""
     text = _normalize_text(text)
     title_match = re.search(
-        r'(?m)^\s*(Opportunity Runtime\s*[—–-]\s*(?:Weekly\s+)?Judge[^\n]*)',
+        r'(?m)^\s*(Opportunity Runtime(?:\s*[—–-]\s*|\s+)(?:Weekly\s+)?Judge[^\n]*)',
         text,
     )
     title = re.sub(r'\s+', ' ', title_match.group(1)).strip() if title_match else extract(text, fallback_title, 'judge')[0]
 
     gen_match = re.search(
-        r'(?im)^\s*(?:[-*]\s*)?(?:\*\*)?Generated\s+At(?:\*\*)?\s*[:：]\s*(\S[^\n]*)',
+        r'(?im)^\s*(?:[-*]\s*)?(?:\*\*)?Generated\s+At(?:\s*\([^)]*\))?(?:\*\*)?\s*[:：]\s*(\S[^\n]*)',
         text,
     )
     generated_at = gen_match.group(1).strip() if gen_match else None
@@ -229,10 +334,25 @@ def parse_judge(text, fallback_title):
 
     board_lines = _extract_section(
         lines,
-        re.compile(r'^\s*[BＢ][.、．]\s*本(?:周|轮)决策看板'),
+        re.compile(r'^\s*[BＢ][.、．]\s*(?:本(?:周|轮))?决策看板'),
         re.compile(r'^\s*[C-HＣ-Ｈ][.、．]\s'),
     )
     items = _parse_judge_items(board_lines)
+    if not items:
+        items = _parse_legacy_status_blocks(lines)
+
+    if not conclusion:
+        queue_lines = _extract_section(
+            lines,
+            re.compile(r'^\s*Attention queue\s*$', re.I),
+            re.compile(r'^\s*(?:NOW|NEXT|WATCH|DROP)\s*$'),
+        )
+        if queue_lines:
+            conclusion = re.sub(r'\s+', ' ', ' '.join(queue_lines)).strip()
+            if len(conclusion) > CONCLUSION_MAX_CHARS:
+                conclusion = conclusion[:CONCLUSION_MAX_CHARS].rstrip() + '…'
+
+    patterns = _extract_patterns(lines)
 
     decision_lines = _extract_section(
         lines,
@@ -253,6 +373,7 @@ def parse_judge(text, fallback_title):
         'title': title,
         'generated_at': generated_at,
         'conclusion': conclusion,
+        'patterns': patterns,
         'items': items,
         'decisions': decisions,
         'parse_ok': bool(conclusion) or bool(items) or bool(decisions),
@@ -465,6 +586,51 @@ def _research_sort_key(item):
     return (group, -ts, mod)
 
 
+def _load_editorial_polish(root):
+    polish_file = Path(root) / 'scripts/workflow/editorial_polish.json'
+    if not polish_file.is_file():
+        return {'judge_by_date': {}, 'research_by_path': {}}
+    try:
+        data = json.loads(polish_file.read_text(encoding='utf-8'))
+        return {
+            'judge_by_date': data.get('judge_by_date') if isinstance(data.get('judge_by_date'), dict) else {},
+            'research_by_path': data.get('research_by_path') if isinstance(data.get('research_by_path'), dict) else {},
+        }
+    except Exception:
+        return {'judge_by_date': {}, 'research_by_path': {}}
+
+
+def _apply_research_polish(path, title, summary, research_map):
+    patch = research_map.get(path)
+    if not isinstance(patch, dict):
+        return title, summary
+    return patch.get('title') or title, patch.get('summary') or summary
+
+
+def _apply_judge_polish(entry_date, parsed_dict, polish_map):
+    patch = polish_map.get(entry_date)
+    if not isinstance(patch, dict):
+        return parsed_dict
+    out = dict(parsed_dict)
+    for field in ('conclusion', 'patterns', 'decisions'):
+        if field in patch and patch[field] is not None:
+            out[field] = patch[field]
+    board_patch = patch.get('board')
+    if isinstance(board_patch, dict):
+        new_items = []
+        for item in out.get('items', []):
+            item_copy = dict(item)
+            rp = board_patch.get(str(item_copy.get('rank')))
+            if isinstance(rp, dict):
+                if rp.get('title'):
+                    item_copy['title'] = rp['title']
+                if isinstance(rp.get('cells'), list):
+                    item_copy['cells'] = rp['cells']
+            new_items.append(item_copy)
+        out['items'] = new_items
+    return out
+
+
 def build(root, now=None):
     """Build the or-brief@1 JSON payload from drive-mirror/manifest.json."""
     root = Path(root)
@@ -494,18 +660,40 @@ def build(root, now=None):
     if mirror.get('schema_version') != 'drive-mirror@1' or not isinstance(mirror.get('entries'), list):
         raise ValueError('invalid Drive mirror manifest')
     entries = mirror['entries']
+    polish = _load_editorial_polish(root)
+    polish_map = polish['judge_by_date']
+    research_map = polish['research_by_path']
 
     judge_entries = [e for e in entries if (e.get('folder_path') or [''])[0] == 'Judge']
     judge_entries.sort(key=lambda e: (parse_iso(e.get('modified_at')) or datetime.min.replace(tzinfo=timezone.utc), e.get('path', '')))
     judge_history = []
     for entry in judge_entries:
+        entry_date = (entry.get('modified_at') or '')[:10]
         parsed_entry = parse_judge(read_mirror_text(root, entry), entry.get('title', entry['path']))
+        parsed_entry = _apply_judge_polish(entry_date, parsed_entry, polish_map)
+        entry_dt = parse_iso(parsed_entry['generated_at']) or parse_iso(entry.get('modified_at'))
         judge_history.append({
-            'date': (entry.get('modified_at') or '')[:10],
+            'date': entry_date,
+            'week_start': _week_start(entry_dt).isoformat() if entry_dt else None,
             'title': parsed_entry['title'],
             'path': entry['path'],
+            'generated_at': parsed_entry['generated_at'],
+            'modified_at': entry.get('modified_at'),
+            'conclusion': parsed_entry['conclusion'],
+            'patterns': parsed_entry['patterns'],
+            'decisions': parsed_entry['decisions'],
             'parse_ok': parsed_entry['parse_ok'],
             'items': [{'rank': i['rank'], 'title': i['title'], 'verdict': i['verdict']} for i in parsed_entry['items']],
+            'board': [
+                {
+                    'rank': i['rank'],
+                    'title': i['title'],
+                    'verdict': i['verdict'],
+                    'verdict_note': i.get('verdict_note', ''),
+                    'cells': i.get('cells', []),
+                }
+                for i in parsed_entry['items']
+            ],
         })
     judge = None
     judge_dt = None
@@ -516,15 +704,20 @@ def build(root, now=None):
             key=lambda e: (parse_iso(e.get('modified_at')) or datetime.min.replace(tzinfo=timezone.utc), e.get('path', '')),
         )
         judge_text = read_mirror_text(root, latest_judge)
-        parsed = parse_judge(judge_text, latest_judge.get('title', latest_judge['path']))
         judge_mod_raw = latest_judge.get('modified_at')
+        latest_date = (judge_mod_raw or '')[:10]
+        parsed = parse_judge(judge_text, latest_judge.get('title', latest_judge['path']))
+        parsed = _apply_judge_polish(latest_date, parsed, polish_map)
         judge_dt = parse_iso(judge_mod_raw)
+        latest_dt = parse_iso(parsed['generated_at']) or judge_dt
         judge = {
             'title': parsed['title'],
             'path': latest_judge['path'],
             'modified_at': judge_mod_raw,
             'generated_at': parsed['generated_at'],
+            'week_start': _week_start(latest_dt).isoformat() if latest_dt else None,
             'conclusion': parsed['conclusion'],
+            'patterns': parsed['patterns'],
             'items': parsed['items'],
             'decisions': parsed['decisions'],
             'parse_ok': parsed['parse_ok'],
@@ -537,10 +730,11 @@ def build(root, now=None):
             continue
         text = read_mirror_text(root, entry)
         c = card(text, entry['title'], entry['path'], 'research', entry.get('modified_at'), entry.get('id'), entry.get('source_status', 'present'))
+        r_title, r_summary = _apply_research_polish(c['path'], c['title'], c['summary'], research_map)
         all_research.append({
             'filename': entry['title'],
-            'title': c['title'],
-            'summary': c['summary'],
+            'title': r_title,
+            'summary': r_summary,
             'status': c['status'],
             'tags': c['tags'],
             'path': c['path'],
