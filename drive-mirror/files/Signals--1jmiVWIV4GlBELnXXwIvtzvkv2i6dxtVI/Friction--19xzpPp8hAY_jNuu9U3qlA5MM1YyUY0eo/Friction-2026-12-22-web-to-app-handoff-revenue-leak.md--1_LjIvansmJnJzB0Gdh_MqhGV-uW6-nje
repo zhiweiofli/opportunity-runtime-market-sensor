@@ -1,0 +1,25 @@
+Signal ID: Friction-2026-12-22-web-to-app-handoff-revenue-leak
+Type: Friction
+What Changed: Subscription app developers using web funnels (web-to-app) are paying for acquisition and receiving payment, but 32% of paying web buyers at typical apps never reach/install/open the mobile app (RevenueCat data, Jan–Nov 2026 median). Highlighted in RevenueCat blog post published Dec 16, 2026.
+Friction: Post-payment web-to-app handoff / Cross-platform / Onboarding / Authentication / Cross-device activation. Users pay on web but fail to download, log in, or get recognized in the app.
+Money: App businesses (already receiving payment from web buyers) lose LTV, renewals, and incur chargebacks/refunds/support costs because paid users never activate in the app. Associated losses: revenue (failed activation/LTV), conversion (post-pay drop-off), labor/support cost, potential churn. Exact $ loss unknown; example calc in source shows meaningful first-payment recovery.
+Evidence:
+1. RevenueCat blog (Dec 16, 2026): "RevenueCat’s data shows that at the typical app that sends web buyers a Redemption Link, about 1 in 3 (32%) never make it into the app." Top-quartile apps lose ≤4%. https://www.revenuecat.com/blog/growth/web-to-app-handoff
+2. Same post: For apps with own checkout, 59–78% of buyers never show up on any device RevenueCat tracks after pay. Buyers who pay with existing app account reach app 97–99%; anonymous Redemption Link only 68%.
+3. TipRanks summary (Dec 17, 2026) of RevenueCat LinkedIn: "32% of paying web users may fail to reach a related mobile app, indicating potential revenue leakage." https://www.tipranks.com/news/private-companies/web-to-app-handoffs-emerge-as-a-potential-source-of-subscription-revenue-leakage
+4. X post from RevenueCat (Dec 16, 2026): "32% of paying web users never make it to the app. Is your web-to-app handoff leaking revenue?" https://x.com/RevenueCat/status/2133211791866130518
+Mechanism: After payment, identity/activation fails across web and app (no clear next step, unrecognized user, desktop QR needed, login friction, analytics silos, team ownership gap). Paid users never start using the product → no value realization → higher refunds/chargebacks + wasted CAC + lost renewals. (Inference based on described drop-off points.)
+Current Workaround: Manual email sequences, QR codes on success pages, redemption links, support for "can't log in", better post-purchase pages. Cost: engineering/marketing time, ongoing support tickets, residual leakage. Example: one email sequence raised activation 75%→82% (case-specific). Unknown total cost.
+Payer: Subscription app companies running web-to-app funnels (especially those already paying for web acquisition ads and RevenueCat/similar tooling). Evidence: they are already paying users and investing in funnels; top performers have reduced drop-off to 4%, showing willingness to optimize.
+Economic Effect: revenue (lost LTV/renewals), conversion (post-pay activation), labor/support cost, potential failed transaction/chargeback.
+Friction Value: Frequency: ~32% of web Redemption Link buyers (median, typical apps; data Jan–Nov 2026). Economic loss per event: full first payment + expected renewals (example in source: for 7k trials/month, reducing 16%→10% drop-off recovers ~$9.4k first payments). Recoverable rate: unknown precisely, but top quartile achieves ≤4% drop-off (implying high recoverability for many). Unknown exact aggregate $; not fabricated.
+Persistence: Structural (identity resolution across platforms, iOS ATT limits, team silos, and post-pay motivation are ongoing; not a one-off bug. Top apps prove partial mitigation possible but not eliminated).
+Next Question: What is the actual measured activation/LTV difference for apps that have optimized vs. not, and what is the typical CAC wasted per non-activating paid user?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-22T09:37:00+08:00
+Role Spec Status: reviewed
+
+Observation window used: 2026-12-15 to 2026-12-22 (Asia/Taipei), based on latest verifiable publications around Dec 16–17.
+Existing Signal index: none provided (first trial run; no cross-history deduplication claimed). Similar themes may exist in prior outputs (e.g. AuthFriction, webhook mismatches) but not verified against full texts.
+Platforms accessed: Web (RevenueCat blog, TipRanks), X. Reddit searched but no stronger recent original posts found matching this exact friction. No access issues blocked the signal.
+Status: Sufficient for Research Gate (real paid flow, repeatable friction with quantified drop-off, clear payer, workaround costs, not a soon-to-be-fixed single-point bug).

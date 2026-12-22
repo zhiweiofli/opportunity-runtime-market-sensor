@@ -4099,6 +4099,21 @@
       "source_status": "present"
     },
     {
+      "id": "1_LjIvansmJnJzB0Gdh_MqhGV-uW6-nje",
+      "title": "Friction-2026-12-22-web-to-app-handoff-revenue-leak.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-22T01:37:37.879Z",
+      "drive_url": "https://drive.google.com/file/d/1_LjIvansmJnJzB0Gdh_MqhGV-uW6-nje/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-22-web-to-app-handoff-revenue-leak.md--1_LjIvansmJnJzB0Gdh_MqhGV-uW6-nje",
+      "sha256": "f55af4be207b003716dbae37615c834a9baf09a857788724d9f56851ee2e0015",
+      "source_status": "present"
+    },
+    {
       "id": "1_LkjmUsbTa3zfRlAyekgieAA387BKuC8MulPIFFyz4Y",
       "title": "IBF-20261208-Microsoft-AzureDevOps-WIFIssuerRetirement-MigrationAudit.md",
       "folder_path": [
@@ -4680,6 +4695,21 @@
       "drive_url": "https://docs.google.com/document/d/1gC0VDrv1ROr_Uwus_lnI-LWz92NDj2-5BuWOFp2BYt4/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-UW-20261111-HOAResale-StatutoryFeeCap-OverchargeCla--1gC0VDrv1ROr_Uwus_lnI-LWz92NDj2-5BuWOFp2BYt4.txt",
       "sha256": "bcaa733590fb7f554e9a280a9d22b24444d35d9708a652815017517ade0074c9",
+      "source_status": "present"
+    },
+    {
+      "id": "1gHMDaIM6xLKqTcwlsxsiCghR_meyErzqMuFrb3HwBEA",
+      "title": "Business-20261222-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-22T01:44:49.761Z",
+      "drive_url": "https://docs.google.com/document/d/1gHMDaIM6xLKqTcwlsxsiCghR_meyErzqMuFrb3HwBEA/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261222-no-signal.md--1gHMDaIM6xLKqTcwlsxsiCghR_meyErzqMuFrb3HwBEA.txt",
+      "sha256": "b747b6917d42dc068b5fcd0c32fb5488cf8e1b9285111af42be4e1ee30191bbe",
       "source_status": "present"
     },
     {
@@ -6568,5 +6598,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-21T12:34:28.835056+00:00"
+  "last_changed_at": "2026-12-22T03:29:41.848928+00:00"
 }
