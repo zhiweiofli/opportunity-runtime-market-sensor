@@ -1,0 +1,94 @@
+# Opportunity Runtime Signals - Friction Sensor
+
+**观察窗口 (Asia/Taipei)**: 2026-12-16 00:00 至 2026-12-23 09:37（首次试跑；部分原始证据略早于窗口起点，但相关讨论/文章落在窗口内）
+
+**已有 Signal 索引**: 无（首次试跑）
+
+**平台访问**: Web、Reddit、Shopify Community、DEV.to、X 部分可访问；部分社区需登录或限流未深入。
+
+---
+
+## Signal ID: Friction-2026-12-23-Shopify-Billing-Stuck-Processing
+
+**Type**: Friction
+
+**What Changed**: 已付费 Shopify 商家（订阅/费用）因平台侧一笔历史 billing payment 卡在 “Processing” 状态，导致商店冻结、所有后续付款尝试失败，商店无法正常销售。事件发生于 2026-11-13 尝试卡住，至 2026-12-10 仍未解决（冻结超 60 小时）。
+
+**Friction**: Payment / Billing 状态机中的 unresolved “Processing” 记录阻塞队列，阻止新付款方法生效；Support 回复慢（约每日一次）。
+
+**Money**: Shopify 商家已为平台订阅、交易费等付费，仍需手动反复尝试付款、开 ticket、升级 Money Support，商店冻结导致直接 revenue loss（销售无法完成）。商家原话提及 “thousands of USD” 损失。关联 failed transaction / revenue loss。
+
+**Evidence**:
+1. Shopify Community 原始帖（AbdulBG, 2026-12-10）：“Our store has been frozen for over 60 hours... Shopify Support has confirmed in writing several times that an old payment attempt from 13 November is stuck in “Processing” on Shopify’s side and is blocking every new payment. We have tried two different cards... Both fail immediately... the bank never receives the attempt. Only one small invoice is left...” URL: https://community.shopify.com/t/store-frozen-60-hours-shopify-confirmed-stuck-payment-on-its-side-ticket-72737047/731887
+2. 同帖后续评论中商家强调经济影响。
+3. DEV.to 文章（2026-12-18/19）引用并扩展该案例，估算小店（$400/天）冻结周末损失约 $1200 销售 + 广告浪费，原始未付账单常 <$50。URL: https://dev.to/getdropflow/one-payment-stuck-in-processing-froze-a-whole-store-for-60-hours-4b9l
+4. Shopify Help Center 确认未付账单会导致 freeze，需支付后重新激活。URL: https://help.shopify.com/en/manual/your-account/manage-billing/billing-charges/frozen-store
+
+**Mechanism**: 保守的 billing 队列设计：未决 Processing 状态无法安全重试（防双扣）也无法推进，自动 freeze 商店。商家无法自助清除，只能依赖人工 Support 清除记录。推断：此为结构性队列/状态机问题，非单次 bug。
+
+**Current Workaround**: 反复开/回复 Support ticket（ticket 72737047），请求手动清除 stuck transaction、提供替代付款方式、临时解冻；尝试多张卡（无效）。成本：Support 延迟（日级回复）、商店 downtime 期间全部销售损失、商家时间。依据：原始帖与 DEV.to 描述。
+
+**Payer**: Shopify 商家（尤其中小店）会为更快的自助清除/状态可见性/备用付款路径付费，或为减少 downtime 的监控/预警工具付费。依据：明确的销售损失与手动升级成本。
+
+**Economic Effect**: revenue / failed transaction / labor (Support 时间)
+
+**Friction Value**: 频率未知（平台级偶发，但影响大）；单次经济影响：对小店可达数千美元销售损失（依据 DEV.to 估算与商家陈述）；可回收比例高（若及时清除）。未知精确频率，不编造。
+
+**Persistence**: Structural（billing 状态机与自动 freeze 逻辑导致，非临时 bug；Shopify 近期改进了部分 error code，但此队列阻塞机制仍存）
+
+**Next Question**: 此类 stuck Processing 的发生率与平均解决时长（是否有公开数据或更多近期案例）？是否有第三方工具/监控可提前检测 unresolved billing 状态？
+
+**Task Version**: friction-sensor@0.2.1
+
+**Generated At**: 2026-12-23T09:50:00+08:00
+
+**Role Spec Status**: reviewed
+
+---
+
+## Signal ID: Friction-2026-12-23-SaaS-Directory-Manual-Submission
+
+**Type**: Friction
+
+**What Changed**: SaaS 创始人已为产品/目录可见性付费或投入，但目录提交仍高度手动（表单、captcha、email verification、screenshot），导致持续人工劳动或外包费用。2026-12 中旬有产品化手动服务快速获收入。
+
+**Friction**: Discovery / Manual operation — 各目录独立表单、验证、无标准 API，自动化不完全。
+
+**Money**: 创始人支付 ListingSaaS 等服务（$99/100 directories 或 $149/200）来外包 20+ 小时手动工作；或自行花费大量时间。关联 labor cost。Reddit 报告 45 天内 $2022 收入，客户来自自身使用与 Reddit 传播。
+
+**Evidence**:
+1. Reddit 帖（r/saasbuild, ~2026-12-17/18）：创始人从 $0 SaaS 转向手动服务 ListingSaaS，45 天 $2022，声称解决 “20+ hour headache of directory forms, captchas, and email verifications”，提供 screenshot proof。URL: https://www.reddit.com/r/saasbuild/comments/1yn7f5k/pivoted_from_a_0_saas_to_a_manual_service_and_hit/
+2. ListingSaaS 网站定价与流程：人工提交 100/200 目录，实时 dashboard + screenshots。URL: https://listingsaas.com/
+3. 市场存在多个类似手动/半自动服务（$60–$499 范围），确认需求存在。
+
+**Mechanism**: 目录生态碎片化，无统一提交 API，导致付费工具也无法完全消除人工；创始人用钱换时间。推断：结构性摩擦，因平台间无标准。
+
+**Current Workaround**: 自己花 20–80 小时手动提交，或支付第三方人工服务（$0.7–$2+/directory）。成本：时间或现金。依据：服务描述与创始人报告。
+
+**Payer**: SaaS 创始人 / 独立开发者会为可靠、有证明的自动化或半自动提交服务付费（已在付费）。依据：真实交易与收入报告。
+
+**Economic Effect**: labor / cost (time-to-visibility)
+
+**Friction Value**: 频率：许多新 SaaS 启动时发生；单次：20+ 小时劳动或 $99–$149 外包；可回收高（若自动化成功）。依据服务定价与报告。
+
+**Persistence**: Structural（目录平台独立设计，短期内不会统一）
+
+**Next Question**: 有多少创始人目前仍自行手动提交 vs 外包？自动化工具的实际覆盖率与失败率？
+
+**Task Version**: friction-sensor@0.2.1
+
+**Generated At**: 2026-12-23T09:50:00+08:00
+
+**Role Spec Status**: reviewed
+
+---
+
+## WATCH / 缺口说明
+
+- **Stripe / SaaS  involuntary churn & manual dunning**: 窗口内多篇 2026-12 文章讨论小团队仍需人工 review failed renewals、处理 hard declines/authentication（Stripe Smart Retries 覆盖不全）。经济损失明确（lost MRR），但缺少具体“已付费用户数量 + 手动小时”原始帖作为强行为证据。保持 WATCH，待更多创始人原话或支持论坛数据。
+- **SaaS Onboarding 连接摩擦**（如 Google Sheets service account / OAuth drop-off）：有 Reddit 案例（Sheetrocket 等）显示连接墙导致 0 paying，但多为 pre-payment conversion，非“已付费仍手动”。
+- 未发现足够证据的其他领域（Localization/Compliance 等）在窗口内形成清晰钱流阻断。
+
+无更多 Signal。不要凑数。
+
+**待人工保存**（本轮尝试写入 Drive 文件夹 https://drive.google.com/drive/folders/19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo ；若上传成功将补充链接）

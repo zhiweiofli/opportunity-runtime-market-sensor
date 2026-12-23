@@ -3317,6 +3317,21 @@
       "source_status": "present"
     },
     {
+      "id": "1U6koOTzW1XCB8IJMtb_Ffc002clhfwYV70LtAn5j_Yo",
+      "title": "Business-20261223-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-23T01:05:33.461Z",
+      "drive_url": "https://docs.google.com/document/d/1U6koOTzW1XCB8IJMtb_Ffc002clhfwYV70LtAn5j_Yo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261223-no-signal.md--1U6koOTzW1XCB8IJMtb_Ffc002clhfwYV70LtAn5j_Yo.txt",
+      "sha256": "dabce236757e87d3c8b21b7fd1f5e897b7c53a6207c27d956ba1d2a0553d023a",
+      "source_status": "present"
+    },
+    {
       "id": "1UFCoUntqjsV__k15o1OdJRJloc2pQFmINMrNpn8lMVM",
       "title": "Research-UW-20261113-RealEstate-ExpiredMechanicsLien-CloudReleaseDemand.md",
       "folder_path": [
@@ -4095,6 +4110,21 @@
       "drive_url": "https://docs.google.com/document/d/1ZZbbgf9t75I6QhL5W-1xEMuT6_1w4Ft45GhuBuq-V48/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261014-autodesk-aps-passthrough-billing.md--1ZZbbgf9t75I6QhL5W-1xEMuT6_1w4Ft45GhuBuq-V48.txt",
       "sha256": "82c029bd6a63983caf109d7a5155d614efae021a73a0fe0af2b9dc9bfedcb339",
+      "source_status": "present"
+    },
+    {
+      "id": "1ZuMJn3XinLT-Ky4t87i6aLeHh2Dd6KkX",
+      "title": "Friction-Signals-2026-12-23.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-23T01:38:45.058Z",
+      "drive_url": "https://drive.google.com/file/d/1ZuMJn3XinLT-Ky4t87i6aLeHh2Dd6KkX/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-Signals-2026-12-23.md--1ZuMJn3XinLT-Ky4t87i6aLeHh2Dd6KkX",
+      "sha256": "471560253327c73c7ea33d4f7b13f95f5c7e06a8223db0da845175a67888307d",
       "source_status": "present"
     },
     {
@@ -6668,5 +6698,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-22T09:29:32.129639+00:00"
+  "last_changed_at": "2026-12-23T03:31:09.110551+00:00"
 }
