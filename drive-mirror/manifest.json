@@ -1019,6 +1019,20 @@
       "source_status": "present"
     },
     {
+      "id": "17UHanxER8hvtveRZPjeo9gwpDkoXSk-Rv1ruQ7dtOVM",
+      "title": "UW-20261223-SmallBusiness-UniformLinenInvoiceAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-23T10:14:00.412Z",
+      "drive_url": "https://docs.google.com/document/d/17UHanxER8hvtveRZPjeo9gwpDkoXSk-Rv1ruQ7dtOVM/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261223-SmallBusiness-UniformLinenInvoiceAudit.md--17UHanxER8hvtveRZPjeo9gwpDkoXSk-Rv1ruQ7dtOVM.txt",
+      "sha256": "f2b6b45eef0edfa7cab0318aa49c7df67a37aa158e2ba2966bc32dbc6bd4922b",
+      "source_status": "present"
+    },
+    {
       "id": "17Vu2nPiLO-yXSYFyaU8J-TsdrluRwf-ofkmPawyUifU",
       "title": "Research-Friction-2026-11-25-Stripe-SmartRetries-HardDecline-Manual.md",
       "folder_path": [
@@ -6782,5 +6796,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-23T09:28:53.975936+00:00"
+  "last_changed_at": "2026-12-23T12:33:36.169909+00:00"
 }

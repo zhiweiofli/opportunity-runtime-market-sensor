@@ -1,0 +1,101 @@
+﻿signal_id: UW-20261223-SmallBusiness-UniformLinenInvoiceAudit
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: "截至2026年12月核实（P3 Cost Analysts 现行准入门槛页、2026年9–10月 r/restaurantowners 真实商户投诉、UniformBright 合同 FAQ 及 The Laundry Guy 2026年博客），北美餐厅、汽修店、诊所与小型工厂普遍与 Cintas、Vestis（原 Aramark）、UniFirst 等签订 3–6 年期制服与布草租赁合同（含自动续约 evergreen、75% 最低账单条款、年度涨价及丢失/破损附加费）。但专业成本审计机构（如 P3 Cost Analysts）明确设定 Uniforms & Linens 年支出至少 60,000 美元的最低门槛，将大量年支出 6,000–48,000 美元（如月费 1,400–1,600 美元）的中小商户排除在外。"
+money: "涉及北美大量单店餐饮、汽修、美容、诊所与小型制造商户。P3 Cost Analysts 公开列示其制服与布草审计平均节省幅度达 30%–40%（E1）；The Laundry Guy 指出多数企业在首 1–2 年内账单会偏离合同价上浮 20%–50%（E4）；UniformBright 示例显示 75% 最低账单条款在用量下降时每年可产生 9,100 美元差额（E3）；2026年10月 r/restaurantowners 中一家 70 座餐厅月账单达 1,400–1,600 美元（年约 1.68–1.92 万美元），另有店主因嫌争辩麻烦直接付掉 200 美元争议维修费（'saying it wasn't worth it'）（E2）。实际中小商户净可回收均值 Unknown。"
+evidence:
+  - id: E1
+    source: "https://www.costanalysts.com/who-we-help/"
+    source_date: null
+    accessed_at: "2026-12-23T01:02:00+08:00"
+    fact: "全文读取（google:browse）：P3 Cost Analysts（版权标注 2026）在首页公开列示风险代理成本审计的最低年支出门槛（Minimum Annual Spend）：Uniforms & Linens 为 60,000 美元/年（平均节省 30%–40%），并说明设置门槛的原因是确保双方时间回报最大化（'best return on investment for our time and our clients' time'）。局限：仅为单家北美审计机构的公开门槛，未覆盖个体行业顾问报价。"
+  - id: E2
+    source: "https://www.reddit.com/r/restaurantowners/comments/1x1kxbw/cintas/"
+    source_date: "2026-10-09"
+    accessed_at: "2026-12-23T01:03:00+08:00"
+    fact: "仅读取搜索摘要（google:search）：多家餐厅店主反馈 Cintas/Vestis 账单膨胀与解约受阻——一家 70 座餐厅称月账单 1,400–1,600 美元且获退抵扣后仍继续膨胀；另一店主明确因觉得不值得折腾直接支付 200 美元争议维修费（'owner just paid the $200 saying it wasn't worth it'）；另有帖子指出 6 年期合同若未提前书面声明不续约将自动再锁一轮。局限：未全文读取评论树，社区帖子偏向负面投诉样本。"
+  - id: E3
+    source: "https://uniformbright.com/uniform-linen-rental-contract-faq"
+    source_date: null
+    accessed_at: "2026-12-23T01:03:00+08:00"
+    fact: "仅读取搜索摘要（google:search，google:browse 无法访问该页）：拆解 Cintas 等制服布草租赁合同核心条款，包括：75% 最低账单条款示例（原周费 500 美元 -> 最低 375 美元，即使实际需求降至 200 美元，52 周差额达 9,100 美元）；丢失/破损赔偿费须核对最后记账时间、照片、分级标准与合同赔偿单价；环境/能源/燃油与配送附加费；未在终止通知窗内书面通知将自动续签多年；以及因缺货/漏送/未更换破损衣物留存证据用于纠偏或解除合同。局限：为专业咨询机构 FAQ，非官方标准合同全文，待 R1 核验。"
+  - id: E4
+    source: "https://thelaundryguy.com/blogs/"
+    source_date: "2026-08-26"
+    accessed_at: "2026-12-23T01:01:00+08:00"
+    fact: "仅读取搜索摘要（google:search）：该专业成本顾问博客（2025年12月至2026年4月多篇分析）指出，大多数企业的制服与布草项目在签约后 1–2 年内会偏离合同约定费率 20%–50%，且多数企业误以为账单无明显暴涨即代表合规。局限：未读具体单篇全文，20%–50% 区间来源口径待 R1 核验。"
+mechanism: "事实：制服与布草租赁属于高频周结账单（52 张/年/店），叠加 3–6 年自动续约、极窄的书面不续约通知窗（常需提前 30–90 天甚至更早挂号信）、75% 最低账单条款、年度涨价及无照片凭证的衣物丢失/破损赔付（E2, E3, E4）；同时传统专业审计机构将 Uniforms & Linens 最低门槛设在 60,000 美元/年（E1）。推断：年支出 6,000–48,000 美元的中小商户既买不起专业咨询/律师，也没有精力每周核对送货单与发票数量、追踪每次 3%–7% 涨价的 10–15 天拒收窗口，或记住几年后的挂号信不续约日期。多模态 AI 可通过读取用户上传的签约合同 PDF 与历史周结发票 PDF，自动建立合同基价/最低消费/拒涨窗/解约窗台账，逐周比对账单单价偏离、重复收费、环境附加费与缺失抵扣，并在涨价通知或解约窗开启前生成书面拒涨函/索证函/挂号信不续约模板与服务缺陷留痕日志。"
+persistence: Structural
+next_question: "在年制服与布草租赁支出低于 60,000 美元的北美独立餐厅、汽修店与诊所中，实际周结账单偏离合同基价的比例以及利用书面拒涨函/缺货留痕成功调价的比例是多少？"
+task_version: uneconomic-work@0.1
+generated_at: "2026-12-23T01:05:00+08:00"
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: "年制服与布草租赁支出低于 60,000 美元的中小商户每周/每季核对周结发票与原合同（单价偏离、75% 最低消费触发、未授权维修/丢失赔偿、环境与配送附加费），并盯守年度涨价拒收窗与多年期合同不续约挂号信截止日"
+  structure: "微价值×海量 / 注意力瓶颈 / 对抗交互 / 规则遵从 / 厌恶工作"
+  abandoned_value: "按 E1 行业参考节省 30%–40% 及 E4 偏离合同价 20%–50% 线索，一家年支出 18,000 美元的餐厅潜在可防漏/追回空间可能达数千美元；单笔争议费常见约 200 美元（E2）；一旦错过不续约窗则被再锁多年（E2, E3）。实际中小商户净可回收均值 Unknown。"
+  human_failure_reason: "传统风险代理审计机构明确排除年支出低于 60,000 美元的客户（E1）；单笔 200 美元争议或周结小额偏差令店主感到不值得费时抗辩而直接付款（E2）；且缺乏对几年后解约通知窗的持续监控（E2, E3）。"
+ai_unlock:
+  changed_cost: "降低 3–6 年合同条款解析、52 张/年周结 PDF 发票逐行比对、涨价偏离检测、服务缺陷（缺货/未换新）留痕整理以及拒涨/索证/不续约书面函件起草的人工成本"
+  capability_basis: "PDF 多模态结构化抽取（合同条款与周结发票）+ 基价/涨幅/数量/附加费规则核对 + 到期与拒涨窗口日历提醒 + 书面信函草拟（E3, E4）"
+  limitations: "1）若客户找不到原始签署合同或无法提供历次修正案，AI 难以确定准确解约窗口与合同基价；2）实际挂号信邮寄、违约纠纷应对及律师函谈判仍需人工/持牌律师接管，工具不得提供法律意见；3）E2–E4 目前仅为搜索摘要，需在 R1 全文复核。"
+unit_economics:
+  unit: "1 家年支出低于 60,000 美元中小商户的合同解析 + 历史 12 个月周结账单审计 + 拒涨/解约日历与异议函包生成"
+  currency: USD
+  region_and_date: "北美商业制服与布草租赁市场 / 2026年12月"
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: "AI 全流程成本涵盖合同与多周 PDF 发票解析推理、规则校验脚本、失败重试、异常人工复核、日历通知维护与分摊获客成本（CAC）"
+  excluded_or_unknown_costs: "未取得中小商户人工周结对账耗时实测、AI 复核率、平均单店真实退回/降费金额与获客成本（CAC），均无法同口径核算，严格置为 null"
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: "E1 证实 60,000 美元/年的明确供给门槛与 30%–40% 节省参考，E2–E4（摘要级）说明单笔小额放弃、合同条款锁定与 20%–50% 费率漂移机制；AI 解析合同与周结账单生成提醒与异议包机制清晰，但缺乏同口径人工/AI 全流程成本与实测追回率，故数值全部置为 null，reversal 标为 Plausible。"
+value_capture:
+  beneficiary: "年制服与布草租赁支出低于 60,000 美元的北美独立餐厅、汽修店、医疗/牙科诊所、美容沙龙与小型制造车间"
+  payer: "中小商户老板/店长，或服务上述行业的独立记账员（Bookkeeper）"
+  payment_evidence: "大中型客户已接受专业成本审计机构的分成模式（E1），也有 UniformBright 等专精咨询商；但低于 60,000 美元/年小商户对固定价轻量 AI 体检与提醒包的付费意愿仍属待验证假设"
+  capture_node: "商户在收到年度涨价通知、高额丢失/维修赔付单，或产生换供应商念头但不知何日可解约时切入"
+  pricing_hypothesis: "待验证假设：免费上传合同抽取解约窗与 3 项高危条款；完整合同+12个月周结账单体检+书面拒涨/索证/不续约模板包收费 49–99 美元一次性费用（或 15–29 美元/月持续周结监控与缺陷留痕订阅）"
+  customer_net_benefit: "在不被 60,000 美元门槛排除的前提下，提前锁定解约挂号信窗口、拦截账单静默涨价并留存服务违约证据；具体净回收金额 Unknown，无法承诺回报。"
+scale:
+  aggregation_unit: "单家中小商户/单个门店的制服与布草租赁合同及周结账单"
+  repeatability: "北美市场高度集中于 Cintas、Vestis（原 Aramark）、UniFirst、Alsco 等少数巨头，合同模板与周结发票结构高度重复，规则可跨行业复用"
+  reachable_volume: null
+  basis: "尚未检索到北美年制服与布草支出低于 60,000 美元的中小商户精确数量口径，reachable_volume 置为 null。"
+action_loop:
+  observe: "商户自行上传制服/布草租赁合同 PDF、近 3–12 个月周结发票 PDF 以及缺货/破损现场照片记录（可选）"
+  judge: "抽取合同起始日/年限/自动续约/通知窗/最低消费比例/基价，逐周比对发票单价涨幅、新增环境/行政/丢失赔付项及缺货未抵扣记录"
+  act: "生成《合同解约窗与高危条款速查卡》、《周结账单偏离明细表》及《书面拒涨/索证退费/不续约通知模板》；实际发送挂号信与法律纠纷应对由商户本人/律师执行（仅描述机制，本 Sensor 不执行）"
+  verify: "检查供应商是否回退未经授权的涨价或出具贷项抵扣（Credit），以及不续约通知是否取得挂号信签收凭证"
+required_access:
+  resources: "商户自有合同 PDF、周结发票 PDF 与缺货照片（无需接入供应商私有门户或银行账号）"
+  availability: Available
+  authorizer: "中小商户老板/店长或授权财务/记账员"
+  authorization_status: "未取得真实客户单据；方案基于用户主动上传自有文件设计"
+  basis: "不依赖受限 API 或特许牌照，数据由受益方直接持有。"
+defensibility:
+  basis: "按供应商（Cintas/Vestis/UniFirst）与地区沉淀的合同条款模式库、附加费率基准及长期合同到期提醒留存有一定积累，但单次合同解析门槛较低，防御性尚未验证。"
+  alternatives_and_counterevidence: "传统审计机构（P3 等）服务 60,000 美元/年以上客户；垂直咨询商（UniformBright、The Laundry Guy）可承接中大型争议与谈判；通用 AI 对话工具也可被商户手动上传单份合同临时问答；此外若用户已错过通知窗且供应商零违约，文档工具无法免除合同违约责任。"
+personal_actionability:
+  fit: Good
+  target_customer: "年制服与布草租赁支出低于 60,000 美元的北美独立餐厅与小型汽修店（年费约 6,000–48,000 美元）"
+  deliverable: "一份《制服/布草合同解约窗与周结账单体检报告 + 拒涨/索证/不续约书面模板包》"
+  customer_entry: "北美餐饮与小商户社群（Reddit r/restaurantowners、r/Restaurant_Managers、r/smallbusiness、汽修店主论坛）及独立记账员合作网络"
+  prerequisites: "需收集 3–5 份脱敏真实 Cintas/Vestis/UniFirst 合同与周结发票样本校准提取规则，并明确非法律建议免责声明"
+  basis: "纯软件与文档情报服务，零库存、零重资产、无需执照或高强度售后，适合个人或小团队快速验证。"
+seven_day_experiment:
+  critical_unknown: "年支出低于 60,000 美元的商户中，愿为“合同解约窗识别 + 历史周结账单偏离审计 + 书面信函包”支付 49–99 美元的真实比例"
+  test: "基于公开示例合同条款搭建轻量解析演示件，在公开餐饮/小企业社区分享匿名“解约通知窗 + 75% 最低消费 + 拒涨窗口”自查对照表，征集愿自愿提交脱敏账单/合同做试检的商户反馈（仅建议，本 Sensor 未执行）"
+  artifact: "脱敏演示版《制服布草合同与周结账单体检报告》样本 + 不少于 5 份潜在用户关于合同痛点、是否仍保存原合同及愿付金额的反馈记录"
+  time_and_cost_budget: "待确认（个人约 4–8 小时原型与内容制作，低成本验证）"
+  success_signal: "收到反馈的商户中普遍仍保留合同或周结发票、存在明确涨价/丢失赔付/解约窗痛点，且出现愿意支付 49–99 美元的明确意向"
+  kill_signal: "绝大多数小商户找不到原始合同、主要依赖免费通用聊天工具自助处理，或认为无需为定期核查与提醒付费"
