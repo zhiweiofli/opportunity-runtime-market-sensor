@@ -1,0 +1,32 @@
+﻿IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit
+* Source Signal IDs: IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit
+* Source Signal References:
+   * Signal ID: IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit
+   * Generated At: 2026-12-22T17:26:00+08:00
+   * Source Task Version: installed-base-friction@0.2
+   * Source File URL: IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md
+   * Source File Modified At: 2026-12-22T09:24:31.347Z
+* Research Level: R2 — Economic Underwriting
+* Stage Result: WATCH（停止状态为 BLOCKED）
+* Final Status: BLOCKED
+* Resume Condition: 取得至少 3 家真实运行金蝶 s-HR Cloud V8.6/8.6.1 的中大型企业 IT/HRIS 负责人或独立实施顾问的明确需求反馈，确认其存在二开/薪酬/接口迁移阻塞且愿意向非原厂/非金牌伙伴第三方采购只读盘点，并补充公开可核验的迁移报价锚点。
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-23T17:06:53+08:00 (Asia/Taipei)
+* Role Spec Status: reviewed
+Unknown Ledger
+* Known: 金蝶官方公告 #62561（2026-10-29）证实 s-HR Cloud V8.6 / 8.6.1 六个子版本将于 2026-12-31 停止销售（距今仅 8 天），订阅制停售即停新购/加站/加模/续费与标服/高服；公有云 2027-12-31 停服并导向 AI HR 公有云，私有云 2028-12-31 停服并导向 V9.0。
+* Unknown: 存量 V8.6 客户真实二开/接口迁移阻碍比例、AI HR vs V9.0 实际报价锚点，以及中大型中国企业对非原厂/非金牌伙伴独立只读诊断的采购接受度。
+* Decision-Critical Unknown: 缺乏任何公开付费意愿证据——企业 HR/薪酬系统是否会突破金蝶原厂/认证伙伴采购惯性，向独立第三方购买只读迁移清单。
+Gate Checks（四闸门核验）
+1. Money（通过，但无公开金额锚点）：停售停服硬时间节点与 HR/薪酬历史数据及外部 OA/ERP 接口高切换成本确凿（金蝶官方公告 #62561），但无公开实施或迁移报价。
+2. Mechanism（通过）：跨代迁移（公有云迁 AI HR，私有云升 V9.0）与订阅续费/加站锁死机制清晰。
+3. Persistence（通过 — 多线周期）：公有云停服窗口至 2027-12-31、私有云至 2028-12-31，且 金蝶生命周期总页显示多产品线持续推进停售停服。
+4. Capture（未知）：2026-12-31 停售节点距今仅 8 天，无法在停售前完成新产品触达；后续 2027–2028 停服波段虽仍有时间，但中国中大型企业 HR/薪酬系统数据高度敏感、普遍由原厂客户经理及认证伙伴包办，缺独立第三方采购证据。
+Evidence / Counter Evidence
+* Evidence: 金蝶 s-HR Cloud V8.6、8.6.1 停售公告 #62561 (2026-10-29)、金蝶产品生命周期总页。
+* Counter Evidence: 停售日（2026-12-31）迫在眉睫，几乎无前置获客窗口；纯询价原厂伙伴生态壁垒高，公开渠道未检索到第三方中立迁移盘点付费成交案例。
+Stop Reason / What changed
+* Stop Reason: 核心商业未知（独立第三方中立盘点付费意愿与迁移报价锚点）无法靠继续公开检索解决，判定 BLOCKED（等待现实反馈或顾问渠道输入）。
+* What became more likely: 金蝶 2026–2028 多线停售停服确实形成长期企业迁移压力，更可能通过"与独立金蝶实施顾问合作导流"而非纯陌生直客触达。
+* What became less likely: 在 2026-12-31 前通过陌生社区发帖直接变现 V8.6 续费锁死窗口。
+* What did we rule out: 排除在无顾问渠道或原厂授权前提下触碰生产 HR 数据库的迁移实施路线。

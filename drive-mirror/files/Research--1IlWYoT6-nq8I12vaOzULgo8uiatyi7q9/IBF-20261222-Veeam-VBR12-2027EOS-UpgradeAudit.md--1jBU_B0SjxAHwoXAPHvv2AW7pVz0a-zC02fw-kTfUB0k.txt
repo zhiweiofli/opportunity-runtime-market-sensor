@@ -1,0 +1,58 @@
+﻿IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit
+* Source Signal IDs: IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit
+* Source Signal References:
+   * Signal ID: IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit
+   * Generated At: 2026-12-22T17:25:00+08:00
+   * Source Task Version: installed-base-friction@0.2
+   * Source File URL: IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit.md
+   * Source File Modified At: 2026-12-22T09:24:04.744Z
+* Research Level: R2 — Economic Underwriting
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-23T17:06:53+08:00 (Asia/Taipei)
+* Role Spec Status: reviewed
+Unknown Ledger
+* Known: Veeam Backup & Replication v12 已官方确认于 2027 年 2 月 28 日 停止支持与安全补丁（EOS）；v12.0–12.3 需多跳升级（经 12.3.2 至 13.2）；v13 移除旧版 Windows OS（2008/2008 R2、2012/2012 R2、Win 7/8/8.1 及全部 32 位）支持；Veeam Software Appliance 强制要求 VUL（不支持 Socket 许可）；2026-12 社区集中反馈 13.2 升级回归（AHV v4 API 限流、CDP 故障、磁带任务 5 天→8 天超 RPO、磁盘需求跃升至 ~35GB）。
+* Unknown: 中小/MSP 存量 v12 环境中同时触发硬阻塞（老旧 OS / VCSP 版本锁 / Socket 许可 / AHV 或 Proxmox）的精确占比，以及独立只读预检审计包的成交价格区间与转化率。
+* Decision-Critical Unknown: 中小 IT 管理员/MSP 是否愿意向非官方第三方支付固定费用采购只读《VBR 12→13.2 升级阻塞审计包》，而非仅依靠免费 KB2053 文档、经销商或 Veeam Support。
+Gate Checks（四闸门核验）
+1. Money（通过）：
+   * 备份/容灾升级失败直接威胁业务恢复能力与 RPO/安全合规：2026-12-08 r/Veeam 实测反馈显示磁带任务从 5 天拖慢至 8 天（突破 RPO）、Nutanix AHV v4 API 限流失败、CDP 接管故障；Veeam 官方博客（2026-12-10）明确警示 2027 年 2 月后运行无补丁备份平台将引入合规与网络保险风险（全球 550,000+ 客户基数proxy）。
+2. Mechanism（通过）：
+   * 硬截止日期（2027-02-28）与跨代架构迁移叠加形成急迫的"预检缺口"：KB2053 确认 12.0–12.3 需多跳升级至 13.2，租户版本不得高于 VCSP；ZNetLive MSP 指南（2026-12-11）确认 13.2 存在多组件协同升级顺序要求与不支持原地降级风险；Veeam 官方升级手册与 palmiq 核验（2026-12-13）证实迁移至 Software Appliance 必须转换至 VUL（参考 KB4800）。
+3. Persistence（通过 — 强时间波段 + 周期复现）：
+   * 2027-02-28 EOS 形成未来 2–6 个月高紧迫度窗口（Q1–Q2 2027），后续另有大版本周期（v13 将于 2028 年 11 月 EOS）。
+4. Capture（通过 — 条件成立）：
+   * 高度匹配轻资产数据/情报服务偏好：仅需客户导出只读环境清单（PowerShell / 版本导出表），零生产写入权限、零硬件/库存、无需原厂代理资质即可输出标准化的跨栈阻塞矩阵与拆分保留方案，单人或小团队即可通过标准化清单脚本在 MSP 客户群中复用。
+Evidence（核心一手证据）
+1. KB2053: Veeam Backup & Replication Upgrade Paths：官方确认 v12 于 2027 年 2 月 EOS，12.0–12.3 需经 12.3.2 多跳升至 13.2，租户不可高于 VCSP。
+2. Veeam Community: Why upgrade to Veeam Data Platform v13.2 (2026-12-10)：确认 2027-02 EOS、合规与网络保险风险，以及 Software Appliance 强制要求 VUL（不支持 Socket 许可）。
+3. ZNetLive: Veeam v12 End of Support 2027 Upgrade Path for MSPs (2026-12-11)：确认 EOS 精确日为 2027-02-28，列出多步骤升级检查与不可假设原地降级提示。
+4. Reddit r/Veeam: Veeam 13.2 consensus (2026-12-08)：真实生产环境 13.2 回归反馈（AHV PLAT-10003、CDP 故障、Proxmox worker 失效、磁盘需 35GB、磁带 5→8 天）。
+5. Reddit r/Veeam: Version 12 EOL & legacy OS (2026-04-13)：证实旧版 Windows OS（2008/2012/Win7/8/32-bit）遭 v13 弃用导致气隙环境被迫评估保留 v12。
+Counter Evidence（反证）
+1. Veeam 内置免费更新检查器与 KB2053/KB4800 官方文档，部分单机无老旧 OS 环境的中小客户可直接由 12.3.1/12.3.2 顺利升级至 13.2。
+2. 已有 Veeam 官方技术支持与经销商/VCSP 免费提供基础升级指导，可能挤压独立第三方只读审计的付费空间。
+3. 窗口期集中于 2027 上半年，属于中短期高峰波段产品而非永久常青 SaaS。
+Opportunity Hypothesis（机会假设）
+* Opportunity Hypothesis: 面向中小企业 IT 与 MSP 的只读《Veeam VBR 12→13.2 升级阻塞与拆分保留审计包》
+* Source Signal IDs: IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit
+* Source Signal References: IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit，2026-12-22T17:25:00+08:00，installed-base-friction@0.2，源文档，2026-12-22T09:24:04.744Z
+* Money: 规避 2027-02-28 停服后安全/网络保险风险、13.2 升级踩雷导致的 RPO 突破（如 5→8 天）及无准备迁移返工成本。
+* Mechanism: 将多跳路径（KB2053）、弃用 OS 清单、VCSP 版本锁、VUL 许可转换、磁盘/SQL Express 依赖及 13.2 已知雷区封装为只读自动化核验清单与拆分保留架构备忘录。
+* Capture: 数据/情报服务节点——按站点或 MSP 客户群收取固定费用只读体检费（不触碰生产系统，不卖代理许可；具体价格待验证）。
+* Durability: 强紧迫期持续至 2027 Q2，模板可复用至后续大版本生命周期切换（如 v13 于 2028-11 EOS）。
+* Evidence: 见上方 5 条核心一手证据。
+* Counter Evidence: 见上方 3 条反证。
+* Critical Unknown: 中小管理员与 MSP 对独立只读预检审计包的实际付费意愿（vs 免费官方 KB 与经销商支持）。
+* Falsification: 若社区发布自查表后 14 天内不足 5 个真实 v12 环境反馈硬阻塞，或普遍反馈官方升级中心已足够且无任何付费咨询意愿，则放弃。
+* Next Test: 制作 1 份可下载的只读 PowerShell 采集脚本 + 《VBR 12→13.2 升级前 12 项雷区自查表》，在 r/Veeam、r/msp、r/sysadmin 分享收集真实阻塞样本与付费意向（仅建议，由人决定执行）。
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-23T17:06:53+08:00 (Asia/Taipei)
+* Role Spec Status: reviewed
+Stop Reason / What changed
+* Stop Reason: 四闸门已全部有充分依据，剩余关键未知（付费意愿与硬阻塞占比）只能通过真实社区反馈与低成本验证实验解决（满足停止条件 2 与 3）。
+* What became more likely: VBR 12→13.2 在 Q1 2027 存在明确的跨组件升级与许可（VUL）摩擦，MSP 批量体检需求尤其具体。
+* What became less likely: 通用无门槛的单机升级指导工具能产生高溢价。
+* What did we rule out: 排除了涉入生产环境升级实施与代销许可的重交付路线。

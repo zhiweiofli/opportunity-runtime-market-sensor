@@ -1,0 +1,33 @@
+﻿Friction-2026-12-23-SaaS-Directory-Manual-Submission
+* Source Signal IDs: Friction-2026-12-23-SaaS-Directory-Manual-Submission
+* Source Signal References:
+   * Signal ID: Friction-2026-12-23-SaaS-Directory-Manual-Submission
+   * Generated At: 2026-12-23T09:50:00+08:00
+   * Source Task Version: friction-sensor@0.2.1
+   * Source File URL: Friction-Signals-2026-12-23.md
+   * Source File Modified At: 2026-12-23T01:38:45.058Z
+* Research Level: R2 — Economic Underwriting
+* Stage Result: KILL
+* Final Status: KILL
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-23T17:06:53+08:00 (Asia/Taipei)
+* Role Spec Status: reviewed
+Unknown Ledger
+* Known: 市场已存在 15+ 家高度同质化的目录提交服务，价格卷至 0.49–1.00 美元/目录（如 SubmitWell 35–99 美元、Submitator 29–149 美元、SubmitSaaS 60–140 美元、SaaSCity 69.30–199 美元、ListingSaaS 99–149 美元），且 Microns.io 上已有自动提交代理产品挂牌出售。
+* Unknown: 人工截图证明模式在扣除人工耗时与售后退换成本后的真实净利率。
+* Decision-Critical Unknown: 在 0.49–1.00 美元/条的极度红海下，是否存在无需重人工客服即可规模化盈利的新差异化节点。
+Gate Checks（四闸门核验）
+1. Money（通过 — 真实但极低价）：新 SaaS 创始人确实付费购买代提交（ListingSaaS 定价页 2026-12-22：99 美元/100 目录或 149 美元/200 目录）。
+2. Mechanism（通过 — 但高度劳动密集）：目录缺乏统一 API、依赖验证码与邮箱验证，导致交付实质为人力外包+截图证明。
+3. Persistence（通过，但壁垒极低）：无标准 API，但进入门槛几乎为零，导致大量低价替代涌入。
+4. Capture（未通过 — 极度红海 + 重人工违背约束）：
+   * Submi 2026 年 15 家服务横评（2026-11-01）与 IndieShip 2026 成本盘点（2026-12-22）证实该赛道极度饱和：15+ 成熟服务已将价格压至 29–79 美元入门档（0.49–1.00 美元/目录，Fiverr 甚至低至 0.17 美元/次尝试）。
+   * 依赖手动填表、验证码、邮箱验证、30 天驳回免费重交及逐条截图售后，属于典型的重人力外包/高客服服务，直接违背用户对轻资产、低客服与数据/自动化服务的偏好约束。
+Evidence / Counter Evidence
+* Evidence: Submi: Best Directory Submission Service of 2026 (2026-11-01)、IndieShip: Directory Submission Cost 2026 (2026-12-22)、ListingSaaS Backlink Packages (2026-12-22)、Microns.io Listing。
+* Counter Evidence: 15+ 家直接竞品价格战至 0.49–1.00 美元/条；纯人力与截图售后模式违背低客服约束。
+Stop Reason / What changed
+* Stop Reason: 极度饱和低价红海 + 强人工客服属性直接否决 Capture 闸门，判定 KILL。
+* What became more likely: 该品类已彻底演化为廉价外包商品化服务（Fiverr / 东南亚人力套利）。
+* What became less likely: 通过自建目录提交服务或微 SaaS 能获取健康利润率。
+* What did we rule out: 排除立项 SaaS 目录代提交或自动填表服务。

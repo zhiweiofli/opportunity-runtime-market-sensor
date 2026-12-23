@@ -1,0 +1,31 @@
+﻿Friction-2026-12-23-Shopify-Billing-Stuck-Processing
+* Source Signal IDs: Friction-2026-12-23-Shopify-Billing-Stuck-Processing
+* Source Signal References:
+   * Signal ID: Friction-2026-12-23-Shopify-Billing-Stuck-Processing
+   * Generated At: 2026-12-23T09:50:00+08:00
+   * Source Task Version: friction-sensor@0.2.1
+   * Source File URL: Friction-Signals-2026-12-23.md
+   * Source File Modified At: 2026-12-23T01:38:45.058Z
+* Research Level: R2 — Economic Underwriting
+* Stage Result: KILL
+* Final Status: KILL
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-23T17:06:53+08:00 (Asia/Taipei)
+* Role Spec Status: reviewed
+Unknown Ledger
+* Known: 历史账单卡在 "Processing" 状态会锁定后续付款并冻结 Shopify 商店 60+ 小时甚至 8+ 天（2026-12 帖子 #731887 与 2024-06 帖子 #329968）；Shopify Help Center 证实未结清前商店维持冻结。
+* Unknown: 全平台每百万商家中该异常的精确年发生率。
+* Decision-Critical Unknown: 第三方软件是否具有任何 API 权限或合规机制清除 Shopify 平台内部卡死的账单锁或主动解冻商店（已知答案：否）。
+Gate Checks（四闸门核验）
+1. Money（通过 — 单次损失显著）：中小店冻结 60 小时+ 可损失上千美元销售及广告浪费（帖子 #731887）。
+2. Mechanism（通过 — 封闭平台队列锁）：平台侧防双扣保守状态机锁死未决交易，社区回复明确确认只能等 Shopify Billing/Money Support 人工清除或重置支付链接（帖子 #329968）。
+3. Persistence（通过 — 跨年偶发）：2024-06 与 2026-12 均有同类长期冻结报告。
+4. Capture（未通过 — 决定性反证）：完全属于 Shopify 封闭后台计费状态机问题。没有任何第三方 App 拥有清除卡死账单尝试、替换底层结算队列或解冻商店的 API 权限；事件发生频率亦极低且偶发，商家不会为极低频、且即便预警也无法自行修复的异常长期付费订阅监控插件。
+Evidence / Counter Evidence
+* Evidence: Shopify Community #731887 (2026-12-10)、Shopify Community #329968 (2024-06-08)、Shopify Help Center — Frozen Stores。
+* Counter Evidence: 无任何第三方合规介入接口；纯平台内部工单队列问题，外部小团队零可捕获节点。
+Stop Reason / What changed
+* Stop Reason: 封闭平台内部计费权限锁导致 Capture 闸门彻底不通过，立即 KILL。
+* What became more likely: 该问题仅可通过 Shopify 自身优化状态机重试/工单 SLA 解决。
+* What became less likely: 第三方告警或辅助插件能为商家降低冻结停机损失。
+* What did we rule out: 排除围绕 Shopify 内部计费冻结开发独立 SaaS/插件。

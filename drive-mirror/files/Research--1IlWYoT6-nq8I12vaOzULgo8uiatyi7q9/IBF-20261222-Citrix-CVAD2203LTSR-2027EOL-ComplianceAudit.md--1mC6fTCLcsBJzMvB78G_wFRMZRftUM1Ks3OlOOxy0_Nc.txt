@@ -1,0 +1,33 @@
+﻿IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit
+* Source Signal IDs: IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit
+* Source Signal References:
+   * Signal ID: IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit
+   * Generated At: 2026-12-22T17:25:00+08:00
+   * Source Task Version: installed-base-friction@0.2
+   * Source File URL: IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit.md
+   * Source File Modified At: 2026-12-22T09:24:04.660Z
+* Research Level: R2 — Economic Underwriting
+* Stage Result: KILL
+* Final Status: KILL
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-23T17:06:53+08:00 (Asia/Taipei)
+* Role Spec Status: reviewed
+Unknown Ledger
+* Known: CVAD 2203 LTSR 与 FAS 10.13 将于 2027 年 3 月 23 日 EOL；混用 CR 与 LTSR 或使用 DaaS 会丧失扩展支持资格；Citrix 已于 2026-10-28 更新免费官方合规扫描工具 Citrix LTSR Assistant Tool (CTX209577)。
+* Unknown: 存量中型站点中不通过金牌合作伙伴免费售前评估、且愿意向独立个人付费做合规盘点的精确比例。
+* Decision-Critical Unknown: 在免费官方工具 CTX209577 与大型 Citrix VAR 免费售前评估双重覆盖下，独立第三方合规评估能否建立可持续付费节点。
+Gate Checks（四闸门核验）
+1. Money（通过，但无公开定价锚点）：Citrix Product Matrix 与 SessionRight 2026 生命周期盘点确认 2027-03-23 EOL 及强制订阅捆绑切换，但扩展支持与新订阅均为纯询价制。
+2. Mechanism（部分通过）：CTX205549 证实混用 CR/LTSR 组件与 DaaS LTSR VDA 无法购买扩展支持，需跨 DDC/StoreFront/FAS/MCS/PVS 协同升级。
+3. Persistence（通过 — 周期性）：后续 2507 LTSR（2028-08-18）与 2402 LTSR（2029-04-15）仍会周期轮转。
+4. Capture（未通过 — 决定性反证）：
+   * 官方免费合规扫描器已覆盖核心检测：Citrix LTSR Assistant Tool (CTX209577)（2026-10-28 更新）已直接免费扫描 Delivery Controller 与基线/兼容组件并自动输出 LTSR 合规报告。
+   * 强渠道售前替代：Citrix 企业客户普遍深度绑定黄金/白金合作伙伴（VAR），在续费切入 Private Cloud / Universal Hybrid Multi-Cloud 订阅时可免费获得完整的升级架构评估；独立非认证个人难以建立信任与采购入口。
+Evidence / Counter Evidence
+* Evidence: Citrix Product Matrix、CTX205549、CTX209577 (2026-10-28)、SessionRight (2026-10-20)。
+* Counter Evidence: 官方免费工具 CTX209577 已自动化完成组件合规性扫描；企业 VDI 客户高度依赖认证 VAR 免费售前评估，纯询价制生态对独立个人极不友好。
+Stop Reason / What changed
+* Stop Reason: 免费官方合规工具与认证 VAR 渠道售前替代明显削弱独立 Capture 空间，相比同批 Veeam 信号竞争力显著偏弱，判定 KILL 以避免分散资源。
+* What became more likely: CVAD 2203 LTSR 合规盘点仍主要由官方工具 + 既有 Citrix 合作伙伴消化。
+* What became less likely: 非伙伴独立小团队能低成本切入企业 Citrix 延保资格审计。
+* What did we rule out: 排除独立立项 CVAD 2203 LTSR 合规评估包。

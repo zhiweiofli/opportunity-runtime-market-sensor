@@ -1,0 +1,34 @@
+﻿Execution-Receipt-20261223
+* Task Version: researcher@0.2.2
+* Role Spec Status: reviewed
+* Generated At: 2026-12-23T17:06:53+08:00 (Asia/Taipei)
+* Batch Cutoff: 2026-12-23T17:06:53+08:00 (Asia/Taipei)
+* Prior Baseline: Execution-Receipt-20261222.md（截至 2026-12-22T17:22:06+08:00，累计 172 笔不重复底层事件、174 个独立 Signal ID、176 笔观测）
+目录读取覆盖
+* Signals 根目录（Signals）：完整分页核查 modifiedTime > '2026-12-22T01:00:00Z'，发现 3 份新 installed-base-friction@0.2 信号文档（Veeam、Citrix、Kingdee）。
+* Business 输入目录（Business）：核查 modifiedTime > '2026-12-22T01:00:00Z'，发现 1 份新 NO_SIGNAL 报告（Business-20261223-no-signal.md）及上轮已排除的 Business-20261222-no-signal.md（跳过）。
+* Friction 输入目录（Friction）：核查 modifiedTime > '2026-12-22T01:00:00Z'，发现 1 份合并文件（Friction-Signals-2026-12-23.md，内含 2 条合格信号：Shopify 与 SaaS 目录提交）及上轮已处理的 Friction-2026-12-22-web-to-app-handoff-revenue-leak.md（跳过）。
+* Market 输入目录（Market）：完整列举，目录为空（0 份文件）。
+* Research 输出目录（Research）：已读取 Execution-Receipt-20261222.md 核实基线，并写入本轮 6 份新文档。
+本轮摘要
+* 本轮新增观察键数: 5 笔（均为全新独立底层事件）
+* 本轮判定结果:
+   * HYPOTHESIS_READY: 1 笔（IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit）
+   * BLOCKED: 1 笔（IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit）
+   * KILL: 3 笔（IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit；Friction-2026-12-23-Shopify-Billing-Stuck-Processing；Friction-2026-12-23-SaaS-Directory-Manual-Submission）
+* 等待恢复（延续）:
+   * Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md（仍缺具名课程平台、官方 API 退休公告原文 URL 及 5+ 受影响付费工具）
+   * IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md（本轮新增 BLOCKED：待 ≥3 家 s-HR V8.6 企业或独立实施顾问确认采购意愿及迁移报价锚点）
+* 排除项（Operational Non-Signal）:
+   * Business-20261223-no-signal.md（business-sensor@0.2.1，2026-12-23T09:04:54+08:00，Verdict: NO_SIGNAL）
+* 待核对历史或冲突 / 待保存 / 剩余项 / 失败: 无
+* 累计覆盖总计: 177 笔不重复底层事件（179 个独立 Signal ID）、181 笔观测（截至 2026-12-23T17:06:53+08:00）
+本轮输出清单
+1. IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit — HYPOTHESIS_READY：研究报告
+2. IBF-20261222-Citrix-CVAD2203LTSR-2027EOL-ComplianceAudit — KILL：研究报告
+3. IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit — BLOCKED：研究报告
+4. Friction-2026-12-23-Shopify-Billing-Stuck-Processing — KILL：研究报告
+5. Friction-2026-12-23-SaaS-Directory-Manual-Submission — KILL：研究报告
+备注
+* 所有 Signals 原始输入文件均维持唯读、未修改。
+* 本轮新建 6 份文档已通过 drive:read_file_content 完成回读核验。
