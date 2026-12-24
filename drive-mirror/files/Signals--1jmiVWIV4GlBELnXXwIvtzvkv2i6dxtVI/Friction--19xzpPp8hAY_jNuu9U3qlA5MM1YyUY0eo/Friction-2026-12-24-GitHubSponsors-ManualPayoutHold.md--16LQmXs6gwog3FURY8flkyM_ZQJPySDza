@@ -1,0 +1,23 @@
+Signal ID: Friction-2026-12-24-GitHubSponsors-ManualPayoutHold
+Type: Friction
+What Changed: GitHub Sponsors 已有付费赞助流程中，获批账户在首次或后续赞助后被静默置于 “manual payouts pending a manual review” 状态，导致资金滞留；问题自 2025 年起存在，于 2026-12-14 前后被公开汇总并获平台承认存在审查积压。
+Friction: Payment / Support / Manual operation — 赞助人已完成支付，但维护者端的 Stripe Connect 账户被设为手动 payout 且无通知、无自动触发，必须由维护者主动提交支持工单并等待人工审核才能释放资金。
+Money: 赞助人（个人与组织，例如 Tailscale 等）已为支持开源维护者付费；维护者仍需手动跟进支持工单以触发 payout。关联 failed transaction / delayed revenue（资金滞留数月）与 labor/time cost（维护者自行追踪与催促）。具体总额公开追踪下限约 A$5,553（13 名开发者），真实规模未知。
+Evidence:
+1. GitHub Community Discussion #180328（原始帖子与回复，含维护者原话与支持确认）：https://github.com/orgs/community/discussions/180328 — 维护者报告首次赞助后超 123 天未到账，支持回复 “It looks like your profile remained on manual payouts pending a manual review to ensure the integrity of the program”；其他维护者报告类似情况（数百至数千美元滞留）。日期：讨论持续至 2026-12，平台回应在 2026-12-14 前后。
+2. 原始汇总帖（Tadhg Lewis, tadhglewis.dev, 2026-12-14）：https://tadhglewis.dev/github-sponsors-not-paid/ — 当事人原话描述 A$750 滞留 131 天（超出 ToS 60 天），追踪 13 人合计超 A$5,553 未付或极迟，并指出只有投诉后才修复。
+3. 相关讨论 #187512 与 #208563（原始用户报告）：https://github.com/orgs/community/discussions/187512 、https://github.com/orgs/community/discussions/208563 — 组织与个人账户报告 Stripe 显示资金可用但 GitHub 未发起 payout，支持工单无响应。
+4. 平台公开回应（Cassidy Williams 等在讨论中的评论，2026-12-14 前后）：承认 “a backlog in those reviews delayed some GitHub Sponsors payouts”，并表示正在处理包括未联系支持的账户，同时评估预防措施。
+Mechanism: 赞助资金进入 GitHub 控制的 Stripe Connect 账户后，系统或人工审查流程将部分获批账户静默锁定在手动 payout 模式，无主动通知或自动释放；资金因此无法按 ToS 时间表流向维护者，直到维护者主动投诉并触发人工干预。推断：审查积压与流程缺乏透明度共同造成系统性延迟。（推断已标明）
+Current Workaround: 维护者提交 GitHub Support 工单、在社区讨论中公开跟进、或通过 Hacker News 等外部渠道放大；部分案例在多次跟进后获得手动触发并切换至自动。依据为讨论中多条原话。成本：维护者投入的时间与情绪劳动（数周至数月跟踪），以及公开升级的信誉成本；未知精确工时。
+Payer: 可能为 GitHub（维护赞助计划信任与维护者留存，依据其已承认积压并承诺评估改进）；或为依赖稳定开源资金的企业赞助方/维护者群体（若出现更可靠的中间支付或状态追踪服务）。依据是已有付费关系与公开表达的对及时到账的依赖。
+Economic Effect: failed transaction / delayed revenue（维护者现金流入延迟）+ labor/time（维护者自行催促）+ 潜在 churn（赞助人对平台信任下降可能减少未来赞助）。
+Friction Value: 频率 = 公开可核实至少 13 例，讨论显示重复模式（未知总受影响账户数）；单次经济影响 = 数百至数千美元资金滞留数月（具体案例：A$750 延迟 131 天；其他约 $1,000+ 或更高）；可回收比例 = 高（一旦人工释放即到账，但延迟已发生），依据为已报告案例与平台承认。精确总量与平均延迟未知。
+Persistence: Structural（依据：问题自 2025 年起多次在社区讨论中出现，平台回应为积压而非立即根治，且涉及 Stripe Connect 手动模式与审查流程的系统性设计）。
+Next Question: 除公开投诉者外，有多少获批 Sponsors 账户仍处于静默手动模式？平台预计何时完成积压清理并发布影响范围与根因说明？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-24T09:37:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-17 至 2026-12-24（Asia/Taipei），基于最新可核实公开资料（主要集中 2026-12-14 至 2026-12-16 的原始讨论与汇总）截止时点往前约 7 天。
+无法访问或未充分覆盖的平台：Reddit 在此主题上近期无强原始证据；X 上主要为转述而非独立原始报告。

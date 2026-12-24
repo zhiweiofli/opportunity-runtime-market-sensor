@@ -718,6 +718,21 @@
       "source_status": "present"
     },
     {
+      "id": "14ezkv3QgIFPEhr6bAlflVQX9TgLUPsE1GMaBJ5WkHag",
+      "title": "Business-20261224-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-24T01:32:10.798Z",
+      "drive_url": "https://docs.google.com/document/d/14ezkv3QgIFPEhr6bAlflVQX9TgLUPsE1GMaBJ5WkHag/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261224-no-signal.md--14ezkv3QgIFPEhr6bAlflVQX9TgLUPsE1GMaBJ5WkHag.txt",
+      "sha256": "66123880811cb3a206ac8543db44371107fac0b795feeb27f600b9177d9117ee",
+      "source_status": "present"
+    },
+    {
       "id": "14fLXyqBwPswonQYoTm2DNh3lYZncKtXa4XYo2u1NAmo",
       "title": "Execution-Receipt-20261107.md",
       "folder_path": [
@@ -902,6 +917,21 @@
       "drive_url": "https://docs.google.com/document/d/16Cx6WijXfaod57yAPJbeM62VS27mATDXVURtUsNpbLU/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261104-smartthings-cloud-api-paid-toll.md--16Cx6WijXfaod57yAPJbeM62VS27mATDXVURtUsNpbLU.txt",
       "sha256": "6b1c5f0af5b213663feabdd910d44d5e045aa079db5cb5b2ce09195a3d022622",
+      "source_status": "present"
+    },
+    {
+      "id": "16LQmXs6gwog3FURY8flkyM_ZQJPySDza",
+      "title": "Friction-2026-12-24-GitHubSponsors-ManualPayoutHold.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-24T01:38:25.247Z",
+      "drive_url": "https://drive.google.com/file/d/16LQmXs6gwog3FURY8flkyM_ZQJPySDza/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-24-GitHubSponsors-ManualPayoutHold.md--16LQmXs6gwog3FURY8flkyM_ZQJPySDza",
+      "sha256": "ff0e4529a107345e60c94325d491861d99cabf1a3303e14a94578e31b25e4970",
       "source_status": "present"
     },
     {
@@ -6796,5 +6826,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-23T12:33:36.169909+00:00"
+  "last_changed_at": "2026-12-24T03:29:59.954921+00:00"
 }
