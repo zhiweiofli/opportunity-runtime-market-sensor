@@ -1,0 +1,18 @@
+﻿Friction-2026-12-24-GitHubSponsors-ManualPayoutHold 增量去重记录
+* Signal ID: Friction-2026-12-24-GitHubSponsors-ManualPayoutHold
+* Observation Key: Friction-2026-12-24-GitHubSponsors-ManualPayoutHold + 2026-12-24T09:37:00+08:00 + researcher@0.2.2
+* 来源 Sensor: friction-sensor@0.2.1
+* 输入文件: Friction-2026-12-24-GitHubSponsors-ManualPayoutHold.md
+* 本轮截止时间 (Asia/Taipei): 2026-12-24T17:14:14+08:00
+* 承保结论: KILL（重复事件第 4 次触发，沿用既有结论）
+核验与去重说明
+* 该信号指向的核心事件（GitHub Sponsors 获批账户被静默置于 manual payouts pending a manual review 状态、公开追踪下限约 A$5,553 / 13 名开发者、依赖人工支持工单释放）与此前已承保并判定为 KILL 的三次触发完全一致，原始来源均为：
+   * GitHub Community Discussion #180328
+   * Tadhg Lewis 汇总帖 (2026-12-14)
+   * GitHub Community Discussion #187512 与 #208563
+* 既有承保记录引用:
+   * 第 1 次触发（2026-12-16）: 报告已归档并判定为 KILL（无独立第三方商业捕获点，平台内部风控与 Stripe Connect 审核积压需由 GitHub 自身修复）。
+   * 第 2 次触发（2026-12-19）: 沿用 KILL。
+   * 第 3 次触发（2026-12-20）: 沿用 KILL。
+* 增量决策: 本轮不重复发起外部网页检索；计入 +0 唯一底层事件、+1 唯一 Signal ID、+1 Observation。
+* 上游建议（Sensor 维护参考）: friction-sensor@0.2.1 已连续 4 次重复推送同一历史事件，建议上游 Sensor 在后续版本增加基于核心事件 URL（如 github.com/orgs/community/discussions/180328）的去重索引。

@@ -1,0 +1,28 @@
+﻿Execution Receipt — Batch 2026-12-24
+* 执行角色与版本: researcher@0.2.2（Role Spec Status: reviewed）
+* 时区: Asia/Taipei (UTC+08:00)
+* 本轮触发与固定截止时间: 2026-12-24T17:14:14+08:00
+* 前序基线回执: Execution-Receipt-20261223.md（177 唯一底层事件、179 唯一 Signal ID、181 观测记录）
+一、扫描覆盖与本轮输入清单
+* 已完整扫描 Signals 根目录（含分页核验无遗漏）、Business、Friction 与 Market 目录（modifiedTime > 2026-12-23T01:00:00Z；Market 本轮无新文件）。
+* 本轮新增合格 Signal（2 份）:
+   * UW-20261223-SmallBusiness-UniformLinenInvoiceAudit.md（uneconomic-work@0.1，2026-12-23T01:05:00+08:00）
+   * Friction-2026-12-24-GitHubSponsors-ManualPayoutHold.md（friction-sensor@0.2.1，2026-12-24T09:37:00+08:00，第 4 次重复触发）
+* 本轮排除非合格文件（1 份）:
+   * Business-20261224-no-signal.md（Verdict: NO_SIGNAL，排除承保）
+* 既有已处理文件（跳过）:
+   * Business-20261223-no-signal.md（已于上轮排除）
+   * Friction-Signals-2026-12-23.md（已于 2026-12-23 完成承保）
+二、本轮产出与承保结论
+* HYPOTHESIS_READY（1 份）: UW-20261223-SmallBusiness-UniformLinenInvoiceAudit.md — 经核验 P3 $60k/年门槛及 30%–40% 节省率、UniformBright 隐藏附加费，并捕获关键反证 UniformProof（$500 固定价审计 / $1,500+ 回收退费承诺）与 The UniFirst Portal。保留 $49–$99 自助式 AI 合同解约窗与周结账单体检（及独立记账员渠道）作为差异化假设。
+* KILL — 重复去重（1 份）: Friction-2026-12-24-GitHubSponsors-ManualPayoutHold.md — GitHub Sponsors 手动打款滞留事件第 4 次触发，沿用既有 KILL 结论。
+三、累计统计口径
+* 唯一底层事件数: 177 + 1 = 178
+* 唯一 Signal ID 数: 179 + 2 = 181
+* 累计观测记录数（Observations）: 181 + 2 = 183
+四、在途 BLOCKED 待恢复清单
+* BLOCKED #1 (2026-12-17): Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md — 恢复条件：提供具名课程平台名称、官方 API 退市公告 URL 及 5+ 受影响付费工具。
+* BLOCKED #2 (2026-12-23): IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md — 恢复条件：取得至少 3 位 s-HR V8.6 企业 IT/HRIS 负责人或独立顾问确认对中立迁移范围评估与报价锚点的付费意向。
+五、质量自检
+* 未修改 Signals 原始输入文件。
+* 所有新增报告均将通过全文回读校验（drive:read_file_content）。

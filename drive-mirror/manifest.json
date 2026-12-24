@@ -1219,6 +1219,20 @@
       "source_status": "present"
     },
     {
+      "id": "19MM1jGrqT8FF-yRItXWFg9aIrRCUcaJ92-gjYqAZxRM",
+      "title": "Execution-Receipt-20261224.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-24T09:16:58.057Z",
+      "drive_url": "https://docs.google.com/document/d/19MM1jGrqT8FF-yRItXWFg9aIrRCUcaJ92-gjYqAZxRM/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261224.md--19MM1jGrqT8FF-yRItXWFg9aIrRCUcaJ92-gjYqAZxRM.txt",
+      "sha256": "fbc1aacae1d92d846513c058c6b5b862cf993f1fc8af9ca045a41dd4fd32d43a",
+      "source_status": "present"
+    },
+    {
       "id": "19PzoXzgN0ylNWrkGoXODzZe0hhxZrY--XBTDppwdHC0",
       "title": "IBF-20261208-Kubernetes-136Plus-Containerd2-CgroupV1-NodeAudit.md",
       "folder_path": [
@@ -4386,6 +4400,20 @@
       "source_status": "present"
     },
     {
+      "id": "1bwbv5jkytE8_7dLgKZx66PnKd2eqihe1DRPbrUloreQ",
+      "title": "UW-20261223-SmallBusiness-UniformLinenInvoiceAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-24T09:16:38.104Z",
+      "drive_url": "https://docs.google.com/document/d/1bwbv5jkytE8_7dLgKZx66PnKd2eqihe1DRPbrUloreQ/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261223-SmallBusiness-UniformLinenInvoiceAudit.md--1bwbv5jkytE8_7dLgKZx66PnKd2eqihe1DRPbrUloreQ.txt",
+      "sha256": "6a97bd99b1f7499dfff8719ab4b2ba775c7c18c1e4cd66b696881c3e42eb4cf5",
+      "source_status": "present"
+    },
+    {
       "id": "1c-kJXow9mObm8J_aYQbPM8inEyXZRfNanwGQKPRBZY0",
       "title": "Business-20261210-no-signal.md",
       "folder_path": [
@@ -6369,6 +6397,20 @@
       "source_status": "present"
     },
     {
+      "id": "1vlNPW_exzf471bmtQo5xyIhJo3NboNzVm6dhUQkwU3o",
+      "title": "Friction-2026-12-24-GitHubSponsors-ManualPayoutHold.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-24T09:16:15.567Z",
+      "drive_url": "https://docs.google.com/document/d/1vlNPW_exzf471bmtQo5xyIhJo3NboNzVm6dhUQkwU3o/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-24-GitHubSponsors-ManualPayoutHold.md--1vlNPW_exzf471bmtQo5xyIhJo3NboNzVm6dhUQkwU3o.txt",
+      "sha256": "7345d2fc2df3394f617375753ac65d2ee7255e068cd5f605009b8740438efa2e",
+      "source_status": "present"
+    },
+    {
       "id": "1w1ggJet9eDH8D_2cNuvk8rMhBQ1Bteq5rsCZpXkjTuw",
       "title": "UW-20261102-IndieMusic-MLC-UnmatchedMechanicalRoyaltiesClaimPacket.md",
       "folder_path": [
@@ -6826,5 +6868,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-24T03:29:59.954921+00:00"
+  "last_changed_at": "2026-12-24T09:28:51.292516+00:00"
 }
