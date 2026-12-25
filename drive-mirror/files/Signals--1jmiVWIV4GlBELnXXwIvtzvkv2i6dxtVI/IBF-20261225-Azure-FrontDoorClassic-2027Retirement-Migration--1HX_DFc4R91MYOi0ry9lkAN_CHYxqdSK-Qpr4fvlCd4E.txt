@@ -1,0 +1,117 @@
+﻿IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit
+* 信号 ID：IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2026-12-25T17:51:00+08:00
+opportunity_card
+* 具体缺口：Azure Front Door (classic) 将于 2027-03-31 正式退市（距今约 3 个月；自 2025-04 起禁建新资源，2025-08 起停用托管证书）。虽然微软提供了“零停机迁移工具”，但官方文档披露了多项不可逆的 Breaking Changes（破坏性变更）：(1) 提交迁移后不可回滚；(2) 若 classic WAF 含托管规则会自动锁定升级至 Premium（无法降级），若只有自定义规则则默认 Standard；(3) 新端点 FQDN 带哈希值，X-Azure-FDID 请求头值会变（若源站只放行旧 ID 将直接拒流）；(4) Provider 命名空间从 Microsoft.Network 变为 Microsoft.Cdn，导致旧 Terraform/CLI/DevOps 流水线失效；(5) BYOC 证书必须改用 Managed Identity 访问 Key Vault（旧 Service Principal 将于 2027-09-30 退市）；(6) Azure Policy for WAF 及原诊断日志字段在新版不兼容/不支持；(7) 2028-03-31 前必须完成 DNS CNAME 切换。
+* 价值等级及最强经济锚点：Medium — 强业务中断风险（不可回滚、X-Azure-FDID 导致源站拒流、Terraform 漂移、BYOC 证书失效、WAF 误升 Premium 造成账单跳跃），但无公开单项目迁移定价或客户数量锚点，故审慎评定为 Medium。
+* 个人适配等级：Good — 属于非常标准、低负担的“只读 IaC/配置预检清单与迁移核查报告”范畴，可通过 Azure CLI/ARM 导出 JSON 静态分析完成，无需接触生产私钥或承担切换故障责任。
+* 我可以为谁交付什么，如何收费：为仍在生产环境运行 Azure Front Door (classic) 的中小云原生/SaaS 团队与 Azure 运维负责人，交付《AFD Classic → Standard/Premium 不可逆迁移预检报告》（逐项检测 Session Affinity 跨域名一致性、WAF 托管规则触发 Premium 锁档风险、源站 X-Azure-FDID 白名单清单、Key Vault Service Principal→Managed Identity 改造项、Terraform/CLI Microsoft.Network→Microsoft.Cdn 差异列表及 2028-03-31 DNS 割接核对表）。收费假设（待验证，不编造金额）：按 Profile 数量固定收费的只读预检包。
+* 从哪里发现目标客户：r/AZURE、r/Terraform、r/devops、Microsoft Q&A 及 Azure FinOps/云架构社群（潜在渠道，非已有客户）。
+* 一个验证动作、产物与时间：1–1.5 小时编写 1 个纯本地/只读的 AFD Classic ARM JSON/CLI 预检清单与脚本样例（自动识别 WAF 托管规则是否会强升 Premium、X-Azure-FDID 依赖及 Key Vault SP 证书）。
+* 继续条件、放弃条件：若 14 天内 ≥5 个仍在跑 AFD Classic 的团队运行检查或询问 Terraform/FDID/Premium 降档问题，则继续；若微软内置验证工具已覆盖全部问题且无人工复核需求，则放弃。
+* 一个关键未知：中小 Azure 团队对“迁移工具本身免费、但存在不可逆破坏性变更”的 AFD Classic，是否愿意付费购买第三方预检脚本/审计报告。
+
+
+signal_id: IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Azure Front Door (classic) retires on 2027-03-31 (new profiles blocked since 2025-04-01; managed certs ended 2025-08-15); Microsoft docs updated 2026-11-17 confirm post-commit migration cannot roll back, plus Key Vault Service Principal access retires 2027-09-30 and classic endpoints stop support after 2028-03-31.
+money: Unknown public migration quote; risk anchored in irreversible cutover, origin rejection from changed X-Azure-FDID header, accidental lock-in to Premium tier (no downgrade), broken Terraform/DevOps pipelines (Microsoft.Network → Microsoft.Cdn), and Key Vault BYOC expiry.
+evidence:
+  - id: E1
+    source: https://learn.microsoft.com/en-us/azure/frontdoor/classic-retirement-faq
+    source_date: 2026-11-17
+    accessed_at: 2026-12-25
+    fact: Azure Front Door (classic) retires 2027-03-31; portal/API/SDK/support access ends after retirement; Service Principal access to Key Vault retires 2027-09-30 (requires Managed Identity for BYOC); migration cannot roll back once committed.
+  - id: E2
+    source: https://learn.microsoft.com/en-us/azure/frontdoor/tier-migration
+    source_date: 2026-08-27
+    accessed_at: 2026-12-25
+    fact: Lists concrete breaking changes: managed WAF rules default profile to Premium with no downgrade during migration; exceeding Standard quota forces Premium; provider namespace changes from Microsoft.Network to Microsoft.Cdn; X-Azure-FDID changes (origins rejecting old/new ID drop traffic); diagnostic logs/metrics not migrated; Azure Policy for WAF unavailable; endpoint cutover deadline 2028-03-31.
+  - id: E3
+    source: https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027
+    source_date: 2024-11-08
+    accessed_at: 2026-12-25
+    fact: Cross-confirms Azure Front Door (classic) SKU retirement date of March 31, 2027 in Microsoft's 2027 lifecycle table.
+mechanism: Free vendor migration tool leaves non-reversible breaking changes across WAF tier billing, origin header filtering, Key Vault auth, and Terraform IaC namespaces that teams must pre-audit before committing (inference).
+persistence: Temporary
+next_question: How many active AFD Classic profiles still run in production across SMB/mid-market Azure tenants with Terraform/WAF/BYOC dependencies, and will teams pay for a fast pre-flight diff report?
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-25T17:51:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: cloud_edge_cdn_and_waf
+  brand: Microsoft Azure
+  model: Azure Front Door (classic) SKU
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: Retires 2027-03-31; no rollback after migration commit; WAF managed rules force Premium tier; X-Azure-FDID header & provider namespace change; Key Vault SP access retires 2027-09-30.
+installed_base:
+  estimate: unknown
+  basis: Widely used legacy Azure edge tier prior to 2022 Standard/Premium GA; exact remaining active profile count in late 2026 is unknown.
+current_solution:
+  description: Run Microsoft's zero-downtime migration tool via Portal/PowerShell/CLI to Standard or Premium, then manually update origins, Key Vault Managed Identity, diagnostic logs, DevOps IaC, and DNS CNAMEs.
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: Migration tool itself is free; new Standard/Premium pricing applies post-migration (tier jump risk if forced to Premium).
+alternative:
+  description: Stand up a fresh Standard/Premium profile via Terraform and blue/green DNS switch.
+  estimated_solution_cost: null
+  currency: USD
+  basis: Custom engineering labor cost unquantified.
+gap:
+  vendor_support: ending_mar_2027
+  availability: migration_only
+  competition: unknown
+  basis: Official docs and built-in validator exist, but automated static diffing of IaC namespaces, FDID origin rules, and Premium lock-in traps is a narrow gap.
+signals:
+  recurrence: one_time_per_profile_plus_cdn_classic_wave
+  urgency: high
+  diy_activity: unknown
+  basis: Azure CDN Standard from Microsoft (classic) also retires 2027-09-30, creating a follow-on wave; direct community thread count not yet sampled.
+assessment:
+  installed_base: {value: unknown, basis: "Legacy Azure tier from pre-2022; active count unpublished."}
+  friction_rate: {value: unknown, basis: "No denominator for migration failures or unexpected Premium upgrades."}
+  failure_cost: {value: medium_to_high, basis: "Potential origin outage from X-Azure-FDID mismatch, irreversible state, and forced Premium billing (E1/E2)."}
+  support_gap: {value: medium, basis: "Docs clearly list breaking changes, but cross-checking ARM/Terraform/KeyVault/origin configs remains manual (E2)."}
+  switching_cost: {value: medium, basis: "Control-plane migration is zero-downtime, but post-migration IaC/FDID/WAF/log rework adds real effort (E2)."}
+  vendor_repair_speed: {value: forced_forward_migration, basis: "Classic frozen since 2025; retires 2027-03-31 (E1)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: USD
+  scope: "Static pre-flight audit vs outage / unintended Premium tier lock-in / manual rework"
+  basis: "No verified comparable currency figures on both sides."
+opportunity_durability:
+  value: low_to_medium_wave
+  basis: "AFD Classic wave peaks Mar 31, 2027, followed by Azure CDN Standard (classic) Sep 30, 2027 and DNS cutover deadline Mar 31, 2028."
+economic_value:
+  level: Medium
+  payer: "DevOps/cloud engineering leads or Azure MSPs managing legacy AFD Classic profiles (hypothesis)"
+  economic_anchor: "Irreversible migration commit, forced Premium lock-in for managed WAF rules, and X-Azure-FDID origin outage risk documented in E1/E2."
+  capture_mechanism: "Fixed-fee read-only pre-flight audit script + remediation checklist (IaC namespace, FDID, Managed Identity, WAF tier) before teams press Migrate (inference)."
+  repeatability: "High standardization via read-only ARM JSON / Terraform AST scan; time-boxed wave through Q1–Q3 2027."
+  basis: "Easy low-cost delivery, but Microsoft's free migration tool caps how high a standalone pre-flight audit can be priced."
+personal_actionability:
+  fit: Good
+  route: "数据/情报服务：AFD Classic→Standard/Premium 不可逆迁移只读预检脚本与报告"
+  target_customer: "SMB/mid-market Azure SaaS teams and MSPs running Azure Front Door (classic) with Terraform, BYOC Key Vault certs, or WAF managed rules."
+  deliverable: "Read-only pre-flight report from client ARM/Bicep/Terraform export flagging Premium lock-in triggers, FDID origin mismatches, Key Vault SP auth, session affinity, and Microsoft.Cdn IaC diffs."
+  pricing_hypothesis: "按 Profile 固定费用只读预检报告（无公开成交价锚点，暂不编造金额）。"
+  customer_entry: "r/AZURE、r/Terraform、r/devops、Microsoft Q&A 及 Azure MSP 社群（潜在渠道，非已有客户）。"
+  fit_basis: "Pure static JSON/IaC parsing; zero production credentials, zero inventory, low liability."
+  prerequisites: "Client-provided sanitized ARM template / Terraform state or az cli export; solid familiarity with E2 breaking changes."
+  first_test: "Write a lightweight Python read-only checker against a mock AFD Classic ARM JSON covering WAF tier lock, Session Affinity, Key Vault SP certs, and FDID references."
+  time_budget: "1–1.5 hours"
+  success_signal: ">=5 Azure engineers or MSPs run/star/comment with real classic profile edge cases within 14 days."
+  kill_signal: "Teams confirm Microsoft's portal compatibility validator + AI copilots already solve all pre-migration checks effortlessly."
+  key_unknown: "Whether teams will pay for a standalone pre-flight audit when Microsoft's built-in migration tool is free."
+

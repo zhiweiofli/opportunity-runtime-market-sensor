@@ -2251,6 +2251,20 @@
       "source_status": "present"
     },
     {
+      "id": "1HX_DFc4R91MYOi0ry9lkAN_CHYxqdSK-Qpr4fvlCd4E",
+      "title": "IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-25T09:50:37.031Z",
+      "drive_url": "https://docs.google.com/document/d/1HX_DFc4R91MYOi0ry9lkAN_CHYxqdSK-Qpr4fvlCd4E/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261225-Azure-FrontDoorClassic-2027Retirement-Migration--1HX_DFc4R91MYOi0ry9lkAN_CHYxqdSK-Qpr4fvlCd4E.txt",
+      "sha256": "77d916a116b19dfc4d6147918a084c2aa643018f85f0aed5beffd72fe725f9f7",
+      "source_status": "present"
+    },
+    {
       "id": "1HXo6B_AJqRAfIfcTyN-0RNS3vSI8qmex2Cp4PDn6Uko",
       "title": "Friction-2026-12-23-Shopify-Billing-Stuck-Processing.md",
       "folder_path": [
@@ -2262,6 +2276,20 @@
       "drive_url": "https://docs.google.com/document/d/1HXo6B_AJqRAfIfcTyN-0RNS3vSI8qmex2Cp4PDn6Uko/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-23-Shopify-Billing-Stuck-Processing.md--1HXo6B_AJqRAfIfcTyN-0RNS3vSI8qmex2Cp4PDn6Uko.txt",
       "sha256": "527264ef91544fed39dd988c6670dcc1ee612cc401d96144447a01dbb4dcc0fc",
+      "source_status": "present"
+    },
+    {
+      "id": "1Hd51v4AXGnSPlBhke2Fp6rXFECme1FwT5QWl_7Z1Ns4",
+      "title": "IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-25T09:50:36.649Z",
+      "drive_url": "https://docs.google.com/document/d/1Hd51v4AXGnSPlBhke2Fp6rXFECme1FwT5QWl_7Z1Ns4/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit.md--1Hd51v4AXGnSPlBhke2Fp6rXFECme1FwT5QWl_7Z1Ns4.txt",
+      "sha256": "dcfc1533fbf3df8d9be67425c16cd2b96fe682475c958d838d42989f60fb9932",
       "source_status": "present"
     },
     {
@@ -4342,6 +4370,20 @@
       "drive_url": "https://docs.google.com/document/d/1_lPt7KjiFKnpT1e1IBgJA-uS140-hCL7Dazq5RnYf1E/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261208.md--1_lPt7KjiFKnpT1e1IBgJA-uS140-hCL7Dazq5RnYf1E.txt",
       "sha256": "43f5cf81886ead8460198d7ec4a7dc3fccf7ffc04dd5f8b3f13cd50934324cdc",
+      "source_status": "present"
+    },
+    {
+      "id": "1aHiTOpO4VKettPmQmvVpbybKWH7aYZlMurXJvVMgNlo",
+      "title": "IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Audit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-25T09:50:36.436Z",
+      "drive_url": "https://docs.google.com/document/d/1aHiTOpO4VKettPmQmvVpbybKWH7aYZlMurXJvVMgNlo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Au--1aHiTOpO4VKettPmQmvVpbybKWH7aYZlMurXJvVMgNlo.txt",
+      "sha256": "c2e2b7b89058c194735c72b3928e073652cf0367cf2ec2df36ce83f493fade9f",
       "source_status": "present"
     },
     {
@@ -6898,5 +6940,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-25T03:31:19.003332+00:00"
+  "last_changed_at": "2026-12-25T12:32:19.481958+00:00"
 }

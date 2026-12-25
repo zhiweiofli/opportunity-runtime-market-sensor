@@ -1,0 +1,117 @@
+﻿IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit
+* 信号 ID：IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2026-12-25T17:51:00+08:00
+opportunity_card
+* 具体缺口：VMware vSphere 8.0（ESXi 8.x、vCenter Server 8.x、vSAN 8.x 及同日到期的 NSX 4.x、VCF 5.2.x、HCX 4.x、Aria 8.18.x、Live Recovery 9.0.x）将于 2027-10-11 结束常规支持（General Support）。更棘手的是：vSphere 9 不再有独立的 Standard 或 Enterprise Plus 版本，仅存在于 VVF 9 或 VCF 9（以及 2026-11-04 新推出的 ≤128 核 vSphere Express）；同时 VCF 9.0 自身将在 2027-09-17 结束常规支持（比 vSphere 8.0 还早 24 天，需指向 9.1.1 才到 2028 年 8 月）。更关键的是 Broadcom 计费门槛收紧：每颗物理 CPU 至少按 16 核计费，且自 2026 年 11 月起每单最低 96 核（AceMQ 2027 参考价：VVF $198–$296/核/年、VCF $344–$402/核/年）。叠加 2026 年 CISA KEV 新增 5 个 VMware vCenter/ESX 高危漏洞（含已知勒索使用漏洞）及 2026-08 Broadcom 下架公开 VDDK 下载，中小/中型虚拟化集群面临续费、核心重算、补丁中断与迁移阻力的多重挤压。
+* 价值等级及最强经济锚点：High — 有明确的公开商业报价区间与最低核数锚点：按 AceMQ 2027 报价范围与 2026-11 起 96 核起订门槛算，单笔最低年费达 $19,008–$28,416/年（VVF 9） 或 $33,024–$38,592/年（VCF 9）（不含硬件刷新与迁移工时）；且 2026 年已出现 5 条 CISA KEV 在野利用漏洞记录（含勒索软件利用）。
+* 个人适配等级：Conditional — 需客户导出 RVTools/vCenter 只读清单并掌握 Broadcom 核心计费规则与 vSphere Express/VVF/VCF/KVM 差异；不代办 Broadcom 许可转售、不触碰生产集群。
+* 我可以为谁交付什么，如何收费：为拥有 1–10 个 ESXi/vSphere 8.x 集群（含生产与灾备站点）的中小企业 IT 负责人/CIO，交付《vSphere 8 续费核心重算与五路径 TCO 决策包》（按每颗 CPU 16 核保底 + 96 核起订规则核算真实计费核数、核对是否落入 128 核 vSphere Express 上限、标注同栈 NSX/Aria/HCX/DR 同步到期项、给出“VVF 9 / VCF 9 / Express / Extended Support / KVM 迁移试点”对比矩阵）。收费假设（待验证，无独立审计成交锚点不编价）：按集群/主机数量分档的固定费用只读核算报告。
+* 从哪里发现目标客户：r/vmware、r/sysadmin、r/proxmox、VMUG 社区及非 Broadcom 代理的独立 MSP/虚拟化运维社群（潜在渠道，非已有客户）。
+* 一个验证动作、产物与时间：1.5–2 小时搭建 1 个本地零依赖的 RVTools CSV → Broadcom 16核/CPU & 96核起订计费核数自动重算表（输出 VVF vs VCF vs Express 门槛判定与同日 EOL 组件警报）。
+* 继续条件、放弃条件：若 14 天内 ≥5 个真实 vSphere 8 管理员上传脱敏 RVTools 汇总核数或咨询“是否能用上 vSphere Express / 该选哪档”，则继续；若多数 SMB 已通过现有 reseller 免费拿到准确拆解且无第三方中立核算意愿，则放弃。
+* 一个关键未知：目标 SMB/中型客户在 2027 续费窗口中，是否愿意付费采购独立于 Broadcom 代理商利益之外的只读核数与去留评估报告。
+
+
+signal_id: IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: vSphere 8.0 (ESXi/vCenter/vSAN 8.x plus NSX 4.x, VCF 5.2.x, HCX 4.x, Aria 8.18.x, Live Recovery 9.0.x) reaches end of general support on 2027-10-11 with no standalone vSphere 9 Standard/Enterprise Plus SKU; Broadcom quotes added a 96-core order minimum in Nov 2026 alongside 16-core/CPU minimums, launched vSphere Express (<=128 cores) on Nov 4, 2026, removed public VDDK downloads in Aug 2026, and saw 5 vCenter/ESX CVEs added to CISA KEV in 2026.
+money: AceMQ 2027 reference pricing (not Broadcom list card) puts VVF 9 at $198-$296/core/yr ($19,008-$28,416/yr at 96-core minimum) and VCF 9 at $344-$402/core/yr ($33,024-$38,592/yr at 96-core minimum), plus hardware/migration/extended-support exposure.
+evidence:
+  - id: E1
+    source: https://acemq.com/blogs/vsphere-8-end-of-life-2027/
+    source_date: 2026-12-21
+    accessed_at: 2026-12-25
+    fact: ESXi/vCenter/vSAN 8.0 plus NSX 4.x, VCF 5.2.x, HCX 4.x, Aria 8.18.x, and Live Recovery 9.0.x reach end of general support on 2027-10-11; no standalone vSphere 9 Standard/Enterprise Plus exists; VVF 9 is $198-$296/core/yr and VCF 9 is $344-$402/core/yr on AceMQ 2027 range with 16-core/CPU and 96-core/order minimums (since Nov 2026); VCF 9.0 itself ends general support 2027-09-17 (before vSphere 8.0).
+  - id: E2
+    source: https://hystax.com/vsphere-8-end-of-life/
+    source_date: 2026-12-23
+    accessed_at: 2026-12-25
+    fact: Confirms 2027-10-11 vSphere 8 EOGS, vSphere Express launch on 2026-11-04 (up to 128 cores across all environments incl. DR/test), public VDDK download removal in late Aug 2026, Broadcom KB sign-in gating, and 5 VMware vCenter/ESX entries added to CISA KEV in 2026 (including ransomware-linked CVE-2026-59310 and Dec 15, 2026 CVE-2026-123903).
+  - id: E3
+    source: https://www.bitsummit.com/blog/vsphere-8-end-of-general-support-october-2027
+    source_date: 2026-12-03
+    accessed_at: 2026-12-25
+    fact: Search-snippet cross-check confirms 2027-10-11 EOGS across core stack and flags an earlier 2027-08-30 deadline for Azure VMware Solution license-included reserved instances to exchange/move.
+mechanism: Forced retirement of standalone Standard/Enterprise Plus editions plus steep per-core/order minimums and active management-plane CVEs force SMB/mid-market estates to recount cores, compare 5 paths, and test exits before Q3 2027 (inference).
+persistence: Structural
+next_question: Will SMB/mid-market IT leaders pay a vendor-neutral party for an RVTools-based core recount and 5-option TCO/migration scoping memo ahead of their 2027 renewal?
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-25T17:51:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: enterprise_virtualization_hypervisor
+  brand: VMware / Broadcom
+  model: vSphere 8.0 (ESXi 8.x, vCenter 8.x, vSAN 8.x, NSX 4.x, Aria 8.18.x)
+friction:
+  type: 供给退出/昂贵/不兼容/维护
+  symptom: EOGS 2027-10-11; no standalone vSphere 9 Standard/Ent+; 16-core/CPU and 96-core/order minimums; VCF 9.0 EOGS precedes vSphere 8; public VDDK removed; 5 CISA KEV flaws in 2026.
+installed_base:
+  estimate: unknown
+  basis: Broadcom targets 50% VCF 9 core adoption by late 2027 (cited in E2 from Computer Weekly Oct 2026), but exact vSphere 8 SMB cluster count is unknown.
+current_solution:
+  description: Upgrade to VVF 9 / VCF 9 (target 9.1.1), fit within vSphere Express (<=128 cores), buy up to 2 years Extended Support, switch to third-party support (e.g. Rimini Street), or migrate to KVM (Proxmox VE / OpenStack / OpenShift Virtualization).
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: AceMQ 2027 partner range in E1 ($198-$296 VVF / $344-$402 VCF per core/yr); Broadcom publishes no public rate card.
+alternative:
+  description: Independent core-count recalculation + KVM migration pilot (non-VDDK block replication or native import tooling).
+  estimated_solution_cost: null
+  currency: USD
+  basis: Depends on cluster size and target platform; third-party tool/labor cost unquantified.
+gap:
+  vendor_support: ending_oct_2027
+  availability: bundle_only_outside_express
+  competition: unknown
+  basis: Broadcom partners (like AceMQ) offer free quotes to sell subscriptions, creating potential conflict of interest vs vendor-neutral sizing/exit audits.
+signals:
+  recurrence: recurring_renewal_wave
+  urgency: high
+  diy_activity: high
+  basis: Heavy partner/vendor publishing wave in Dec 2026 and widespread RVTools-based self-sizing / Proxmox evaluation across IT teams (E1/E2).
+assessment:
+  installed_base: {value: high_proxy_unknown_exact, basis: "Dominant enterprise hypervisor base globally; exact SMB/mid-market vSphere 8 count unknown."}
+  friction_rate: {value: unknown, basis: "No denominator for how many estates face steep uplift from 96-core minimum or mixed legacy SKUs."}
+  failure_cost: {value: high, basis: "$19k-$38.6k+/yr minimum order floor (E1) and 5 CISA KEV vulnerabilities in 2026 including ransomware use (E2)."}
+  support_gap: {value: medium_to_high, basis: "Broadcom KB gated behind sign-in (E2); partners are incentivized to sell VVF/VCF bundles rather than Express or KVM exits."}
+  switching_cost: {value: high, basis: "Cluster/DR redesign, backup/VDDK tool breaks, guest conversion, and appliance licensing dependencies (E2)."}
+  vendor_repair_speed: {value: slow_for_legacy, basis: "No new patches post-2027-10-11 without paid Extended Support; standalone editions halted (E1/E2)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: USD
+  scope: "Vendor-neutral core recount/audit vs over-licensing VVF/VCF or rushed exit"
+  basis: "No verified neutral audit price to form a comparable ratio."
+opportunity_durability:
+  value: high_multi_quarter_wave
+  basis: "3-year 2024-2025 subscription cohorts cluster into 2027 renewals ahead of Oct 11, 2027 EOGS, and VCF 9.0/9.1.1 cycles continue through 2028."
+economic_value:
+  level: High
+  payer: "SMB/mid-market IT leaders/CIOs running 1-10 ESXi 8 clusters (including DR) facing 2027 renewals (hypothesis)"
+  economic_anchor: "AceMQ 2027 quote range ($19,008-$28,416/yr VVF, $33,024-$38,592/yr VCF at 96-core minimum) and 5 CISA KEV flaws in 2026 (E1/E2)."
+  capture_mechanism: "Vendor-neutral RVTools core-recount + 5-option decision pack avoiding over-buying VCF when VVF/Express or phased KVM exit fits (inference)."
+  repeatability: "Highly standardizable from RVTools CSV export across thousands of SMB estates through Q1-Q3 2027."
+  basis: "Concrete five-figure annual minimum license exposure vs low-burden read-only spreadsheet/script audit; independent WTP unverified."
+personal_actionability:
+  fit: Conditional
+  route: "数据/情报服务：基于 RVTools 的 vSphere 8 核心重算与五路径 TCO 决策包"
+  target_customer: "SMB/mid-market IT teams with 1-10 vSphere 8.x clusters (including DR/test hosts) facing 2027 renewals or hardware refresh."
+  deliverable: "Read-only audit report from client RVTools CSV: Broadcom 16-core/CPU & 96-core/order math, vSphere Express <=128-core check, co-expiring NSX/Aria/HCX inventory, and 5-option comparison."
+  pricing_hypothesis: "按集群或主机数固定费只读核算包（无独立中立审计成交锚点，不编造具体金额）。"
+  customer_entry: "r/vmware、r/sysadmin、r/proxmox、VMUG 社区及非 Broadcom 代理的独立 MSP 社群（潜在渠道，非已有客户）。"
+  fit_basis: "Pure read-only data analysis deliverable using Python/spreadsheet on RVTools CSV; zero inventory, zero resale, zero production touch."
+  prerequisites: "Client-provided sanitized RVTools export + current contract expiry dates; accurate reading of Broadcom core minimums and Express caps."
+  first_test: "Build a zero-dependency RVTools CSV → Broadcom 16-core/CPU & 96-core minimum calculator sheet flagging Express eligibility and co-expiring vSphere 8 stack items."
+  time_budget: "1.5–2 hours"
+  success_signal: ">=5 real vSphere 8 admins test the sheet with sanitized counts or ask for a custom Express/VVF/KVM comparison within 14 days."
+  kill_signal: "Target buyers exclusively rely on Broadcom reseller free scoping and reject paid independent audits."
+  key_unknown: "Whether SMB buyers pay for conflict-free independent sizing instead of relying solely on partner quotes."
+
