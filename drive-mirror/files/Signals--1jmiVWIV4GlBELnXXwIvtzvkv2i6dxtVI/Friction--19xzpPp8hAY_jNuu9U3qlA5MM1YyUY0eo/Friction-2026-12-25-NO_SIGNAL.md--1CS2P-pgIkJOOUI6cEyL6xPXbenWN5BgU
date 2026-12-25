@@ -1,0 +1,21 @@
+NO_SIGNAL
+
+观察窗口（Asia/Taipei）：2026-12-18 00:00 至 2026-12-25 09:37（首次试跑建议窗口；以当前可核实资料截止时点往前 7 天）。
+
+已有 Signal 索引：输入标注为“无”。实际访问目标 Drive 文件夹可见历史 Friction 文件（含多次 Stripe webhook / provisioning / migration / NO_SIGNAL 等），本轮不声称完整跨历史去重，仅基于本窗口新证据判断。
+
+原因：
+- 检索 X、Web、Reddit/community 在窗口内未发现足够强的原始行为证据，显示「已付费用户/团队仍在持续手动处理某一步」且明确关联可量化或可核验的 revenue loss、conversion loss、labor cost、support cost 或 transaction failure，并具备重复性与潜在 payer。
+- 出现的相关讨论多为：
+  - 开发者层面的 Stripe webhook 处理最佳实践与 reconciliation 建议（已知结构性开发复杂度，非窗口内新出现的付费用户经济泄漏证据）。
+  - 行业综述/指南性质的文章（手动 onboarding 成本、integration tax、migration 工时、财务手工流程），缺乏本窗口内具体付费当事人的原话、频率与成本细节。
+  - 个别轶事（如年度订阅 chargeback），不构成重复摩擦或可捕获的持续钱流阻塞。
+- 多数主题要么平台/现有工具已有标准路径、要么依赖大团队/高客服、要么价值小或实施重，不符合交 Research 的门槛（真实经济活动 + 重复摩擦 + 经济损失 + payer/workaround 成本 + 非平台即将原生解决）。
+
+缺口：缺少本窗口内高保真原始帖（GitHub Issues、Support Forum、产品社区付费用户具体工时/损失描述）将“已付费 + 仍手动”与可回收经济影响直接挂钩。
+
+本轮不输出 Signal，不升级为 Opportunity。
+
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-25T09:37:00+08:00
+Role Spec Status: reviewed

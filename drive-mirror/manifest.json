@@ -1561,6 +1561,21 @@
       "source_status": "present"
     },
     {
+      "id": "1CS2P-pgIkJOOUI6cEyL6xPXbenWN5BgU",
+      "title": "Friction-2026-12-25-NO_SIGNAL.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-25T01:38:08.199Z",
+      "drive_url": "https://drive.google.com/file/d/1CS2P-pgIkJOOUI6cEyL6xPXbenWN5BgU/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-25-NO_SIGNAL.md--1CS2P-pgIkJOOUI6cEyL6xPXbenWN5BgU",
+      "sha256": "1a771b39806529458f7829e474804a01d84025db79493a2887db402b956a53c6",
+      "source_status": "present"
+    },
+    {
       "id": "1CVx8OXd9m_fw8dX9pew2sDbyrhF2768r7vCwtJcwg8M",
       "title": "Friction-2026-12-07-Xero-CustomConnections-Migration.md",
       "folder_path": [
@@ -1572,6 +1587,21 @@
       "drive_url": "https://docs.google.com/document/d/1CVx8OXd9m_fw8dX9pew2sDbyrhF2768r7vCwtJcwg8M/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-07-Xero-CustomConnections-Migration.md--1CVx8OXd9m_fw8dX9pew2sDbyrhF2768r7vCwtJcwg8M.txt",
       "sha256": "d5157a0256cd9438d56ceb953451b7669cd56b30c104462c5d35aee4333f825c",
+      "source_status": "present"
+    },
+    {
+      "id": "1C_hVRFCpdl9oE78af69yCsIshjGaOSKwwqU-pQTgoBs",
+      "title": "Business-20261225-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-25T01:55:49.479Z",
+      "drive_url": "https://docs.google.com/document/d/1C_hVRFCpdl9oE78af69yCsIshjGaOSKwwqU-pQTgoBs/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261225-no-signal.md--1C_hVRFCpdl9oE78af69yCsIshjGaOSKwwqU-pQTgoBs.txt",
+      "sha256": "c6cf3b021368db58d1f440b81a2e8e99bc0f5bb00705879067747f03152e7aa7",
       "source_status": "present"
     },
     {
@@ -6868,5 +6898,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-24T09:28:51.292516+00:00"
+  "last_changed_at": "2026-12-25T03:31:19.003332+00:00"
 }
