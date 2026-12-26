@@ -1,0 +1,30 @@
+﻿IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Audit 承保评估
+* Source Signal IDs: IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Audit
+* Source Signal References: IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Audit + 2026-12-25T17:51:00+08:00 + installed-base-friction@0.2，源文件：IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Audit.md（modifiedTime: 2026-12-25T09:50:36.436Z）
+* Research Level: R2 — Economic Underwriting
+* Stage Result: KILL
+* Final Status: KILL
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-26T17:18:00+08:00
+* Role Spec Status: reviewed
+Evidence（独立核验）
+* Microsoft Learn: Deprecation of Classic SharePoint Pages（2026-08-28 全文核验）：证实 Phase 1（2027-03-01）在所有云环境（含 GCC/GCC High/DoD、气隙云及 21Vianet 世纪互联）禁用全部 10 类经典发布模板创建与激活（AllowClassicPublishingSiteCreation 强制锁定为 False，不可覆盖）；Phase 2（2028-10-01）起所有存量租户经典用户页面变为只读。
+* ShareGate Help Center（2026-12-10）：补充重要发现——微软官方推荐的开源 PnP Framework 计划于 2027 Q2 公开归档（public archive），无官方 SLA 且不支持全部 Web Part 类型（如 ListFormWebPart）。
+Counter Evidence（决定性反证）
+* 免费原生盘点工具已覆盖发现层: 微软官方文档直接提供免费的 Microsoft 365 Assessment Tool 与 Microsoft Purview Audit（ClassicPageCreated、ClassicPageEdited、ClassicPageViewed 事件）用于识别受影响站点、活跃热度与现代化可行性。
+* 既有 ISV 迁移套件已介入: ShareGate 等商业迁移巨头已发布专门应对指南并将经典页面弃用检查纳入既有许可生态，独立小团队极难仅凭"CSV 分层清洗表"形成付费转化。
+* 存量编辑截止时间较远: 对于绝大多数已有存量租户，经典页面在 2028-10-01 前仍可正常查看与编辑（2027-03-01 仅封禁新建经典发布站点与从本地 SP 2016/2019 原样迁入经典发布站），缺乏近期全量付费紧迫性。
+Gate Checks
+* Money: 未知 / 偏弱 — 缺乏任何公开独立 CSV 分层盘点或现代化评估的成交价锚点。
+* Mechanism: 通过（2027-03-01 封禁 + PnP Framework 2027 Q2 归档确实造成复杂自定义页面迁移人工摩擦）。
+* Persistence: 通过（两阶段强制推进跨越 2027-03 至 2028-10）。
+* Capture: 未通过 — 免费 M365 Assessment Tool + Purview Audit 已解决数据导出与基础盘点；复杂自定义脚本/HTML 重建则属于高客服、重交付的 M365 代理/MSP 工程服务，不适合轻资产单兵工具单独收费。
+Unknown Ledger
+* Known: 2027-03-01 起禁用 10 类经典发布模板；PnP Framework 将于 2027 Q2 公开归档；微软已提供免费 M365 Assessment Tool。
+* Unknown: 存量企业中仍在运行上述 10 类模板且尚未购买 ShareGate/AvePoint 的具体比例与预算。
+* Decision-Critical Unknown: 是否有企业在免费微软评估工具之外愿为纯 CSV 分类表付费（缺乏证据支持）。
+停止原因与假设空间压缩
+* Stop Reason: Money Gate 缺公开定价锚点，且 Capture Gate 被免费微软评估工具与 ShareGate 等既有 ISV 挤压，判断独立轻资产工具商业化空间不足。
+* What became more likely: SharePoint 经典发布站改造将主要消化在现有 M365 MSP 合同与 ShareGate/AvePoint 授权内。
+* What became less likely: 独立第三方仅靠"导出 CSV 分类排期表"即可收固定费。
+* What did we rule out: 排除独立收费的 SharePoint Assessment CSV 分层工具。

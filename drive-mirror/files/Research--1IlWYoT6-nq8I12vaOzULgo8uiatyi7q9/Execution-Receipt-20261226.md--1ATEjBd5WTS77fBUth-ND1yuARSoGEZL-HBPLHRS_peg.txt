@@ -1,0 +1,31 @@
+﻿Execution Receipt — Batch 2026-12-26
+* 执行角色与版本: researcher@0.2.2（Role Spec Status: reviewed）
+* 时区: Asia/Taipei (UTC+08:00)
+* 本轮触发与固定截止时间: 2026-12-26T17:18:00+08:00
+* 前序基线回执: Execution-Receipt-20261224.md（178 唯一底层事件、181 唯一 Signal ID、183 观测记录；Batch 2026-12-25 为 NO_PENDING_SIGNALS，基线未变）
+一、扫描覆盖与本轮输入清单
+* 已完整扫描 Signals 根目录、Business、Friction 与 Market 目录及 Research 输出目录（modifiedTime > 2026-12-25T01:00:00Z，所有分页均已走尽；Market 本轮无新文件）。
+* 本轮新增合格 Signal（3 份，均为 installed-base-friction@0.2）:
+   * IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit.md（2026-12-25T17:51:00+08:00）
+   * IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Audit.md（2026-12-25T17:51:00+08:00）
+   * IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit.md（2026-12-25T17:51:00+08:00）
+* 本轮排除非合格文件（1 份）:
+   * Business-20261226-no-signal.md（Verdict: NO_SIGNAL，排除承保）
+* 既有已处理文件（跳过）:
+   * Business-20261225-no-signal.md（Batch 2026-12-25 已排除）
+   * Friction-2026-12-25-NO_SIGNAL.md（Batch 2026-12-25 已排除）
+二、本轮产出与承保结论
+* KILL（3 份）:
+   * IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit.md — 已有免费免邮箱浏览器端 RVTools 计算器（IT Vortex）及免费续费复核（Metro Colo Advisory），独立核算工具 Capture Gate 未通过。
+   * IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Audit.md — 免费 M365 Assessment Tool / Purview 审计与 ShareGate 既有生态覆盖评估层，缺乏独立成交价锚点（注：PnP Framework 将于 2027 Q2 归档）。
+   * IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit.md — Persistence 为 Temporary（2027-03-31 退市），官方提供免费零停机迁移工具且已有 tf-snag 等 IaC 退市扫描器，Capture Gate 未通过。
+三、累计统计口径
+* 唯一底层事件数: 178 + 3 = 181
+* 唯一 Signal ID 数: 181 + 3 = 184
+* 累计观测记录数（Observations）: 183 + 3 = 186
+四、在途 BLOCKED 待恢复清单
+* BLOCKED #1 (2026-12-17): Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md — 待具名课程平台名称、官方 API 退市公告 URL 及 5+ 受影响付费工具。
+* BLOCKED #2 (2026-12-23): IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md — 待 ≥3 位 s-HR V8.6 企业 IT/HRIS 负责人或独立顾问确认付费意向。
+五、质量自检
+* 未修改 Signals 原始输入文件。
+* 所有 4 份新增文档均通过全文回读校验（drive:read_file_content）。

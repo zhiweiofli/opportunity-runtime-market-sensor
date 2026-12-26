@@ -1,0 +1,29 @@
+﻿IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit 承保评估
+* Source Signal IDs: IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit
+* Source Signal References: IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit + 2026-12-25T17:51:00+08:00 + installed-base-friction@0.2，源文件：IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit.md（modifiedTime: 2026-12-25T09:50:37.031Z）
+* Research Level: R2 — Economic Underwriting
+* Stage Result: KILL
+* Final Status: KILL
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-26T17:18:00+08:00
+* Role Spec Status: reviewed
+Evidence（独立核验）
+* Microsoft Learn: Azure Front Door (classic) retirement FAQ（2026-11-17 全文核验）：证实 Azure Front Door (classic) 将于 2027-03-31 正式退市；2025-04-01 起已禁建新资源、2025-08-15 起停用托管证书；Key Vault 的 Service Principal 访问将于 2027-09-30 退市（BYOC 必须改用 Managed Identity）；一旦迁移完成不可回滚。
+Counter Evidence（决定性反证）
+* 官方提供免费零停机迁移工具: 微软官方文档直接提供零停机迁移工具与详尽的破坏性变更映射表（X-Azure-FDID、Microsoft.Network→Microsoft.Cdn、WAF 规则升级影响等），并通过 Azure Advisor 提醒后续清理。
+* 免费 IaC 退市静态扫描器已存在: 如 tf-snag 等工具已直接从 Terraform plan 阶段检测 azurerm_frontdoor（2027-03-31 退市）等 Azure 漂移与弃用项。
+* 一次性短期窗口（Temporary）: 源 Signal 自身已将 Persistence 标为 Temporary——单 Profile 仅迁移一次，峰值止于 2027-03-31，且无公开第三方独立预检报告定价锚点。
+Gate Checks
+* Money: 未知 / 偏弱 — 无公开 AFD Classic 预检报告成交价锚点；主要风险属于内部运维工时与配置核对，而非独立的外部采购预算池。
+* Mechanism: 通过（不可回滚 + WAF 托管规则强制升级 Premium + X-Azure-FDID 变更确实易致配置失误）。
+* Persistence: 未通过（Temporary） — 一次性单租户迁移事件，核心退市窗口距今仅约 3 个月（2027-03-31）。
+* Capture: 未通过 — 免费官方迁移工具 + 既有 Terraform 静态扫描工具（tf-snag）+ 通用 AI Copilot 足以覆盖静态 JSON/IaC 差异核对，缺乏独立付费壁垒。
+Unknown Ledger
+* Known: 2027-03-31 退市且不可回滚；官方免费零停机迁移工具已就绪；Terraform plan 退市检测工具已存在。
+* Unknown: 仍在生产运行 AFD Classic 的活跃 Profile 总数。
+* Decision-Critical Unknown: 在微软工具免费且窗口仅剩 3 个月的情况下，是否存在愿为独立预检脚本付费的真实客户（证据不足以支撑）。
+停止原因与假设空间压缩
+* Stop Reason: Persistence 为 Temporary、Money 无公开成交锚点，且免费官方工具与开源 IaC 扫描器压缩了独立 Capture 空间。
+* What became more likely: Azure 运维团队会直接借助微软官方零停机工具 + AI 助手完成一次性预检与迁移。
+* What became less likely: 独立按 Profile 售卖的静态预检脚本能够形成可持续营收。
+* What did we rule out: 排除独立商业化的 AFD Classic 静态预检工具。

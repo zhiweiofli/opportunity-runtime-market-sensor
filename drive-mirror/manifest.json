@@ -162,6 +162,20 @@
       "source_status": "present"
     },
     {
+      "id": "1-6JCR0udF1O5Tb9MYJC_jskIHvBzF3LOXuMzP_ZKd7Y",
+      "title": "IBF-20261225-Azure-FrontDoorClassic-2027Retirement-MigrationAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-26T09:19:49.568Z",
+      "drive_url": "https://docs.google.com/document/d/1-6JCR0udF1O5Tb9MYJC_jskIHvBzF3LOXuMzP_ZKd7Y/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261225-Azure-FrontDoorClassic-2027Retirement-Migration--1-6JCR0udF1O5Tb9MYJC_jskIHvBzF3LOXuMzP_ZKd7Y.txt",
+      "sha256": "744163e02b26bad8cbb56370387faa5a7a95bbb2e97342b55db4ec10a85267e3",
+      "source_status": "present"
+    },
+    {
       "id": "1-HESysNGf4mE4Bndi1D7_ZiKszL7VLXe0mZF0FXh4ww",
       "title": "UW-20261116-CommercialTenant-CivCode19507-SecurityDepositClawback.md",
       "folder_path": [
@@ -487,6 +501,20 @@
       "drive_url": "https://docs.google.com/document/d/12cRwQdXItg1rPsuA3nwFFtLAmyuShPkTj2V0qovXvWM/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-IBF-20261124-VMware-BroadcomSubscriptionShock-Proxm--12cRwQdXItg1rPsuA3nwFFtLAmyuShPkTj2V0qovXvWM.txt",
       "sha256": "fdf905f4e8ab60a85162a099a65984fb69bd5aecd51463b502ce3eb10045f74c",
+      "source_status": "present"
+    },
+    {
+      "id": "12eMJ6e2RKg9LvDyfDLCOqARHGCvP9bvzDhbz7iuJ4tM",
+      "title": "IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Audit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-26T09:19:33.874Z",
+      "drive_url": "https://docs.google.com/document/d/12eMJ6e2RKg9LvDyfDLCOqARHGCvP9bvzDhbz7iuJ4tM/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261225-SharePoint-ClassicPublishing-2027Deprecation-Au--12eMJ6e2RKg9LvDyfDLCOqARHGCvP9bvzDhbz7iuJ4tM.txt",
+      "sha256": "35fb84685cf977447286e8fe6ea992caff0e96a45c9ed5450b64fb1b22c30a90",
       "source_status": "present"
     },
     {
@@ -1372,6 +1400,20 @@
       "drive_url": "https://docs.google.com/document/d/1ANsRse1Hidl56ax86MyFbWfTi0hr7SsNze7UBooiWDU/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-18-Indian-Shopify-MultiCurrency-Checkout.md--1ANsRse1Hidl56ax86MyFbWfTi0hr7SsNze7UBooiWDU.txt",
       "sha256": "a6a080a384e2dae1c92a87346a8dbaa1a95ce0e8d111a6c37bcb07a12429827a",
+      "source_status": "present"
+    },
+    {
+      "id": "1ATEjBd5WTS77fBUth-ND1yuARSoGEZL-HBPLHRS_peg",
+      "title": "Execution-Receipt-20261226.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-26T09:20:12.687Z",
+      "drive_url": "https://docs.google.com/document/d/1ATEjBd5WTS77fBUth-ND1yuARSoGEZL-HBPLHRS_peg/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261226.md--1ATEjBd5WTS77fBUth-ND1yuARSoGEZL-HBPLHRS_peg.txt",
+      "sha256": "c13f7554405aa6b4fc003f2b92b5bdae90e7ca6c2775d47563c8b771ffaf20c1",
       "source_status": "present"
     },
     {
@@ -6296,6 +6338,20 @@
       "source_status": "present"
     },
     {
+      "id": "1tVe3Q125YGzTDIjgKYpagAdFxLSAd0rg2iNGjazUnh4",
+      "title": "IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-26T09:19:17.619Z",
+      "drive_url": "https://docs.google.com/document/d/1tVe3Q125YGzTDIjgKYpagAdFxLSAd0rg2iNGjazUnh4/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit.md--1tVe3Q125YGzTDIjgKYpagAdFxLSAd0rg2iNGjazUnh4.txt",
+      "sha256": "42187aa44313a2fba61f51392635e120a998213db27be0b5f0d02687e51225d0",
+      "source_status": "present"
+    },
+    {
       "id": "1tvqDrlRw8Kj1jC7vW4DoRf3ahapd7EBJwBdabofI_T4",
       "title": "Business-20261119-no-signal.md",
       "folder_path": [
@@ -6955,5 +7011,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-26T03:28:53.658478+00:00"
+  "last_changed_at": "2026-12-26T09:28:13.414597+00:00"
 }

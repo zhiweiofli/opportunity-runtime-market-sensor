@@ -1,0 +1,31 @@
+﻿IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit 承保评估
+* Source Signal IDs: IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit
+* Source Signal References: IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit + 2026-12-25T17:51:00+08:00 + installed-base-friction@0.2，源文件：IBF-20261225-VMware-vSphere8-2027EOS-CoreLicensingAudit.md（modifiedTime: 2026-12-25T09:50:36.649Z）
+* Research Level: R2 — Economic Underwriting
+* Stage Result: KILL
+* Final Status: KILL
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-26T17:18:00+08:00
+* Role Spec Status: reviewed
+Evidence（独立核验）
+* LicenseFortress: vSphere Express（2026-11-04）：证实 Broadcom 推出 ≤128 核单包版 vSphere Express（SKU VCF-VSP-EXP），TD SYNNEX 美国市场挂牌价 $9,600/年 MSRP（128 核满用约 $75/核、96 核 $100/核、32 核 $300/核），但现有客户资格标准未公开。
+* AceMQ: vSphere Express vs Standard vs VVF vs VCF (2027)（2026-11-30）：证实 vSphere 8 常规支持于 2027-10-11 结束；VVF 9 参考价 $198–$296/核/年、VCF 9 为 $344–$402/核/年；2026 年 11 月起报价出现 96 核起订门槛（VVF $19,008–$28,416/年，VCF $33,024–$38,592/年）。
+* VirtualizationWorks: VMware vSphere Express（2026-11）：证实 vSphere Standard 与 Enterprise Plus 已于 2026-11-01 停止销售，Express 限每客户 1 包（128 核），不含 DRS、SR-IOV、GPU/vGPU 与内存分层。
+Counter Evidence（决定性反证）
+* IT Vortex: Broadcom VMware Licensing Calculator：已提供完全免费、免邮箱、纯浏览器运行且直接支持上传 RVTools 导出文件的 Broadcom 核心重算与 vSAN/vSphere Express/VVF/VCF 对比计算器，并附带免费 RVTools Migration Analyzer。
+* Metro Colo Advisory: VMware Licensing Calculator：已提供免费 VCF vs VVF 交互计算器及"签约前免费续费账单复核（Free VMware Renewal Review）"。
+* 口径冲突备注: AceMQ 与 VirtualizationWorks 指出 2026-11 起每份合同最低 96 核；但 IT Vortex 与 Metro Colo Advisory 均明确当前执行规则为 16 核/CPU（并称 72 核起订规则已于 2025-04 撤回）。这说明实际商业谈判资格与起订条件高度依赖 Broadcom 账户本身，轻量只读工具无法替代持牌渠道与法务谈判。
+Gate Checks
+* Money: 通过（真实五位数年度续费支出：$9,600 Express 至 $38,592+ VCF 最小门槛）。
+* Mechanism: 通过（SKU 取消、16 核/CPU 规则、资格不透明及同栈 EOL 确实造成续费重算复杂度）。
+* Persistence: 通过（三年期订阅集中进入 2027 续费波次，VCF 9.0/9.1.1 生命周期延续至 2028 年）。
+* Capture: 未通过（决定性淘汰） — 信号提议的"独立 RVTools 核心重算 + Express/VVF/VCF 对比表"已被 IT Vortex、Metro Colo 等获客型免费工具彻底商品化（免邮箱、浏览器直接上传 RVTools）；而更高价值的续费资格博弈与 KVM/Proxmox 迁移实施又属于重服务/高责任咨询领域，违反轻资产低客服约束。
+Unknown Ledger
+* Known: vSphere 8 EOGS 为 2027-10-11；Express MSRP 为 $9,600/年（128 核单包）；免费浏览器版 RVTools 计费计算器已广泛存在。
+* Unknown: 96 核最低起订究竟是 Broadcom 统一政策还是特定区域/渠道报价约束。
+* Decision-Critical Unknown: 是否仍有客户愿意为"不绑定托管 VCF/代理销售"的纯第三方中立 RVTools 核算报告付费（在已有免费免邮箱工具的前提下，判断概率极低）。
+停止原因与假设空间压缩
+* Stop Reason: Capture Gate 被免费竞争工具强反证推翻，继续搜索公开资料不太可能改变结论。
+* What became more likely: Broadcom 续费核算工具已彻底沦为托管云/咨询商的免费引流钩子（Lead Magnet）。
+* What became less likely: 中小企业愿为独立的 RVTools 静态核算表格/脚本支付固定费用。
+* What did we rule out: 排除独立收费的 RVTools 核心重算工具与轻量五路径对比包。
