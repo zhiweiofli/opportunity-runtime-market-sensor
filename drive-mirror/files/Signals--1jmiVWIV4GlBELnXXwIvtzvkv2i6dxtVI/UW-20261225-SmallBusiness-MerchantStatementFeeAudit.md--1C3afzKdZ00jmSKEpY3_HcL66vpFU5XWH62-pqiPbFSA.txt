@@ -1,0 +1,101 @@
+﻿signal_id: UW-20261225-SmallBusiness-MerchantStatementFeeAudit
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: "截至2026年12月核实（P3 Cost Analysts 现行准入门槛页、PayVault Solutions 2026-12-18 指南、IntelliPay 2026-01-09 账单拆解及 TouchSuite 2026-11-02 指南），北美中小商户信用卡收单月结账单持续存在多项隐性与可消除的垃圾费用（Junk Fees）：PCI 未合规罚金（19.95–99.00 美元/月，本质为漏交年度 SAQ 问卷的罚款）、杂项/监管优化费（5–15 美元/月）、月度账单与结算费（10–25 美元/月）及分级定价（Tiered）下的降级加价。然而独立第三方风险代理审计机构（如 P3 Cost Analysts）明确设定 Merchant Account 最低年手续费门槛为 50,000 美元/年（按约 2.5% 有效费率折算约对应年刷卡流水 200 万美元），将大量年刷卡流水低于该阈值的小商户排除在中立审计服务之外。"
+money: "涉及北美大量年刷卡流水在 10 万–180 万美元区间的独立零售店、餐饮店、汽修店、美容沙龙与小诊所。IntelliPay 列出常见单月可识别费用：PCI 未合规罚金 19.95–99.00 美元/月（年 239–1,188 美元）、账单费 10 美元+/月、杂项/监管费 5–15 美元/月、月度结算费 10–25 美元/月（E3）；TouchSuite 2026-11 示例中单笔 PCI 未合规费为 29.95 美元/月（E4）；P3 Cost Analysts 公开列示其商户账户审计平均节省 15%–20%（E1）；IntelliPay 称每月审计通常可降本 20%–30%（E3）。实际中小商户净可回收均值 Unknown。"
+evidence:
+  - id: E1
+    source: "https://www.costanalysts.com/who-we-help/"
+    source_date: null
+    accessed_at: "2026-12-23T01:02:00+08:00"
+    fact: "全文读取（google:browse）：P3 Cost Analysts（版权标注 2026）公开列示风险代理成本审计最低门槛：Merchant Account 为每年 50,000 美元处理手续费（平均节省 15%–20%），并明确解释设门槛是为保证自身与客户时间回报最大化。局限：仅为单家北美审计机构门槛，未覆盖低门槛独立顾问报价。"
+  - id: E2
+    source: "https://payvaultsolutions.com/learn/pci-non-compliance-fee"
+    source_date: "2026-12-18"
+    accessed_at: "2026-12-25T01:06:00+08:00"
+    fact: "全文读取（google:browse）：PayVault Solutions（2026-12-18 审核）指出 PCI 未合规罚金几乎总是因为处理商没有存档年度 SAQ 自评问卷（邮件未送达、经手人离职、不知每年需续期），本质是'花钱买空气'（'A PCI non-compliance fee is money for nothing. Nobody is safer because you paid it.'）；通常一下午填完正确 SAQ 并运行扫描即可取消，且若本来合规却仍被扣费可要求退回历史月份罚金。局限：文章由独立收单服务商撰写（页面同时导流免费账单审计），未提供小商户被扣 PCI 罚金的总体占比。"
+  - id: E3
+    source: "https://intellipay.com/how-to-read-merchant-statements-how-to-read-audit-your-merchant-statement-a-merchants-guide-to-transparency/"
+    source_date: "2026-01-09"
+    accessed_at: "2026-12-25T01:06:00+08:00"
+    fact: "全文读取（google:browse）：IntelliPay（2025-12-24 发布，2026-01-09 更新）列出三大常见账单红旗：PCI 未合规费 19.95–99.00 美元/月、杂项/监管优化费 5–15 美元/月、月度批次结算费 10–25 美元/月（标准单次批次仅约 0.10–0.30 美元），以及账单费 10 美元+/月；并给出 5 步审计法（有效费率核算、风险指标、Interchange-Plus vs Tiered 识别、银行净入账对账、终端租赁隐性加价排查），称持续月审常可降本 20%–30%。局限：为支付机构科普文章，20%–30% 为泛指区间而非小商户独立抽样统计。"
+  - id: E4
+    source: "https://touchsuite.com/tools/guides/how-to-read-merchant-processing-statement"
+    source_date: "2026-11-02"
+    accessed_at: "2026-12-25T01:04:00+08:00"
+    fact: "仅读取搜索摘要（google:search）：TouchSuite 2026年11月账单阅读指南给出示例账单含 29.95 美元/月 PCI 未合规费。局限：仅摘要，未全文核验。"
+mechanism: "事实：信用卡收单月结账单行项极度晦涩（混杂银行间费率 Interchange、卡组织费 Assessment、收单商加价、Tiered 降级与各类垃圾费），其中 PCI 未合规罚金（19.95–99 美元/月）往往仅因年度 SAQ 问卷漏交触发（E2, E3）；同时中立第三方审计机构设定每年 50,000 美元手续费的最低门槛（E1）。另一方面，市场上虽有收单销售代理（ISO）提供免费账单审计，但其商业动机是诱导商户更换收单机构/POS（E2 页面即带免费审计销售入口）。推断：年手续费 3,000–45,000 美元的小商户既被中立大审计机构拒之门外，又担心找销售代理免费审完被硬推销换机或锁新合约；通过多模态 AI 读取商户上传的 1–3 个月收单 PDF 账单，秒级拆解真实有效费率、Interchange-Plus 与分级加价、PCI 未合规罚金与杂项费，并生成《无需换POS的费用减免清单 + 对应收单商 PCI SAQ 填写引导与历史退费/砍价邮件模板》，可填补中立轻量审计空缺。"
+persistence: Structural
+next_question: "在年刷卡手续费低于 50,000 美元的北美小商户中，有多少比例正在不知情地持续缴纳 PCI 未合规罚金或杂项垃圾费，且他们是否愿意为“不换收单商的中立体检包”而非免费 ISO 销售审计付费？"
+task_version: uneconomic-work@0.1
+generated_at: "2026-12-25T01:08:00+08:00"
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: "年刷卡手续费低于 50,000 美元的中小商户每月拆解收单账单 PDF（有效费率、Interchange 与加价分离、PCI 未合规罚金、杂项/监管/结算垃圾费、隐性设备租赁），并完成年度 SAQ 合规问卷自查及向原收单商申请减免/退回错扣费"
+  structure: "微价值×海量 / 昂贵信息获取 / 厌恶工作 / 注意力瓶颈"
+  abandoned_value: "单月 19.95–99.00 美元 PCI 罚金叠加 5–15 美元杂项与 10–25 美元结算/账单费（年约 400–1,600+ 美元基础垃圾费），加上 Tiered 降级与隐性加价（E1, E3 称整体潜在可省 15%–30%）。实际中小商户净可回收均值 Unknown。"
+  human_failure_reason: "独立风险代理审计机构明确排除年手续费低于 50,000 美元的客户（E1）；收单账单术语繁复导致小商户自己难以核算真实加价，且担心联系销售代表被强推换机；PCI 罚金则常因邮件漏看或人员离职长期被忽视（E2, E3）。"
+ai_unlock:
+  changed_cost: "降低多页晦涩 PDF 账单的逐行分类汇总、真实有效费率计算、垃圾费与 Tiered 降级识别、对应 SAQ 题型判断及原收单商减免/退费沟通函起草的人工成本"
+  capability_basis: "多模态 PDF 表格抽取 + 信用卡费用分类规则库（Interchange/Assessment/Markup/PCI/Junk）+ 自动化报告与邮件草拟（E2, E3）"
+  limitations: "1）PCI SAQ 问卷本身与网络扫描仍需商户本人登录其收单商门户如实填写与确认（不得代填安全合规承诺）；2）若商户处于固定费率聚合平台（如 Square/Stripe 标准费率），不存在传统收单商杂项垃圾费空间；3）必须与免费 ISO 销售审计做清晰区分。"
+unit_economics:
+  unit: "1 家年手续费低于 50,000 美元中小商户的 1–3 个月收单 PDF 账单中立审计 + 砍价/退费函 + PCI SAQ 取消罚金指引包"
+  currency: USD
+  region_and_date: "北美信用卡收单市场 / 2026年12月"
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: "AI 全流程成本涵盖多页 PDF 表格解析推理、费用分类校验、失败重试、异常人工抽检复核、交付维护与分摊获客成本（CAC）"
+  excluded_or_unknown_costs: "未取得中小商户人工核对工时实测、AI 复核率、平均单店实际砍下/退回金额与获客成本（CAC），均无法同口径核算，严格置为 null"
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: "E1 证实 50,000 美元/年手续费门槛与 15%–20% 参考节省，E2/E3 全文证实 PCI 未合规罚金（19.95–99 美元/月）与多种可取消垃圾费，AI 解析账单并生成中立报告与退费函在技术上成熟；因缺少同口径人工/AI 全流程成本与实测支付意愿，数值严格置为 null，reversal 标为 Plausible。"
+value_capture:
+  beneficiary: "使用传统收单商（Fiserv/Worldpay/TSYS/Elavon 等）且年手续费低于 50,000 美元的北美独立零售、餐厅、汽修店、美容沙龙与小诊所"
+  payer: "中小商户老板/店长，或服务上述商户的独立记账员（Bookkeeper）"
+  payment_evidence: "大中型商户接受审计机构分成（E1）；但中小商户面对大量免费 ISO 销售审计（E2），是否愿为中立不推销换机的轻量体检包付费仍属待验证假设"
+  capture_node: "商户在感觉刷卡扣费过高、收到月度 PCI 罚金或会计对账发现有效费率超 3.5% 时切入"
+  pricing_hypothesis: "待验证假设：免费上传 1 页汇总计算真实有效费率与标记垃圾费；完整多月账单逐行审计 + 砍价退费函 + PCI SAQ 取消步骤包收取 29–59 美元一次性费用"
+  customer_net_benefit: "在不更换现有 POS/收单商、不被推销绑定新合约的前提下，识别并消除每月几十至上百美元垃圾费与年度 PCI 罚金；实际净收益取决于商户具体账单结构，目前 Unknown。"
+scale:
+  aggregation_unit: "单家使用传统收单商的中小商户月度账单"
+  repeatability: "主流收单平台（Fiserv/First Data、TSYS、Worldpay、Elavon）账单结构与垃圾费命名高度集中，解析规则可跨零售/餐饮/汽修复用"
+  reachable_volume: null
+  basis: "尚未检索到北美使用传统收单商且年手续费低于 50,000 美元、并被收取可消除垃圾费的商户精确规模，reachable_volume 置为 null。"
+action_loop:
+  observe: "商户自行上传最近 1–3 个月信用卡收单 PDF 账单（及脱敏后的收单合同摘要，可选）"
+  judge: "计算真实有效费率（总费用/总流水），识别是否为 Tiered 降级定价，逐行筛查 PCI 未合规罚金、账单费、杂项/监管优化费、月度结算费及隐藏终端租赁费"
+  act: "生成《中立费用拆解报告》、《致原收单商减免与历史错扣退费函》及《PCI SAQ 取消罚金自查步骤卡》；实际沟通与 SAQ 问卷提交由商户本人完成（仅描述机制，本 Sensor 不执行）"
+  verify: "检查下一期账单中 PCI 未合规罚金是否归零、目标垃圾费是否取消及真实有效费率是否下降"
+required_access:
+  resources: "商户自有收单月结 PDF 账单（无需接入银行账户、收单后台或完整卡号数据）"
+  availability: Available
+  authorizer: "中小商户老板或授权财务/记账员"
+  authorization_status: "未取得真实客户账单；方案基于用户主动上传脱敏单据设计"
+  basis: "不依赖受限 API、特许资质或敏感受托支付权限，仅处理用户自有汇总账单。"
+defensibility:
+  basis: "跨收单商（Fiserv/TSYS/Worldpay/Elavon）费率与垃圾费别名字典、有效费率行业分位基准可能形成一定积累，但单份账单解析门槛较低，壁垒尚未验证。"
+  alternatives_and_counterevidence: "最强反证：大量收单销售代理（ISO，如 PayVault、Champion Payments 等）提供**免费**账单审计（以换取切换收单合约的长期分润）；此外使用 Square/Stripe/Toast 等固定费率平台的小商户痛点较少；通用 AI 对话工具也可被商户手动上传 PDF 临时分析。"
+personal_actionability:
+  fit: Good
+  target_customer: "仍使用传统收单商（Fiserv/TSYS/Worldpay/Elavon 等）且年手续费低于 50,000 美元的北美独立零售、餐饮与汽修店"
+  deliverable: "一份《不换 POS 的中立刷卡账单体检报告 + PCI 取消罚金引导 + 砍价退费函》"
+  customer_entry: "北美小商户/记账员社群（Reddit r/smallbusiness、r/Bookkeeping、r/restaurateur）及独立记账会计师渠道"
+  prerequisites: "需收集 3–5 份脱敏真实传统收单商月结 PDF 账单校准解析规则，并提示用户上传前隐去敏感商户账号信息"
+  basis: "纯文档分析与情报服务形态，零库存、零重资产、无需支付牌照或销售地推团队，适合个人或小团队快速验证。"
+seven_day_experiment:
+  critical_unknown: "在已有众多免费 ISO 销售审计的背景下，中小商户是否愿意为“中立、不推销换机”的一次性 29–59 美元体检包付费"
+  test: "基于公开示例账单制作匿名“PCI 罚金与三大垃圾费”自查演示件，在公开小商户/记账员社区分享案例并收集对“中立一次性体检 vs 免费销售审计”的选择偏好反馈（仅建议，本 Sensor 未执行）"
+  artifact: "脱敏演示版《收单账单中立审计报告》样本 + 不少于 5 份潜在用户关于是否正被扣 PCI/杂项费及对付费中立审计态度的反馈记录"
+  time_and_cost_budget: "待确认（个人约 4–6 小时原型与样本整理，低成本验证）"
+  success_signal: "多名传统收单商小商户确认存在持续 PCI 罚金或垃圾费，且明确表达反感销售型免费审计、愿付 29–59 美元买中立报告"
+  kill_signal: "绝大多数目标小商户已迁移至 Square/Stripe 固定费率，或认为免费 ISO 审计/免费通用 AI 聊天工具已完全够用"

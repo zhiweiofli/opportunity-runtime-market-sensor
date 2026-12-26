@@ -1603,6 +1603,20 @@
       "source_status": "present"
     },
     {
+      "id": "1C3afzKdZ00jmSKEpY3_HcL66vpFU5XWH62-pqiPbFSA",
+      "title": "UW-20261225-SmallBusiness-MerchantStatementFeeAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-26T14:44:10.288Z",
+      "drive_url": "https://docs.google.com/document/d/1C3afzKdZ00jmSKEpY3_HcL66vpFU5XWH62-pqiPbFSA/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261225-SmallBusiness-MerchantStatementFeeAudit.md--1C3afzKdZ00jmSKEpY3_HcL66vpFU5XWH62-pqiPbFSA.txt",
+      "sha256": "35c8160c6ef83732b7062f54d68213c443065cad9b395af405fa36cbb3e5d3ef",
+      "source_status": "present"
+    },
+    {
       "id": "1CS2P-pgIkJOOUI6cEyL6xPXbenWN5BgU",
       "title": "Friction-2026-12-25-NO_SIGNAL.md",
       "folder_path": [
@@ -7011,5 +7025,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-26T09:28:13.414597+00:00"
+  "last_changed_at": "2026-12-26T15:28:34.436990+00:00"
 }
