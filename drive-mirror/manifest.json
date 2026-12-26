@@ -2434,6 +2434,21 @@
       "source_status": "present"
     },
     {
+      "id": "1JiJv1BoAScHiqHANrsqkSwlFlzDLpmB7VO-CrRAiVY8",
+      "title": "Business-20261226-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-26T01:05:22.650Z",
+      "drive_url": "https://docs.google.com/document/d/1JiJv1BoAScHiqHANrsqkSwlFlzDLpmB7VO-CrRAiVY8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261226-no-signal.md--1JiJv1BoAScHiqHANrsqkSwlFlzDLpmB7VO-CrRAiVY8.txt",
+      "sha256": "788debd1a5a355346161169eaa377f1aec5a6d44edf88305885ebd8d6a0e6690",
+      "source_status": "present"
+    },
+    {
       "id": "1Jw1rUPIGiJRLXCR4grKLkWS3qZVheplNFD0eTvh_3CU",
       "title": "Execution-Receipt-20261103.md",
       "folder_path": [
@@ -6940,5 +6955,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-25T12:32:19.481958+00:00"
+  "last_changed_at": "2026-12-26T03:28:53.658478+00:00"
 }
