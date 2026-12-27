@@ -1,0 +1,34 @@
+# Friction Signals – 2026-12-27 Trial Run
+
+观察窗口：2026-12-20 00:00 至 2026-12-27 09:37（Asia/Taipei）。首次试跑，无历史 Signal 索引。资料截止本轮可核实网页与 X 检索时点。
+
+---
+
+Signal ID: Friction-2026-12-27-stripe-involuntary-churn-recovery
+Type: Friction
+What Changed: Stripe Billing 订阅续订失败（involuntary churn）持续发生；Smart Retries 与标准邮件覆盖部分，但高价值账户与特定 decline code 仍需团队人工介入或第三方工具。2026-12-21 至 12-24 多篇运营/工具文章集中讨论此缺口。
+Friction: Payment / Dunning 环节。卡片过期、银行 decline、余额不足等导致已订阅客户的续费失败；Stripe 自动重试与邮件后，账户负责人仍需发送个性化跟进、判断 hard/soft decline、或确认最终回收状态。
+Money: SaaS / 订阅业务运营者已通过 Stripe 收取订阅费用，但仍在手动处理失败续费的跟进与回收。关联 revenue loss（未回收的续费）与 labor cost。具体损失金额未知（行业基准被引用但为供应商数字）。
+Evidence:
+1. DEV Community《On Stripe, Involuntary Churn Rarely Announces Itself》（2026-12-23）：“A Stripe renewal can fail while the customer is asleep, happy, and fully intending to pay... most teams only notice when they add the column up.” 并指出需将失败队列当作产品表面处理。https://dev.to/swipe-again/on-stripe-involuntary-churn-rarely-announces-itself-1e3j
+2. Konnectify《Failed Stripe Payments: What Smart Retries Recover, and What’s Left》（2026-12-22）：“Stripe’s retries and emails are the first line. They don’t tell your team. A personal note from the owner... is the gap worth filling.” 描述 recovery agent 起草邮件但需人发送。https://konnectify.co/blogs/stripe-failed-payments
+3. RetryFix 博客与评测（2026-12-21/26）：明确 Stripe 留下 reminder/branding/recovery 工作给商户；提供按回收金额 10% 或固定月费的服务。https://retryfix.com/blog 与 https://churntools.com/tools/retryfix
+4. n8n 社区模板（2026-12-24）：65-node Stripe Failed Payment Recovery 工作流含 decline-code 路由与 VIP human-in-the-loop 审批。https://community.n8n.io/t/built-a-65-node-stripe-failed-payment-recovery-vip-churn-shield-in-n8n-decline-code-dunning-human-in-the-loop/340058
+Mechanism: 失败续费事件产生后，自动化重试对 soft decline 有效但对 hard decline 或需客户主动更新卡片的情况无效；标准邮件打开率低且缺乏个性化，导致本可回收的收入流失或需人工跟进。推断：若团队未主动监控与个性化 outreach，部分本愿续费的收入无法回流。
+Current Workaround: 手动撰写个性化邮件、使用 n8n/Zapier 等构建 human-in-the-loop 流程、购买按回收分成的第三方 dunning 工具（如 RetryFix 10% of recovered）。成本依据：工具按回收金额收费或固定月费；人工时间未量化但被多篇文章列为“仍需人负责”。
+Payer: 已使用 Stripe Billing 的 SaaS / 订阅业务运营者（尤其有高价值账户或无专职 recovery owner 的团队）。依据：持续购买或构建 recovery 工具/服务，且文章定位此为可收费缺口。
+Economic Effect: revenue（未回收续费）/ labor / failed transaction
+Friction Value: 频率 ≈ 行业引用的 involuntary churn ~1.25% 月度（Recurly 等基准，供应商数字，非本窗口原始数据）；单次经济影响 = 单笔续费金额（未知具体）；可回收比例 = 部分（Smart Retries + 邮件已覆盖一部分，个性化/工具可进一步回收，具体比例未知）。依据不足，不编造精确数值。
+Persistence: Structural（卡片生命周期、银行规则与客户更新行为长期存在；Stripe 提供基础工具但未消除个性化与 hard-decline 缺口）
+Next Question: 实际使用 Stripe 的中小团队中，有多少比例在失败续费上仍依赖人工跟进？他们为 recovery 工具或人力支付的具体金额/时间是多少？是否有可公开的回收率对比数据？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-27T09:37:00+08:00
+Role Spec Status: reviewed
+
+---
+
+观察说明：本窗口内最集中的重复摩擦集中在 Stripe 订阅失败支付回收。证据以近期工具/运营指南与模板为主，原始用户量化损失帖较少。无历史去重。无法访问部分站点（如 theweek.in 超时）。未发现平台即将原生彻底解决此个性化/hard-decline 缺口的明确信号。符合交 Research 的基本条件（真实付费流、重复、有 workaround 成本与潜在 payer），但量化缺口仍存，建议 Researcher 进一步核实具体商户数据。
+
+其他观察（未独立成 Signal，因证据强度或经济关联不足）：Stripe 支付与会计对账仍有手动工时（多篇 12 月指南提及 4–25 小时/月级工作量）；SaaS 付费后 onboarding 指引不足导致早期流失（单一 Reddit 案例，规模小）。
+
+待人工保存（如平台支持写入目标 Drive 文件夹则已尝试上传）。

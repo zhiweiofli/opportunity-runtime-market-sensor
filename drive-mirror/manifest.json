@@ -1617,6 +1617,21 @@
       "source_status": "present"
     },
     {
+      "id": "1CCKB5wPdZrnUCv-5-qDzMaSd0rjpw15x",
+      "title": "Friction-Signals-2026-12-27.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-27T01:37:53.969Z",
+      "drive_url": "https://drive.google.com/file/d/1CCKB5wPdZrnUCv-5-qDzMaSd0rjpw15x/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-Signals-2026-12-27.md--1CCKB5wPdZrnUCv-5-qDzMaSd0rjpw15x",
+      "sha256": "3bd221c57be9b3587a8bca8c1238809fae241d9e74af318669a474bfdd9a6727",
+      "source_status": "present"
+    },
+    {
       "id": "1CS2P-pgIkJOOUI6cEyL6xPXbenWN5BgU",
       "title": "Friction-2026-12-25-NO_SIGNAL.md",
       "folder_path": [
@@ -5740,6 +5755,21 @@
       "source_status": "present"
     },
     {
+      "id": "1mgzh9T-S9P8hC07Jz8SKMAMxSc9DeVq1AEvLUmM5Oec",
+      "title": "Business-20261227-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-27T01:06:15.270Z",
+      "drive_url": "https://docs.google.com/document/d/1mgzh9T-S9P8hC07Jz8SKMAMxSc9DeVq1AEvLUmM5Oec/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261227-no-signal.md--1mgzh9T-S9P8hC07Jz8SKMAMxSc9DeVq1AEvLUmM5Oec.txt",
+      "sha256": "950f652c87996e7f633003add864a07625a4ec047054c35498ea914303992209",
+      "source_status": "present"
+    },
+    {
       "id": "1mpOmAuV4RwXRQfGHA8bO0S1OhtkKHlazY5D5m02k_1g",
       "title": "Friction-2026-12-04-involuntary-churn-failed-payments.md",
       "folder_path": [
@@ -7025,5 +7055,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-26T15:28:34.436990+00:00"
+  "last_changed_at": "2026-12-27T03:31:23.039085+00:00"
 }
