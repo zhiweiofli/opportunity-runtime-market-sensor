@@ -1789,6 +1789,20 @@
       "source_status": "present"
     },
     {
+      "id": "1DmTic6r3UzZ-JJUbuCizGj9L7-jOAfBtIgn3-_8nass",
+      "title": "UW-20261225-SmallBusiness-MerchantStatementFeeAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-27T09:44:13.519Z",
+      "drive_url": "https://docs.google.com/document/d/1DmTic6r3UzZ-JJUbuCizGj9L7-jOAfBtIgn3-_8nass/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261225-SmallBusiness-MerchantStatementFeeAudit.md--1DmTic6r3UzZ-JJUbuCizGj9L7-jOAfBtIgn3-_8nass.txt",
+      "sha256": "e68b4ab1bf544811e976c0585c8b2cc194eded1f2e1d81004f52a80d4f53639b",
+      "source_status": "present"
+    },
+    {
       "id": "1Dseq03oYMTkNNoU_ezX9cSZVX6mCJKhJbMJPZPKFVb8",
       "title": "Research-UW-20261125-STRHost-AirCoverSmallDamagePacket.md",
       "folder_path": [
@@ -2748,6 +2762,20 @@
       "source_status": "present"
     },
     {
+      "id": "1MILsEEBHmAkw_kPJFEGyRE9MLa9EQ_l-Ev8o8RxzSjQ",
+      "title": "Friction-2026-12-27-stripe-involuntary-churn-recovery.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-27T09:44:44.557Z",
+      "drive_url": "https://docs.google.com/document/d/1MILsEEBHmAkw_kPJFEGyRE9MLa9EQ_l-Ev8o8RxzSjQ/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-27-stripe-involuntary-churn-recovery.md--1MILsEEBHmAkw_kPJFEGyRE9MLa9EQ_l-Ev8o8RxzSjQ.txt",
+      "sha256": "cec36701d899d9f65bf878dd3313b414cc31eafa621325431b4d020b01362fad",
+      "source_status": "present"
+    },
+    {
       "id": "1MNQJyAy466MXyzK4AuV9NNIZaWVa9lhp6rGy8ZrnUzM",
       "title": "UW-20261218-SmallShipper-LTLReclassAndAccessorialDispute.md",
       "folder_path": [
@@ -2958,6 +2986,20 @@
       "drive_url": "https://docs.google.com/document/d/1OSRkFTC7PHl42YVbsBD3WASlCF0gba_5vZhujHifMWI/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-IBF-20261027-Shopify-AdditionalScripts-CustomPixelM--1OSRkFTC7PHl42YVbsBD3WASlCF0gba_5vZhujHifMWI.txt",
       "sha256": "4b815f690aa1922822b27a64f69b4ccb3704bbc60aa2f712257953fdbee06b9f",
+      "source_status": "present"
+    },
+    {
+      "id": "1OhF3Qq_dpY-rTfLKOKeE1xAwkHUfFGlm0Lzn8_Midz8",
+      "title": "Execution-Receipt-20261227.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-27T09:45:04.292Z",
+      "drive_url": "https://docs.google.com/document/d/1OhF3Qq_dpY-rTfLKOKeE1xAwkHUfFGlm0Lzn8_Midz8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261227.md--1OhF3Qq_dpY-rTfLKOKeE1xAwkHUfFGlm0Lzn8_Midz8.txt",
+      "sha256": "eb732d307b30e46c20aef45af8f3fc7f7ca0a270b341a5d63dc70977c24f07f4",
       "source_status": "present"
     },
     {
@@ -7055,5 +7097,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-27T03:31:23.039085+00:00"
+  "last_changed_at": "2026-12-27T12:32:20.653739+00:00"
 }

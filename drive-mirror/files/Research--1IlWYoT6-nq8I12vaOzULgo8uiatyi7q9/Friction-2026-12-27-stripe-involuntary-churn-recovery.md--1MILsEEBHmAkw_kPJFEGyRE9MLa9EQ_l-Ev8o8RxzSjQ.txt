@@ -1,0 +1,31 @@
+﻿Friction-2026-12-27-stripe-involuntary-churn-recovery 承保评估
+* Source Signal IDs: Friction-2026-12-27-stripe-involuntary-churn-recovery
+* Source Signal References: Friction-2026-12-27-stripe-involuntary-churn-recovery + 2026-12-27T09:37:00+08:00 + friction-sensor@0.2.1，源文件：Friction-Signals-2026-12-27.md（modifiedTime: 2026-12-27T01:37:53.969Z）
+* Research Level: R2 — Economic Underwriting
+* Stage Result: KILL
+* Final Status: KILL
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-27T17:42:53+08:00
+* Role Spec Status: reviewed
+Evidence（输入与核验）
+* 源信号引用了 2026-12-21 至 12-26 的多篇行业讨论与工具文章（DEV Community、Konnectify、n8n 65-node workflow）以及 RetryFix Pricing，说明 Stripe 订阅续费失败（involuntary churn）持续存在。
+Counter Evidence（决定性红海反证）
+* Stripe 原生免费覆盖基础层: 据 ChurnTools 2026 对比（2026-06-26），Stripe Smart Retries 已直接包含在 Stripe Billing 计费（0.7%）内，无额外费用。
+* 全价位段已有成熟竞品卡死（含 AI + 按回收分成 + 人工代跟进）:
+   * RetryFix：10% 回收分成（零月费） 或 £49/月固定价，支持按 decline reason 定制节奏、商户自有域名发信，零资金托管。
+   * Revatto 竞品对比：DunningBee（Stripe 原生 AI 个性化拒付原因邮件，$49–$149/月）；Revatto（AI + 人工 outreach，仅首笔回收 20%，零设置费）；Redux Payments（纯 AI，超基线提升部分 25%）；Gravy（纯人工托管）。
+   * ChurnTools 2026 对比：Stunning（$60/月起）、Baremetrics Recover（+$129/月插件）、Churnkey（年付 $250/月起 / 月付 $300/月）。
+Gate Checks
+* Money: 通过（真实 SaaS 订阅续费收入流失，竞品普遍按 10%–25% 回收分成或 $49–$250/月收费）。
+* Mechanism: 通过（银行硬拒付、过期卡与邮件疲劳确需 decline-code 路由与个性化提醒）。
+* Persistence: 通过（卡片生命周期与银行规则长期存在）。
+* Capture: 未通过（决定性红海淘汰） — 从 $0 原生 Smart Retries 到 10% 分成 / £49 固定价（RetryFix）、$49–$149 AI 邮件（DunningBee）、20% AI+人工（Revatto）以及 $250+ 全套平台（Churnkey），所有价格带与技术路线均已被高度占领，缺乏独立轻资产新进入者的结构性楔子。
+Unknown Ledger
+* Known: 市场极其拥挤；低价分成（10%）与 AI+人工（20%）及开源 n8n 工作流均已成熟。
+* Unknown: 中小 Stripe 商户中仍未启用任何第三方 dunning 的真实比例。
+* Decision-Critical Unknown: 是否存在未被 RetryFix/DunningBee/Revatto/Churnkey 覆盖的垂直细分切口（当前证据未显示）。
+停止原因与假设空间压缩
+* Stop Reason: Capture Gate 被极其成熟的红海竞争格局推翻，继续搜索无助于改变结论。
+* What became more likely: 2026-12 下旬集中出现的 Stripe involuntary churn 文章主要是既有工具厂商（RetryFix、Konnectify 等）的内容营销波次。
+* What became less likely: 独立新建一个"AI 拒付码个性化邮件/dunning 工具"能获得差异化利润池。
+* What did we rule out: 排除独立进入通用 Stripe involuntary churn / dunning 赛道的机会。

@@ -1,0 +1,47 @@
+﻿UW-20261225-SmallBusiness-MerchantStatementFeeAudit 承保评估
+* Source Signal IDs: UW-20261225-SmallBusiness-MerchantStatementFeeAudit
+* Source Signal References: UW-20261225-SmallBusiness-MerchantStatementFeeAudit + 2026-12-25T01:08:00+08:00 + uneconomic-work@0.1，源文件：UW-20261225-SmallBusiness-MerchantStatementFeeAudit.md（modifiedTime: 2026-12-26T14:44:10.288Z）
+* Research Level: R2 — Economic Underwriting
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY（与 2026-12-21 商业垃圾发票审计、2026-12-24 制服布草账单审计共同构成"P3 门槛之下中小企业账单中立 AI 体检"产品矩阵）
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-27T17:42:53+08:00
+* Role Spec Status: reviewed
+Evidence（独立核验）
+* P3 Cost Analysts - Who We Help（版权 2026）：确认独立风险代理审计 Merchant Account 的最低年手续费门槛为 $50,000/年（按 2.5% 有效费率约对应年刷卡流水 $2M），公开列示平均节省 15%–20%。
+* PayVault Solutions: PCI Non-Compliance Fee（2026-12-18）：确认 PCI 未合规罚金几乎总是源于年度 SAQ 问卷未存档（邮件漏看/经手人离职），属于可消除的"纯浪费"费用，合规后可申请退回错扣历史月份。
+* IntelliPay Merchant Statement Guide（2026-01-09）：列明常见可消除费用区间——PCI 未合规费 $19.95–$99.00/月（年 $239–$1,188）、杂项/监管费 $5–$15/月、月度结算费 $10–$25/月、账单费 $10+/月。
+Counter Evidence（强反证）
+* PayVault Solutions Free Statement Audit（2026-12-20）：独立收单销售代理（ISO）广泛提供免费上传最多 3 份 PDF 的逐行账单审计与免费有效费率计算器；但其商业本质是诱导商户更换收单平台（如 TSYS/CardConnect/Worldpay/Fiserv），存在明显利益冲突。
+* 固定费率平台分流: 大量微型小商户已迁移至 Square（当面 2.6%+15¢）或 Stripe（2.9%+30¢）等透明固定费率聚合平台（参考 PayVault Fees Explained），不再承受传统收单商的杂项垃圾费。
+* 非冲突中立工具缺失: 定向检索未发现针对年手续费 <$50,000 传统收单商户、主推"$29–$59 一次性、绝不推销换 POS"的纯中立 AI 账单体检工具（如 Fynex 定位为企业级 agentic finance，并非小店一次性体检）。
+Gate Checks
+* Money: 通过 — P3 $50k/年门槛及 15%–20% 节省率、PCI 未合规罚金（$19.95–$99/月）叠加杂项/结算/账单费（合计约 $400–$1,600+/年基础垃圾费）提供明确经济锚点。
+* Mechanism: 通过 — 传统收单账单晦涩且混杂 Interchange/Assessment/Markup/Tiered 降级加价，免费 ISO 审计带有强推销换机冲突，导致仍在使用传统收单商的小商户长期被动缴费。
+* Persistence: 通过（Structural） — 传统收单体系（Fiserv/TSYS/Worldpay/Elavon）的垃圾费与年度 SAQ 续期失误长期存在。
+* Capture: 条件通过 — 明确切入"不更换现有 POS/不绑定新合约"的 $29–$59 一次性中立 AI 体检包（含减免/退费邮件与 PCI SAQ 取消罚金指引），避开 ISO 销售冲突，并可与商业垃圾/制服布草体检共用同一 B2B2B 独立记账员（Bookkeeper）渠道。
+Unknown Ledger
+* Known: P3 设 $50,000/年手续费门槛；ISO 免费审计普遍带换机推销动机；传统收单存在 $400–$1,600+/年可消除基础垃圾费。
+* Unknown: 目标中小商户中仍停留在传统收单商且持续缴纳 PCI/杂项费的精确占比。
+* Decision-Critical Unknown: 在存在大量免费 ISO 账单审计与通用大模型对话工具的环境下，中小商户是否愿意支付 $29–$59 购买"绝不推销换机的中立报告"。
+停止原因与假设空间压缩
+* Stop Reason: 四 Gate 均已获足够公开证据支撑；剩余关键未知（中立付费意愿与传统收单留存率）必须通过真实商户样本验证。
+* What became more likely: 传统收单小商户的痛点不仅是"算不明白账单"，更是"怕找销售代理免费审完被硬推销换机"。
+* What became less likely: 仅靠"有效费率计算器"本身就能独立收费（PayVault 等已免费提供）。
+* What did we rule out: 排除面向 Square/Stripe 固定费率小商户的垃圾费体检，排除需要代填安全合规承诺或介入收单后台的方案。
+Opportunity Hypothesis
+* Opportunity Hypothesis: 面向传统收单小商户的 $29–$59 中立"不换 POS"信用卡账单体检与 PCI 罚金取消包
+* Source Signal IDs: UW-20261225-SmallBusiness-MerchantStatementFeeAudit
+* Source Signal References: UW-20261225-SmallBusiness-MerchantStatementFeeAudit + 2026-12-25T01:08:00+08:00 + uneconomic-work@0.1，源文件 UW-20261225-SmallBusiness-MerchantStatementFeeAudit.md（modifiedTime: 2026-12-26T14:44:10.288Z）
+* Money: 年刷卡手续费低于 $50,000 的传统收单小商户每年多付的 $400–$1,600+ PCI 罚金、账单/结算/杂项费及 Tiered 降级加价。
+* Mechanism: 多模态 AI 读取 1–3 个月脱敏 PDF 账单，拆解真实有效费率与可取消垃圾费，产出无需换机的减免/退费沟通函与 PCI SAQ 取消罚金步骤卡。
+* Capture: $29–$59 一次性中立自助体检包（可打包进面向独立记账员的"垃圾/制服/刷卡账单三合一巡检"订阅）。
+* Durability: 传统收单商账单不透明度、年度 SAQ 漏交惯性与 ISO 销售利益冲突长期存在。
+* Evidence: P3 Cost Analysts（$50k 手续费门槛 / 15%–20% 节省）、PayVault PCI Guide（2026-12-18）、IntelliPay Guide（2026-01-09）。
+* Counter Evidence: PayVault Free Statement Audit（2026-12-20，免费但带换机利益冲突）、Square/Stripe 固定费率分流。
+* Critical Unknown: 传统收单小商户是否愿意为"中立、不推销换机"支付 $29–$59 一次性费用。
+* Falsification: 访谈/小样本测试显示大多数目标小商户已转用 Square/Stripe 固定费率，或宁可使用免费 ISO 审计 / 免费通用 AI 聊天工具也不愿付费。
+* Next Test: 制作脱敏示例账单中立体检样本，在北美小商户/记账员社群收集 ≥5 份关于 PCI/杂项费痛点与"$29–$59 中立体检 vs 免费 ISO 审计"偏好的反馈（建议，由人决定执行）。
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-27T17:42:53+08:00
+* Role Spec Status: reviewed

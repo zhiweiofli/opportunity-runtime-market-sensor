@@ -1,0 +1,27 @@
+﻿Execution Receipt — Batch 2026-12-27
+* 执行角色与版本: researcher@0.2.2（Role Spec Status: reviewed）
+* 时区: Asia/Taipei (UTC+08:00)
+* 本轮触发与固定截止时间: 2026-12-27T17:42:53+08:00
+* 前序基线回执: Execution-Receipt-20261226.md（181 唯一底层事件、184 唯一 Signal ID、186 观测记录）
+一、扫描覆盖与本轮输入清单
+* 已完整扫描 Signals 根目录、Business、Friction、Market（本轮无新文件）及 Research 输出目录（modifiedTime > 2026-12-26T01:00:00Z，所有分页均已走尽）。
+* 本轮新增合格 Signal（2 份）:
+   * UW-20261225-SmallBusiness-MerchantStatementFeeAudit.md（uneconomic-work@0.1，2026-12-25T01:08:00+08:00）
+   * Friction-Signals-2026-12-27.md 内 Friction-2026-12-27-stripe-involuntary-churn-recovery（friction-sensor@0.2.1，2026-12-27T09:37:00+08:00）
+* 本轮排除非合格文件（1 份）:
+   * Business-20261227-no-signal.md（Verdict: NO_SIGNAL，排除承保）
+* 既有已处理文件（跳过）:
+   * Business-20261226-no-signal.md（Batch 2026-12-26 已排除）
+二、本轮产出与承保结论
+* HYPOTHESIS_READY（1 份）: UW-20261225-SmallBusiness-MerchantStatementFeeAudit.md — 位于 P3 $50,000/年手续费门槛以下，与商业垃圾（2026-12-21）、制服布草（2026-12-24）形成 SMB 账单中立 AI 体检三件套；关键差异化为避开 PayVault 等免费 ISO 销售代理的换机利益冲突，主打 $29–$59 "不换 POS"一次性体检与 PCI SAQ 取消罚金指引。
+* KILL（1 份）: Friction-2026-12-27-stripe-involuntary-churn-recovery.md — 极度红海：原生 Stripe Smart Retries 免费包含，且 RetryFix（10% 或 £49/月）、DunningBee / Revatto / Redux 与 Stunning / Baremetrics / Churnkey 已完全填满各价格带。
+三、累计统计口径
+* 唯一底层事件数: 181 + 2 = 183
+* 唯一 Signal ID 数: 184 + 2 = 186
+* 累计观测记录数（Observations）: 186 + 2 = 188
+四、在途 BLOCKED 待恢复清单
+* BLOCKED #1 (2026-12-17): Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md — 待具名课程平台名称、官方 API 退市公告 URL 及 5+ 受影响付费工具。
+* BLOCKED #2 (2026-12-23): IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md — 待 ≥3 位 s-HR V8.6 企业 IT/HRIS 负责人或独立顾问确认付费意向。
+五、质量自检
+* 未修改 Signals 原始输入文件。
+* 所有 3 份新增文档均通过全文回读校验（drive:read_file_content）。
