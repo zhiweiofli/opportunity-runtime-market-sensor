@@ -1676,6 +1676,20 @@
       "source_status": "present"
     },
     {
+      "id": "1Cf0LfgdQIsCeS-wC4FEOd76sz74v8uT9u1o8s66jjzQ",
+      "title": "UW-20261228-SmallBusiness-TelecomGhostLineAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-27T17:12:04.698Z",
+      "drive_url": "https://docs.google.com/document/d/1Cf0LfgdQIsCeS-wC4FEOd76sz74v8uT9u1o8s66jjzQ/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261228-SmallBusiness-TelecomGhostLineAudit.md--1Cf0LfgdQIsCeS-wC4FEOd76sz74v8uT9u1o8s66jjzQ.txt",
+      "sha256": "3fb901070f51e67005e5ec0fa9bedad80426391d81047de395b5c5d7213dfe66",
+      "source_status": "present"
+    },
+    {
       "id": "1CiFVsl5i7hWiQz-1Rv9dNw6ZYrG4Szy69_zHc4odvKg",
       "title": "Research-Business-20261112-google-gemini-decisions-api-costcurve.md",
       "folder_path": [
@@ -7097,5 +7111,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-27T12:32:20.653739+00:00"
+  "last_changed_at": "2026-12-27T18:28:59.983077+00:00"
 }

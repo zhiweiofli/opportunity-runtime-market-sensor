@@ -1,0 +1,101 @@
+﻿signal_id: UW-20261228-SmallBusiness-TelecomGhostLineAudit
+type: uneconomic-work
+sensor: uneconomic-work
+version: '0.1'
+what_changed: "截至2026年12月核实（P3 Cost Analysts 现行准入门槛页、Business Solutions Group 2026-06-16 指南、Socium IT 2026-02-02 指南及 Backpack 2026-12-05 成本削减机构对比），北美企业电信/无线/VoIP/宽带月结账单持续高频出现错账与幽灵服务（Ghost Services）：约 80%–85% 账单含错、多付约 12%–20%（E2, E3），包括停用后仍扣费的旧线路与 SIM 卡、未写入计费系统的合同折扣、自动续约涨价（Verizon/Lumen 仅需提前 30 天书面通知，常规解约/续约窗口 60–90 天）及错误监管附加费（USF/911/州通信税）；且运营商账单异议窗口较短（如 Lumen 规定账单日起 90 天内）。然而专业风险代理审计机构明确设定高准入门槛：P3 Cost Analysts 要求单公司或单地点年电信支出最低 60,000 美元（平均节省 15%–30%，50/50 分成 12–60 个月）（E1, E4），bHg 门槛为 5,000 美元/月（E4），企业级 TEM 软件与托管方案更是面向年支出 500,000 美元以上企业（许可 5 万–50 万美元且需 2–4 名专职员工）（E3），导致大量年电信支出低于 60,000 美元的中小企业被排除在外。"
+money: "涉及北美大量年电信/无线/VoIP/宽带支出在 6,000–55,000 美元之间的独立多点零售店、诊所、律所、维修与现场服务小微企业。行业公开基准显示：无准确台账的企业平均多付 15%–25% 未使用服务，错账平均占账单总额 5%–12%（整体可识别错账与冗余约 12%–20%，全面优化可达 30%–40%）（E2, E3）；P3 Cost Analysts 公开其电信审计平均节省 15%–30%（E1）。若按年支出 12,000–48,000 美元估算，潜在可排查浪费区间约为数千至上万美元/年，但中小企业净可回收均值仍为 Unknown。"
+evidence:
+  - id: E1
+    source: "https://www.costanalysts.com/who-we-help/city-and-county-government/"
+    source_date: null
+    accessed_at: "2026-12-28T01:13:00+08:00"
+    fact: "全文读取（google:browse）：P3 Cost Analysts（版权标注 2026）明确公布 Telecom 最低年支出门槛为 60,000 美元（平均节省 15%–30%），并解释设定门槛是为了让自身与客户时间回报最大化；且特别标注该类别按单地点核算，50 个门店各花 200 美元/月（合计 12 万美元/年）仍不符合资格。局限：仅为单家北美审计机构公开门槛。"
+  - id: E2
+    source: "https://www.businesssolutionsus.com/feeds/blog/telecom-billing-audit-services-cost-reduction"
+    source_date: "2026-06-16"
+    accessed_at: "2026-12-28T01:13:00+08:00"
+    fact: "全文读取（google:browse）：Business Solutions Group（2026-06-16）援引 Gartner/Upland Cimpl 指出 85% 电信账单含错、导致 12%–20% 可避免超支；列明 Lumen 异议窗口仅为账单日起 90 天，Verizon 与 Lumen 主服务协议保留提前 30 天通知涨价权，常规自动续约通知窗为 60–90 天；并指出 Ghost Services（迁移/闭店后未注销线路）、合同-账单不符、Type 2/Type 1 费率错配、重复开通费与 USF/911 监管税错扣为五大高频错账来源。局限：为成本削减咨询机构文章，85%/12%–20% 偏中大型企业样本。"
+  - id: E3
+    source: "https://www.sociumit.com/resources/blog/what-is-telecom-expense-management-2026"
+    source_date: "2026-02-02"
+    accessed_at: "2026-12-28T01:13:00+08:00"
+    fact: "全文读取（google:browse）：Socium IT（2026-02-02）指出行业经验法则将正式 TEM 服务定位于年电信支出 500,000 美元以上企业；对比表格披露 TEM 软件许可费 50,000–500,000 美元且需 2–4 名专职员工维护；缺乏准确台账的企业平均为未使用的服务多付 15%–25%，账单错账平均占总额 5%–12%；并指出 AI 将账单处理准确率从人工 70%–80% 提升至 99%+、处理周期从数周压至数小时，但争议谈判仍需人工参与。局限：为电信经纪商文章，30%–40% 节省主要对应年支出 200 万美元以上大客户。"
+  - id: E4
+    source: "https://backpackschools.com/best-cost-reduction-firms-school-districts/"
+    source_date: "2026-12-05"
+    accessed_at: "2026-12-28T01:12:00+08:00"
+    fact: "仅读取搜索摘要（google:search，google:browse 无法访问）：横向对比 9 家成本削减机构，显示 P3 Cost Analysts 对 60,000 美元/年以上电信账单按节省金额 50/50 分成 12–60 个月，bHg consulting 仅服务月账单超 5,000 美元（年 60,000 美元）客户，SpyGlass 在 2025-12-09 公开学区投票中收取相当于首年全部节省额的费用。局限：仅摘要，未全文核验。"
+mechanism: "事实：企业电信/无线/VoIP/宽带账单高度晦涩、按多账号多子项出账，错账率达 80%–85%，且受 60–90 天自动续约窗与 90 天异议期约束（E2, E3）；但独立审计商把年支出低于 60,000 美元（或单店月均 200 美元）的小微客户明确排除在服务之外，TEM 软件许可门槛亦高达 50,000 美元起（E1, E3, E4）。推断：年电信支出 6,000–55,000 美元的小微企业（尤其是多门店或员工流动较快的服务业/诊所/车队）既无力聘请 TEM 顾问，财务又往往仅按环比波动直接自动扣款支付；通过多模态 AI 读取客户上传的 3–6 个月电信/无线 PDF 账单与在职员工/门店名单，秒级构建实际在账线路清单（Service Inventory），标记零流量/零通话幽灵线路、异常跳涨项、重复开通/监管附加费与即将到期的 60–90 天解约窗，并生成《无需换运营商的退订/异议申请函与合同到期日历》，可在 60,000 美元以下长尾市场实现低成本体检。"
+persistence: Structural
+next_question: "在年电信/无线/VoIP/宽带支出 6,000–55,000 美元的北美小微企业中，存在闲置幽灵号码、已离职员工设备或重复开通费用的比例有多高，且他们是否愿意为一次性中立排查包付费？"
+task_version: uneconomic-work@0.1
+generated_at: "2026-12-28T01:15:00+08:00"
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+abandoned_work:
+  task: "年电信支出低于 60,000 美元的中小企业定期逐行核对 AT&T/Verizon/T-Mobile/Lumen/Comcast 多页月结 PDF 账单、比对在职员工与门店清单排查零使用幽灵线路/旧宽带电路、核查 90 天内可申诉错账与重复收费、追踪 60–90 天自动续约截止日并提交取消/退费异议"
+  structure: "微价值×海量 / 昂贵信息获取 / 等待与注意力瓶颈 / 厌恶工作"
+  abandoned_value: "依据行业基准（E1–E3），无准确台账企业常多付 15%–25% 未使用服务，整体错账与冗余约 12%–20%（P3 参考 15%–30%）；在年支出 12,000–48,000 美元小微企业中潜在对应约 1,800–9,600+ 美元/年浪费空间。实际中小商户净可回收均值 Unknown。"
+  human_failure_reason: "第三方审计商明确将门槛定在年支出 60,000 美元/公司或单地点（E1, E4），TEM 软件许可 50,000 美元起且需专职人员（E3）；小企业财务通常只做总金额环比抽查并开启自动扣款，叠加账单术语繁杂与 90 天短异议窗，错账与僵尸线路长期未被清理（E2, E3）。"
+ai_unlock:
+  changed_cost: "大幅降低跨运营商多页 PDF 账单行项标准化抽取、生成实际在账号码/电路清单、交叉匹配在职员工/使用量识别幽灵线路、检测月度环比异常跳涨及起草运营商异议/销户函的人工工时"
+  capability_basis: "多模态 PDF 表格抽取 + 电信科目与附加费规则映射 + 环比/用量异常检测与标准异议文书生成（E2, E3 已提及 AI 可将账单处理准确率由人工 70%–80% 提至 99%+ 并把周期压至数小时）"
+  limitations: "1）销户、降档与历史退费谈判仍需客户本人登录运营商后台或致电确认（AI 不代签 LOA、不冒充客户致电）；2）缺乏在职员工/门店清单或通话流量明细时，无法单独从总账单判断某活跃号码是否仍归属核心业务；3）需防范错过 90 天异议窗口导致历史退费被拒（E2）。"
+unit_economics:
+  unit: "1 家年电信支出 6,000–55,000 美元小微企业的 3–6 个月电信/无线/宽带 PDF 账单中立审计 + 幽灵线路清单 + 异议/退订函生成"
+  currency: USD
+  region_and_date: "北美商业电信与无线市场 / 2026年12月"
+  human_total_cost: null
+  value_per_success: null
+  success_probability: null
+  expected_recoverable_value: null
+  expected_revenue: null
+  ai_total_cost: null
+  cost_scope: "AI 全流程成本涵盖多页电信 PDF 解析推理、跨月行项对齐与异常校验、失败重试、异常人工复核抽检、报告交付维护与分摊获客成本（CAC）"
+  excluded_or_unknown_costs: "未取得小微企业单份账单人工排查实测工时、AI 复核率、平均单户实际成功注销/追回金额与获客成本（CAC），均无法同口径核算，严格置为 null"
+  ai_cost_value_ratio: null
+  provider_contribution: null
+  reversal: Plausible
+  basis: "E1 与 E4 证实年支出 60,000 美元以下（及单店月均 200 美元多门店）小客户被主流审计商排除，E2 与 E3 全文证实 80%–85% 错账率、90 天异议窗口及 AI 账单处理降本机制；因缺同口径小微人工/AI 全流程成本与实测支付意愿，数值严格置为 null，reversal 标为 Plausible。"
+value_capture:
+  beneficiary: "年电信/无线/VoIP/宽带支出在 6,000–55,000 美元之间的北美独立多点零售店、小诊所、律所、汽修/现场服务商与小型物流/工程队"
+  payer: "中小企业主/办公室经理，或服务上述客户的独立记账员（Bookkeeper）与托管 IT 服务商（MSP）"
+  payment_evidence: "大中型客户接受审计分成（如 P3 50/50 分成 12–60 个月、SpyGlass 首年全部节省额）（E4）及 TEM 1%–5% 管理费（E2）；但年支出低于 60,000 美元的小微企业是否愿付一次性体检包费用仍属待验证假设"
+  capture_node: "企业在迁址/换用云语音（UCaaS）/员工离职后觉得话费居高不下，或记账员季度对账发现多个未知号码持续自动扣款时切入"
+  pricing_hypothesis: "待验证假设：免费上传最近 1 个月账单生成《在账号码/线路清单与零使用红旗摘要》；完整 3–6 个月跨月异常排查 + 合同自动续约日历 + 异议退费/销户邮件包收取 49–99 美元一次性费用"
+  customer_net_benefit: "无需签署 12–60 个月高比例分成合约，也无需购买 5 万美元起的企业级 TEM 软件，即可快速识别并止血幽灵线路与错扣附加费；具体净收益取决于企业账单冗余度，目前 Unknown。"
+scale:
+  aggregation_unit: "单家小微企业每季度或半年一次的电信/无线/宽带账单合集"
+  repeatability: "北美主流运营商（Verizon、AT&T、T-Mobile、Lumen、Comcast Business、Spectrum Business）账单模板与附加费科目高度集中，解析与异常规则可跨行业复用"
+  reachable_volume: null
+  basis: "尚未检索到北美年电信支出 6,000–55,000 美元且存在可消除幽灵线路/错账的小微企业精确基数，reachable_volume 置为 null。"
+action_loop:
+  observe: "客户自行上传最近 3–6 个月运营商 PDF 账单（以及在职员工/在用门店简要名单、脱敏合同到期日，可选）"
+  judge: "抽取所有号码/电路/宽带账号与月度费用明细，对比流量/通话用量与员工/门店名单标记幽灵线路，核算月度环比跳涨超过 5%–10% 的项目、重复激活/安装费与监管附加费，并校对 60–90 天续约通知窗及 90 天异议期"
+  act: "生成《实际在账线路清单》、《幽灵线路与错账止血报告》及可直接发给运营商客服的《停机销户与 90 天内错账退费异议函》（仅描述机制，实际联系运营商由客户本人执行）"
+  verify: "检查下一期运营商账单中目标线路是否停止计费、错误附加费是否冲正及月度总账单金额是否下降"
+required_access:
+  resources: "客户自有脱敏电信/无线/宽带月结 PDF 账单与在职员工/门店简易名单（无需运营商门户账号、无需签署 LOA 代理授权书）"
+  availability: Available
+  authorizer: "中小企业主或授权财务/行政/IT 负责人"
+  authorization_status: "未取得真实客户账单；方案基于用户主动上传脱敏文件设计"
+  basis: "不依赖受限 API、电信代理牌照或 LOA 外部授权，仅处理用户自有账单文档。"
+defensibility:
+  basis: "跨主流运营商（AT&T/Verizon/T-Mobile/Comcast/Lumen）的账单科目字典、隐藏附加费特征库与真实市场套餐价格基准可形成一定积累，但单份 PDF 抽取本身壁垒较低，防御性尚未验证。"
+  alternatives_and_counterevidence: "最强反证：1）电信经纪商（Broker）常提供免费账单评估以导流换运营商或签云电话；2）年支出极小（如单人手机套餐）的企业无需第三方审计，用通用 AI 对话工具手动上传 PDF 即可粗查；3）仅限传统多线/多电路小企业痛点明显。"
+personal_actionability:
+  fit: Good
+  target_customer: "拥有 5–40 条手机线路或 2–10 个办公/门店宽带与 VoIP 线路、年支出 6,000–55,000 美元的北美小微企业"
+  deliverable: "一份《电信/无线幽灵线路排查与 90 天异议退费函包》"
+  customer_entry: "北美小企业/IT 管理与记账社群（Reddit r/smallbusiness、r/sysadmin、r/msp、r/Bookkeeping）"
+  prerequisites: "需收集 3–5 份脱敏真实 Verizon/AT&T/Comcast 商业月结 PDF 账单校准解析规则，并提示用户上传前隐去敏感账号与 PIN 码"
+  basis: "纯文档解析与自动化报告服务，零库存、零重资产、无需电信牌照或销售地推团队，适合个人或小团队快速验证。"
+seven_day_experiment:
+  critical_unknown: "在年电信支出 6,000–55,000 美元的小微企业中，是否有足够比例存在可立即止血的幽灵线路或错账，且愿意为一次性中立排查包付费而非找免费经纪商或用通用 AI 自查"
+  test: "基于公开脱敏示例电信账单制作一份《幽灵线路与 90 天错账自查演示报告》，在公开小企业/MSP/记账员社区分享案例并收集潜在用户对“一次性 49–99 美元中立体检 vs 免费经纪商审计”的偏好反馈（仅建议，本 Sensor 未执行）"
+  artifact: "脱敏演示版《电信账单中立审计与幽灵线路排查报告》样本 + 不少于 5 份潜在用户关于是否曾多付离职员工/废置门店线路费及付费态度的反馈记录"
+  time_and_cost_budget: "待确认（个人约 4–6 小时样本制作与测试，低成本验证）"
+  success_signal: "多名多线/多点小企业确认存在长期未察觉的幽灵号码或错扣费用，且明确排斥销售型电信经纪商、愿付 49–99 美元购买中立报告"
+  kill_signal: "目标客户普遍仅 1–3 条线路、无幽灵线路问题，或认为免费经纪商审计与通用 AI 聊天工具已完全满足需求"
