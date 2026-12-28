@@ -3290,6 +3290,20 @@
       "source_status": "present"
     },
     {
+      "id": "1RN7NuPlDaQ1i0y4JLunXFUJEf87Fgs8RZfITIbpted8",
+      "title": "UW-20261228-SmallBusiness-TelecomGhostLineAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-28T09:52:03.022Z",
+      "drive_url": "https://docs.google.com/document/d/1RN7NuPlDaQ1i0y4JLunXFUJEf87Fgs8RZfITIbpted8/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/UW-20261228-SmallBusiness-TelecomGhostLineAudit.md--1RN7NuPlDaQ1i0y4JLunXFUJEf87Fgs8RZfITIbpted8.txt",
+      "sha256": "41973341b5e1b36ca011f4bf7ad0f9c737e28646aa70af1e8d47515a7ea2b820",
+      "source_status": "present"
+    },
+    {
       "id": "1RNnbFPYPuYJsG88bR_YVjZL5SSJtUWJg",
       "title": "Friction-2026-12-28-SaaS-Directory-Submission-Manual-Barriers.md",
       "folder_path": [
@@ -5573,6 +5587,20 @@
       "source_status": "present"
     },
     {
+      "id": "1kME140oBo1SiotGT_EOhRdqQw4R988waFlvzZXw3U9M",
+      "title": "Execution-Receipt-20261228.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-28T09:48:57.893Z",
+      "drive_url": "https://docs.google.com/document/d/1kME140oBo1SiotGT_EOhRdqQw4R988waFlvzZXw3U9M/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261228.md--1kME140oBo1SiotGT_EOhRdqQw4R988waFlvzZXw3U9M.txt",
+      "sha256": "0b6ee6d4cd1d72426ed7e5c8d5c9899728b952bd718a187fbe8e2c2e71a6be75",
+      "source_status": "present"
+    },
+    {
       "id": "1kPRGjx_Bkwc0RQjmD8l2dYabSyHbJy_VQrzyOEZQfp0",
       "title": "Execution-Receipt-20261217.md",
       "folder_path": [
@@ -5980,6 +6008,20 @@
       "drive_url": "https://docs.google.com/document/d/1p6-9g1dX9o9HW7BjpJ5YJRAuud15b_37eO0EjGWMBOY/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261110.md--1p6-9g1dX9o9HW7BjpJ5YJRAuud15b_37eO0EjGWMBOY.txt",
       "sha256": "fa5105a351e0bcfd18289f44464ab9f3b0a2d64afc95dbff359dabe4e07bceca",
+      "source_status": "present"
+    },
+    {
+      "id": "1pSBW9-cBcw5V1h3T7di9kSUX-y766jfBVZpTxyREneY",
+      "title": "Friction-2026-12-28-SaaS-Directory-Submission-Manual-Barriers.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-28T09:48:37.710Z",
+      "drive_url": "https://docs.google.com/document/d/1pSBW9-cBcw5V1h3T7di9kSUX-y766jfBVZpTxyREneY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-28-SaaS-Directory-Submission-Manual-Barrier--1pSBW9-cBcw5V1h3T7di9kSUX-y766jfBVZpTxyREneY.txt",
+      "sha256": "7a604401c1544e4d16c651fd585b8c87d253f10d937bcf1cc4f864cbb92ce665",
       "source_status": "present"
     },
     {
@@ -7141,5 +7183,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-28T03:34:01.923306+00:00"
+  "last_changed_at": "2026-12-28T12:34:03.035675+00:00"
 }

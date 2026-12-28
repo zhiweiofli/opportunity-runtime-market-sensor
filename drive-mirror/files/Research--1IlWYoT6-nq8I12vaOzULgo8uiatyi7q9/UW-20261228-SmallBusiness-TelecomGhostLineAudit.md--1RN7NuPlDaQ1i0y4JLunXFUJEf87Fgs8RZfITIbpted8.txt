@@ -1,0 +1,48 @@
+﻿UW-20261228-SmallBusiness-TelecomGhostLineAudit 承保报告
+* Source Signal IDs: UW-20261228-SmallBusiness-TelecomGhostLineAudit
+* Source Signal References: UW-20261228-SmallBusiness-TelecomGhostLineAudit + 2026-12-28T01:15:00+08:00 + uneconomic-work@0.1，源文件：UW-20261228-SmallBusiness-TelecomGhostLineAudit.md（modifiedTime: 2026-12-27T17:12:04.698Z）
+* Research Level: R2 — Economic Underwriting（含反证检索与未知台账）
+* Stage Result: HYPOTHESIS_READY
+* Final Status: HYPOTHESIS_READY（SMB 账单中立 AI 体检四件套之第四支柱：电信/无线/宽带幽灵线路与 90 天异议核查）
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-28T17:46:48+08:00
+* Role Spec Status: reviewed
+一、R1 快速结构（Quick Structure）
+* 底层痛点: 北美年电信/无线/VoIP/宽带支出在 $6,000–$55,000 之间的小微企业（尤其是多门店零售、诊所、律所、维修与现场服务），月结 PDF 账单高度晦涩且受 60–90 天自动续约窗口与 90 天短异议期约束（如 Lumen）。缺乏准确台账时，离职员工号码、闭店/迁址旧宽带电路（Ghost Services）、未写入计费系统的折扣与重复开通/监管附加费长期自动扣款。
+* 供给断层: 专业风险代理审计机构明确排除小客户。P3 Cost Analysts - Multi-Location Businesses 与 City & County Government（©2026）将 Telecom 最低年支出门槛设为单地点 $60,000/年（平均节省 15%–30%），明确拒绝"50 个门店各花 $200/月（合计 $120k/年）"；bHg 门槛为 $5,000/月（Backpack 对比，2026-12-05，仅搜索摘要）；正式 TEM 软件与托管服务面向年支出 $500,000+ 企业（许可 $50k–$500k 且需 2–4 名专职员工，Socium IT，2026-02-02）。
+* AI 解锁机制: 多模态 AI 读取用户上传的 3–6 个月脱敏 PDF 账单及在职员工/门店名单，自动化生成实际在账线路清单、标记零使用幽灵线路、检测月度环比跳涨与错误附加费，并起草可直接发给运营商的停机销户与 90 天内错账退费异议函。
+二、R2 经济承保四道门（Economic Underwriting Gates）
+* Gate 1 — Money（通过，金额口径待小微样本实测）:
+   * 公开行业基准指出 85% 电信账单含错、存在 12%–20% 可避免超支（Business Solutions Group，2026-06-16），无台账企业多付 15%–25% 未使用服务（Socium IT），P3 电信审计平均节省 15%–30%。
+   * 按年支出 $12,000–$48,000 估算，潜在可排查浪费区间约为数千至上万美元/年（例如 $1,800–$9,600+/年），足以支撑一次性 $49–$99 中立体检定价假设。局限：上述比例主要来自中大型企业样本，小微企业净可回收均值仍为 Unknown。
+* Gate 2 — Mechanism（通过）:
+   * 商业逻辑与流程已在高客单端验证：AllCaps Telecom Invoice Audit 提供无集成、仅上传 PDF（最多 3 份合同 + 100 份账单 PDF）、未经批准不联系运营商的一次性 "Proof Audit"（定制报价），验证了纯文档驱动电信审计的可行性。
+   * Socium IT 报告 AI 可将账单处理准确率从人工 70%–80% 提升至 99%+、处理周期从数周压至数小时；争议谈判与最终销户仍由客户本人执行（不代签 LOA，不冒充客户致电）。
+* Gate 3 — Persistence（Structural，通过）:
+   * 只要运营商维持多账号复杂账单结构、短期异议期（如 Lumen 90 天）及自动续约涨价条款（Verizon/Lumen 提前 30 天书面通知、常规 60–90 天解约窗），小微企业因人员流动、迁址和缺乏专职 IT/财务审核产生的幽灵线路与错账就具备结构性持续性。
+* Gate 4 — Capture（通过，待小微付费意愿实验）:
+   * 传统高客单模式采用 50/50 分成（12–60 个月）或首年全部节省额（Backpack），免费经纪商审计则依赖运营商佣金返点。
+   * 本机会的差异化切口在于"中立一次性低价体检包"（$49–$99），面向排斥换运营商销售电话、年支出 $6,000–$55,000 的独立多线/多点 SMB 或其记账员/MSP（B2B2B 分发）。与既有已通过承保的垃圾清运（2026-12-21）、制服/布草（2026-12-24）、收单手续费（2026-12-27）共同构成 SMB 账单中立 AI 体检四件套，具备复用同一账单上传与报告交付基建的协同优势。
+三、最强反证检索（Counter-Evidence）
+* 免费佣金驱动型审计: Peak Connectivity Group 提供免费运营商账单审计，并明确声明由运营商/供应商支付报酬而非客户；部分风险代理商（Auditel、BSG Audit Software）提供按效果分成/无节省不收费的免费分析。反证含义：若客户不介意销售导流或能达到免费分析门槛，一次性付费意愿会被压制。
+* 通用 AI 工具自查替代: 对仅有 1–3 条手机线路的微型个体户，直接把单月 PDF 拖入通用聊天式 AI 即可做粗略核对，无需第三方工具。
+* 实际执行摩擦: AI 不代为致电运营商或签署 LOA，若客户拿到报告后拖延发函或错过 90 天异议期，实际止血价值无法兑现。
+四、未知台账（Unknown Ledger）
+* U1（决策关键未知）: 在年电信支出 $6,000–$55,000 的北美 SMB 中，存在可立即止血幽灵线路或错账的比例有多高，且目标客户是否愿意为 $49–$99 一次性中立审计包付费，而非使用免费经纪商或通用 AI 自查？
+* U2: 北美年支出 $6,000–$55,000 且拥有 5–40 条线路/2–10 个站点的 SMB 精确基数（reachable_volume 为 null）。
+* U3: 主流运营商（Verizon、AT&T、T-Mobile、Lumen、Comcast Business、Spectrum Business）真实脱敏 PDF 的跨格式解析准确率与异常人工复核成本（unit_economics 数值严格置为 null）。
+五、停止原因与假设空间压缩
+* Stop Reason: 四道经济门均已通过，已有同构高客单 AI 审计（AllCaps）与明确排小门槛（P3 单地点 $60,000/年）佐证，且已记录免费佣金型反证；剩余核心不确定性为小微客户实际痛点命中率与付费意愿，需通过 7 天轻量市场测试验证，符合 HYPOTHESIS_READY 停止条件。
+* What became more likely: $6,000–$55,000/年多线/多门店 SMB 确实处于传统电信审计与 TEM 的服务盲区；将其作为 SMB 账单中立 AI 体检矩阵的第四个SKU可复用交付模板与记账员/MSP 渠道。
+* What became less likely: 面向 1–3 条线路微型个体户的独立电信审计产品能形成可持续付费。
+* What did we rule out: 排除采用重代理 LOA 人工谈判或长周期 50/50 分成模式切入小微市场。
+六、Opportunity Hypothesis（机会假设）
+* Hypothesis Statement: 面向北美年电信/无线/VoIP/宽带支出在 $6,000–$55,000 之间（拥有 5–40 条手机线路或 2–10 个办公/门店站点）的独立中小企业及其记账员/MSP，提供"无需集成、无需 LOA、无运营商佣金绑定"的一次性中立 AI 账单体检包（$49–$99）；客户上传 3–6 个月脱敏 PDF 账单与在职员工/门店名单后，自动产出在账线路清单、幽灵线路与错账红旗报告及 90 天内异议退费/销户邮件包。
+* Target Customer & Entry: 独立多点零售、诊所、律所、维修与现场服务商，以及服务上述客户的独立记账员（Bookkeeper）和托管 IT 服务商（MSP）；初期获客入口为 Reddit（r/smallbusiness、r/sysadmin、r/msp、r/Bookkeeping）。
+* Wedge & Differentiation: 切中 P3（单地点 $60,000/年）与 TEM（$500,000/年）之下的服务真空；以中立一次性低价报告对抗 Peak Connectivity 等运营商返点驱动型免费审计，并与垃圾、制服、收单审计形成组合交叉销售。
+* Pricing Hypothesis: 免费上传 1 个月账单获取在账号码清单与零使用红旗摘要；完整 3–6 个月跨月排查 + 60–90 天续约日历 + 异议退费/销户函包收费 $49–$99（一次性）。
+* Critical Unknown: 多线/多门店 SMB 对"$49–$99 中立报告 vs 免费经纪商审计/通用 AI 自查"的真实偏好与幽灵线路发生率。
+* 7-Day Validation Experiment: 用公开脱敏示例电信账单制作 1 份《幽灵线路与 90 天错账自查演示报告》，在小企业/MSP/记账社群发布并收集至少 5 位潜在目标客户关于是否曾多付离职员工/废置门店线路费及付费态度的反馈。
+* Success Signal: 多名多线/多门店 SMB 确认存在未察觉的幽灵线路或错账，明确排斥销售型经纪商并愿付 $49–$99 购买中立报告。
+* Kill Signal: 目标客户普遍仅 1–3 条线路、无显著幽灵线路问题，或明确认为免费经纪商审计与通用 AI 聊天工具已完全满足需求。
+* Key Risks & Guardrails: 提示客户上传前脱敏账号与 PIN 码；不代签 LOA、不冒充客户致电运营商；突出 90 天异议窗口提醒以避免错失退费时效。
