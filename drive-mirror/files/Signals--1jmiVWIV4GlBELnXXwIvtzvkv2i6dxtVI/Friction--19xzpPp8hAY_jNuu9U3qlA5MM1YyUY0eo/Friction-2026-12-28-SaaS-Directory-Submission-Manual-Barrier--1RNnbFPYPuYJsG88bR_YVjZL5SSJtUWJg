@@ -1,0 +1,22 @@
+Signal ID: Friction-2026-12-28-SaaS-Directory-Submission-Manual-Barriers
+Type: Friction
+What Changed: SaaS 与 AI 工具创始人在 Discovery 阶段通过目录提交获取初期曝光与反向链接时，因目录普遍存在的反自动化措施（CAPTCHA、Google OAuth、邮件 OTP、Cloudflare 等），导致纯自动化/Agent 提交失败率高，转而支付人工提交服务或自行耗时处理。近期（2026 年 12 月）有新服务 ListingSaaS 通过纯人工提交模式在 45 天内产生约 $2,022 收入，并在 TrustMRR 上显示累计与近期收入。
+Friction: Discovery / Manual operation — 向 100–200+ 个 SaaS、startup、AI 目录提交产品信息时，表单填写、账号创建、验证与截图证明需人工介入，自动化工具与浏览器 Agent 在大部分高质量目录上受阻。
+Money: SaaS 创始人 / indie hackers 已为目录提交支付费用（典型 $99–$149 一次性，或更高），或自行投入 20+ 小时。关联 labor cost 与 time cost（机会成本），间接影响 organic discovery 速度与有效 CAC。具体损失金额未知，但 workaround 已有明确付费市场。
+Evidence:
+1. Reddit 帖子（2026-12-23）：ListingSaaS 创始人描述从纯 SaaS 转向人工目录提交服务，45 天收入 $2,022；指出 AI 浏览器 Agent 在约 70% 优质目录上因 Cloudflare、Google OAuth、email OTP、captcha 等失败；已完成 15+ 订单后开始构建内部 Chrome 扩展预填，同时保留人工处理登录与 captcha。URL: https://www.reddit.com/r/microsaas/comments/1yr7jei/how_i_went_from_0_in_year_1_to_2022_in_45_days/
+2. ListingSaaS 官网（实时访问）：声称自行提交约 22 小时 / 100 目录（约 13 分钟/目录），服务定价 Launch $99（100 目录）、Full Coverage $149（200 目录），纯人工提交并提供时间戳截图证明与仪表板。URL: https://listingsaas.com/
+3. TrustMRR 页面：ListingSaaS 累计收入 $4,045，最近 30 天约 $1,899，成立于 2026 年 10 月，创始人 Mohammed Evan。URL: https://trustmrr.com/startup/listingsaas
+4. 支持事实（稍早审计）：对大量目录的审查显示约 68.7% 存在至少一项自动化障碍（CAPTCHA ~17%、登录门槛等）；其他比较页面列出多家类似服务价格区间 $29–$499。URL 示例: https://dev.to/blues-2025/we-audited-7352-startup-directories-and-tested-416-submissions-here-is-what-passed-indexability-291j
+Mechanism: 目录为防垃圾与确保质量有意设置反机器人门槛，使脚本与 Agent 无法可靠完成提交。这阻断了低成本自动化钱流，迫使创始人要么支付人工服务费，要么消耗自身时间，从而增加 Discovery 阶段的实际成本。
+Current Workaround: 支付 ListingSaaS 或其他目录提交服务（$99–$149 常见，部分更高）；或完全 DIY；或使用 AI Agent + 人工处理 captcha/登录的混合方式。成本依据：官网与 Reddit 声称的 20–22 小时 / 100 目录，以及实际付费记录。
+Payer: 正在或即将发布产品的 SaaS / AI 工具创始人。依据是他们已实际支付这些服务（TrustMRR 与 Reddit 收入数据），且多家服务并存并持续运营。
+Economic Effect: labor / time（机会成本）；间接影响 conversion（organic 流量获取延迟）与有效 CAC。
+Friction Value: 频率 ≈ 每个新 SaaS/AI 工具发布事件（市场每年数千起，具体数量未知）；单次经济影响 ≈ 20+ 小时或 $100–$200 服务费（依据公开定价与时间估算）；可回收比例未知，但若有更好的混合自动化工具可能部分回收。精确数值未知，不编造。
+Persistence: Structural。依据：反自动化措施是目录的刻意设计，不会在短期内被平台移除；2026 年底仍有服务因无法完全自动化而依赖人工，且 AI Agent 仍报告高失败率。
+Next Question: 实际有多少比例的新 SaaS 发布会进行目录提交？付费服务的月度总市场容量与头部服务的可持续收入是多少？创始人自行提交 vs 外包的比例及满意度？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-28T09:37:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-21 00:00 至 2026-12-28 09:37（Asia/Taipei）。本轮主要使用 Web/Reddit 搜索与页面浏览、产品官网与 TrustMRR；X 搜索未产生本主题强相关近期原始帖。历史 Signal 索引本轮输入为“无”，未进行跨历史去重。

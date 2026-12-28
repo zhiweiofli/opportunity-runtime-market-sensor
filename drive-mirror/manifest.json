@@ -3290,6 +3290,21 @@
       "source_status": "present"
     },
     {
+      "id": "1RNnbFPYPuYJsG88bR_YVjZL5SSJtUWJg",
+      "title": "Friction-2026-12-28-SaaS-Directory-Submission-Manual-Barriers.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-28T01:38:46.699Z",
+      "drive_url": "https://drive.google.com/file/d/1RNnbFPYPuYJsG88bR_YVjZL5SSJtUWJg/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-28-SaaS-Directory-Submission-Manual-Barrier--1RNnbFPYPuYJsG88bR_YVjZL5SSJtUWJg",
+      "sha256": "cd61128d3a0aaa5cd638d48478ee91365eff540eae61d727993633ee7edd684f",
+      "source_status": "present"
+    },
+    {
       "id": "1RbH5ZXDjczcI6oSIpnPtrrLWJT9Z5gOuXjJaHzJSyr0",
       "title": "IBF-20261030-WooCommerce-PHP82-LegacyGatewayCheckoutFailure.md",
       "folder_path": [
@@ -4981,6 +4996,21 @@
       "drive_url": "https://docs.google.com/document/d/1fO3XC59cj6MM-9OkGT_Otv7DDInpcHnGzLYNxnqSGtY/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-UW-20261123-SmallContractor-WorkersCompAuditDispute--1fO3XC59cj6MM-9OkGT_Otv7DDInpcHnGzLYNxnqSGtY.txt",
       "sha256": "90e8c23988514d750e577a3b5b4056b59c1b03c11c598824102ce9e2227615bb",
+      "source_status": "present"
+    },
+    {
+      "id": "1fVMowr_N3x8rQSzh7G_2qNb1i8Tpb1RzVdDluGUjgqE",
+      "title": "Business-20261228-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-28T01:52:16.318Z",
+      "drive_url": "https://docs.google.com/document/d/1fVMowr_N3x8rQSzh7G_2qNb1i8Tpb1RzVdDluGUjgqE/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261228-no-signal.md--1fVMowr_N3x8rQSzh7G_2qNb1i8Tpb1RzVdDluGUjgqE.txt",
+      "sha256": "79e2127afc8798d9ce0cc294de45bd53b8a509b3e12490169e92605e75c150b6",
       "source_status": "present"
     },
     {
@@ -7111,5 +7141,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-27T18:28:59.983077+00:00"
+  "last_changed_at": "2026-12-28T03:34:01.923306+00:00"
 }
