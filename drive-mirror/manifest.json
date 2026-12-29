@@ -3546,6 +3546,20 @@
       "source_status": "present"
     },
     {
+      "id": "1TToQN_5-1Xe6BaeTpFm4Etxf7QvzNpilRPiOyFeGAbo",
+      "title": "IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-29T09:21:03.678Z",
+      "drive_url": "https://docs.google.com/document/d/1TToQN_5-1Xe6BaeTpFm4Etxf7QvzNpilRPiOyFeGAbo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit.--1TToQN_5-1Xe6BaeTpFm4Etxf7QvzNpilRPiOyFeGAbo.txt",
+      "sha256": "0ce99640774e7ad5c056434229c3075504c06aad9b54c6877f0ff1cac5ec5b19",
+      "source_status": "present"
+    },
+    {
       "id": "1TVsaOqhKAjKw_WRB4I_z9ggSr50znuFDT2iJimNC81Y",
       "title": "Business-20261108-no-signal.md",
       "folder_path": [
@@ -5575,6 +5589,20 @@
       "source_status": "present"
     },
     {
+      "id": "1jkZcJvQWnPaziYWn1A6Rqn3hQiNws65gufsV5GPVqWg",
+      "title": "IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit.md",
+      "folder_path": [
+        "Signals"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-29T09:21:03.910Z",
+      "drive_url": "https://docs.google.com/document/d/1jkZcJvQWnPaziYWn1A6Rqn3hQiNws65gufsV5GPVqWg/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAud--1jkZcJvQWnPaziYWn1A6Rqn3hQiNws65gufsV5GPVqWg.txt",
+      "sha256": "8f07a7a7f41070abd79e275aeefa7c0cee933f6298bbd21edbbdd29f1a9414ec",
+      "source_status": "present"
+    },
+    {
       "id": "1jxijl2w4f6nrMkeCXkkYPeSeycXz64TGxw3HElVpLyc",
       "title": "Research-UW-20261125-SmallBusiness-UtilityBillTariffAudit.md",
       "folder_path": [
@@ -7213,5 +7241,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-29T03:38:11.806353+00:00"
+  "last_changed_at": "2026-12-29T09:29:00.800377+00:00"
 }

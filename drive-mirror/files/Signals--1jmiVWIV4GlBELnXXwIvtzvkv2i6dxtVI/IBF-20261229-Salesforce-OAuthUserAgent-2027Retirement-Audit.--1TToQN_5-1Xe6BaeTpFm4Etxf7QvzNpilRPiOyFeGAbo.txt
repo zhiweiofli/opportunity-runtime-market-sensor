@@ -1,0 +1,112 @@
+﻿IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit
+* 信号 ID：IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2026-12-29T17:23:00+08:00
+opportunity_card
+* 具体缺口：Salesforce 官方公告（005461282，2026-12-08）宣布将于 2027-02-20（距今不足 8 周） 彻底停用 OAuth 2.0 User-Agent Flow 与 Hybrid User-Agent Flow（新创建 org 自 Winter '27 已禁用），覆盖 Lightning Experience 与 Salesforce Classic 全版本。到期后无 opt-out 开关（重新勾选 Allow OAuth User-Agent Flows 也无效），所有依赖 OAuth User-Agent、OAuth User-Agent for Hybrid Apps、OAuth User-Agent with ID Token 的旧集成、第三方托管包及使用旧版 Salesforce Mobile SDK（<11.0，或虽 ≥11.0 但手动退回 User-Agent） 的自研移动 App 将直接报 invalid_grant 中断授权；且未认证用户的失败尝试不会写入 Login History，排查盲区明显。虽然 2026-12-22 已开放一次性的 90 天自助延期申请，但仅延缓窗口，不替代迁移至 OAuth 2.0 Web Server Flow + PKCE（或 Mobile SDK 14.0.0）。
+* 价值等级及最强经济锚点：Medium — 强业务中断风险（核心集成/移动端授权在 2027-02-20 直接断连，无 opt-out）与明确的一次性延期缓冲节点（2026-12-22 已开放 90 天自助延期）；因无公开单项目改造报价锚点，故审慎评定为 Medium。
+* 个人适配等级：Good — 极轻量、高标准化的“只读 SOQL 识别 + 托管包/Mobile SDK 清单审计 + PKCE 迁移对照”服务；仅需客户导出 LoginHistory 查询结果与集成清单，无需生产写权限或登录凭据。
+* 我可以为谁交付什么，如何收费：为运行多集成/自定义移动端的中小企业 Salesforce Admin、RevOps 或独立 ISV/托管包维护团队，交付《OAuth User-Agent 退市断连风险只读审计包》（基于官方 SOQL 的活跃应用清单、识别近期未活跃的沉睡集成盲区、标注自研 vs 第三方托管包归属、旧 Mobile SDK <11.0 / 14.0.0 升级清单、沙盒验证步骤与是否触发 90 天自助延期的决策表）。收费假设（待验证，无公开成交价锚点不编金额）：按 Org/集成数量固定收费的只读审计包。
+* 从哪里发现目标客户：Trailblazer Community、r/salesforce、r/SalesforceDeveloper 及 Salesforce 独立顾问/ISV 生态（潜在渠道，非已有客户）。
+* 一个验证动作、产物与时间：1–1.5 小时制作 1 份可复制运行的 Salesforce OAuth User-Agent 退市自查包（含官方 SOQL、沙盒阻断测试清单、未认证请求漏检提醒及 90 天延期开关指引）。
+* 继续条件、放弃条件：若 14 天内 ≥5 位 Salesforce Admin/开发者反馈命中受影响应用（尤其第三方未升级包或旧 Mobile SDK）并需要梳理迁移/延期优先级，则继续；若多数 Org 的 SOQL 命中为空或均已完成迁移，则放弃。
+* 一个关键未知：现有存量旧 Org 中，究竟有多大比例仍存在活跃或沉睡的 OAuth User-Agent 集成/旧 Mobile SDK App，且客户是否愿意为只读排查付费而非自行运行 1 条 SOQL。
+
+
+signal_id: IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Salesforce published official notice 005461282 (2026-12-08) confirming final retirement of OAuth 2.0 User-Agent and Hybrid User-Agent flows on 2027-02-20 with no opt-out after enforcement; self-service 90-day extension opened 2026-12-22; custom Mobile SDK apps below 11.0 must upgrade (14.0.0 recommended).
+money: Unknown public remediation quote; risk anchored in hard 2027-02-20 authorization failure (invalid_grant) across custom integrations, managed packages, and legacy Mobile SDK apps with zero opt-out after enforcement.
+evidence:
+  - id: E1
+    source: https://help.salesforce.com/s/articleView?id=005461282&type=1&language=en_US
+    source_date: 2026-12-08
+    accessed_at: 2026-12-29
+    fact: Final retirement date is 2027-02-20 across Lightning Experience and Salesforce Classic (all editions); affects OAuth User-Agent, OAuth User-Agent for Hybrid Apps, and OAuth User-Agent with ID Token; no opt-out after enforcement; unauthenticated failed attempts are not logged in Login History; self-service 90-day extension opened 2026-12-22; Mobile SDK <11.0 must upgrade (14.0.0 recommended, User-Agent removed in 15.0.0).
+  - id: E2
+    source: https://help.salesforce.com/s/articleView?id=005467485&language=en_US&type=1
+    source_date: 2026-11-23
+    accessed_at: 2026-12-29
+    fact: Adjacent Salesforce auth tightening: Salesforce Authenticator stops new enrollments 2027-03-01 and retires 2027-10-31 (forcing Passkey/TOTP migration with login lockout for unmigrated users), compounding 2027 admin auth-migration load.
+mechanism: Hard Feb 20, 2027 cutoff hits silent/legacy OAuth flows, third-party managed packages, and old Mobile SDK builds while unauthenticated failures stay invisible in Login History, creating an urgent inventory and extension-triage gap (inference).
+persistence: Temporary
+next_question: What share of older Salesforce orgs still carry active or dormant OAuth User-Agent integrations or Mobile SDK <11.0 apps, and will admins pay for external pre-cutoff triage?
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-29T17:23:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: enterprise_saas_oauth_and_identity
+  brand: Salesforce
+  model: OAuth 2.0 User-Agent & Hybrid User-Agent Flows (incl. Mobile SDK <11.0)
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: Flows blocked permanently on 2027-02-20 with invalid_grant error and no opt-out; unauthenticated failures hidden from Login History; legacy Mobile SDK apps require app-store update rollout before cutoff.
+installed_base:
+  estimate: unknown
+  basis: Applies to all pre-Winter '27 Salesforce orgs across all editions; exact count still using retired LoginSubType values is unknown.
+current_solution:
+  description: Run official SOQL against LoginHistory, audit integration docs for dormant apps, test disabling Allow OAuth User-Agent Flows in sandbox, migrate to Web Server Flow + PKCE (or Mobile SDK 14.0.0), or file 90-day self-service extension (available since 2026-12-22).
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: Official guidance and extension tool are free; developer/ISV migration labor pricing is unknown.
+alternative:
+  description: Request 90-day extension to buy time for managed-package vendors or mobile app rollout.
+  estimated_solution_cost: null
+  currency: USD
+  basis: Delays enforcement only; permanent migration still required.
+gap:
+  vendor_support: ending_feb_2027
+  availability: pkce_migration_only
+  competition: unknown
+  basis: Official SOQL catches recent authenticated logins only; dormant apps, unauthenticated errors, and vendor-owned managed packages still require manual tracking and coordination.
+signals:
+  recurrence: recurring_salesforce_auth_tightening
+  urgency: high
+  diy_activity: unknown
+  basis: Stacked 2027 Salesforce auth retirements (OAuth User-Agent Feb 2027 + Salesforce Authenticator Mar/Oct 2027 per E1/E2); community thread volume not yet sampled.
+assessment:
+  installed_base: {value: high_proxy_unknown_exact, basis: "Applies to all editions of Salesforce orgs created before Winter '27 (E1); affected subset unknown."}
+  friction_rate: {value: unknown, basis: "No denominator for orgs using the 3 deprecated LoginSubType values."}
+  failure_cost: {value: medium_to_high, basis: "Hard integration/mobile app login outage with invalid_grant and no opt-out after 2027-02-20 (E1)."}
+  support_gap: {value: medium, basis: "Clear docs and SOQL exist, but dormant apps, unauthenticated logs, and third-party managed package tracking remain manual (E1)."}
+  switching_cost: {value: medium, basis: "Code/config migration to Web Server Flow + PKCE, plus mobile app store release and user adoption lag for Mobile SDK <11.0 (E1)."}
+  vendor_repair_speed: {value: forced_forward_migration, basis: "Only a single 90-day self-service extension is offered; no opt-out post-deadline (E1)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: USD
+  scope: "Read-only triage pack vs broken production integrations / mobile lockout"
+  basis: "No verified currency quotes on either side."
+opportunity_durability:
+  value: low_to_medium_wave
+  basis: "Acute wave peaks Feb 20, 2027 (plus 90-day extensions through May 2027), overlapping Salesforce Authenticator retirement through Oct 31, 2027 (E2)."
+economic_value:
+  level: Medium
+  payer: "SMB/mid-market Salesforce Admins, RevOps leads, or Salesforce consulting partners (hypothesis)"
+  economic_anchor: "Zero-opt-out 2027-02-20 cutoff causing invalid_grant outages across integrations and legacy Mobile SDK apps (E1), compounded by 2027 Authenticator lockout (E2)."
+  capture_mechanism: "Fixed-fee read-only audit pack combining LoginHistory SOQL output, dormant-app checks, managed-package outreach tracker, and 90-day extension decision table (inference)."
+  repeatability: "Standardizable across orgs and extendable to adjacent Salesforce Authenticator Mar/Oct 2027 MFA migration audits."
+  basis: "Very low delivery burden, but free official SOQL/extension docs limit standalone pricing power unless bundled with Mobile SDK/managed-package remediation tracking."
+personal_actionability:
+  fit: Good
+  route: "数据/情报服务：Salesforce OAuth User-Agent 退市断连风险只读审计包"
+  target_customer: "Pre-Winter '27 Salesforce org admins running custom integrations, managed packages, or Mobile SDK <11.0 apps."
+  deliverable: "Read-only triage sheet from client-exported LoginHistory CSV + Connected App list: affected app classification (owned vs vendor), dormant/unauthenticated blind-spot check, Mobile SDK upgrade flags, and 90-day extension checklist."
+  pricing_hypothesis: "按 Org 或集成数固定费只读审计（无公开成交价锚点，暂不编造金额）。"
+  customer_entry: "Trailblazer Community、r/salesforce、r/SalesforceDeveloper 及独立 Salesforce 顾问社群（潜在渠道，非已有客户）。"
+  fit_basis: "Pure CSV/checklist/metadata review with zero org admin login needed; zero production liability."
+  prerequisites: "Client-provided sanitized LoginHistory export and integration inventory; familiarity with E1 OAuth flow distinctions."
+  first_test: "Package a clean 1-page OAuth User-Agent Retirement self-audit kit (SOQL + unauthenticated log blind-spot guide + 90-day extension decision table + Authenticator Mar/Oct 2027 cross-check)."
+  time_budget: "1–1.5 hours"
+  success_signal: ">=5 Salesforce admins or consultants report hitting affected managed packages or legacy Mobile SDK apps and request triage help within 14 days."
+  kill_signal: "Most orgs run the SOQL query and find zero affected apps or trivially update within minutes."
+  key_unknown: "Whether orgs will pay a third party for triage when the official SOQL query and extension tool are free."
+

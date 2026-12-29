@@ -1,0 +1,117 @@
+﻿IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit
+* 信号 ID：IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2026-12-29T17:23:00+08:00
+opportunity_card
+* 具体缺口：Apache 官方公告（2026-02-11）确认 Apache Tomcat 9.0.x 与 Apache Tomcat Native 1.3.x 将于 2027-03-31 结束支持（安全漏洞报告不再核查，且 2027-06-30 后下载链接/镜像/文档将从主站移除）。关键核验发现：KBY News Desk（2026-12-26）曾称新分支 9.1.x 无明确日期与保留范围，但读取 Apache 官方原文确认 9.1.x 将支持至 2030-12-31，且明确了唯一会让存量配置“直接启动失败/断流”的破坏性变更：9.1.x 彻底移除 HTTP/HTTPS/AJP 的 APR/native 连接器，并停止支持 Tomcat Native 1.3.x。使用 APR/native 的旧 Java 应用必须迁移至 NIO（HTTP/AJP）或 NIO+JSSE / NIO+OpenSSL（需升 Native 2.0.x）；而选择直升 Tomcat 10.1/11 的团队则仍需跨越 javax → jakarta 包名迁移门槛。
+* 价值等级及最强经济锚点：Medium — Tomcat 9.0.x 支撑大量存量 Java 8/企业内部 Web 与政务/ERP 中间件，停服后无安全补丁且 2027-06-30 移除下载镜像；但因存在平滑延续至 2030-12-31 的 9.1.x 官方分支（仅移除了 APR/native），真正重痛点集中在“仍依赖 APR/native 或必须直跳 10.1/11”的子集，无公开统一迁移报价，故审慎评定为 Medium。
+* 个人适配等级：Good — 纯只读 server.xml 配置与部署版本静态扫描脚本（检查 Connector protocol、APR/LifecycleListener、tcnative 版本、Java 版本），无需源码或生产权限，交付极轻。
+* 我可以为谁交付什么，如何收费：为仍运行 Tomcat 9.0.x / Native 1.3.x 的中小企业 Java 运维团队、软件外包/ISV 及多客户 MSP，交付《Tomcat 9.0.x → 9.1.x / 10.1 兼容性静态预检包》（解析脱敏 server.xml，自动标记 APR/native HTTP/HTTPS/AJP 阻塞项与 Native 1.3.x 依赖，输出直迁 9.1.x 的最小配置改写建议 vs 跳升 10.1/11 Jakarta 迁移对照）。收费假设（待验证，无金额依据不编价）：按服务器配置批次/环境数固定费用只读体检，或免费脚本引流轻顾问。
+* 从哪里发现目标客户：r/sysadmin、r/java、r/devops、Stack Overflow / Tomcat 邮件列表及仍维护 Java 8 遗留系统的国内技术社区（V2EX、掘金、CSDN）（潜在渠道，非已有客户）。
+* 一个验证动作、产物与时间：1 小时编写 1 个零依赖 Python 只读 server.xml 静态扫描样例（检测 APR/native 连接器、Native 1.3.x 监听器与 SSL 配置项），输出可直接对照 Apache 官方 9.1.x 要求的改造报告。
+* 继续条件、放弃条件：若 14 天内 ≥5 个仍在运行 Tomcat 9.0.x 的团队运行反馈命中 APR/native 或 Native 1.3.x（或不确定能否安全过渡到 9.1.x），则继续；若绝大多数存量环境均早已使用默认 NIO 且对 9.1.x 升级无任何阻碍，则放弃。
+* 一个关键未知：当前仍在生产的 Tomcat 9.0.x 服务器中，究竟有多大比例仍实际启用了 APR/native 连接器或 Tomcat Native 1.3.x。
+
+
+signal_id: IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Apache Tomcat 9.0.x and Tomcat Native 1.3.x reach official end of support on 2027-03-31 (downloads/docs removed from main site after 2027-06-30); official EOS notice confirms a new 9.1.x branch supported through 2030-12-31, but drops APR/native HTTP/HTTPS/AJP connectors and Tomcat Native 1.3.x.
+money: Unknown public migration quote; risk anchored in post-2027-03-31 unpatched CVEs, removal of download links/mirrors after 2027-06-30, and startup/TLS breakage for APR/native and Native 1.3.x configs moving to 9.1.x (or javax→jakarta rewrite moving to 10.1/11).
+evidence:
+  - id: E1
+    source: https://tomcat.apache.org/tomcat-9.0.x-eos.html
+    source_date: 2026-02-11
+    accessed_at: 2026-12-29
+    fact: Tomcat 9.0.x EOS is 2027-03-31 (download/doc links removed after 2027-06-30, archived only); new 9.1.x branch runs through 2030-12-31 with minimal changes except APR/native connectors (HTTP, HTTPS, AJP) are removed and Tomcat Native 1.3.x is dropped (2.0.x continues).
+  - id: E2
+    source: https://tomcat.apache.org/tomcat-native-1.3.x-eos.html
+    source_date: 2026-02-11
+    accessed_at: 2026-12-29
+    fact: Apache Tomcat Native 1.3.x independently ends support on 2027-03-31 (download pages/docs removed after 2027-06-30); no security vulnerability checks after EOS.
+  - id: E3
+    source: https://www.kbytechnologies.com/news-platforms/node-js-22-tomcat-9-ruby-3-3-kubernetes-1-35-php-8-3-mongodb-7-support-ends-2027
+    source_date: 2026-12-26
+    accessed_at: 2026-12-29
+    fact: Secondary roundup flags 2027-03-31 deadline alongside Node.js 22, Ruby 3.3, MongoDB 7.0, Kubernetes 1.35-1.37, and PHP 8.3 (note: KBY inaccurately stated 9.1.x had no dates or scope; corrected via E1 primary notice).
+mechanism: Teams running legacy Java 8/Tomcat 9.0.x estates face confusion between 9.1.x continuity and 10.1/11 Jakarta EE migration, while APR/native HTTP/HTTPS/AJP and Native 1.3.x configs break on 9.1.x (inference).
+persistence: Structural
+next_question: What percentage of remaining production Tomcat 9.0.x installs still rely on APR/native connectors or Tomcat Native 1.3.x versus already running pure NIO?
+task_version: installed-base-friction@0.2
+generated_at: '2026-12-29T17:23:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: java_application_server_middleware
+  brand: Apache Software Foundation
+  model: Apache Tomcat 9.0.x & Tomcat Native 1.3.x
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: EOS 2027-03-31 (links removed 2027-06-30); 9.1.x removes APR/native connectors (HTTP/HTTPS/AJP) and drops Tomcat Native 1.3.x; Tomcat 10.1/11 require Jakarta EE migration.
+installed_base:
+  estimate: unknown
+  basis: Widely deployed Java 8+ servlet container across enterprise/ISV/legacy web apps; exact active 9.0.x and APR/native subset unknown.
+current_solution:
+  description: Migrate APR/native connectors to NIO (or NIO+JSSE / NIO+OpenSSL with Native 2.0.x) and move to 9.1.x (supported to 2030-12-31), or migrate WARs to Tomcat 10.1/11 via Tomcat Migration Tool for Jakarta EE.
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: Open-source software (free); commercial support (e.g. Red Hat/TuxCare/HeroDevs) and migration consulting pricing unverified here.
+alternative:
+  description: Pin archived 9.0.x releases (unsupported, no CVE checks after 2027-03-31).
+  estimated_solution_cost: null
+  currency: USD
+  basis: Security/audit exposure unquantified.
+gap:
+  vendor_support: ending_mar_2027
+  availability: transition_to_9_1_x_or_10_1_plus
+  competition: unknown
+  basis: Secondary commentary (E3) already shows confusion over 9.1.x dates/scope; automated server.xml scanning for APR/native/1.3.x blockers is lightweight and vendor-neutral.
+signals:
+  recurrence: recurring_eol_cycle
+  urgency: high
+  diy_activity: unknown
+  basis: Official EOS notice posted 2026-02-11 (E1/E2); direct forum thread sampling for 9.1.x migrations pending.
+assessment:
+  installed_base: {value: high_proxy_unknown_exact, basis: "Major Java servlet container; exact active 9.0.x count unknown."}
+  friction_rate: {value: unknown, basis: "No denominator for APR/native usage among Tomcat 9.0.x fleets."}
+  failure_cost: {value: medium, basis: "Unpatched CVEs post-2027-03-31, broken download/CI pipelines after 2027-06-30, and startup failure for APR/native configs on 9.1.x (E1/E2)."}
+  support_gap: {value: low_to_medium, basis: "Official 9.1.x extends runway to 2030-12-31 (E1), narrowing true breakage mainly to APR/native & Native 1.3.x users."}
+  switching_cost: {value: low_to_medium, basis: "NIO+JSSE move for 9.1.x is relatively light compared to Jakarta EE migration for 10.1/11 (E1)."}
+  vendor_repair_speed: {value: active_with_9_1_branch, basis: "9.1.x branch announced specifically to extend Servlet 4/Java 8 runway through 2030-12-31 (E1)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: USD
+  scope: "Static server.xml scan vs rushed Jakarta EE rewrite or unpatched exposure"
+  basis: "No verified currency figures on either side."
+opportunity_durability:
+  value: low_to_medium_wave
+  basis: "Acute wave runs through March–June 2027, softened by 9.1.x runway through 2030-12-31."
+economic_value:
+  level: Medium
+  payer: "Enterprise Java ops teams, ISVs shipping embedded Tomcat 9, or MSPs managing legacy apps (hypothesis)"
+  economic_anchor: "Official 2027-03-31 EOS / 2027-06-30 download removal and mandatory APR/native + Native 1.3.x drop in 9.1.x (E1/E2)."
+  capture_mechanism: "Fixed-fee fleet-wide static server.xml audit + connector diff pack distinguishing light 9.1.x moves from heavy Jakarta EE moves (inference)."
+  repeatability: "Very high standardization via static XML parsing across multi-server Tomcat fleets."
+  basis: "Clear low-cost delivery, but official 9.1.x extension to 2030-12-31 softens panic and limits standalone fee size."
+personal_actionability:
+  fit: Good
+  route: "数据/情报服务：Tomcat 9.0.x→9.1.x/10.1 静态 server.xml 兼容性预检包"
+  target_customer: "SMB/mid-market Java ops teams and ISVs maintaining Tomcat 9.0.x / Native 1.3.x deployments."
+  deliverable: "Static Python scan report over sanitized server.xml files flagging APR/native HTTP/HTTPS/AJP connectors, Tomcat Native 1.3.x listeners, and recommended NIO replacement snippets."
+  pricing_hypothesis: "按环境/配置批次固定费只读预检（无公开成交价锚点，暂不编造金额）。"
+  customer_entry: "r/sysadmin、r/java、r/devops、V2EX/掘金/CSDN Java 运维社区（潜在渠道，非已有客户）。"
+  fit_basis: "Pure static XML parsing; zero credentials, zero JAR source access, zero production liability."
+  prerequisites: "Client-provided sanitized server.xml files; accurate mapping of E1/E2 connector directives."
+  first_test: "Write a 60-line Python read-only checker for Tomcat server.xml flagging AprLifecycleListener, APR protocol strings, and Native 1.3.x configs."
+  time_budget: "1 hour"
+  success_signal: ">=5 Tomcat 9 ops/ISV engineers run the checker and report hitting APR/native or Native 1.3.x blockers within 14 days."
+  kill_signal: "Majority of Tomcat 9.0.x environments already run default NIO and treat 9.1.x as a trivial point upgrade."
+  key_unknown: "Actual prevalence of APR/native and Tomcat Native 1.3.x among remaining Tomcat 9.0.x production fleets."
+
