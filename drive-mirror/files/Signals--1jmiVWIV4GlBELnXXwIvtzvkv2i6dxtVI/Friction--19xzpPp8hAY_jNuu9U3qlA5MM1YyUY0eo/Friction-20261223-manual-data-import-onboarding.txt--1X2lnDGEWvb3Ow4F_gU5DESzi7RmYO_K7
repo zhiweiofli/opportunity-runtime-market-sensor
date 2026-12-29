@@ -1,0 +1,26 @@
+Signal ID: Friction-20261223-manual-data-import-onboarding
+Type: Friction
+What Changed: 在低价 SaaS 订阅中，新付费用户的数据导入仍需创始人/操作者手动处理（格式化、清洗、导入），导致交付成本高于订阅收入；该模式在 2026-12-23 的公开讨论中被明确指出，且长期存在于依赖客户历史数据的产品中。
+Friction: Onboarding / Migration / Setup — 客户数据导入与格式对齐环节受阻，无法自助完成，需人工介入。
+Money: SaaS 操作者（创始人/小型团队）已向订阅用户收费（低价月费），但仍需为每位新用户投入约 1 小时手动数据导入；关联 labor cost 与潜在 revenue loss（若成本超过 ARPU 则亏损交付）。具体 ARPU 与用户数未知。
+Evidence:
+1. X 帖文（@kerimg1337，2026-12-23 03:27 GMT / 11:27 HKT）：“Is your cheap SaaS subscription costing more to deliver than you realize? If every new subscriber needs an hour with the founder to import their data, the onboarding process may be the real problem.” https://x.com/kerimg1337/status/2135577935197429991
+2. 支持事实：多篇 2026 年文章记录 SaaS 客户数据 onboarding 为常见瓶颈。例如 FileFeed 指出手动数据 onboarding 需工程师自定义脚本、CS 团队邮件往返，延迟激活；Zywave 案例通过自动化将先前 20 步手动流程的后期步骤自动化，释放最多 1/3 工程师时间并缩短 onboarding 至少 20%（CloverDX 案例研究，2026 更新）。
+3. Ingestro 文章量化示例：中等数据集手动处理约 24 工作小时/客户，年 180 客户累计 4320 小时，按 €30/小时估算约 €130,000 成本。
+（以上为可访问公开讨论与案例，非单点转载。）
+Mechanism: 客户数据来源格式不统一（Excel 变体、旧系统导出、缺失 API），导入前需清洗/映射；产品未提供足够自助模板或验证工具时，每笔新订阅都转化为操作者时间投入。推断：低价订阅的单位经济在手动步骤下被侵蚀，限制增长（无法并行处理更多用户）。
+Current Workaround: 创始人亲自或团队手动清洗/导入数据；提供样本模板减少重复问题（帖文建议）。成本：每用户约 1 小时创始人时间（帖文原话），或工程/CS 多天介入（支持文章）。依据为当事人描述与行业案例。
+Payer: 小型 SaaS 创始人/操作者本身（用时间支付）；或愿意为自动化数据导入工具付费的 SaaS 团队（市场上已有 FileFeed、Ingestro、CloverDX 等解决方案，表明存在付费意愿）。依据：帖文直接指出成本问题，行业工具存在并宣传 ROI。
+Economic Effect: labor / cost（时间成本）；潜在 revenue（若交付成本 > 订阅收入则净亏损）或 churn（激活延迟导致早期流失）。
+Friction Value: 频率 = 每新付费用户 1 次；单次经济影响 ≈ 1 小时高价值时间（创始人机会成本，未知精确时薪，但可与订阅收入对比）；可回收比例 = 中高（通过模板、验证工具、自助导入可大幅减少，行业案例显示 20-90% 时间缩减）。未知精确频率与回收率，不编造数值。
+Persistence: Structural（客户数据来源持续多样化，非平台单点可解；需产品侧自助能力，而非临时 bug）。
+Next Question: 有多少低价 SaaS 实际测量了每用户数据导入时间 vs ARPU？哪些垂直（CRM、会计、HR）最严重，且用户愿为“一键导入”付更高价？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-29T09:37:00+08:00
+Role Spec Status: reviewed
+
+---
+
+观察窗口：2026-12-22 00:00 至 2026-12-29 09:37 Asia/Taipei（本轮可核实资料截止）。首次试跑，无历史 Signal 索引。
+无法访问或未充分覆盖的平台：私有 Slack/Discord 社区、完整 GitHub Issues 深度扫描、部分付费支持论坛。公开 X、Web、Reddit 已检索。
+本输出为完整正文，待人工保存至指定 Drive 目录。

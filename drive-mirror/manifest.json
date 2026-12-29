@@ -2804,6 +2804,21 @@
       "source_status": "present"
     },
     {
+      "id": "1MNiCUhUS4kdCFYOwPgAigxAU3Y9YEySb2ZnB9wRNTK4",
+      "title": "Business-20261229-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-29T01:29:51.751Z",
+      "drive_url": "https://docs.google.com/document/d/1MNiCUhUS4kdCFYOwPgAigxAU3Y9YEySb2ZnB9wRNTK4/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261229-no-signal.md--1MNiCUhUS4kdCFYOwPgAigxAU3Y9YEySb2ZnB9wRNTK4.txt",
+      "sha256": "ee218d2a94f8b1ce035dcee398a1fe8d1ae3e4045644a702064df07ceebd1807",
+      "source_status": "present"
+    },
+    {
       "id": "1MPiN6DUidJPL66arbVEc0MLcAvb5Eqk7mg4_Im9jBBQ",
       "title": "IBF-20261222-Veeam-VBR12-2027EOS-UpgradeAudit.md",
       "folder_path": [
@@ -4139,6 +4154,21 @@
       "drive_url": "https://docs.google.com/document/d/1Wy872AA5gsdsUH-SnqI_FZIC4iF59WLJWDpTHRWzjZg/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/UW-20261127-Solo401k-Form5500EZPenaltyRelief.md--1Wy872AA5gsdsUH-SnqI_FZIC4iF59WLJWDpTHRWzjZg.txt",
       "sha256": "642814e0b4c3c01044520370d153ba9e5fdb12067010332ec4115aa5dc922426",
+      "source_status": "present"
+    },
+    {
+      "id": "1X2lnDGEWvb3Ow4F_gU5DESzi7RmYO_K7",
+      "title": "Friction-20261223-manual-data-import-onboarding.txt",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-29T01:38:03.437Z",
+      "drive_url": "https://drive.google.com/file/d/1X2lnDGEWvb3Ow4F_gU5DESzi7RmYO_K7/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-20261223-manual-data-import-onboarding.txt--1X2lnDGEWvb3Ow4F_gU5DESzi7RmYO_K7",
+      "sha256": "77c3818471c91188ddcbf27a894384549256a2f18f4de3d123dff01e693bd44c",
       "source_status": "present"
     },
     {
@@ -7183,5 +7213,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-28T12:34:03.035675+00:00"
+  "last_changed_at": "2026-12-29T03:38:11.806353+00:00"
 }
