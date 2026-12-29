@@ -1,0 +1,31 @@
+﻿IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit 承保报告
+* Source Signal IDs: IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit
+* Source Signal References: IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit + 2026-12-29T17:23:00+08:00 + installed-base-friction@0.2，源文件：IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit.md（modifiedTime: 2026-12-29T09:21:03.910Z）
+* Research Level: R2 — Economic Underwriting（含反证检索与未知台账）
+* Stage Result: KILL
+* Final Status: KILL（官方 9.1.x 延续至 2030-12-31 且普通用户等同小版本升级；APR/native 静态检测过于简单，企业长尾补丁市场已被 HeroDevs/OSSeva 等重型安全厂商占据）
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-29T17:55:56+08:00
+* Role Spec Status: reviewed
+一、Unknown Ledger（未知台账）
+* Known: Apache Tomcat 9.0.x 与 Tomcat Native 1.3.x 将于 2027-03-31 停止上游支持（2027-06-30 后从主站移除下载与文档链接）。但 Apache 官方同步推出了延续至 2030-12-31 的 9.1.x 分支，仅移除了 APR/native（HTTP/HTTPS/AJP）连接器与 Native 1.3.x。2026 年 1 月至 11 月中旬，Apache 在 Tomcat 9.0.x 修复了 66 个 CVE（2025 年全年仅 18 个，HeroDevs 2026-11-24）。
+* Unknown: 存量生产环境 Tomcat 9.0.x 服务器中仍实际启用 APR/native 连接器或 Tomcat Native 1.3.x 的精确占比，以及独立预检脚本的付费意愿（输入标注无公开报价）。
+* Decision-Critical Unknown: 对于仍运行 Tomcat 9.0.x 的运维团队，是否愿意向外部小团队付费购买纯 server.xml 静态检查报告？（因 9.1.x 延续免费支持至 2030-12-31，且检测 APR/native 只需一条简单 grep/正则表达式，付费意愿极弱。）
+二、Gate Checks（四道门核验）
+* Money: 通过（PASS，合规与漏洞风险真实存在） — 2026 年 Tomcat 9.0.x 修复 CVE 激增至 66 个（含高危认证/安全约束/HTTP2/WebSocket 漏洞），确实催生了商业延保付费需求（HeroDevs Never-Ending Support、OSSeva 扩展支持）。
+* Mechanism: 未通过（FAIL — Trivial Check & Narrow Subset） — 非 APR/native 用户的 9.0 → 9.1 升级被描述为"等同常规小版本升级（equivalent to a normal point release）"（HeroDevs）；而检查 server.xml 中是否包含 AprLifecycleListener 或 APR protocol 属性属于零门槛的命令行/脚本自查（数秒内即可完成），不构成有壁垒的服务机制。
+* Persistence: 未通过（FAIL — Softened Wave） — 9.1.x 免费上游分支直接将 Java EE/Servlet 4 生命周期拉长至 2030-12-31，大幅消解了短期强制重写压力。
+* Capture: 未通过（FAIL — Bimodal Market） — 市场呈两极分化：能升级到 9.1.x 的绝大多数团队可直接用免费脚本/grep 自查完成；受强合规约束或无法在 2027-03-31 前完成认证变更的受监管企业，需要的是签名补丁构建与 SLA（如 HeroDevs NES、OSSeva 48 小时 Critical / 7 天 High 补丁与离线仓支持），属于重安全工程与企业级 SLA 业务，不符合轻资产小团队约束。
+三、Evidence 与 Counter Evidence
+* Supporting Evidence:
+   * Apache 官方 9.0.x / Native 1.3.x EOS 公告（2026-02-11，原信号 E1/E2）：明确 2027-03-31 停服与 2027-06-30 移除下载链接，9.1.x 移除 APR/native 连接器并放弃 Native 1.3.x。
+   * HeroDevs（2026-11-24）：核实 2026 年至 11 月中旬已修复 66 个 CVE（2025 年全年仅 18 个），证实安全紧迫性真实。
+* Counter Evidence（最强反证）:
+   * HeroDevs（2026-11-24）明确指出 9.1.x 免费维护至 2030-12-31，对非 APR/native 部署而言"equivalent to a normal point release"；真正无法升级的受监管团队则直接采购 HeroDevs Never-Ending Support 等商用延保。
+   * OSSeva Tomcat EOL 页面（2026-12-14）证实商业延保玩家已成熟提供签名构建、气隙离线部署、Critical 48 小时 / High 7 天补丁 SLA，小团队无能力也不宜切入重安全维保市场。
+四、停止原因与假设空间压缩
+* Stop Reason: 9.1.x 延续至 2030-12-31 显著压缩了恐慌盘，静态 server.xml 扫描价值过薄（无付费壁垒），而真正的付费池（签名补丁延保）属于重安全工程赛道，Gate 2/3/4 均未通过，裁定 KILL。
+* Resume Condition: 不适用（已判定 KILL）。
+* What became more likely: 大多数 Tomcat 9.0.x 运维团队会直接用免费命令排查 APR/native 并平滑升级至 9.1.x。
+* What became less likely: 独立第三方能仅靠一份 Python server.xml 静态扫描报告收取可观费用。
+* What did we rule out: 排除在开源中间件"小版本分支平移 + 重型延保厂商已就位"的 EOS 窗口上做轻量静态预检工具。

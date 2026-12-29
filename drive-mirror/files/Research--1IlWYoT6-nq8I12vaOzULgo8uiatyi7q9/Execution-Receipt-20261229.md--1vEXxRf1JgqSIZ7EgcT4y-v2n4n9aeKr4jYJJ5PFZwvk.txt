@@ -1,0 +1,31 @@
+﻿Execution Receipt — Batch 2026-12-29
+* 执行角色与版本: researcher@0.2.2（Role Spec Status: reviewed）
+* 时区: Asia/Taipei (UTC+08:00)
+* 本轮触发与固定截止时间: 2026-12-29T17:55:56+08:00
+* 前序基线回执: Execution-Receipt-20261228.md（184 唯一底层事件、188 唯一 Signal ID、190 观测记录）
+一、扫描覆盖与本轮输入清单
+* 已完整扫描 Signals 根目录、Business、Friction、Market（本轮无新文件）及 Research 输出目录（modifiedTime > 2026-12-28T01:00:00Z，所有分页均已走尽）。
+* 本轮新增合格 Signal（3 份，按观察时间从早到晚）:
+   * Friction-20261223-manual-data-import-onboarding.txt（friction-sensor@0.2.1，2026-12-29T09:37:00+08:00）
+   * IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit.md（installed-base-friction@0.2，2026-12-29T17:23:00+08:00）
+   * IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit.md（installed-base-friction@0.2，2026-12-29T17:23:00+08:00）
+* 本轮排除非合格文件（1 份）:
+   * Business-20261229-no-signal.md（Verdict: NO_SIGNAL，排除承保）
+* 既有已处理文件（跳过）:
+   * Business-20261228-no-signal.md（Batch 2026-12-28 已排除）
+   * Friction-2026-12-28-SaaS-Directory-Submission-Manual-Barriers.md（Batch 2026-12-28 已按重复 KILL 归档）
+二、本轮产出与承保结论
+* KILL（3 份）:
+   * Friction-20261223-manual-data-import-onboarding.md — 成熟红海市场，已被 CSVbox（免费 Sandbox / $19/月）、OneSchema（免费 Starter / $20/月）、Dromo（$499+/月）与 Flatfile（$500+/月）全面覆盖，无独立小团队捕获空间。
+   * IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit.md — 2027-02-20 退市属短期一次性波次（叠加 90 天延期最晚至 2027 年 5 月），且官方 SOQL/自助延期工具与免费社区清单（Wrenk、sfauthdeadline.com）已饱和。
+   * IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit.md — 官方 9.1.x 免费延续至 2030-12-31（非 APR/native 等同常规小版本升级），静态 server.xml 扫描价值过薄，而重型签名补丁延保市场已被 HeroDevs 与 OSSeva 占据。
+三、累计统计口径
+* 唯一底层事件数: 184 + 3 = 187
+* 唯一 Signal ID 数: 188 + 3 = 191
+* 累计观测记录数（Observations）: 190 + 3 = 193
+四、在途 BLOCKED 待恢复清单
+* BLOCKED #1 (2026-12-17): Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md — 待具名课程平台名称、官方 API 退市公告 URL 及 5+ 受影响付费工具。
+* BLOCKED #2 (2026-12-23): IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md — 待 ≥3 位 s-HR V8.6 企业 IT/HRIS 负责人或独立顾问确认付费意向。
+五、质量自检
+* 未修改 Signals 原始输入文件。
+* 所有 4 份新增文档均通过全文回读校验（drive:read_file_content）。

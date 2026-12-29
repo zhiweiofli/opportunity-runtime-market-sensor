@@ -1,0 +1,31 @@
+﻿IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit 承保报告
+* Source Signal IDs: IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit
+* Source Signal References: IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit + 2026-12-29T17:23:00+08:00 + installed-base-friction@0.2，源文件：IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit.md（modifiedTime: 2026-12-29T09:21:03.678Z）
+* Research Level: R2 — Economic Underwriting（含反证检索与未知台账）
+* Stage Result: KILL
+* Final Status: KILL（短期一次性退市波次，且官方 SOQL/延期工具与免费社区清单已高度覆盖，缺乏独立付费捕获力）
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-29T17:55:56+08:00
+* Role Spec Status: reviewed
+一、Unknown Ledger（未知台账）
+* Known: Salesforce 官方公告 005461282（2026-12-08）确认 OAuth 2.0 User-Agent Flow 与 Hybrid User-Agent Flow 将于 2027-02-20 正式停用（到期无 opt-out，重开 Allow OAuth User-Agent Flows 无效），2026-12-22 已开放一次性 90 天自助延期工具，且未认证用户的失败尝试不写入 LoginHistory。同日还将停用 OAuth 2.0 Username-Password Flow（Selva Nakayama 2026-12-17 汇总）。
+* Unknown: 存量旧 Org 中仍存在活跃或沉睡 OAuth User-Agent 集成及旧版 Mobile SDK（低于 11.0）的精确占比，以及独立排查审计的公开成交价锚点（输入标注无公开报价）。
+* Decision-Critical Unknown: 在官方 SOQL、Release Update 自助延期工具及多份免费社区自查指南已公开可用的情况下，独立只读清单包是否仍具备足够高的独立付费意愿？（经评估不足以支撑独立小团队产品。）
+二、Gate Checks（四道门核验）
+* Money: 通过（PASS，风险锚定但无公开成交价） — 2027-02-20 到期即触发 invalid_grant 授权中断且无 opt-out，叠合同日 Username-Password 退市与后续 Authenticator 退市（005467485），确属刚性生产中断风险；但未见第三方"只读审计包"的独立付费成交锚点。
+* Mechanism: 通过（PASS） — 官方 LoginHistory SOQL 仅能覆盖近期已认证登录，存在沉睡应用与未认证失败盲区，且第三方托管包与旧 Mobile SDK 仍需人工梳理清单。
+* Persistence: 未通过（FAIL — Temporary Wave） — 该退市冲击高度集中于 2027-02-20 前后 8 周（叠加 90 天自助延期最晚至 2027 年 5 月），属典型一次性短期波次（输入自身亦标为 Temporary），缺乏长期复购与持续经营基础。
+* Capture: 未通过（FAIL — Free Official & Community Substitutes） — Salesforce 官方已免费提供 LoginHistory SOQL、沙盒禁用开关测试指引及 Release Update 自助 90 天延期工具；外部社区也已发布完整的免费排查步骤、错误码对照表与迁移清单（Wrenk 2026-12-23 指南、sfauthdeadline.com）。独立第三方仅售卖"只读清单/审计包"难以定价，更适合作为既有 Salesforce 咨询顾问的免费获客饵料，而非独立轻资产业务。
+三、Evidence 与 Counter Evidence
+* Supporting Evidence:
+   * Salesforce Help 005461282（2026-12-08）：确认 2027-02-20 最终停用、到期无 opt-out、未认证失败不记录 LoginHistory、2026-12-22 开放 90 天自助延期。
+   * note / Selva Nakayama（2026-12-17）：确认同日（2027-02-20）还将停用 OAuth 2.0 Username-Password Flow，放大 2027 Q1 Admin 迁移压力。
+* Counter Evidence（最强反证）:
+   * Wrenk（2026-12-23）与 sfauthdeadline.com 已免费完整公开官方 SOQL 查询、错误码对照表（User-Agent Flow Disabled）、沙盒禁用测试流程、未认证请求漏检提醒与 90 天自助延期步骤，彻底压缩了"信息整理型只读审计包"的收费空间。
+   * 与过往已通过的 Salesforce-LegacyAPIRetirement-410GoneAudit（需 EventLogFile 分析与反向代理部署，具备持续 API 生命周期价值）相比，本信号周期更短（仅 8 周高峰）且官方自助工具更完备。
+四、停止原因与假设空间压缩
+* Stop Reason: Gate 3（Persistence 为 Temporary 短期波次）与 Gate 4（官方免费工具与社区免费清单已饱和）均未通过，裁定 KILL。
+* Resume Condition: 不适用（已判定 KILL）。
+* What became more likely: Salesforce Admin 将直接运行官方 SOQL、参照免费指南并在必要时启用 90 天自助延期工具完成排查。
+* What became less likely: 独立小团队仅靠封装"OAuth User-Agent 退市只读审计表"即可实现可观独立营收。
+* What did we rule out: 排除在无底层修复/代理工具支撑、仅做一次性清单整理的短期认证退市波次上独立立项。

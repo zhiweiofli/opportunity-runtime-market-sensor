@@ -604,6 +604,20 @@
       "source_status": "present"
     },
     {
+      "id": "13QKgUq0UoriO8MPJaH16nCgEGJeW9GJgNdpXzSRsNGw",
+      "title": "IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-29T09:59:01.610Z",
+      "drive_url": "https://docs.google.com/document/d/13QKgUq0UoriO8MPJaH16nCgEGJeW9GJgNdpXzSRsNGw/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAud--13QKgUq0UoriO8MPJaH16nCgEGJeW9GJgNdpXzSRsNGw.txt",
+      "sha256": "5a80dbe24674f77f8fa0f6f27a37a77f37abd0ff1caefb7039b4ba8cd9e3fabc",
+      "source_status": "present"
+    },
+    {
       "id": "13ZnS5PqPUKW6Jic9ISu8RUr7qeK5SrEKsZ2Dnsao1I8",
       "title": "IBF-20261023-M365-ExchangeOnline-EWSRetirement.md",
       "folder_path": [
@@ -1673,6 +1687,20 @@
       "drive_url": "https://docs.google.com/document/d/1C_hVRFCpdl9oE78af69yCsIshjGaOSKwwqU-pQTgoBs/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261225-no-signal.md--1C_hVRFCpdl9oE78af69yCsIshjGaOSKwwqU-pQTgoBs.txt",
       "sha256": "c6cf3b021368db58d1f440b81a2e8e99bc0f5bb00705879067747f03152e7aa7",
+      "source_status": "present"
+    },
+    {
+      "id": "1CdgVxbXi3IQVkjGLgS-YaspJHKdpWkvhpmW9rA5V-oI",
+      "title": "IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-29T09:57:40.604Z",
+      "drive_url": "https://docs.google.com/document/d/1CdgVxbXi3IQVkjGLgS-YaspJHKdpWkvhpmW9rA5V-oI/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit.--1CdgVxbXi3IQVkjGLgS-YaspJHKdpWkvhpmW9rA5V-oI.txt",
+      "sha256": "6bb0192a3e5bb75c89fb3ba2c3088d3c40da22cf21e29c39c00d3f5384fe671b",
       "source_status": "present"
     },
     {
@@ -5984,6 +6012,20 @@
       "source_status": "present"
     },
     {
+      "id": "1nhcnuZKoMc5itjcsIHKrHTvvAUjW0wGpuW92Jhz0M7I",
+      "title": "Friction-20261223-manual-data-import-onboarding.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-29T09:57:23.590Z",
+      "drive_url": "https://docs.google.com/document/d/1nhcnuZKoMc5itjcsIHKrHTvvAUjW0wGpuW92Jhz0M7I/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-20261223-manual-data-import-onboarding.md--1nhcnuZKoMc5itjcsIHKrHTvvAUjW0wGpuW92Jhz0M7I.txt",
+      "sha256": "db70ff850e3ff52d878bb5a566deb845136c6ca2b2ed79ed047b1e0752636886",
+      "source_status": "present"
+    },
+    {
       "id": "1oE9bNIZFRxRmHBYX4X3fF2_M_mqg3OaN",
       "title": "Friction-2026-11-27-Accounting-API-Idempotency-Gaps.md",
       "folder_path": [
@@ -6712,6 +6754,20 @@
       "source_status": "present"
     },
     {
+      "id": "1vEXxRf1JgqSIZ7EgcT4y-v2n4n9aeKr4jYJJ5PFZwvk",
+      "title": "Execution-Receipt-20261229.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-29T09:58:37.973Z",
+      "drive_url": "https://docs.google.com/document/d/1vEXxRf1JgqSIZ7EgcT4y-v2n4n9aeKr4jYJJ5PFZwvk/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261229.md--1vEXxRf1JgqSIZ7EgcT4y-v2n4n9aeKr4jYJJ5PFZwvk.txt",
+      "sha256": "fb24d3d25d4f37e42d2f967c9c56658475e7abef275b176e0d6c8532eb9be4b7",
+      "source_status": "present"
+    },
+    {
       "id": "1vKULSa8ZTpaFbkT3fttZp6Q1yEMCSCSFXNIRR8_z-oc",
       "title": "Research-Friction-2026-11-18-LemonSqueezy-ForcedMigration.md",
       "folder_path": [
@@ -7241,5 +7297,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-29T09:29:00.800377+00:00"
+  "last_changed_at": "2026-12-29T12:33:45.353365+00:00"
 }
