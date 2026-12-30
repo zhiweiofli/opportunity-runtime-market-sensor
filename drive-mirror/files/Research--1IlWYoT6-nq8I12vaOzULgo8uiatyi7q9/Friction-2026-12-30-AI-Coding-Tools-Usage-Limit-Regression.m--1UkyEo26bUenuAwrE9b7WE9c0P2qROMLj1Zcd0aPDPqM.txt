@@ -1,0 +1,32 @@
+﻿Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression 承保报告
+* Source Signal IDs: Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression
+* Source Signal References: Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression + 2026-12-30T10:00:00+08:00 + friction-sensor@0.2.1，源文件：Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression.md（modifiedTime: 2026-12-30T01:38:26.213Z）
+* Research Level: R2 — Economic Underwriting（含历史关联核验与反证检索）
+* Stage Result: KILL
+* Final Status: KILL（平台内部配额/计费与 UI Bug 管控范畴，第三方无合规介入层；相邻的用量监控层已被多款免费开源工具占据）
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-30T17:32:03+08:00
+* Role Spec Status: reviewed
+一、Unknown Ledger（未知台账）
+* Known: 2026 年 12 月下旬 ChatGPT Plus/Pro + Codex 与 Claude Max/Ultra + Claude Code 付费用户（$20–$200/月）密集报告共享额度骤耗、重置异常与锁死（GitHub issues #70128、#69500、#111743）。这与库内两份既有 KILL 记录同属平台内部配额与 ToS 边界问题：Friction-2026-12-21-ChatGPT-Business-Usage-Limits-Forced-Manual.md（KILL）及 Research-Friction-20261021-ClaudeCode-SubscriptionAuthHeadless.md（KILL）。
+* Unknown: 定期触发周额度上限的付费 AI 编程用户比例，以及由此产生的额外 API 充值均值。
+* Decision-Critical Unknown: 在平台严禁绕过/共享消费级订阅配额、且免费开源多平台监控工具已覆盖 Claude Code 与 Codex 的情况下，第三方独立小团队是否仍存在合规且可收费的切入节点？（经核验不存在。）
+二、Gate Checks（四道门核验）
+* Money: 通过（PASS） — 开发者已实际支付 $20（Plus）、$100（Max）、$200（Ultra）月费并面临停工时间损失或额外按量充值成本。
+* Mechanism: 未通过（FAIL — Platform-Controlled & Already Free OSS） — 额度扣减算法、共享池规则与重置 Bug 完全掌握在 OpenAI/Anthropic 内部，外部工具无法合规修改或恢复丢失的 reset；而在唯一合法的相邻层（本地用量追踪与预警），免费开源生态已全面成熟。
+* Persistence: 通过（PASS，结构性不透明但混杂促销波动） — 多入口共享 Token 额度架构长期存在，12 月合并与假日促销放大了短期尖峰。
+* Capture: 未通过（FAIL — No Compliant Override + Free OSS） — 尝试代理/轮转/共享消费级 OAuth 凭证直接违反平台 ToS 且存在封号与法务风险；而用量监控/看板层已被多款零成本开源工具占领，无独立商业定价权。
+三、Evidence 与 Counter Evidence
+* Supporting Evidence:
+   * OpenAI Codex GitHub issues #70128 与 #69500（2026-12-20 至 12-23）：记录 Plus 订阅者约 3 个任务后耗尽周额度并锁定至 12 月 27 日，以及异常提前重置后 8× 加速消耗。
+   * Anthropic Claude Code GitHub issue #111743：记录 Max/Ultra 用户未兑换的 limit reset 异常消失且人工支持受限。
+* Counter Evidence（最强反证）:
+   * CodeZeno/Claude-Code-Usage-Monitor：免费开源桌面监控工具（Windows 系统托盘，无遥测），已原生同时支持 Claude Code、Codex、Google Antigravity、Cursor、GitHub Copilot、OpenRouter、Mistral Vibe 及多账号切换。
+   * Maciek-roboblog/Claude-Code-Usage-Monitor：免费开源 CLI/TUI 实时监控，支持官方 statusline rate_limits、P90 自定义预测与本地用量仓。
+   * ccusage 与 Raycast Claude Usage 扩展：免费读取本地编码 CLI 数据并展示 5 小时/7 天额度仪表盘与重置倒计时。
+四、停止原因与假设空间压缩
+* Stop Reason: 底层额度控制与重置故障属平台内部黑盒且受 ToS 封锁，相邻监控层已被多款免费开源多平台工具饱和覆盖，Gate 2 与 Gate 4 失败，裁定 KILL。
+* Resume Condition: 不适用（已判定 KILL）。
+* What became more likely: 重度开发者会使用免费开源多平台监控工具（如 ccusage、Claude-Code-Usage-Monitor），并在撞限后切换至按量 API 或多模型并发工具。
+* What became less likely: 独立第三方能通过"订阅额度监控 SaaS"或"跨账号重置规避中间件"建立合规高毛利业务。
+* What did we rule out: 再次排除针对消费级 AI 订阅配额限制/重置 Bug 的独立产品化立项。

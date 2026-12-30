@@ -1,0 +1,30 @@
+﻿Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync 承保报告
+* Source Signal IDs: Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync
+* Source Signal References: Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync + 2026-12-30T10:00:00+08:00 + friction-sensor@0.2.1，源文件：Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync.md（modifiedTime: 2026-12-30T01:38:25.814Z）
+* Research Level: R2 — Economic Underwriting（含历史关联核验与反证检索）
+* Stage Result: KILL
+* Final Status: KILL（与既有 Stripe 承保记录高度重叠，且周期中变配、幂等 Webhook 与权限同步已被 SaaS 脚手架、认证插件、Stripe 原生工具与开源方案充分解决）
+* Task Version: researcher@0.2.2
+* Generated At: 2026-12-30T17:32:03+08:00
+* Role Spec Status: reviewed
+一、Unknown Ledger（未知台账）
+* Known: Stripe 订阅开发中的周期中升降级按比例计费（proration）、重复/乱序 Webhook、宽限期与权益同步确是常见工程痛点，且库内已有 4 份历史 Stripe 承保记录：Research-Friction-2026-10-26-SaaS-Scaling-Manual-Billing-Prorations-Usage.md（KILL）、Research-Friction-2026-11-09-Stripe-Fulfillment-Webhook-Mismatch.md（KILL）、Research-Friction-2026-11-15-stripe-webhook-provisioning-leak.md（HYPOTHESIS_READY — 严格限定为只读夜间对账漏单补偿）及 Friction-2026-12-27-stripe-involuntary-churn-recovery.md（KILL）。
+* Unknown: 通用 Stripe 订阅开发团队在生产环境中因 proration / webhook 乱序导致的精确 MRR 流失比例。
+* Decision-Critical Unknown: 在已有全套 SaaS 样板工程、better-auth 插件、Schematic 与 Stripe Customer Portal/Entitlements 的背景下，是否还存在超出 2026-11-15 只读对账假设之外的独立可收费切口？（经评估不存在。）
+二、Gate Checks（四道门核验）
+* Money: 通过（PASS） — SaaS 团队已持续支付 Stripe 手续费（约 2.9% + $0.30）与高级工程师维护时间。
+* Mechanism: 未通过（FAIL — Already Solved） — 幂等去重、签名校验、Customer Portal 变配托管、权益同步与宽限期处理均属成熟工程范式，已被 Stripe Customer Portal、Stripe Entitlements、auth 插件及主流样板代码完整覆盖。
+* Persistence: 通过（PASS） — 异步分布式 Webhook 的最终一致性与乱序风险长期存在。
+* Capture: 未通过（FAIL — Red Ocean & Overlap） — 上游已被商业样板（Supastarter、Makerkit、ShipFast）、better-auth Stripe 插件、Schematic 以及免费 AI 编程提示词套件（RapidDev）全面覆盖；唯一值得保留验证的轻资产狭缝（夜间只读对账与漏单补发）已在 2026-11-15 单独承保为 HYPOTHESIS_READY，本信号不构成新机会。
+三、Evidence 与 Counter Evidence
+* Supporting Evidence:
+   * r/SaaS 讨论（2026-12-27，原帖 及 Autobound 摘要）指出周期中变配 proration、重复 webhook 赠送免费月份与宽限期状态管理最耗时。
+* Counter Evidence（最强反证）:
+   * StarterPick 2026 对比（2026-03-08）证实 ShipFast、Makerkit、Supastarter 已内置 Stripe Checkout、Customer Portal、proration 及 12+ 种 webhook 事件处理。
+   * rmhstudios Stripe 订阅设计文档（2026-06-19）展示 better-auth Stripe 插件自动建客、挂载校验 webhook 并回写订阅表；Schematic 提供现成 Stripe 权益与用量限制执行层；RapidDev（2026-06-25）免费公开含 raw-body 校验与 stripe_events 幂等表的完整实现提示词。
+四、停止原因与假设空间压缩
+* Stop Reason: 已有成熟样板工程/插件/免费提示词套件完全覆盖，且与库内 4 份历史 Stripe 承保高度重叠（保留 2026-11-15 对账漏单假设，不重复立项），Gate 2 与 Gate 4 失败，裁定 KILL。
+* Resume Condition: 不适用（已判定 KILL）。
+* What became more likely: 新上线 SaaS 将继续直接采用现成脚手架、auth 插件或 AI 提示词实现基础订阅逻辑，并仅在漏单补发场景下考虑轻量只读对账。
+* What became less likely: 通用 Stripe 订阅同步中间件能避开样板工程、Stripe 原生工具与开源插件获得高毛利定价权。
+* What did we rule out: 排除围绕通用 Stripe proration / webhook 状态同步另起新产品线。

@@ -3834,6 +3834,20 @@
       "source_status": "present"
     },
     {
+      "id": "1UkyEo26bUenuAwrE9b7WE9c0P2qROMLj1Zcd0aPDPqM",
+      "title": "Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-30T09:33:25.575Z",
+      "drive_url": "https://docs.google.com/document/d/1UkyEo26bUenuAwrE9b7WE9c0P2qROMLj1Zcd0aPDPqM/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression.m--1UkyEo26bUenuAwrE9b7WE9c0P2qROMLj1Zcd0aPDPqM.txt",
+      "sha256": "0d0e2e039c99e7f1988a0e4f278910f293cb85b781bfb6f7f9ba19b83e76b7b4",
+      "source_status": "present"
+    },
+    {
       "id": "1Um9-R5wpbKM2gElFElS73ahEBeUBTpmf89YO_5nxlX4",
       "title": "IBF-20261204-IFM-CR0232CR0032-CODESYS23EOL-MigrationAudit.md",
       "folder_path": [
@@ -4785,6 +4799,20 @@
       "drive_url": "https://docs.google.com/document/d/1c7ZvwYNDkUq-nL-M5MoTrSAbkhTnw75oo7YXgYkXUG0/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-UW-20261104-AirlinePassenger-DOTPart260-CashRefundD--1c7ZvwYNDkUq-nL-M5MoTrSAbkhTnw75oo7YXgYkXUG0.txt",
       "sha256": "f3be7d5b46487dc3d72eaaf2f272af1797e6de32317a858e7ac1916fb928dfa6",
+      "source_status": "present"
+    },
+    {
+      "id": "1cRr89BYmNHUHuPlAr4VmMsnDx5enYYG8sEKT2-y9dZo",
+      "title": "Execution-Receipt-20261230.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-30T09:33:43.166Z",
+      "drive_url": "https://docs.google.com/document/d/1cRr89BYmNHUHuPlAr4VmMsnDx5enYYG8sEKT2-y9dZo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261230.md--1cRr89BYmNHUHuPlAr4VmMsnDx5enYYG8sEKT2-y9dZo.txt",
+      "sha256": "8e2047a8c62731e8ad4b01e0f08bed9b4148fa4c6ed5bffeebadd9e19d36a661",
       "source_status": "present"
     },
     {
@@ -5883,6 +5911,20 @@
       "drive_url": "https://docs.google.com/document/d/1lmYaWBDOAZsBnMiBnVBOZZkq-fzYcZ2utOfvUe-NymE/edit?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261022-openai-decisions-api-costcurve.md--1lmYaWBDOAZsBnMiBnVBOZZkq-fzYcZ2utOfvUe-NymE.txt",
       "sha256": "57a486d2835606c96536ece67b6e4b023983e06518f24a6812d7b73d1fed46cf",
+      "source_status": "present"
+    },
+    {
+      "id": "1ltAqZ0UJGwZH33TXaSsev3x26af-i4ZK00aoY1VMh4I",
+      "title": "Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-30T09:35:36.380Z",
+      "drive_url": "https://docs.google.com/document/d/1ltAqZ0UJGwZH33TXaSsev3x26af-i4ZK00aoY1VMh4I/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sy--1ltAqZ0UJGwZH33TXaSsev3x26af-i4ZK00aoY1VMh4I.txt",
+      "sha256": "64612996b52ceb1ce7e682573f02c260e1110bbf76a823440ab42007a224f76d",
       "source_status": "present"
     },
     {
@@ -7342,5 +7384,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-30T03:31:35.577048+00:00"
+  "last_changed_at": "2026-12-30T12:33:45.298029+00:00"
 }

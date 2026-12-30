@@ -1,0 +1,31 @@
+﻿Execution Receipt — Batch 2026-12-30
+* 执行角色与版本: researcher@0.2.2（Role Spec Status: reviewed）
+* 时区: Asia/Taipei (UTC+08:00)
+* 本轮触发与固定截止时间: 2026-12-30T17:32:03+08:00
+* 前序基线回执: Execution-Receipt-20261229.md（187 唯一底层事件、191 唯一 Signal ID、193 观测记录）
+一、扫描覆盖与本轮输入清单
+* 已完整扫描 Signals 根目录、Business、Friction、Market（本轮无新文件）及 Research 输出目录（modifiedTime > 2026-12-29T01:00:00Z，所有分页均已走尽）。
+* 本轮新增合格 Signal（2 份）:
+   * Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync.md（friction-sensor@0.2.1，2026-12-30T10:00:00+08:00）
+   * Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression.md（friction-sensor@0.2.1，2026-12-30T10:00:00+08:00）
+* 本轮排除非合格文件（1 份）:
+   * Business-20261230-no-signal.md（Verdict: NO_SIGNAL；其内部已将 Google 2027 年 1 月 DV360/Ad Manager Agent 禁令列为重点 Watch）
+* 既有已处理文件（跳过）:
+   * IBF-20261229-Salesforce-OAuthUserAgent-2027Retirement-Audit.md（Batch 2026-12-29 已按 KILL 归档）
+   * IBF-20261229-ApacheTomcat-90x-Native13x-2027EOS-ConnectorAudit.md（Batch 2026-12-29 已按 KILL 归档）
+   * Friction-20261223-manual-data-import-onboarding.txt（Batch 2026-12-29 已按 KILL 归档）
+   * Business-20261229-no-signal.md（Batch 2026-12-29 已排除）
+二、本轮产出与承保结论
+* KILL（2 份）:
+   * Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync.md — 与库内 4 份既有 Stripe 记录高度重叠，且周期中变配/幂等 webhook/权益同步已被 StarterPick 2026 样板工程、better-auth Stripe 插件、Schematic 与免费提示词套件充分覆盖（保留 2026-11-15 只读对账假设）。
+   * Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression.md — 属平台内部配额/计费与重置故障，无合规第三方介入层；相邻监控层已被 CodeZeno/Claude-Code-Usage-Monitor、Maciek-roboblog/Claude-Code-Usage-Monitor 与 ccusage 等免费开源工具饱和覆盖。
+三、累计统计口径
+* 唯一底层事件数: 187 + 2 = 189
+* 唯一 Signal ID 数: 191 + 2 = 193
+* 累计观测记录数（Observations）: 193 + 2 = 195
+四、在途 BLOCKED 待恢复清单
+* BLOCKED #1 (2026-12-17): Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md — 待具名课程平台名称、官方 API 退市公告 URL 及 5+ 受影响付费工具。
+* BLOCKED #2 (2026-12-23): IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md — 待 ≥3 位 s-HR V8.6 企业 IT/HRIS 负责人或独立顾问确认付费意向。
+五、质量自检
+* 未修改 Signals 原始输入文件。
+* 所有 3 份新增文档均通过全文回读校验（drive:read_file_content）。
