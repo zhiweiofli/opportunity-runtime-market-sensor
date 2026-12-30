@@ -3103,6 +3103,21 @@
       "source_status": "present"
     },
     {
+      "id": "1Pr5nyPp8tziMJ2RY-7ndx_jEuQ7f40O6",
+      "title": "Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-30T01:38:25.391Z",
+      "drive_url": "https://drive.google.com/file/d/1Pr5nyPp8tziMJ2RY-7ndx_jEuQ7f40O6/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sy--1Pr5nyPp8tziMJ2RY-7ndx_jEuQ7f40O6",
+      "sha256": "657c4fe07cd752a7e2777eb9dc5ee3ea0c26a9e0e3c1e2a1391953d59d35a751",
+      "source_status": "present"
+    },
+    {
       "id": "1Q-cZTmaFKTvPEzqftclB7ezSd60tz2Zizc6HgJnhm2k",
       "title": "Research-IBF-20261110-DentalSensors-Win11-CoreIsolation-DriverLockout.md",
       "folder_path": [
@@ -6153,6 +6168,21 @@
       "source_status": "present"
     },
     {
+      "id": "1pf4MNrtjhcmFPbsh6pvW6Z5v6Etbtdje",
+      "title": "Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-30T01:38:25.819Z",
+      "drive_url": "https://drive.google.com/file/d/1pf4MNrtjhcmFPbsh6pvW6Z5v6Etbtdje/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression.m--1pf4MNrtjhcmFPbsh6pvW6Z5v6Etbtdje",
+      "sha256": "aea0266a596b8b56540aadccefc6a52a4fc5d6630d8575ee9a53be1ddb2ca93c",
+      "source_status": "present"
+    },
+    {
       "id": "1pgyZKWKzROKIVsjsO-goAzxVHr9ryjV3zcRn3ZfuYc0",
       "title": "Execution-Receipt-20261129.md",
       "folder_path": [
@@ -6179,6 +6209,21 @@
       "drive_url": "https://drive.google.com/file/d/1q35s6263gCUrg5GMQAu3Z1dW_ApxRPiI/view?usp=drivesdk",
       "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-11-30-HighACV-B2B-SaaS-CustomerEngineering-Wor--1q35s6263gCUrg5GMQAu3Z1dW_ApxRPiI",
       "sha256": "1ceab81e400e7a409aef69affde958cd31ea8652c84e3119f9638fdf9f6caffa",
+      "source_status": "present"
+    },
+    {
+      "id": "1q82SLJNiq4sWxwBabf_Z2Czhq3S1sESyTh7v1ggoLbY",
+      "title": "Business-20261230-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-30T01:32:45.915Z",
+      "drive_url": "https://docs.google.com/document/d/1q82SLJNiq4sWxwBabf_Z2Czhq3S1sESyTh7v1ggoLbY/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261230-no-signal.md--1q82SLJNiq4sWxwBabf_Z2Czhq3S1sESyTh7v1ggoLbY.txt",
+      "sha256": "626709208c078874d96ca1b2078819176315fc67282478bff1168f8f4725d8a2",
       "source_status": "present"
     },
     {
@@ -7297,5 +7342,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-29T12:33:45.353365+00:00"
+  "last_changed_at": "2026-12-30T03:31:35.577048+00:00"
 }

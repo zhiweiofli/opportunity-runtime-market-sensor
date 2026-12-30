@@ -1,0 +1,42 @@
+﻿Business Sensor Report — 2026-12-30
+字段
+	信息
+	Verdict
+	NO_SIGNAL
+	Role / Version
+	business-sensor@0.2.1
+	观察窗口 (Asia/Taipei, UTC+08:00)
+	2026-12-23 09:31:29 至 2026-12-30 09:31:29
+	生成时间 (Asia/Taipei, UTC+08:00)
+	2026-12-30T09:31:29+08:00
+	输出目录
+	Opportunity Runtime/Signals/Business/
+	1. 结论摘要
+本轮观察窗口（重点检索 2026-12-29 至 2026-12-30，并核验 2026-12-22 至 2026-12-29 重点平台政策与渠道披露）共评估 5 类候选事件。其中 Google 拟于 2027 年 1 月禁用 DV360 / Ad Manager 等 6 款平台未授权 AI Agent 与脚本 及 Anthropic 2026 上半年云市场渠道费披露 值得提升为重点 Watch 观察项，但目前尚缺直接第三方付费采购证据或存在较高平台原生吞噬/渠道封闭风险，均未同时满足全部五项准入闸门。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 候选事件评估与排除原因
+A. Watch（重点观察）
+* Google 平台政策收紧：2027 年 1 月起禁止未授权 AI Agent/浏览器脚本操作 DV360 与 Ad Manager 等 6 款产品（2026-12-22 至 12-28 多方核验）
+   * 事实摘要：据 PPC Land（2026-12-22）、Common Thread Collective（2026-12-23）、B2B Tech Asia（2026-12-25）及 Business of GTM（2026-12-28）报道，Google 向客户发送服务通知，拟于 2027 年 1 月（具体日期未公布）修订 Platforms Program Policies 的 Prohibited Activity 条款，禁止未经 Google 明确授权的 AI Agent、Agentic 浏览器、云端虚拟机及自定义脚本以模拟人工方式访问、读取、采集或修改 DV360、CM360、SA360、Google Ad Manager、Ad Manager 360、Authorized Buyers（不含 Google Ads）的 Web 界面，违规后果涉及暂停或终止广告账户。Google 要求迁移至官方 API 或获批集成。
+   * 关联序列：此为 Google 自 2026 年 8 月以来的第三道 Agent 限制（此前依次为 2026-08-31 禁止 Google Ads API 程序化代理/部分 MCP 中间层、2026-11-24 公布将于 2027-02-01 生效的 Workspace 外部 Agent 限制规则）。
+   * 为何暂标 Watch 而非 Signal：虽属一级平台政策变动并触及账户生死线，但（1）尚未公布最终政策文本、具体生效日及是否附带直接收费/认证费；（2）Google 在 DV360 内置自有 Ads Advisor 且已封禁部分外部代理/MCP 服务器，平台原生吸收与中间层封锁风险较高；（3）暂缺中小代理商向第三方合规 API 迁移服务付费的实证金额。
+   * 等待证据：2027 年 1 月 最终政策文本与豁免/授权申请细则、2027-02-01 Workspace 外部 Agent 计费规则，以及实际代理商/SaaS 的 API 迁移采购证据。
+* 云市场成为 AI 收入分发"新收费站"披露回顾（2026-12-29 整理，系 10 月 IPO 申报回顾）
+   * 事实摘要：据 Business of GTM 2026-12-29 回顾，Anthropic 在 2026 上半年 $16.3B 营收中有 48%（约 $7.8B） 通过 Amazon、Google 和 Microsoft 云市场销售（2023 年为 11%）；上半年销售、营销与合作支出达 $3.17B（占营收 19%），申报文件将较 2025 上半年新增的 $2.7B 归因于渠道伙伴费用（含云厂商，但未拆分各云抽成比例）。OpenAI 则于 2026 年 6 月启动 $150M 伙伴网络。
+   * 为何暂标 Watch 而非 Signal：属 10 月招股书历史数据年终汇总，非本窗口新增定价变动；且收费站由 AWS/GCP/Azure 三巨头主导，外部小团队难以直接切入该分成节点，待观察后续季报/年报中独立云市场抽成率与服务生态外溢机会。
+* 既有待生效节点（持续追踪）
+   * Gemini 3.8 Flash 与 3.6 Flash 12-31 优惠期结束节点（将于 2027-01-01 从 $0.75/$3.75 翻倍至 $1.50/$7.50，缓存 $0.075→$0.15）。
+   * Anthropic 假日额度翻倍促销结束节点（2027-01-03 16:00 PT 结束）。
+   * OpenAI 自助微调停服倒计时（2027-01-14 停用 gpt-4o/gpt-4.1 微调推理）。
+B. Ignore（已排除）
+* 第三方 LLM API 价目目录刷新（2026-12-29）
+   * 事实摘要：BenchLM LLM Pricing（更新至 41 家供应商 214 个付费模型）、AlloyPress Claude 定价指南、LiteLLM Anthropic 与 LiteLLM 华为云 MaaS 于 2026-12-29 核验既有价目。
+   * 排除原因：均属第三方既有价目快照与盘点（Level 3 资料），无窗口内官方新增调价。
+* AWS 常规功能与安全治理更新（2026-12-29）
+   * 事实摘要：AWS 发布 Amazon EC2 Allowed AMIs 支持 Organizations 与 OU 与 RDS Blue/Green Deployments 支持数据库加密变更。
+   * 排除原因：属于常规企业基础设施治理与运维特性更新，无新增独立商业收费节点。
+* 美股反向拆股与媒体行业新闻（2026-12-29）
+   * 事实摘要：FangDD 10 合 1 股份合并与 Boxlight 12 合 1 反向拆股均于 2026-12-29 生效；AI Weekly 2026-12-29 涉及 Claude 桌面端扫描隐私争议及诉讼新闻。
+   * 排除原因：分别为纳斯达克合规缩股与安全/诉讼新闻，无新增软件/AI 小团队可承接利润池。
+3. 五项准入闸门核验结论
+* 一层金钱证据：2026-12-22 至 2026-12-30 期间出现 Google 广告平台禁用未授权 AI Agent 的一级政策变动及 Anthropic 云市场渠道费年终回顾，但前者尚缺直接付费金额/最终文本、后者系历史申报汇总且由三巨头垄断。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：本轮候选项均未同时满足全部五项闸门，维持 NO_SIGNAL 判定，并将 Google 广告平台 Agent 禁令与 Anthropic 云市场抽成列入重点 Watch。

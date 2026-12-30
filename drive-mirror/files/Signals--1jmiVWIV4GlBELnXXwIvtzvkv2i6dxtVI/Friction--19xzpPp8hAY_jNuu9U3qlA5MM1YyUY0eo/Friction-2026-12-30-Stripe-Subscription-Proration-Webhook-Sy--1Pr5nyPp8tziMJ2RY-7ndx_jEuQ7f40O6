@@ -1,0 +1,22 @@
+Signal ID: Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync
+Type: Friction
+What Changed: SaaS developers integrating Stripe Subscriptions continue to encounter substantial friction in handling mid-cycle plan changes (proration), duplicate/out-of-order webhooks, failed payment grace periods, and synchronizing billing state with user entitlements, as evidenced in a Dec 27, 2026 r/SaaS discussion. This persists despite Stripe's hosted portal and documentation.
+Friction: Integration / Payment / Configuration — custom logic required for correct proration, idempotent webhook handling, grace period access control, and entitlement sync to avoid revenue leakage or churn.
+Money: SaaS companies already pay Stripe processing fees (typically 2.9% + 30¢) and developer salaries. They still invest significant engineering labor on edge-case billing logic and ongoing maintenance. Risk of revenue loss from unintended free access (duplicate webhooks granting extra months) or conversion/churn loss from premature access revocation during retries. Exact hours/cost unknown.
+Evidence:
+1. Autobound summary of r/SaaS post “What was the hardest part of getting Stripe subscriptions working properly in your app?” (Dec 27, 2026, https://www.reddit.com/r/SaaS/comments/1yupliu/): Comments note “proration and mid-cycle upgrades/downgrades are usually what eat up the most time” and recommendation to lean on hosted portal to avoid fragile state logic. (https://www.autobound.ai/companies/stripe/signals/developers-in-r-saas-discuss-the-engineering-challenges-909447e3)
+2. Same discussion: Duplicate webhooks risk granting free subscription months (“le doc le dit, tout le monde s'en fout jusqu'au premier client qui a deux mois d'abonnement offerts”).
+3. Comment on grace periods: Handling failed invoice to actual churn takes most effort; immediate revocation burns customers before retries finish.
+4. Architectural note: Decoupling billing snapshot from entitlements required to prevent late webhooks overwriting state; indicates ongoing custom maintenance.
+Mechanism: Webhooks are eventual and unordered; proration defaults create complex invoice items and credits that must be correctly reflected in access control. Failures or races lead to free access (revenue loss) or locked paying users (churn/support cost). Developers must build and maintain sync layers beyond basic Checkout.
+Current Workaround: Use Stripe Customer Portal for plan changes; treat webhooks as hints and refetch state or run nightly reconciliation; custom entitlement engine. Cost is engineering time (reported as “most time” / “most effort”); exact hours unknown.
+Payer: SaaS founders/engineering teams already paying for Stripe and developer time; potential willingness to pay for reliable billing sync tools, starter kits, or managed services that reduce custom logic (inferred from time spent and bug discussions).
+Economic Effect: labor (dev time), revenue (leakage from free access or failed expansions), churn (grace period mishandling), support cost.
+Friction Value: Frequency high among Stripe-using SaaS (structural); per-event economic impact = hours of senior eng time + potential % MRR leakage (unknown precise, but multiple sources cite billing bugs as material); recoverable rate unknown but non-zero given repeated complaints.
+Persistence: Structural — Stripe’s model and webhook architecture create ongoing edge cases for any non-trivial subscription (upgrades, seats, usage, failures). Not a one-time bug.
+Next Question: What is the typical engineering hours spent post-launch on Stripe billing edge cases, and what fraction of MRR is lost to proration/webhook bugs in production?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-30T10:00:00+08:00
+Role Spec Status: reviewed
+Observation Window: 2026-12-23 to 2026-12-30, Asia/Taipei (latest verifiable data ~Dec 30)
+Note: Folder contains prior Stripe-related signals (e.g., webhook mismatch, smart retries); this focuses on proration/mid-cycle labor and sync as of Dec 27 discussion. No full prior index provided in prompt.

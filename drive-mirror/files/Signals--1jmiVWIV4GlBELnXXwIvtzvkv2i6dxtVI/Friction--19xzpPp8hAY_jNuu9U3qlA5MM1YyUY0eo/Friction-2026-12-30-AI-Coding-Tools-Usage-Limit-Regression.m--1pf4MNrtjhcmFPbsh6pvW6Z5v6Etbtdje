@@ -1,0 +1,22 @@
+Signal ID: Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression
+Type: Friction
+What Changed: Paid subscribers to AI coding tools (ChatGPT Plus/Pro + Codex, Claude Max/Ultra + Claude Code) experience rapid usage limit exhaustion, unexpected resets or vanishing banked resets, and lockouts after the Dec 2026 Chat/Work merger and holiday promotions, despite paying $20–$200/month. Reported in GitHub issues Dec 20–23, 2026.
+Friction: Authentication / Access / Usage control — paying users locked out of productive work for days, or forced into extra credits / higher tiers / manual support.
+Money: Users already paying monthly subscriptions ($20 Plus, $100 Max, $200 Ultra). Still lose productive hours (labor/time cost) when locked out; may pay extra for usage credits at API rates or higher plans. Providers face potential churn. Exact $ loss unknown.
+Evidence:
+1. OpenAI Codex issue #70128 (Dec 22–23, 2026, https://github.com/openai/codex/issues/70128): Plus subscriber reports weekly allowance exhausted after ~3 tasks post-merger; locked out until Dec 27 while continuing to pay; manual resets removed. “I purchased a professional tool, not a service that becomes unavailable after approximately three tasks.”
+2. OpenAI Codex issue #69500 (Dec 20, 2026, https://github.com/openai/codex/issues/69500): Unexpected early reset then 8× faster drain; users report remaining allowance vanishing overnight.
+3. Anthropic Claude Code issue #111743 and related (comments through Dec 2026, https://github.com/anthropics/claude-code/issues/111743): Max/Ultra users report unexpired limit resets (including Fable) disappearing without redemption; support path limited or bot-only. Affects Claude Code usage.
+4. Secondary: Multiple guides (Dec 2026) document shared limits across ChatGPT/Codex and Claude surfaces, with holiday banked resets expiring Dec 24 and half-usage until Jan 3.
+Mechanism: Shared token-based allowances across surfaces + opaque consumption (higher models, subagents, context) + UI/promotion bugs on resets cause paying users to hit hard locks. Work stops until reset or paid overage; support tickets required for anomalies.
+Current Workaround: Wait for reset; buy usage credits; upgrade plan; switch tools (e.g., other lab’s agent); monitor /usage manually; open support tickets. Cost = lost work hours + extra spend on credits/higher tier; support delay unknown but reported as slow.
+Payer: Individual professionals and small teams already paying high subscriptions; willingness inferred from continued payment + complaints about lockouts and extra costs. Potential for usage-monitoring or multi-tool orchestration tools.
+Economic Effect: labor/time (lost productive hours), cost (extra credits or higher plan), churn (users considering switching).
+Friction Value: Frequency appears high around limit changes and promotions (multiple GitHub issues + community discussion in window); per-event = days of blocked work or extra $ tens–hundreds; recoverable rate unknown (users already paying, some buy overage).
+Persistence: Structural for current AI subscription models with shared/opaque limits; temporary spikes around mergers/promotions. Not fully resolved by platforms in window.
+Next Question: What fraction of paid Claude/ChatGPT coding users hit weekly limits regularly, and what is the average extra spend or lost hours?
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-30T10:00:00+08:00
+Role Spec Status: reviewed
+Observation Window: 2026-12-23 to 2026-12-30, Asia/Taipei
+Note: Prior signals in folder cover various billing/payment frictions; this is distinct AI access/usage limit issue. No full historical index in prompt; did not claim full de-duplication.
