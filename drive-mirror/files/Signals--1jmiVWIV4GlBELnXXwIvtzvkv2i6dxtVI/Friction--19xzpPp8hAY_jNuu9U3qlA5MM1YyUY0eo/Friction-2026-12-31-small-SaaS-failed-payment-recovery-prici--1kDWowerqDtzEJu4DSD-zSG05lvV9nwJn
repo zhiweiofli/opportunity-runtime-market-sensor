@@ -1,0 +1,24 @@
+Signal ID: Friction-2026-12-31-small-SaaS-failed-payment-recovery-pricing-gap
+Type: Friction
+What Changed: 小型/Indie SaaS（尤其 <~$5k MRR）使用 Stripe 等订阅账单时，续费失败（expired card、insufficient funds 等）持续导致 involuntary churn；Stripe Smart Retries 与基础邮件可回收部分，但剩余需人工干预，而专业 recovery 工具（Churnkey、Stunning 等）定价面向更大规模，造成小规模经营者无法经济地自动化。
+Friction: Payment / Dunning / Recovery 环节。已付费订阅的钱因卡失效、资金不足或 hard decline 无法自动流入；用户需手动发邮件、检查 dashboard、重试支付或等待支持。
+Money: SaaS 创始人/运营者已通过 Stripe 等收取订阅费（客户已为产品付费），但仍需手动处理失败支付或依赖有限的内置 retries；关联 revenue loss / churn。未知精确单户损失，但社区讨论与公开基准显示显著比例。
+Evidence:
+1. Reddit r/microsaas 帖（约 2026-12-30）："Failed payments (expired cards, insufficient funds) quietly eat subscription revenue, and the recovery tools are priced for bigger companies — Churnkey $250/mo, Stunning $60/mo aimed at $5k+ MRR. Stripe's built-in retries help, but stuff still slips through." 询问 <$5k MRR 用户当前做法与对 $19-29/mo 工具的意愿。URL: https://www.reddit.com/r/microsaas/ (top/day 上下文，具体帖标题 Researching before building anything...)
+2. Reddit r/SaaS 帖（2026-12-19）："22% of SaaS churn isn't customers leaving. It's cards failing." 引用 Stripe/Churnkey 数据：Smart Retries 回收约 51%，其余需客户行动；回收的月订阅平均再持续约 7 个月。URL: https://www.reddit.com/r/SaaS/comments/1yobph7/22_of_saas_churn_isnt_customers_leaving_its_cards/
+3. 支持性公开定价（2026-12 前后）：Churnkey 起步 $250/mo（年度），Stunning 从 ~$60/mo（针对 $5k+ MRR）；多个比较文章确认小规模 ROI 困难。
+4. 其他社区讨论（如 r/stripe、SaaS 论坛）反复提及 hard declines 需手动 card update、自定义 dunning 邮件。
+Mechanism: 失败支付将订阅置为 past_due/unpaid；内置 retries 对 soft decline 有效但对 hard/expired 无效；缺乏低成本、自动化、decline-aware 的客户触达与 card-update 页面，导致创始人手动操作或放弃回收，直接损失已承诺的 recurring revenue。推断：小团队时间成本高，难以规模化人工 dunning。
+Current Workaround: Stripe 默认 Smart Retries + 可选邮件；手动从创始人邮箱发个性化提醒 + 支付链接；查看 Revenue recovery dashboard；部分自建 webhook/邮件序列。成本：创始人时间（未知精确小时数，但重复发生），或购买高价工具不经济。
+Payer: 小型 SaaS 创始人/独立开发者（<$5k-10k MRR 段）。依据：原帖直接询问对 $19-29/mo 工具的付费意愿，且已有订阅收入作为基础；公开讨论显示 recovery 提升可延长客户生命周期。
+Economic Effect: revenue / churn（involuntary churn 转化为可回收 revenue）；部分 labor/time（手动 recovery）。
+Friction Value: 频率：公开基准显示失败支付占 churn 的 ~22%（非精确，依来源）；单次经济影响：单次失败月费 + 平均再 7 个月 LTV（依 Stripe/Churnkey 引用，未独立核实）；可回收比例：Smart Retries ~50%，额外 dunning 可再提升，未知精确。总体：在 <$5k MRR 段，每月数十至数百美元潜在泄漏，低价工具可能正 ROI。未知精确数字，不编造。
+Persistence: Structural（卡过期、资金波动、decline 规则是支付基础设施的持续特征；小规模工具定价缺口在多月讨论中反复出现，非单点 bug）。
+Next Question: 在 <$5k MRR 的实际 Stripe 账户中，当前失败支付回收率与手动处理时间是多少？是否有可验证的付费意愿（预购或试点）？
+Task Version: friction-sensor@0.2.1
+Generated At: 2026-12-31T09:45:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-24 至 2026-12-31（Asia/Taipei），基于实际可访问的 Reddit/Web 证据；部分支持数据稍早但机制持续。
+无法完整访问所有社区实时帖（部分 open_page 失败），以搜索摘要与可验证 URL 为准。未声称跨历史去重（输入索引为无，但 Drive 中存在相关历史文件如 11-25 Stripe SmartRetries，本条聚焦当前窗口的小规模定价缺口证据）。
+待人工保存。

@@ -4659,6 +4659,21 @@
       "source_status": "present"
     },
     {
+      "id": "1ahUjG0KtnRZcRL9-kwZuzd0t3GUDoSEm74PPhTuDYsk",
+      "title": "Business-20261231-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-31T01:45:13.843Z",
+      "drive_url": "https://docs.google.com/document/d/1ahUjG0KtnRZcRL9-kwZuzd0t3GUDoSEm74PPhTuDYsk/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20261231-no-signal.md--1ahUjG0KtnRZcRL9-kwZuzd0t3GUDoSEm74PPhTuDYsk.txt",
+      "sha256": "4993b0f3ec1cc70f52e0b60d16c796e21c85ed008e54d8e91afaebe5d148cf87",
+      "source_status": "present"
+    },
+    {
       "id": "1ai0C7kyU0oNExatOAv6yQg8wcUJx8hKw",
       "title": "Research-Business-20261001-whatsapp-service-message-toll.md",
       "folder_path": [
@@ -5699,6 +5714,21 @@
       "drive_url": "https://docs.google.com/document/d/1kBUF99ZuCeMJy5AX-JQC1LX1gSIQAV0FLiU9WiVoigo/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-Friction-2026-11-01-Autotask-M365-License-Reconcili--1kBUF99ZuCeMJy5AX-JQC1LX1gSIQAV0FLiU9WiVoigo.txt",
       "sha256": "6e134eb4367c174797555e20d969be3519599752fff0bc3585e82c179aeda42d",
+      "source_status": "present"
+    },
+    {
+      "id": "1kDWowerqDtzEJu4DSD-zSG05lvV9nwJn",
+      "title": "Friction-2026-12-31-small-SaaS-failed-payment-recovery-pricing-gap.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2026-12-31T01:38:12.155Z",
+      "drive_url": "https://drive.google.com/file/d/1kDWowerqDtzEJu4DSD-zSG05lvV9nwJn/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-2026-12-31-small-SaaS-failed-payment-recovery-prici--1kDWowerqDtzEJu4DSD-zSG05lvV9nwJn",
+      "sha256": "0b434206879b3f8c79622f49dac141e827d748e820a04a5cd408557978b1d07f",
       "source_status": "present"
     },
     {
@@ -7384,5 +7414,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-30T12:33:45.298029+00:00"
+  "last_changed_at": "2026-12-31T03:31:26.424014+00:00"
 }
