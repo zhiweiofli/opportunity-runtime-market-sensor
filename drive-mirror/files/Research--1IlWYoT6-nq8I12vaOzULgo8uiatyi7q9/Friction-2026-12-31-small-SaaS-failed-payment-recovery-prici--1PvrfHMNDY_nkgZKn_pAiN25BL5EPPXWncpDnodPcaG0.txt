@@ -1,0 +1,27 @@
+﻿增量去重与承销裁决：小型 SaaS 支付失败挽回工具定价缺口假设
+裁决：KILL（重复事件 + 核心定价缺口假设已被证伪）
+1. 元数据与观察键
+* Signal ID / 文件名：Friction-2026-12-31-small-SaaS-failed-payment-recovery-pricing-gap.md
+* 来源传感器版本：friction-sensor@0.2.1
+* Generated At：2026-12-31T09:45:00+08:00
+* Drive 修改时间：2026-12-31T01:38:12.155Z
+* 观察键（Observation Key）：Friction-2026-12-31-small-SaaS-failed-payment-recovery-pricing-gap + 2026-12-31T09:45:00+08:00 + friction-sensor@0.2.1
+* 承销批次时间：2026-12-31T17:58:16+08:00（Asia/Taipei）
+* 去重归属：重复底层事件，归并至 2026-12-27 承销记录 Friction-2026-12-27-stripe-involuntary-churn-recovery.md（KILL）；前序相关记录：Research-Friction-2026-11-25-Stripe-SmartRetries-HardDecline-Manual.md（KILL）。
+* 累计计数影响：新增底层独立事件 +0，新增唯一 Signal ID +1，新增观察记录 +1。
+2. 本轮新增证据摘要
+* 输入 Signal 提出 <~$5k MRR 的独立 SaaS 存在支付失败挽回工具定价缺口，理由是 Churnkey 起步价 $250/mo，Stunning 起步价约 $60/mo（主要面向 $5k+ MRR 客户）。
+* 引用 r/microsaas 帖子（约 2026-12-30），作者试探 $19–29/mo 固定月费的付费意愿。
+* 引用 r/SaaS 讨论帖（2026-12-19）：称 22% 的 SaaS 流失属于非自愿流失（支付失败），Stripe Smart Retries 可挽回约 51%，成功挽回用户的平均留存周期约 7 个月。
+3. 决定性反证与裁决理由
+核对 2026-12-27 已归档的竞品与定价证据后，$19–29/mo"定价缺口"假设不成立：
+
+
+* 原生零月费基线：根据 ChurnTools 2026 对比（2026-06-26），Stripe Smart Retries 已免费包含在 Stripe Billing（0.7% 费率）中；固定月费替代方案包括 Stunning（$60/mo+）、Baremetrics Recover（+$129/mo）以及 Churnkey（年付 $250/mo / 月付 $300/mo）。
+* 零月费按效果分成竞品已覆盖 <$5k MRR 长尾市场：
+   * RetryFix 定价页：提供**挽回金额 10% 分成（零月费）**或固定 £49/mo，并支持按拒付原因调整重试节奏及商户自有域名发信。
+   * Revatto 竞品对比：列出 DunningBee（$49–$149/mo）、Revatto（AI + 人工外呼，仅收首次挽回金额 20%，零设置费）、Redux Payments（仅收高于基线增量部分的 25%）以及全托管方案 Gravy。
+* 单位经济账直接击穿 $19–29/mo 固定月费假设：对一个 $2,000 MRR 的独立 SaaS，若每月因卡失败损失 $100，采用 RetryFix 的 10% 分成方案仅需约 $10/mo，显著低于 $19–29/mo 固定月费，且在零挽回时无沉没成本。
+4. 结论
+* 维持裁决：KILL（重复事件归并）。
+* 新出现的 r/microsaas 帖子仅属于既有"Stripe 非自愿流失挽回"赛道的价格试探信号，未提供足以推翻 2026-12-27 竞品反证的差异化切口或新付费证据，无需重开验证。

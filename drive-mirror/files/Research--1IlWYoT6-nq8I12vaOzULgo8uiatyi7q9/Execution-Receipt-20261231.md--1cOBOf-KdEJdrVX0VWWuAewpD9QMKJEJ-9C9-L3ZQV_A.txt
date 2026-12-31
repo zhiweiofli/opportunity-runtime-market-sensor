@@ -1,0 +1,33 @@
+﻿Execution Receipt — 2026-12-31（researcher@0.2.2）
+1. 运行元数据
+* 任务版本：researcher@0.2.2
+* 执行时区：Asia/Taipei（UTC+08:00）
+* 本轮截止时间：2026-12-31T17:58:16+08:00
+* 前序基线回执：Execution-Receipt-20261230.md
+* 输出目录：Opportunity Runtime / Research
+2. 输入文件夹扫描范围
+已分页穷尽扫描全部输入文件夹（modifiedTime > '2026-12-30T01:00:00Z'，全部 nextPageToken 已清空）：
+
+
+* Signals 根目录：0 个新文件
+* Market 输入：0 个新文件
+* Business 输入：1 个新文件（NO_SIGNAL，已排除）
+* Friction 输入：1 个新合格 Signal（重复事件，已承销归并）
+3. 本轮处理明细
+* 新增已承销（1 条，重复事件 KILL）：
+   * Friction-2026-12-31-small-SaaS-failed-payment-recovery-pricing-gap.md（friction-sensor@0.2.1，generated_at: 2026-12-31T09:45:00+08:00）
+   * 裁决：KILL（归并至 2026-12-27 承销记录 Friction-2026-12-27-stripe-involuntary-churn-recovery.md；前序相关 Research-Friction-2026-11-25-Stripe-SmartRetries-HardDecline-Manual.md）
+   * 输出报告：Friction-2026-12-31-small-SaaS-failed-payment-recovery-pricing-gap.md（承销报告）
+* 排除的非合格文件（1 条）：
+   * Business-20261231-no-signal.md（business-sensor@0.2.1，Verdict: NO_SIGNAL，2026-12-31T09:44:30+08:00）：将 2026-12-31 Gemini 3.8/3.6 Flash 促销结束及 Google Cloud Data Agents 免费试用结束列为 Watch，不构成合格 Signal。
+* 已处理跳过（3 条，均已在 2026-12-30 批次处理或排除）：
+   * Business-20261230-no-signal.md
+   * Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync.md
+   * Friction-2026-12-30-AI-Coding-Tools-Usage-Limit-Regression.md
+4. 累计计数
+* 前序基线（2026-12-30）：189 唯一底层事件 / 193 唯一 Signal ID / 195 观察记录
+* 本轮增量（2026-12-31）：+0 唯一底层事件 / +1 唯一 Signal ID / +1 观察记录
+* 最新累计（2026-12-31）：189 唯一底层事件 / 194 唯一 Signal ID / 196 观察记录
+5. 待解决 BLOCKED 项（无变化）
+* BLOCKED #1（2026-12-17）：Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md — 仍待明确具体课程平台名称、官方 API 退役公告 URL 以及至少 5 款受影响的付费工具。
+* BLOCKED #2（2026-12-23）：IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md — 仍待至少 3 位金蝶 s-HR V8.6 企业 IT/HRIS 负责人或独立顾问确认付费意向。

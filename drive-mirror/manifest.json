@@ -3118,6 +3118,20 @@
       "source_status": "present"
     },
     {
+      "id": "1PvrfHMNDY_nkgZKn_pAiN25BL5EPPXWncpDnodPcaG0",
+      "title": "Friction-2026-12-31-small-SaaS-failed-payment-recovery-pricing-gap.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-31T09:59:38.847Z",
+      "drive_url": "https://docs.google.com/document/d/1PvrfHMNDY_nkgZKn_pAiN25BL5EPPXWncpDnodPcaG0/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2026-12-31-small-SaaS-failed-payment-recovery-prici--1PvrfHMNDY_nkgZKn_pAiN25BL5EPPXWncpDnodPcaG0.txt",
+      "sha256": "9d2ab8ff4297fc952933d866ae9fa0ae429b6ea7db3f2c3e1fbb2a60457b95bd",
+      "source_status": "present"
+    },
+    {
       "id": "1Q-cZTmaFKTvPEzqftclB7ezSd60tz2Zizc6HgJnhm2k",
       "title": "Research-IBF-20261110-DentalSensors-Win11-CoreIsolation-DriverLockout.md",
       "folder_path": [
@@ -4814,6 +4828,20 @@
       "drive_url": "https://docs.google.com/document/d/1c7ZvwYNDkUq-nL-M5MoTrSAbkhTnw75oo7YXgYkXUG0/edit?usp=drivesdk",
       "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Research-UW-20261104-AirlinePassenger-DOTPart260-CashRefundD--1c7ZvwYNDkUq-nL-M5MoTrSAbkhTnw75oo7YXgYkXUG0.txt",
       "sha256": "f3be7d5b46487dc3d72eaaf2f272af1797e6de32317a858e7ac1916fb928dfa6",
+      "source_status": "present"
+    },
+    {
+      "id": "1cOBOf-KdEJdrVX0VWWuAewpD9QMKJEJ-9C9-L3ZQV_A",
+      "title": "Execution-Receipt-20261231.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2026-12-31T10:00:01.193Z",
+      "drive_url": "https://docs.google.com/document/d/1cOBOf-KdEJdrVX0VWWuAewpD9QMKJEJ-9C9-L3ZQV_A/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20261231.md--1cOBOf-KdEJdrVX0VWWuAewpD9QMKJEJ-9C9-L3ZQV_A.txt",
+      "sha256": "233eafa88780f057f06bf39314de9579f5d9a79c255b7280056039f7c64cbf6d",
       "source_status": "present"
     },
     {
@@ -7414,5 +7442,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-31T03:31:26.424014+00:00"
+  "last_changed_at": "2026-12-31T12:32:59.552535+00:00"
 }
