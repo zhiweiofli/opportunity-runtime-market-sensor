@@ -1,0 +1,117 @@
+﻿IBF-20270101-Atlassian-Connect-2027EOS-ForgeReadinessAudit
+* 信号 ID：IBF-20270101-Atlassian-Connect-2027EOS-ForgeReadinessAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2027-01-01T17:34:00+08:00
+opportunity_card
+* 具体缺口：Atlassian 官方最新博客（2026-12-14，Connect 退市规划）确认：Atlassian Connect 支持终止（End of Support）将于 2027-01-31 正式生效（距今仅 30 天）（商业云与隔离云；政府云延至 2027-02-28）。此后技术支持与 SLO 结束、特性弃用周期显著缩短且可能突发行为变更（仅保留严重安全修复）；2027 年中下旬启动免费→付费应用逐批通知，2027 年底至 2028 年初进入分阶段运行环境退市（退市后残留 Connect 模块将直接停摆）。官方明确指出一个极易被忽略的盲区：仅仅切换成 Forge manifest 并不能算完成迁移，只要底层仍保留 Connect 依赖，退市后对应模块就会失效。自研私有 Connect 应用团队与依赖大量 Marketplace 插件的 Jira/Confluence 管理员均面临梳理压力。
+* 价值等级及最强经济锚点：Medium — 与此前 Atlassian Opsgenie（2026-12-11）和 JCMA/JSM（2026-11-06）完全独立；涉及大量企业核心工作流插件与私有自研应用，Hypogen 估算单个 Connect→Forge 迁移通常需 数周至数月（Hypogen 2027 日历）。因缺乏独立审计成交价锚点，故审慎评定为 Medium。
+* 个人适配等级：Good — 纯只读 atlassian-connect.json / manifest.yml 依赖审计及 Marketplace 插件迁移意图核查表，无需访问客户 Jira/Confluence 数据。
+* 我可以为谁交付什么，如何收费：为仍维护私有/定制 Connect 应用或管理大量 Jira/Confluence Cloud 插件的中小企业 Atlassian 管理员与小体量 Marketplace 插件商，交付《Connect 2027-01-31 EOS 依赖清零与 Forge 迁移就绪报告》（静态解析 atlassian-connect.json / manifest.yml 中的残留 Connect 模块/Webhook/Scope、标注与 Forge 等价能力缺口及客户需重授权步骤、或汇总租户插件清单的 Forge 采用状态）。收费假设（待验证，不编金额）：按应用/租户固定费只读依赖扫描包。
+* 从哪里发现目标客户：Atlassian Developer Community、r/atlassian、r/jira、Marketplace 独立插件商社群及 Atlassian 方案伙伴（潜在渠道，非已有客户）。
+* 一个验证动作、产物与时间：1–1.5 小时编写 1 个零依赖 Python 只读扫描样例，解析 atlassian-connect.json / 混合 manifest.yml，输出残留 Connect 模块与 Forge 迁移检查表。
+* 继续条件、放弃条件：若 14 天内 ≥3 位小插件商或企业 Atlassian Admin 实测反馈存在混合 manifest 残留或自研 Connect 插件难排查，则继续；若官方 Checking your Forge Status 工具已完整解决全部评估痛点且无外部需求，则放弃。
+* 一个关键未知：中小 Jira/Confluence 租户与独立插件商，有多少仍存留无法直接转 Forge 的深度 Connect 依赖，且是否愿为第三方静态预检付费。
+
+
+signal_id: IBF-20270101-Atlassian-Connect-2027EOS-ForgeReadinessAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Atlassian published updated Connect retirement roadmap (2026-12-14): Connect End of Support starts 2027-01-31 (Commercial/Isolated Cloud; 2027-02-28 Gov Cloud), partner notice waves mid-to-late 2027, and phased runtime retirement late 2027 to early 2028 after which remaining Connect modules stop working.
+money: Hypogen estimates Connect-to-Forge migration takes weeks to months per app; risk anchored in loss of SLO/support on 2027-01-31, shortened breaking-change windows, and hard failure of residual Connect modules post-retirement.
+evidence:
+  - id: E1
+    source: https://www.atlassian.com/blog/add-ons/connect-retirement
+    source_date: 2026-12-14
+    accessed_at: 2027-01-01
+    fact: Connect EOS is 2027-01-31 (Commercial/Isolated; Gov Cloud 2027-02-28), partner notices target mid-to-late 2027 (free apps then paid apps), and phased retirement targets late 2027–early 2028. Adopting a Forge manifest does NOT finish migration if underlying Connect dependencies remain; post-retirement Connect modules stop working while Forge modules continue.
+  - id: E2
+    source: https://www.atlassian.com/blog/development/getting-ready-for-connect-end-of-support
+    source_date: 2026-08-03
+    accessed_at: 2027-01-01
+    fact: Search-snippet cross-check confirms new Connect apps stopped Sep 2025, Connect descriptor updates halted Mar 2026, and not all Connect capabilities will be replicated 1:1 in Forge.
+  - id: E3
+    source: https://hypogen.tech/blog/saas-api-deprecation-calendar-2027/
+    source_date: 2026-12-20
+    accessed_at: 2027-01-01
+    fact: Cross-confirms 2027-01-31 Connect EOS date and estimates weeks to months of engineering effort per Connect-to-Forge app migration.
+mechanism: Approaching 2027-01-31 EOS ends SLOs and shortens deprecation notices, while hybrid Forge-manifest apps hiding residual Connect modules still fail at retirement—creating a static dependency audit gap for custom apps and enterprise plugin estates (inference).
+persistence: Structural
+next_question: How many small Marketplace vendors and enterprise internal-app owners still run hybrid or pure Connect descriptors without a verified migration path?
+task_version: installed-base-friction@0.2
+generated_at: '2027-01-01T17:34:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: enterprise_saas_app_platform
+  brand: Atlassian
+  model: Atlassian Connect Framework (Jira & Confluence Cloud Apps)
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: End of support 2027-01-31 (no technical support/SLOs, shorter breaking-change notices); residual Connect modules break at late-2027/early-2028 retirement even under a Forge manifest; not all features have 1:1 Forge parity.
+installed_base:
+  estimate: unknown
+  basis: Extended Jira/Confluence Cloud for over a decade across thousands of teams (E1); exact count of unmigrated private/Marketplace Connect apps is unknown.
+current_solution:
+  description: Convert atlassian-connect.json to Forge manifest.yml, adopt Forge Remote where backend stays external, publish migration intent on Marketplace, and audit/remove all residual Connect modules.
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: Official tooling/docs are free; engineering migration effort estimated at weeks-to-months per app (E3).
+alternative:
+  description: Delay until mid-to-late 2027 partner notice wave (risking short deprecation breaks and unblocked platform gaps).
+  estimated_solution_cost: null
+  currency: USD
+  basis: Unquantified.
+gap:
+  vendor_support: eos_2027_01_31
+  availability: forge_migration_only
+  competition: unknown
+  basis: Distinct from prior Opsgenie (2026-12-11) and JCMA/JSM (2026-11-06) signals; focuses on Connect descriptor/dependency debt.
+signals:
+  recurrence: multi_quarter_2027_to_2028
+  urgency: high
+  diy_activity: unknown
+  basis: Updated official blog published 2026-12-14 (18 days ago) urging partners and customers to complete audits ahead of 2027-01-31 (E1).
+assessment:
+  installed_base: {value: high_proxy_unknown_exact, basis: "Over a decade of Jira/Confluence Cloud extensions across thousands of teams (E1)."}
+  friction_rate: {value: unknown, basis: "No denominator for unmigrated Connect modules."}
+  failure_cost: {value: medium_to_high, basis: "Broken workflow apps/webhooks post-retirement and shortened surprise deprecation windows post-2027-01-31 (E1)."}
+  support_gap: {value: medium, basis: "Official Forge status tools exist, but hybrid Connect-in-Forge debt and 1:1 capability gaps remain manual (E1/E2)."}
+  switching_cost: {value: high, basis: "Weeks to months of engineering work per app (E3)."}
+  vendor_repair_speed: {value: forced_forward_migration, basis: "Connect descriptor updates halted Mar 2026; SLOs end 2027-01-31 (E1/E2)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: USD
+  scope: "Static manifest/dependency audit vs full rewrite or unexpected app outage"
+  basis: "No verified currency quotes on either side."
+opportunity_durability:
+  value: high_multi_quarter_wave
+  basis: "EOS hits 2027-01-31, partner notices run mid-to-late 2027, and phased runtime retirement runs late 2027–early 2028 (E1)."
+economic_value:
+  level: Medium
+  payer: "Small Atlassian Marketplace partners, custom/private Connect app owners, or Jira/Confluence Cloud admins (hypothesis)"
+  economic_anchor: "Weeks-to-months migration effort (E3) and hard 2027-01-31 EOS / late-2027 retirement stopping residual Connect modules (E1)."
+  capture_mechanism: "Fixed-fee static Connect-dependency & hybrid-manifest debt audit pack prior to full Forge rewrite (inference)."
+  repeatability: "Standardizable JSON/YAML static audit across custom apps and Marketplace portfolios."
+  basis: "Clear multi-quarter wave and easy static analysis, tempered by free official conversion tooling."
+personal_actionability:
+  fit: Good
+  route: "数据/情报服务：Atlassian Connect 残留依赖与 Forge 就绪静态审计包"
+  target_customer: "Enterprise Jira/Confluence Cloud admins with private Connect apps and small independent Marketplace app vendors."
+  deliverable: "Static scan report over sanitized atlassian-connect.json / manifest.yml listing residual Connect modules, webhooks, scope re-auth steps, and missing 1:1 Forge equivalents."
+  pricing_hypothesis: "按应用/租户固定费只读依赖审计（无公开成交价锚点，暂不编造金额）。"
+  customer_entry: "Atlassian Developer Community、r/atlassian、r/jira 及 Marketplace 独立插件商社群（潜在渠道，非已有客户）。"
+  fit_basis: "Pure static JSON/YAML inspection; zero Jira tenant credentials, zero runtime maintenance."
+  prerequisites: "Client-provided sanitized descriptor/manifest files or tenant app list; accurate reading of Atlassian module equivalence matrix."
+  first_test: "Write a lightweight Python checker parsing sample atlassian-connect.json and hybrid manifest.yml files to flag residual Connect modules and webhooks."
+  time_budget: "1–1.5 hours"
+  success_signal: ">=3 Marketplace vendors or Jira admins test the checker and confirm unresolved hybrid Connect dependencies within 14 days."
+  kill_signal: "Target developers confirm official Atlassian Forge Status & converter cover all debt discovery effortlessly."
+  key_unknown: "Actual share of custom/Marketplace apps carrying hidden hybrid Connect debt that teams will pay a third party to audit."
+

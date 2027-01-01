@@ -1,0 +1,47 @@
+﻿R2 增量续研：Lemon Squeezy MoR 关停迁移与 License Key / PayPal 缺口
+裁决：HYPOTHESIS_READY（重复底层事件增量更新，归并至 2026-11-18 / 2026-11-30 / 2026-12-14 假设）
+1. 元数据与观察键
+* Source Signal IDs：Friction-20270101-Lemon-Squeezy-MoR-Migration
+* Source Signal References：
+   * 本轮新增观测：Friction-Signals-20270101.md
+   * Generated At：2027-01-01T09:45:00+08:00
+   * 来源 Task Version：friction-sensor@0.2.1
+   * Source File Modified At：2027-01-01T01:38:26.567Z
+   * 既有完整研究：Research-Friction-2026-11-18-LemonSqueezy-ForcedMigration.md（HYPOTHESIS_READY）、Friction-2026-11-30-LemonSqueezy-Migration-PayPal-Rebuild.md（HYPOTHESIS_READY）及 Friction-2026-11-18-LemonSqueezy-ForcedMigration-update-20261214.md（HYPOTHESIS_READY）。
+* Research Level：R2 — Economic Underwriting（增量续研）
+* Stage Result：HYPOTHESIS_READY
+* Final Status：HYPOTHESIS_READY
+* Task Version：researcher@0.2.2
+* Generated At：2027-01-01T17:55:15+08:00（Asia/Taipei）
+* Role Spec Status：reviewed
+* 累计计数影响：新增唯一底层事件 +0（同一 2027-03-31 停服事件），新增唯一 Signal ID +1，新增观察记录 +1。
+2. 本轮新增证据与 Unknown Ledger
+* Known（2026-12 下旬新增证据）：
+   * solchamp.com 迁移清单（更新于 2026-12-28） 再度确认三大断点：PayPal 订阅无法迁移、license keys 与数字文件需自行 rehost、旧 checkout links 与 webhooks 不自动重定向。
+   * DEV Community 帖子（约 2026-12-21） 证实 Stripe Managed Payments 仍不含 license keys，且独立开发者已开始下场自建并推广兼容的授权码迁移层（如 CrateKeys 类工具）。
+   * 距 2027-03-31 硬停服仅剩 89 天，官方建议 2027 年 1 月中旬前启动（完整迁移可达 4–8 周）。
+* Unknown：在存量活跃 Lemon Squeezy 商店中，尚未完成迁移且同时受 PayPal 重绑与 License API 断裂影响的精确占比。
+* Decision-Critical Unknown：在 CrateKeys 与 LicenseManager 等独立工具已经入局的 2027 年 1 月窗口下，针对"LS License API 零改碼兼容代理 + PayPal 订阅一键重绑挽回流"的付费转化率。
+3. Gate Checks（增量复核）
+* Money：通过（PASS）— 2027-03-31 硬停服直接威胁既有 MRR 与 4–8 周工程工时。
+* Mechanism：通过（PASS）— 官方迁移工具仍不覆盖 PayPal 订阅、license keys 与文件交付。
+* Persistence：通过（急性窗口至 2027-03-31）— 剩余 89 天处于最高峰冲刺期，且 Stripe Managed Payments 永久剥离履约层。
+* Capture：通过（收窄并提示竞争加剧）— 纯 license key 导入已有免费指南与 CrateKeys 类竞品入场，捕获节点需进一步收敛到"PayPal 订阅自动挽回漏斗 + 零改码 API 兼容代理"。
+4. Opportunity Hypothesis（增量沿用）
+* Opportunity Hypothesis：Lemon Squeezy 退场「LS License API 零改码兼容代理 + PayPal 订阅自动挽回套件」
+* Source Signal IDs：Friction-20270101-Lemon-Squeezy-MoR-Migration（归并至 Friction-2026-11-18-LemonSqueezy-ForcedMigration）
+* Source Signal References：见第 1 节。
+* Money：帮助存量活跃 Lemon Squeezy 商家在 2027-03-31 前保住不可自动迁移的 PayPal 订阅 MRR，并节省 4–8 周客户端/Webhook 重构成本。
+* Mechanism：CSV 分离卡/PayPal 订阅并生成老价重绑挽回流，配合兼容 api.lemonsqueezy.com/v1/licenses/* 的 Drop-in 代理端點。
+* Capture：以 $99–$299 一次性迁移套件或 $29–$79/月 履约托管形式交付，1–2 人团队基于 Serverless 即可运行。
+* Durability：2027-03-31 前 89 天急性冲刺窗口 + Stripe Managed Payments 长期不含履约层。
+* Evidence：solchamp.com（2026-12-28）、DEV Community（2026-12-21）、Lemon Squeezy 迁移指南。
+* Counter Evidence：第三方授权码层（如 DEV Community 帖中开发者自建方案及 CrateKeys）与免费迁出指南（LicenseManager、Paddle）正快速压缩单纯 key 导出导入工具空间。
+* Critical Unknown：1 月中旬前仍未启动迁移的活跃商家中，对该组合套件的真实付费意愿。
+* Falsification：若大多数存量商家已免费完成向 Polar/Paddle/CrateKeys 迁移或 PayPal 占比极低导致挽回 ROI 不成立，则推翻。
+* Next Test：向近期在 DEV/Reddit/X 讨论 Lemon Squeezy 迁移的 10–15 位商家定向测试"PayPal 重绑 + API 代理"打包方案的付费意向（由人决定执行）。
+5. 停止原因与假设空间压缩
+* Stop Reason：四 Gate 证据充分且已完成增量竞品更新，维持 HYPOTHESIS_READY。
+* What became more likely：随着 2027-03-31 逼近，独立开发者自建 license-key 兼容层增多，市场从"有无工具"进入"比拼 PayPal 挽回与零改码速度"阶段。
+* What became less likely：仅靠基础 license key CSV 搬运就能收费。
+* What did we rule out：排除作为全新独立事件重复立项。

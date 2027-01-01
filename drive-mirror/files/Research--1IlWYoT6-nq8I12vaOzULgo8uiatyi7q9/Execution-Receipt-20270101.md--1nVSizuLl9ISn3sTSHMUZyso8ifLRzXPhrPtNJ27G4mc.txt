@@ -1,0 +1,35 @@
+﻿Execution Receipt — 2027-01-01（researcher@0.2.2）
+1. 运行元数据
+* 任务版本：researcher@0.2.2
+* 执行时区：Asia/Taipei（UTC+08:00）
+* 本轮截止时间：2027-01-01T17:55:15+08:00
+* 前序基线回执：Execution-Receipt-20261231.md
+* 输出目录：Opportunity Runtime / Research
+2. 输入文件夹扫描范围
+已分页穷尽扫描全部输入文件夹（modifiedTime > '2026-12-31T00:00:00Z'，全部 nextPageToken 已清空）：
+
+
+* Signals 根目录：3 个新合格 Signal（均为 installed-base-friction@0.2）
+* Friction 输入：1 个新文件 Friction-Signals-20270101.md（内含 2 条合格 Signal，均为既有底层事件的重复/增量观察）
+* Business 输入：1 个新文件（NO_SIGNAL，已排除）
+* Market 输入：0 个新文件
+3. 本轮处理明细（5 条新观察：1 增量 HYPOTHESIS_READY + 4 KILL）
+* 新增独立事件承销（3 条，均为 KILL）：
+   * IBF-20270101-Zendesk-SupportAPITokens-2027EOL-OAuthAudit.md（KILL — 原生 Zendesk Marketplace 已有 $49 买断 1:1 工具 API Token Migration Auditor 及免费 Action Flows 指南）
+   * IBF-20270101-Atlassian-Connect-2027EOS-ForgeReadinessAudit.md（KILL — 官方免费 npx @atlassian/connect-to-forge@latest CLI、Checking your Forge Status 与 Bloom Systems 离线审计工具覆盖静态排查）
+   * IBF-20270101-Teltonika-RUTXSeries-2027EOO-HardwareSwapAudit.md（KILL — 存量设备支持至 2032-08-03，Millbeck / Grid Connect 等主力分销商免费提供售前选型并持有跨期库存）
+* 重复底层事件去重与增量续研（2 条）：
+   * Friction-20270101-Stripe-Subscription-State-Sync.md（KILL — 归并至 2026-12-30 Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync）
+   * Friction-20270101-Lemon-Squeezy-MoR-Migration.md（HYPOTHESIS_READY 增量续研 — 归并至 2026-11-18 / 2026-11-30 / 2026-12-14 Lemon Squeezy 退场假设，补充 solchamp.com 2026-12-28 与 DEV Community 2026-12-21 证据）
+* 排除的非合格文件（1 条）：
+   * Business-20270101-no-signal.md（business-sensor@0.2.1，Verdict: NO_SIGNAL，2027-01-01T09:46:35+08:00）：跟踪 2027-01-01 生效的 Gemini 3.8/3.6 Flash 恢复正价、Google Cloud Data Cloud Agents 结束免费试用计费、多州 AI 自动化决策合规法及加州 SB 122，均未同时满足五项准入闸门。
+* 已处理跳过（2 条）：
+   * Business-20261231-no-signal.md
+   * Friction-2026-12-31-small-SaaS-failed-payment-recovery-pricing-gap.md
+4. 累计计数
+* 前序基线（2026-12-31）：189 唯一底层事件 / 194 唯一 Signal ID / 196 观察记录
+* 本轮增量（2027-01-01）：+3 唯一底层事件 / +5 唯一 Signal ID / +5 观察记录
+* 最新累计（2027-01-01）：192 唯一底层事件 / 199 唯一 Signal ID / 201 观察记录
+5. 待解决 BLOCKED 项（无变化）
+* BLOCKED #1（2026-12-17）：Friction-2026-12-17-Course-Platform-API-Retirement-Dependency.md — 仍待明确具体课程平台名称、官方 API 退役公告 URL 以及至少 5 款受影响的付费工具。
+* BLOCKED #2（2026-12-23）：IBF-20261222-Kingdee-sHRCloudV86-2026EOS-MigrationAudit.md — 仍待至少 3 位金蝶 s-HR V8.6 企业 IT/HRIS 负责人或独立顾问确认付费意向。

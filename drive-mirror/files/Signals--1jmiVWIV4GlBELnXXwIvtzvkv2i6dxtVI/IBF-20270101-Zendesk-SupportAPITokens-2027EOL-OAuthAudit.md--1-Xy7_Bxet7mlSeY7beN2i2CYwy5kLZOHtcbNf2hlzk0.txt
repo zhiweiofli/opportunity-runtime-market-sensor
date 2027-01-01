@@ -1,0 +1,117 @@
+﻿IBF-20270101-Zendesk-SupportAPITokens-2027EOL-OAuthAudit
+* 信号 ID：IBF-20270101-Zendesk-SupportAPITokens-2027EOL-OAuthAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2027-01-01T17:34:00+08:00
+opportunity_card
+* 具体缺口：Zendesk 官方公告（2026-09-16 编辑，支持中心）正分三阶段永久废除 Support API Tokens（覆盖 Ticketing、Help Center、Voice API，不含 Messaging/Chat）：2026-07-28 已开启 30 天闲置自动停用（60 天后永久删除）；2026-10-27 已禁止新建任何 API Token；2027-04-30 将强制永久停用全部剩余 API Token，无任何 opt-out 或延期。官方指南暴露出 4 个高频运维痛点：(1) 调用自身 Zendesk 实例的 Webhook 用 API Token 会直接失效（原生 OAuth Webhook 支持“预计 2027 年 4 月前推出”，尚无确定日期）；(2) 失败认证请求不显示具体是哪个 Token 失败；(3) Token 用量报告仅保留 7 天（或 500MB），团队必须持续导出留档才能抓住月度/季度低频脚本；(4) 旧脚本/外包遗留集成迁移到 OAuth（client_credentials 或 authorization_code + PKCE）需改造刷新与滚动凭据逻辑（2026-04-30 后新建客户端默认 access token 30 分钟、refresh token 30 天）。
+* 价值等级及最强经济锚点：Medium — 强“零延期、静默断流”风险（2027-04-30 后工单同步、报表、Webhook 全部认证失败且不显示失败 Token），叠加 Hypogen 估算单个 API Token→OAuth 迁移约 2–5 人日（Hypogen 2027 日历）；缺公开独立审计成交价锚点，故审慎评定为 Medium。
+* 个人适配等级：Good — 极低负担的“只读滚动 Usage Report 聚合分析 + Webhook/低频脚本盘点 + Action Flows/OAuth 分流表”，无需 Admin 写权限或接触客户 Token 明文。
+* 我可以为谁交付什么，如何收费：为拥有多脚本、第三方外包集成或自引用 Webhook 的中小企业 Zendesk Support 管理员/CX Ops 团队，交付《Zendesk API Token 2027-04-30 停用只读盘点与分流报告》（聚合多份 7 天 CSV 用量报告，按 IP/User-Agent/Endpoint/Token ID 归属所有调用源，标记 30 天低频脚本、自引用 Webhook 可转 Action Flows 项、外包/失联脚本风险与 OAuth 客户端拆分清单）。收费假设（待验证，不编金额）：按账号/Token 数量固定费只读审计包。
+* 从哪里发现目标客户：Zendesk Community、r/Zendesk、r/CustomerSuccess、r/sysadmin 及独立 CX/Zendesk 顾问社群（潜在渠道，非已有客户）。
+* 一个验证动作、产物与时间：1–1.5 小时编写 1 个零依赖 Python 脚本样例，读取多份 Zendesk 7 天 Usage Report CSV 并自动聚合成“调用来源 IP × User-Agent × Endpoint × 最近调用时间 × Action Flows 可替代性”报表。
+* 继续条件、放弃条件：若 14 天内 ≥5 位 Zendesk 管理员反馈仍有大量未归属 Token、Webhook 或月度/季度低频脚本，则继续；若客户均在后台轻松定位并几小时完成全部迁移，则放弃。
+* 一个关键未知：中小 Zendesk 团队是否愿为“7 天报告聚合与归属梳理”付费，而非自己用 Excel 透视表处理。
+
+
+signal_id: IBF-20270101-Zendesk-SupportAPITokens-2027EOL-OAuthAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Zendesk Phase 2 already blocked new Support API token creation on 2026-10-27; Phase 3 permanently deactivates all remaining API tokens on 2027-04-30 with no opt-out or extension (Ticketing, Help Center, Voice APIs).
+money: Hypogen estimates 2-5 engineering days per server-to-server token→OAuth migration (3-6 weeks for customer-facing connectors); operational risk anchored in permanent 2027-04-30 cutoff breaking webhooks, ticket syncs, and low-frequency scripts with no failed-token identifier.
+evidence:
+  - id: E1
+    source: https://support.zendesk.com/hc/en-us/articles/10851263566234-Announcing-the-removal-of-API-tokens-as-an-authentication-method-for-API-requests
+    source_date: 2026-09-16
+    accessed_at: 2027-01-01
+    fact: Phase 1 (2026-07-28) auto-deactivates tokens unused 30 days (deletes after 60 days); Phase 2 (2026-10-27) blocks new token creation; Phase 3 (2027-04-30) permanently deactivates all API tokens with no opt-out/extension. Failed auth requests do not identify which token failed; usage report covers only last 7 days or 500MB; self-referential webhooks break (native OAuth support promised ahead of Apr 2027 without a fixed date).
+  - id: E2
+    source: https://hypogen.tech/blog/saas-api-deprecation-calendar-2027/
+    source_date: 2026-12-20
+    accessed_at: 2027-01-01
+    fact: Cross-confirms 2027-04-30 Zendesk token cutoff and estimates typical engineering effort at 2-5 days per server-to-server OAuth migration (3-6 weeks for multi-tenant customer-facing connectors).
+  - id: E3
+    source: https://developer.zendesk.com/documentation/authentication/oauth-migration/
+    source_date: null
+    accessed_at: 2027-01-01
+    fact: Search-snippet cross-check confirms OAuth clients created on/after 2026-04-30 default to 30-min access tokens and 30-day refresh tokens, and shared tokens must be split into separate OAuth clients.
+mechanism: Permanent cutoff + missing token ID on failed auth + 7-day rolling log cap + pending native webhook OAuth force admins to manually inventory hidden scripts, contractor integrations, and self-referential webhooks before Apr 30, 2027 (inference).
+persistence: Temporary
+next_question: How many SMB/mid-market Zendesk accounts carry unidentified shared tokens, quarterly scripts, or self-referential webhooks, and will they pay for automated log triage?
+task_version: installed-base-friction@0.2
+generated_at: '2027-01-01T17:34:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: customer_support_saas_api_auth
+  brand: Zendesk
+  model: Zendesk Support API Tokens (Ticketing, Help Center, Voice APIs)
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: All Support API tokens permanently deactivated 2027-04-30 (new creation already blocked 2026-10-27); self-referential webhooks break; 7-day usage report cap; failed auth hides token ID.
+installed_base:
+  estimate: unknown
+  basis: Widely used SMB/enterprise helpdesk platform allowing up to 256 tokens/account (2,048 for legacy accounts per Zendesk docs); exact count still relying on API tokens is unknown.
+current_solution:
+  description: Manually generate rolling 7-day usage reports, map IPs/user agents to owners, split shared tokens into per-integration OAuth clients, and move eligible self-referential webhooks to Action Flows.
+  oem_part_price: null
+  technician_repair_price: null
+  currency: USD
+  basis: Official tools/OAuth are free; integration agency effort estimated at 2-5 days per server-to-server integration (E2).
+alternative:
+  description: Move standard CRUD self-referential webhooks into Zendesk Action Flows (exempt from API tokens and rate limits per E1).
+  estimated_solution_cost: null
+  currency: USD
+  basis: Internal admin labor unquantified.
+gap:
+  vendor_support: ending_apr_2027
+  availability: oauth_or_action_flows_only
+  competition: unknown
+  basis: Official docs require manual rolling CSV aggregation across 7-day windows; native webhook OAuth date still unpublished as of E1.
+signals:
+  recurrence: one_time_migration_wave
+  urgency: high
+  diy_activity: unknown
+  basis: Active rollout already in Phase 2 (new tokens blocked 2026-10-27); post-source shows -29 vote community pushback on E1.
+assessment:
+  installed_base: {value: high_proxy_unknown_exact, basis: "Major global support SaaS; exact token-dependent accounts unknown."}
+  friction_rate: {value: unknown, basis: "No denominator for accounts hitting hidden/shared token breaks."}
+  failure_cost: {value: medium_to_high, basis: "Silent workflow/webhook/ticket-sync breakage on 2027-04-30 with no reactivation possible (E1)."}
+  support_gap: {value: medium, basis: "7-day log limit, missing token ID on failure, and pending native webhook OAuth date create real ops friction (E1)."}
+  switching_cost: {value: medium, basis: "2-5 days per server-to-server script/integration to implement OAuth token refresh (E2)."}
+  vendor_repair_speed: {value: forced_forward_migration, basis: "No opt-out or extension beyond 2027-04-30 (E1)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: USD
+  scope: "CSV log triage vs broken webhooks / rushed OAuth migration"
+  basis: "No verified currency quotes on either side."
+opportunity_durability:
+  value: low_to_medium_wave
+  basis: "Peaks sharply at 2027-04-30 (4 months away), with overlapping SaaS OAuth waves across Salesforce/HubSpot/Shopify/Xero (E2)."
+economic_value:
+  level: Medium
+  payer: "SMB/mid-market Zendesk admins, CX Ops leads, or Zendesk consulting partners (hypothesis)"
+  economic_anchor: "No-opt-out 2027-04-30 hard cutoff (E1) and 2-5 engineering days per integration estimate (E2)."
+  capture_mechanism: "Fixed-fee rolling CSV usage-report aggregation + webhook/Action Flows triage pack prior to Apr 30, 2027 (inference)."
+  repeatability: "High standardization via Python CSV aggregator reusable across Zendesk accounts."
+  basis: "Very low delivery burden and clear 4-month urgency, capped by admins doing basic triage in Excel."
+personal_actionability:
+  fit: Good
+  route: "数据/情报服务：Zendesk API Token 7天日志聚合与停用分流审计包"
+  target_customer: "Mid-market Zendesk Support teams with multiple scripts, contractor integrations, or self-referential webhooks."
+  deliverable: "Read-only report aggregating client-exported 7-day usage CSVs: deduplicated IP×UA×Endpoint×Token ID map, shared-token split list, Action Flows webhook candidates, and 30-day low-frequency alert flags."
+  pricing_hypothesis: "按账号/Token 规模固定费只读盘点（无公开成交价锚点，暂不编造金额）。"
+  customer_entry: "Zendesk Community、r/Zendesk、r/CustomerSuccess 及独立 CX 顾问生态（潜在渠道，非已有客户）。"
+  fit_basis: "Pure sanitized CSV analysis; zero live token handling, zero Zendesk admin write access."
+  prerequisites: "Client-provided sanitized usage report CSVs; accurate mapping of Action Flows vs OAuth criteria from E1."
+  first_test: "Write a 60-line Python script that merges multiple mock 7-day Zendesk usage CSVs into a prioritized OAuth vs Action Flows triage matrix."
+  time_budget: "1–1.5 hours"
+  success_signal: ">=5 Zendesk admins confirm multi-token sprawl and test the CSV aggregator within 14 days."
+  kill_signal: "Most admins have <=3 well-documented tokens and resolve migration trivially."
+  key_unknown: "Whether teams will pay for automated CSV triage vs handling it in-house with Excel."
+

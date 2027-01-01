@@ -1,0 +1,47 @@
+﻿R2 承销研究报告：Teltonika RUTX 系列 2027-02-03 最后下单与硬件替换核查
+裁决：KILL（Gate 1 / Gate 4 未通过 — 存量设备支持至 2032-08-03，且主流分销商已免费提供选型排查并备有跨截止日库存）
+1. 元数据与观察键
+* Source Signal IDs：IBF-20270101-Teltonika-RUTXSeries-2027EOO-HardwareSwapAudit
+* Source Signal References：
+   * 源文件：IBF-20270101-Teltonika-RUTXSeries-2027EOO-HardwareSwapAudit.md
+   * Generated At：2027-01-01T17:34:00+08:00
+   * 来源 Task Version：installed-base-friction@0.2
+   * Source File Modified At：2027-01-01T09:33:37.322Z
+* Research Level：R2 — Economic Underwriting
+* Stage Result：KILL
+* Final Status：KILL
+* Task Version：researcher@0.2.2
+* Generated At：2027-01-01T17:55:15+08:00（Asia/Taipei）
+* Role Spec Status：reviewed
+* 累计计数影响：新增唯一底层事件 +1，新增唯一 Signal ID +1，新增观察记录 +1。
+2. Unknown Ledger
+* Known：
+   * Teltonika Networks 官方公告（2026-08-03）及分销商 Millbeck（2026-11-27）、Grid Connect（2026-08-03）、IoTPortal（2026-08-07） 交叉确认全系时间线：
+      * 经销商最后下单日（End of Ordering）：2027-02-03
+      * 停产日（End of Production）：2027-08-03
+      * 安全与 Bug 修复支持至：2029-08-03
+      * 关键安全更新与尽力支持至：2032-08-03
+   * 非直代差异确系真实存在：RUTXR1（1U 机架款）无直接替代品；RUTM（双核 MIPS 880MHz）较 RUTX（四核 ARM A7）在 WireGuard（389→232 Mbps）与 IPsec（89→32 Mbps）上明显倒退；RUTM 与 RUTC 均取消了 BLE；RUTX14（Cat 12）无同级替代，需跳升 5G（RUTM50/RUTM54）。
+   * 决定性反证：
+      * 存量在网设备无需立即更换，可正常服役并获官方支持至 2032-08-03（超 5 年半缓冲期）。
+      * 分销商 Millbeck（2026-11-27） 明确说明其自有 RUTX 库存将在 2027-02-03 之后继续供货，并免费提供客户经理选型与预置配置（"Speak with your Millbeck account manager"）；Grid Connect 同样已公开提醒 BLE 缺失并免费提供工程师咨询（"Talk to a Grid Connect engineer"）。
+* Unknown：现有 RUTX 存量机队中真实依赖 BLE、高吞吐 IPsec/WireGuard 或 RUTXR1 1U 机柜形态的比例。
+* Decision-Critical Unknown：在分销商已免费提供选型表/工程师咨询且现有设备支持至 2032 年的情况下，集成商是否愿为中立第三方核查表单独付费（已判定缺乏足够付费锚点）。
+3. Gate Checks
+* Money：未通过（FAIL — Weak Paid Urgency）— 存量设备支持至 2032-08-03，无强制停摆惩罚；且无任何公开收费核查成交价锚点，分销商本身靠卖硬件免费附送选型指导与锁单服务。
+* Mechanism：通过（PASS）— 8 款退市机型的 VPN 吞吐、BLE、Cat 12 与 1U 机架非直代差异明确真实。
+* Persistence：通过（中长期换代周期）— 随新建站点与后续数年滚动换代持续发生。
+* Capture：未通过（FAIL — Subsidized by Free Distributor Sales Engineering）— 欧洲/英国主力工业分销商（Millbeck、Grid Connect）均已将 BLE/VPN/RUTXR1 差异整理成免费指南，并以售前工程师免费提供选型与预刷配置，纯只读选型核查表缺乏独立收费护城河。
+4. Evidence 与 Counter Evidence
+* Supporting Evidence：
+   * Teltonika Networks 官方公告（2026-08-03） — 确认高通 CPU 停产驱动 RUTX 全系退市、参数对比及 5 年支持窗口。
+   * IoTPortal（2026-08-07） — 交叉确认 8 款机型映射与 RUTX14 / RUTXR1 缺口。
+* Counter Evidence（决定性反证）：
+   * Millbeck（2026-11-27） — 明确现有部署无需立即动作（支持至 2032-08-03），分销商持有跨 2027-02-03 缓冲库存，并免费提供选型与统一配置刷入。
+   * Grid Connect（2026-08-03） — 已公开标示 BLE 缺失与 RUTM/RUTC 取舍，直接提供免费工程师对接。
+5. 停止原因与假设空间压缩
+* Stop Reason：存在强商业反证——现有硬件无近期停服压力（支持至 2032），且分销商以硬件毛利补贴免费售前选型工程并持有跨期库存，Gate 1 与 Gate 4 失败，裁定 KILL。
+* Resume Condition：不适用（已判定 KILL）。
+* What became more likely：集成商直接通过现有分销商免费确认 LTB 库存或 RUTM/RUTC 替代方案。
+* What became less likely：外部第三方能单独靠静态参数核查表向工业 IoT 集成商收取独立咨询费。
+* What did we rule out：排除围绕 Teltonika RUTX 退市制作付费选型核查表业务。

@@ -1,0 +1,39 @@
+﻿增量去重与承销裁决：Stripe 订阅状态、宽限期与 Webhook 同步
+裁决：KILL（重复底层事件，归并至 2026-12-30 承销记录）
+1. 元数据与观察键
+* Source Signal IDs：Friction-20270101-Stripe-Subscription-State-Sync
+* Source Signal References：
+   * 源文件：Friction-Signals-20270101.md
+   * Generated At：2027-01-01T09:45:00+08:00
+   * 来源 Task Version：friction-sensor@0.2.1
+   * Source File Modified At：2027-01-01T01:38:26.567Z
+* Research Level：R2 — Economic Underwriting（增量去重核验）
+* Stage Result：KILL
+* Final Status：KILL
+* Task Version：researcher@0.2.2
+* Generated At：2027-01-01T17:55:15+08:00（Asia/Taipei）
+* Role Spec Status：reviewed
+2. 去重归属与核验结论
+* 重复底层事件：本信号核心证据来自 2026-12-27 r/SaaS 讨论帖 1yupliu 与同日 r/SaaS 讨论帖 1yuvkej，与 2026-12-30 已裁定 KILL 的 Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync.md 为同一底层事件。
+* 保留的历史狭缝：唯一值得保留验证的轻资产切口（只读夜间对账与漏单补发）已于 Research-Friction-2026-11-15-stripe-webhook-provisioning-leak.md 独立承销为 HYPOTHESIS_READY。
+* 累计计数影响：新增唯一底层事件 +0，新增唯一 Signal ID +1，新增观察记录 +1。
+3. Unknown Ledger
+* Known：Stripe 订阅生命周期中的 proration、重复 Webhook、失败发票 grace period 及 entitlement 同步痛点已在 2026-12-30 承销中确认被商业 SaaS 脚手架（ShipFast、Makerkit、Supastarter）、Stripe Customer Portal / Entitlements、better-auth 插件、Schematic 与开源幂等模板充分覆盖。
+* Unknown：通用 indie SaaS 因 entitlement 同步错误损失的精确 MRR 均值。
+* Decision-Critical Unknown：在已有成熟脚手架与 2026-11-15 只读对账假设的前提下，是否仍存在可独立收费的新切口（已判定不存在）。
+4. Gate Checks
+* Money：通过 — 团队已支付 Stripe 交易费与工程师维护时间。
+* Mechanism：未通过（Already Solved）— 幂等表、raw snapshot 重拉、Customer Portal 托管变配与夜间 reconcile 已成标准工程范式。
+* Persistence：通过 — 异步分布式事件最终一致性问题长期存在。
+* Capture：未通过（Red Ocean & Overlap）— 与 2026-12-30 记录高度重复，无独立高毛利定价权。
+5. Evidence 与 Counter Evidence
+* Evidence：
+   * r/SaaS 1yupliu（2026-12-27）：反映 grace period、proration 与重复 webhook（赠送两个月免费订阅）耗时。
+   * r/SaaS 1yuvkej（2026-12-27）：建议将 webhook 仅作触发器并回源拉取最新状态。
+* Counter Evidence：
+   * 既有承销 Friction-2026-12-30-Stripe-Subscription-Proration-Webhook-Sync.md 已记录商业样板（ShipFast、Makerkit、Supastarter）、better-auth Stripe 插件、Schematic 与免费 AI 提示词套件 RapidDev 的完整覆盖。
+6. 停止原因与假设空间压缩
+* Stop Reason：与 2026-12-30 裁定 KILL 的事件完全重合，且无新付费或差异化反证，维持 KILL。
+* What became more likely：开发者继续采用现成 SaaS 样板与"webhook 触发 + 回源拉取"范式。
+* What became less likely：通用 Stripe 订阅同步中间件能独立获客盈利。
+* What did we rule out：排除围绕通用 Stripe entitlement / grace period 同步另立新项。

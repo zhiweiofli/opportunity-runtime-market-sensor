@@ -1,0 +1,117 @@
+﻿IBF-20270101-Teltonika-RUTXSeries-2027EOO-HardwareSwapAudit
+* 信号 ID：IBF-20270101-Teltonika-RUTXSeries-2027EOO-HardwareSwapAudit
+* 传感器：installed-base-friction@0.2
+* 状态：LEAD (research_eligible: true)
+* 生成时间（Asia/Shanghai）：2027-01-01T17:34:00+08:00
+opportunity_card
+* 具体缺口：工业蜂窝路由器厂商 Teltonika Networks 因高通 CPU 停产，于 2026-08-03 宣布整个旗舰 RUTX 系列（8 款机型） 进入 EOL（官方公告、IoTPortal）：经销商最后下单日为 2027-02-03（距今仅 33 天），停产日 2027-08-03，安全与 Bug 修复至 2029-08-03，关键安全补丁与尽力支持至 2032-08-03。官方虽给出了 RUTM / RUTC 替代映射，但对照官方参数表可见 4 个严重的非直代陷阱：(1) 1U 机架款 RUTXR1 无任何直接替代品；(2) RUTX → RUTM 架构与性能倒退（四核 ARM A7 降至双核 MIPS，WireGuard 吞吐 389→232 Mbps 降 40%，IPsec 89→32 Mbps 降 64%，OpenVPN 15→12 Mbps）；(3) RUTM 与 RUTC 全系取消了 BLE（蓝牙低功耗）；(4) RUTX14（Cat 12 LTE）无同级替代，被迫跳升 5G（RUTM50/RUTM54）。现有设备虽继续运行至 2032 年，但新建/扩建标准化站点与最后备件锁单面临选型踩雷风险。
+* 价值等级及最强经济锚点：Medium — 强工业现场选型错配与性能回退风险（VPN 降速 40–64%、BLE 传感器链路中断、1U 机柜重构），且 2026-11-01 起 Teltonika 全线因存储成本已涨价最高 20%（IoTPortal 目录页已确认）；缺单客户替换总价公开锚点，故审慎评定为 Medium。
+* 个人适配等级：Good — 极清晰的零库存“只读机队料号/性能/BLE 需求核查与 LTB 备件建议表”交付物，无需囤货或碰现场接线。
+* 我可以为谁交付什么，如何收费：为仍标准化部署 RUTX08/09/10/11/12/14/50/R1 的欧洲/英国及全球工业 IoT 集成商、光伏/储能/充电桩/CCTV 远程运维商与 MSP，交付《RUTX 系列 2027-02-03 最后下单与非直代替换核查表》（按客户现有 RMS 导出型号清单，逐条标记 BLE 依赖、IPsec/WireGuard 峰值需求、1U 机架 RUTXR1 缺口与 RUTM vs RUTC 建议）。收费假设（待验证，无金额依据不编价）：按机队/项目批次固定费只读核查报告。
+* 从哪里发现目标客户：Teltonika Community Forum、r/Teltonika、r/IoT、r/networking、英国/欧洲工业无线集成商生态（潜在渠道，非已有客户）。
+* 一个验证动作、产物与时间：1 小时制作 1 份可直接填写的 RUTX → RUTM/RUTC 选型防踩雷矩阵表（含 WireGuard/IPsec/BLE/机架四项红线检查），覆盖全部 8 款退市机型。
+* 继续条件、放弃条件：若 14 天内 ≥3 家集成商/站点运维反馈面临 RUTXR1、BLE 传感器或 RUTM IPsec 性能回退困扰，则继续；若客户均直接由 Teltonika 代理免费选型且无性能/BLE 错配痛点，则放弃。
+* 一个关键未知：现有 RUTX 存量机队中，实际依赖 BLE、高吞吐 IPsec/WireGuard、或 1U RUTXR1 的比例究竟有多高，以及集成商是否愿为中立核查表付费。
+
+
+signal_id: IBF-20270101-Teltonika-RUTXSeries-2027EOO-HardwareSwapAudit
+type: installed-base-friction
+sensor: installed-base-friction
+version: '0.2'
+what_changed: Teltonika Networks announced EOL for all 8 RUTX-series industrial routers on 2026-08-03 (Qualcomm CPU discontinuation); distributor ordering closes 2027-02-03 (33 days away), production ends 2027-08-03, bug/security fixes run to 2029-08-03, and critical/best-effort support to 2032-08-03.
+money: Unknown per-fleet replacement quote; Teltonika separately raised router prices up to 20% effective 2026-11-01 (IoTPortal); operational risk anchored in non-drop-in VPN regressions (-40% WireGuard, -64% IPsec on RUTM), dropped BLE across both RUTM and RUTC, missing Cat 12 middle tier, and no RUTXR1 1U successor.
+evidence:
+  - id: E1
+    source: https://www.teltonika-networks.com/uk/newsroom/eol-announcement-for-the-rutx-series
+    source_date: 2026-08-03
+    accessed_at: 2027-01-01
+    fact: Official EOL table maps all 8 RUTX models (RUTXR1 has "No direct replacement"); compares RUTX (Quad Core ARM A7, WireGuard 389 Mbps, OpenVPN 15 Mbps, IPsec 89 Mbps, BLE Yes) vs RUTM (Dual Core MIPS, 232 / 12 / 32 Mbps, BLE No) vs RUTC (Dual Core ARM A53, 616 / 44 / 729 Mbps, 1GB RAM/8GB Flash, BLE No, Wi-Fi 6). Support policy is 0-24 mo security/bug fixes and 25-60 mo critical/best-effort post-EOP.
+  - id: E2
+    source: https://iotportal.co.uk/insights/rutx-series-end-of-an-era/
+    source_date: 2026-08-07
+    accessed_at: 2027-01-01
+    fact: Search-snippet cross-check confirms EOL timeline (ordering ends 2027-02-03, production ends 2027-08-03, support ends 2032-08-03), flags missing Cat 12 replacement for RUTX14 (forced to 5G RUTM50/54), and highlights lack of 1U rack successor for RUTXR1.
+  - id: E3
+    source: https://iotportal.co.uk/category/devices/
+    source_date: 2026-12-21
+    accessed_at: 2027-01-01
+    fact: Confirms Teltonika Networks raised router prices up to 20% from 2026-11-01 due to memory costs, amplifying last-time-buy cost pressure before 2027-02-03.
+mechanism: Upstream Qualcomm CPU discontinuation forces simultaneous exit of 8 flagship models where nominal replacements remove BLE, slash VPN throughput (RUTM), drop Cat 12, or omit 1U form factor—creating standardization & LTB mismatch risk (inference).
+persistence: Structural
+next_question: What share of active RUTX fleets rely on BLE, >32 Mbps IPsec, >232 Mbps WireGuard, or RUTXR1 1U rackmount form factors?
+task_version: installed-base-friction@0.2
+generated_at: '2027-01-01T17:34:00+08:00'
+role_spec_status: reviewed
+lead_status: LEAD
+research_eligible: true
+research_blockers: []
+asset:
+  category: industrial_cellular_iot_router
+  brand: Teltonika Networks
+  model: RUTX Series (RUTX08, RUTX09, RUTX10, RUTX11, RUTX12, RUTX14, RUTX50, RUTXR1)
+friction:
+  type: 供给退出/不兼容/维护
+  symptom: Ordering ends 2027-02-03; RUTXR1 has no direct replacement; RUTM cuts WireGuard/IPsec throughput by 40%/64%; BLE removed on both RUTM and RUTC; RUTX14 loses Cat 12 tier.
+installed_base:
+  estimate: unknown
+  basis: Widely deployed European/UK industrial cellular router line across energy, EV charging, CCTV, transport, and retail (E1); exact active RUTX count is unknown.
+current_solution:
+  description: Continue operating existing RUTX units (supported to 2032-08-03), place LTB orders before 2027-02-03, or standardize new builds on RUTM/RUTC series.
+  oem_part_price: null
+  technician_repair_price: null
+  currency: GBP
+  basis: Up to 20% price hike effective 2026-11-01 (E3); exact distributor SKU quotes not retrieved.
+alternative:
+  description: Substitute competing industrial routers (e.g., Robustel, Digi, Milesight) or add external BLE gateway where BLE is required.
+  estimated_solution_cost: null
+  currency: GBP
+  basis: Unquantified.
+gap:
+  vendor_support: continues_to_2032
+  availability: eoo_2027_02_03
+  competition: unknown
+  basis: Resellers provide free model lookup, though spec-level BLE/VPN regression checks across mixed estates remain manual.
+signals:
+  recurrence: recurring_rollout_decisions
+  urgency: high
+  diy_activity: unknown
+  basis: Imminent Feb 3, 2027 ordering cutoff and up to 20% Nov 2026 price hike (E2/E3); forum complaints not yet sampled.
+assessment:
+  installed_base: {value: medium_to_high_proxy_unknown_exact, basis: "Flagship Teltonika generation widely used across EU/UK IoT estates (E1/E2)."}
+  friction_rate: {value: unknown, basis: "No denominator for BLE or high-VPN-throughput deployments."}
+  failure_cost: {value: medium, basis: "Wrong replacement SKU causes dropped BLE sensors, VPN bottlenecks, or cabinet redesign; existing units stay supported to 2032 (E1)."}
+  support_gap: {value: medium, basis: "Nominal replacement table exists, but non-drop-in BLE/VPN/1U gaps are not highlighted in basic part-swaps (E1/E2)."}
+  switching_cost: {value: medium, basis: "RMS config templates, mount/cabinet fit, and BLE sensor pairing changes add rollout friction (inference)."}
+  vendor_repair_speed: {value: active_long_tail, basis: "Existing units keep bug/security fixes to 2029-08-03 and best-effort to 2032-08-03 (E1)."}
+repair_leverage:
+  ratio: null
+  baseline_cost: null
+  solution_cost: null
+  currency: GBP
+  scope: "Fleet compatibility sheet vs mis-spec'd hardware rollout"
+  basis: "No verified currency quotes on either side."
+opportunity_durability:
+  value: medium
+  basis: "EOO hits Feb 3, 2027, with production ending Aug 3, 2027 and mixed-fleet migrations lasting years."
+economic_value:
+  level: Medium
+  payer: "Industrial IoT integrators, EV/utility/CCTV installers, and MSPs running RUTX fleets (hypothesis)"
+  economic_anchor: "Concrete hardware regression metrics in E1 (-40% WireGuard, -64% IPsec on RUTM, BLE dropped across RUTM/RUTC, no RUTXR1 successor) plus up to 20% price rise (E3)."
+  capture_mechanism: "Fixed-fee read-only fleet/BOM substitution & LTB audit matching RMS exports against BLE/VPN/rack constraints (inference)."
+  repeatability: "Standardizable spreadsheet across integrators and expandable to other industrial router EOLs."
+  basis: "Clean zero-inventory advisory scope, tempered by generous existing-fleet support through 2032 and free reseller sales scoping."
+personal_actionability:
+  fit: Good
+  route: "数据/情报服务：Teltonika RUTX 退市与非直代替换核查表"
+  target_customer: "Industrial IoT integrators and remote-site MSPs running standardized RUTX08-50 / RUTXR1 estates."
+  deliverable: "Read-only CSV/report mapping fleet inventory against BLE dependency, WireGuard/IPsec peak throughput, Cat 12 vs 5G cost jump, and RUTXR1 1U form-factor gap."
+  pricing_hypothesis: "按机队/项目批次固定费只读核查（无公开成交价锚点，暂不编造金额）。"
+  customer_entry: "Teltonika Community Forum、r/Teltonika、r/IoT、r/networking 及欧洲/英国工业集成社群（潜在渠道，非已有客户）。"
+  fit_basis: "Pure datasheet & RMS CSV cross-check; zero hardware inventory, zero field wiring."
+  prerequisites: "Client-provided model counts and VPN/BLE/rack requirements; no resale or installation liability."
+  first_test: "Build a 1-page RUTX→RUTM/RUTC decision matrix flagging all 4 regression gates across the 8 models."
+  time_budget: "1 hour"
+  success_signal: ">=3 integrators/MSPs confirm hitting BLE, VPN throughput, or RUTXR1 gaps before Feb 3, 2027."
+  kill_signal: "Buyers handle LTB/swap choices trivially with free distributor support and report zero BLE/VPN regressions."
+  key_unknown: "Prevalence of BLE, >32 Mbps IPsec, and RUTXR1 usage among active RUTX deployments."
+

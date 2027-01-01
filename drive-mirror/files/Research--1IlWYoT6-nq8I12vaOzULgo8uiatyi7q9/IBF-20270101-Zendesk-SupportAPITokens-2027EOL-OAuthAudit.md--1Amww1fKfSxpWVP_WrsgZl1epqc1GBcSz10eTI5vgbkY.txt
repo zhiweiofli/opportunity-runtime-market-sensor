@@ -1,0 +1,42 @@
+﻿R2 承销研究报告：Zendesk Support API Tokens 2027-04-30 停用与 OAuth 迁移审计
+裁决：KILL（Gate 4 未通过 — Zendesk Marketplace 已有 $49 一次性买断 1:1 竞品 + 官方免费 Action Flows 指南）
+1. 元数据与观察键
+* Source Signal IDs：IBF-20270101-Zendesk-SupportAPITokens-2027EOL-OAuthAudit
+* Source Signal References：
+   * 源文件：IBF-20270101-Zendesk-SupportAPITokens-2027EOL-OAuthAudit.md
+   * Generated At：2027-01-01T17:34:00+08:00
+   * 来源 Task Version：installed-base-friction@0.2
+   * Source File Modified At：2027-01-01T09:33:37.445Z
+* Research Level：R2 — Economic Underwriting
+* Stage Result：KILL
+* Final Status：KILL
+* Task Version：researcher@0.2.2
+* Generated At：2027-01-01T17:55:15+08:00（Asia/Taipei）
+* Role Spec Status：reviewed
+* 累计计数影响：新增唯一底层事件 +1，新增唯一 Signal ID +1，新增观察记录 +1。
+2. Unknown Ledger
+* Known：
+   * Zendesk 官方公告（2026-09-16 更新）与 Developer Changelog 确认三阶段永久废除 Support API Tokens：2026-07-28 闲置 30 天自动停用（60 天后永久删除）、2026-10-27 禁止新建 Token、2027-04-30 强制永久停用全部剩余 Token，无 opt-out 或延期。
+   * 关键竞品反证：Zendesk Marketplace 上已存在直接对应的原生付费应用 API Token Migration Auditor（开发者 TCYM，2026-11-12 更新），一次性买断仅 $49 USD，直接在浏览器内存中聚合多份 7 天 CSV 用量报告、提供观察覆盖度分析、OAuth 拆分检查表、安全基线导出及迁移后对比验证。
+   * Zendesk 官方已于 2026-09-28 发布免费的 Webhook 转 Action Flow 操作指南 与 OAuth 迁移文档。
+* Unknown：有多少中小型 Zendesk 账户在已有 $49 原生插件的情况下，仍愿额外聘请外部顾问做人工日志归属。
+* Decision-Critical Unknown：在原生 Marketplace 已有 $49 一次性工具且窗口仅剩 4 个月（至 2027-04-30）的前提下，外部独立脚本审计服务是否还有盈利空间（已判定空间被严重压缩）。
+3. Gate Checks
+* Money：通过（PASS）— 2027-04-30 停服具强制紧迫性，且 Marketplace 应用以 $49 一次性定价验证了明确但偏低的支付锚点。
+* Mechanism：通过（PASS）— 7 天滚动日志聚合、共享 Token 拆分与自引用 Webhook 分流机制本身成立。
+* Persistence：未通过（Temporary）— 窗口仅剩 4 个月，将于 2027-04-30 强制收尾，属于一次性迁移浪潮。
+* Capture：未通过（FAIL — Already Productized at $49）— 原生 Zendesk Marketplace 已有功能完全重合的 $49 买断工具 API Token Migration Auditor，叠加官方免费 Action Flows 指南与主流第三方插件（如 Discourse 2026-09-01 已更新 OAuth 支持）自行升级，小团队新造外部 CSV 聚合审计服务难以建立渠道与价格优势。
+4. Evidence 与 Counter Evidence
+* Supporting Evidence：
+   * Zendesk 官方公告（2026-09-16） — 确认 2027-04-30 强制停用且无延期，用量报告仅保留 7 天/500MB。
+   * Hypogen 2027 弃用日历（2026-12-20） — 交叉确认停用日并估算单个服务端迁移约 2–5 人日。
+* Counter Evidence（决定性反证）：
+   * API Token Migration Auditor（Zendesk Marketplace，2026-11-12） — 已直接在 Zendesk 原生商店以 $49 一次性买断覆盖 CSV 聚合、归属梳理、基线导出与验证对比全流程。
+   * Zendesk Action Flows 转换指南（2026-09-28） — 官方提供免费自引用 Webhook 无代码替代方案。
+   * Discourse Meta（2026-09-01） — 证实主流集成生态正自行发布 OAuth 补丁，减少终端管理员的自定义改造工作量。
+5. 停止原因与假设空间压缩
+* Stop Reason：存在极强直接反证——原生商店已有 $49 一次性买断的 1:1 竞品，叠加窗口仅 4 个月且官方指南完备，Gate 3 与 Gate 4 均不具吸引力，裁定 KILL。
+* Resume Condition：不适用（已判定 KILL）。
+* What became more likely：Zendesk 管理员直接安装 $49 Marketplace 工具或按官方指南将 Webhook 转至 Action Flows。
+* What became less likely：外部第三方独立 CSV 聚合报告能卖出显著高于 $49 的固定审计费。
+* What did we rule out：排除围绕 Zendesk Support API Token 7 天日志聚合开发外部只读审计包。

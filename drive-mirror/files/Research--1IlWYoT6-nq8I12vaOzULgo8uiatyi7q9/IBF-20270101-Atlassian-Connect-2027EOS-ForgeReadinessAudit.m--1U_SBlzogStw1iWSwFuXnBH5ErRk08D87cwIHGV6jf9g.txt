@@ -1,0 +1,43 @@
+﻿R2 承销研究报告：Atlassian Connect 2027-01-31 支持终止与 Forge 迁移就绪审计
+裁决：KILL（Gate 4 未通过 — 官方免费 CLI 转换器 + 现有离线审计工具已覆盖静态排查，深度重构则偏重工程且不适配小团队轻资产交付）
+1. 元数据与观察键
+* Source Signal IDs：IBF-20270101-Atlassian-Connect-2027EOS-ForgeReadinessAudit
+* Source Signal References：
+   * 源文件：IBF-20270101-Atlassian-Connect-2027EOS-ForgeReadinessAudit.md
+   * Generated At：2027-01-01T17:34:00+08:00
+   * 来源 Task Version：installed-base-friction@0.2
+   * Source File Modified At：2027-01-01T09:33:37.521Z
+* Research Level：R2 — Economic Underwriting
+* Stage Result：KILL
+* Final Status：KILL
+* Task Version：researcher@0.2.2
+* Generated At：2027-01-01T17:55:15+08:00（Asia/Taipei）
+* Role Spec Status：reviewed
+* 累计计数影响：新增唯一底层事件 +1，新增唯一 Signal ID +1，新增观察记录 +1。
+2. Unknown Ledger
+* Known：
+   * Atlassian 官方博客（2026-12-14 及 2026-08-03）确认：商业云与隔离云的 Atlassian Connect 支持终止（End of Support）将于 2027-01-31 生效（政府云为 2027-02-28）；2027 年中下旬发免费→付费伙伴通知，2027 年底至 2028 年初分阶段退市。此前 2025-09 已停收新 Connect 应用、2026-03 已停更 descriptor。
+   * 官方文档明确指出：仅切换成 Forge manifest 不代表完成迁移，底层残留的 Connect 模块在退市后会失效。
+   * 关键反证：Atlassian 官方免费提供半自动转换 CLI 工具 npx @atlassian/connect-to-forge@latest、Checking your Forge Status 采用度查询工具，以及 Forge Remote（允许保留外部后端平滑过渡）；且第三方已公开提供免费的离线 Connect-to-Forge 审计工具（Bloom Systems 离线审计工具）。
+   * 独立开发者与方案伙伴（如 Seibert Media、Move Work Forward、Titan Apps、SmartBear 指南）已将迁移流程标准化。
+* Unknown：私有/企业自研 Connect 应用中卡在无 1:1 Forge 等价能力模块的具体比例。
+* Decision-Critical Unknown：在官方免费 CLI、Forge Status 与现有第三方离线审计工具齐全的情况下，小团队仅做静态 JSON/YAML 报告能否获得可持续付费转化（已判定难度过高）。
+3. Gate Checks
+* Money：通过（PASS）— 企业工作流插件与定制应用面临 2027-01-31 SLO 终止与数周至数月重构工期（Hypogen 2027 日历）。
+* Mechanism：部分通过（被官方工具大幅稀释）— 静态依赖扫描机制简单，但底层真正的难点在于"运行态行为重构与无等价 API 替代方案设计"，并非静态 JSON 扫描。
+* Persistence：通过（跨多季度至 2028 初）— EOS（2027-01-31）至最终退市（2027 年底–2028 年初）横跨约 12 个月。
+* Capture：未通过（FAIL — Free Official Tooling & Heavy Downstream Work）— 上游静态解析已被免费官方 npx @atlassian/connect-to-forge@latest CLI、Checking your Forge Status 及 Bloom Systems 离线审计工具 覆盖；下游真正的付费需求集中在高工时、高客制化的多周 Forge 代码重构咨询，不符合小团队轻资产/低客服偏好。
+4. Evidence 与 Counter Evidence
+* Supporting Evidence：
+   * Atlassian 官方博客（2026-12-14） — 确认 2027-01-31 EOS 与混合 Forge-manifest 残留 Connect 依赖风险。
+   * Atlassian 开发博客（2026-08-03） — 确认 2025-09 停收新应用、2026-03 停更 descriptor 及并非所有能力 1:1 复刻至 Forge。
+   * SmartBear（2026-11-09） — 交叉确认 2027-01-31 节点与生态迁移关注度。
+* Counter Evidence（决定性反证）：
+   * 官方免费提供半自动转换 CLI npx @atlassian/connect-to-forge@latest、Checking your Forge Status 面板与 Forge Remote 过渡架构（见 Atlassian 官方开发博客）。
+   * 第三方已有离线审计套件 Bloom Systems 直接覆盖 Connect 应用的 Forge 就绪离线排查。
+5. 停止原因与假设空间压缩
+* Stop Reason：免费官方转换 CLI + 现有离线审计套件直接压缩了轻量静态扫描的收费空间，而真正的痛点落在数周至数月的定制代码迁移咨询（与小团队轻资产约束冲突），Gate 4 失败，裁定 KILL。
+* Resume Condition：不适用（已判定 KILL）。
+* What became more likely：插件商与企业 IT 直接运行官方 connect-to-forge CLI + Forge Status 排查，有重构需求的客户则交由既有 Atlassian 方案伙伴承包。
+* What became less likely：独立第三方靠单纯解析 atlassian-connect.json / manifest.yml 能形成高毛利付费审计业务。
+* What did we rule out：排除围绕 Atlassian Connect 静态依赖扫描单独立项。
