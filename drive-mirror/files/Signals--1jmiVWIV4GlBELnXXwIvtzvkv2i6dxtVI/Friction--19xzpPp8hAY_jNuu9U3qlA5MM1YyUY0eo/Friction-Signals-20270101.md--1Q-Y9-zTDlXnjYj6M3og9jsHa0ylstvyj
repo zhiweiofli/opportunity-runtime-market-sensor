@@ -1,0 +1,44 @@
+Signal ID: Friction-20270101-Stripe-Subscription-State-Sync
+Type: Friction
+What Changed: SaaS 开发者在已使用 Stripe 订阅计费的流程中，持续面临 webhook 重复/乱序、失败发票 grace period、proration 与 entitlement 状态同步的摩擦；讨论集中在 2026-12-27 的 r/SaaS 帖子。
+Friction: Payment / Integration / Configuration（订阅状态、发票、entitlement 与访问权限的同步）
+Money: 已支付 Stripe 处理费用的 indie/small SaaS 开发者，仍需手动处理 grace period 以避免过早撤销访问（导致 churn）、proration 计算、重复 webhook 造成的免费月份、以及 billing state 与 user entitlement 的解耦与 reconcile；关联 labor cost 与潜在 revenue loss / failed transaction 处理。具体金额未知。
+Evidence:
+1. r/SaaS 帖 “What was the hardest part of getting Stripe subscriptions working properly in your app?”（2026-12-27）评论：“Handling the grace period between a failed invoice and actual churn takes the most effort. Revoking access immediately when a payment fails burns customers befor automated retries finish.” URL: https://www.reddit.com/r/SaaS/comments/1yupliu/what_was_the_hardest_part_of_getting_stripe/
+2. 同帖评论：“proration and mid-cycle upgrades/downgrades are usually what eat up the most time. tbh just leaning heavily on the hosted customer portal for plan changes saves you from building a ton of fragile state logic yourself”
+3. 同帖评论（法语）：“les webhooks en double. le doc le dit, tout le monde s'en fout jusqu'au premier client qui a deux mois d'abonnement offerts.”（重复 webhook，直到有客户获得两个月免费订阅）
+4. 另一 r/SaaS 帖 “A Stripe webhook reliability question”（2026-12-27）：强调 entitlement 作为派生状态最难同步，建议 webhook 仅作触发并重新拉取状态。URL: https://www.reddit.com/r/SaaS/comments/1yuvkej/a_stripe_webhook_reliability_question/
+Mechanism: 支付已完成或失败事件到达后，应用侧必须正确映射到访问权限；重复/乱序/延迟事件或未正确处理 grace period 会导致错误授予访问（revenue leakage）或过早锁定（churn），迫使开发者投入额外工程时间做队列、快照、reconcile 或使用 hosted portal。推断：这是 Stripe 事件驱动模型与应用本地状态的固有阻抗。
+Current Workaround: 使用 hosted customer portal 减少自定义 proration；webhook 仅更新 raw snapshot 后重新计算 entitlement；nightly reconcile job；严格 event.created 检查。成本为工程时间（评论称 “takes the most effort” / “eat up the most time”），具体小时数未知。
+Payer: 已支付 Stripe 费用的 small/indie SaaS 团队或 solo 开发者，可能支付能可靠同步 entitlement 或自动化 dunning/grace period 的工具，以减少工程时间与错误访问风险。依据：持续讨论与 workaround 成本。
+Economic Effect: labor / time（工程维护）、revenue（错误免费访问）、churn（过早撤销）、failed transaction 处理。
+Friction Value: 频率 = 高（每次订阅生命周期事件：续费失败、升级、取消、webhook 重试）；单次经济影响 = 工程小时 + 潜在免费月份或流失客户（未知精确值，评论提及 “两个月免费”）；可回收比例 = 中高（通过更好同步可减少大部分手动与错误）。依据：多条原始评论，具体数字未知。
+Persistence: Structural（依据：多帖重复出现相同问题，文档已知但仍需自定义处理，非一次性 bug）
+Next Question: 有多少 indie SaaS 因 entitlement 同步错误实际损失了可量化的 MRR 或客户？是否有付费意愿购买现成的 billing-to-entitlement 同步层？
+Task Version: friction-sensor@0.2.1
+Generated At: 2027-01-01T09:45:00+08:00
+Role Spec Status: reviewed
+
+---
+
+Signal ID: Friction-20270101-Lemon-Squeezy-MoR-Migration
+Type: Friction
+What Changed: Lemon Squeezy（MoR）于 2026-11-16 关闭新注册，2026-12-02 开放迁移工具，将于 2027-03-31 停止所有支付与续费；已付费卖家需在窗口内手动迁移订阅、fulfillment 与集成。
+Friction: Migration / Payment / Compliance / Integration（订阅迁移、license key/文件 rehost、PayPal 无法迁移、webhook/link 手动更新）
+Money: 已向 Lemon Squeezy 支付 MoR 费用（约 5% + $0.50/交易）的 indie/digital product 卖家，仍需手动处理迁移、重新托管 license key 与文件（否则客户可能失去访问）、通知 PayPal 订阅者重新订阅；关联 labor cost、潜在 revenue loss（续费失败/churn）与 failed transaction。具体损失金额未知。
+Evidence:
+1. 多份 2026-12 下旬指南确认时间线与缺口：例如 solchamp.com “Lemon Squeezy is shutting down: what breaks in your app and how to move”（Updated 28 Dec 2026）：PayPal 无法迁移、license keys/files 需自行处理、links/webhooks 不自动重定向。URL: https://solchamp.com/guides/lemon-squeezy-shutting-down-migration-checklist/
+2. DEV Community 帖（2026-12-21 左右）：“Lemon Squeezy shuts down March 31 — I built the licence-key layer its successor doesn't have”，指出 Stripe Managed Payments 无 license keys，已发行 key 需特殊导入否则客户可能 churn/chargeback。URL: https://dev.to/xfactor21/lemon-squeezy-shuts-down-march-31-i-built-the-licence-key-layer-its-successor-doesnt-have-2m9c
+3. 官方与第三方文档一致：迁移工具 2026-12-02 可用，建议 mid-January 前开始，过程可达 8 周；2027-03-31 停止处理。
+Mechanism: 已付费的订阅与数字交付依赖 MoR 的 billing + fulfillment；平台关闭迫使卖家手动拆分并重新实现支付、tax、key 交付与 webhook，任何缺口直接导致续费失败或客户失去已购访问，阻断钱流或引发退款/流失。推断：MoR 便利性在退出时转化为迁移摩擦。
+Current Workaround: 使用 Lemon Squeezy 迁移工具到 Stripe Managed Payments（卡片订阅可迁移）；自行 rehost 文件与 key（或使用第三方如 CrateKeys）；手动更新所有 checkout/webhook；对 PayPal 用户发邮件要求重新订阅。成本为数周工程/运营时间 + 潜在客户流失，依据：指南称 “4 to 8 weeks”、“start by mid-January”。
+Payer: 已使用 Lemon Squeezy 的 indie SaaS / digital product 卖家，可能支付简化 license key 迁移、订阅状态同步或 fulfillment 桥接的工具，以减少手动工作与访问中断风险。依据：已有开发者构建并分享 key 迁移层。
+Economic Effect: labor / time（迁移工作）、revenue / conversion（续费中断）、churn（访问丢失）、cost（可能额外工具）。
+Friction Value: 频率 = 一次性但集中在 2026-12 至 2027-03 窗口，影响所有活跃卖家；单次经济影响 = 数周人力 + 潜在 MRR 流失（未知精确）；可回收比例 = 中（工具可自动化部分，但合规与客户通知仍需人工）。依据：多指南与已有 workaround 产品，具体数值未知。
+Persistence: Temporary（依据：平台明确截止日期 2027-03-31，之后问题随迁移完成或服务停止而结束；非持续结构性摩擦）
+Next Question: 实际有多少 Lemon Squeezy 卖家因 PayPal/key 问题无法顺利迁移并损失了可量化收入？他们对迁移助手的付费意愿如何？
+Task Version: friction-sensor@0.2.1
+Generated At: 2027-01-01T09:45:00+08:00
+Role Spec Status: reviewed
+
+观察窗口：2026-12-25 00:00 至 2027-01-01 09:37 Asia/Taipei。首次试跑，无历史 Signal 索引。可访问来源：Web 搜索、Reddit 公开帖、部分 X；未全面爬取所有社区或私有论坛。

@@ -1,0 +1,30 @@
+﻿Business Sensor Report — 2027-01-01
+Verdict: NO_SIGNAL
+Role / Version: business-sensor@0.2.1
+观察窗口 (Asia/Taipei, UTC+08:00): 2026-12-25 09:46:35 至 2027-01-01 09:46:35
+生成时间 (Asia/Taipei, UTC+08:00): 2027-01-01T09:46:35+08:00
+输出目录: Opportunity Runtime/Signals/Business/
+1. 结论摘要
+本轮为 2027-01-01 新年生效节点巡检。窗口内（重点核验 2026-12-31 至 2027-01-01）确认 3 项一级定价/计费/监管规则正式生效，分别为 Google Gemini 3.8/3.6 Flash 价格翻倍、Google Cloud Data Cloud Agents 结束免费试用转入正式计费，以及美国多州 AI 自动化决策合规法与加州 SaaS 销售税（SB 122）生效。由于前两项属云厂商既有价目恢复正价、后一项缺乏已证实的小团队可切入采购证据，均未同时满足 Business Sensor 五项准入闸门。依据"证据不足不凑数"原则，本轮判定为 NO_SIGNAL，无新 Signal 移交 Research。
+2. 2027-01-01 生效节点与候选事件评估
+A. Watch（已生效/待观察 — 追踪后续付费迁移）
+1. Google Gemini 3.8 / 3.6 Flash 正式恢复标准价（2027-01-01 生效）
+   * 事实摘要：据 Google AI Studio 模型文档、Google 官方博客 与 AI Weekly 2026-12-31 警报，自 2027-01-01 起标准 API 输入/输出价格由 $0.75/$3.75 翻倍至 $1.50/$7.50 每 1M tokens（缓存 $0.075→$0.15，上下文存储 $0.50→$1.00/M tokens/小时，Batch 同比例翻倍）；Gemini 3.8 Flash TTS 由 $0.50/$9.00 升至 $1.00/$18.00。Flash-Lite 定价不变。
+   * 为何暂标 Watch：系早已公告的优惠期结束恢复正价，不构成新收费站；持续观察 1 月是否引发可核验的跨模型预算迁移（如迁向 Flash-Lite、DeepSeek 或 OpenAI）。
+2. Google Cloud Data Cloud Agents 结束免费试用、正式按 token 计费（2027-01-01 生效）
+   * 事实摘要：据 Viktor 对比（2026-12-10）与 Data Studios 拆解（2026-11-14），Conversational Analytics Agent、Data Science Agent 与 Data Engineering Agent 免费试用已于 2026-12-31 结束，自 2027-01-01 起按 $3.00 输入 / $20.00 输出每 1M tokens 收费，另叠加 BigQuery 按量计算费（$6.25/TiB，首 1 TiB 免费）。按 10 名分析师月均 1,000 次对话估算，月账单从试用期 $94.56 升至 $169.56（新增 $75.00 token 费）。对照项：Databricks Genie One / Genie Agents 免费期延至 2027-01-31（之后超 150 DBUs/人/月部分按 $0.070/DBU 计费）。
+   * 为何暂标 Watch：属云巨头从免费试用转入标准计费，暂缺企业放弃原生代理并转向第三方轻量 BI 代理工具的付费迁移证据。
+3. 美国多州 AI 自动化决策法与内容水印新层级生效（2027-01-01 生效）
+   * 事实摘要：据 Jones Walker LLP（2026-12-31）、Wilson Elser（2026-12-14）及 General Legal（2026-04-17），2027-01-01 起加州 CCPA ADMT 规则（故意违规最高罚款 $7,500/次）、加州 SB 942/AB 853 托管平台水印义务、科罗拉多州 SB 26-189（细则 2027-01-14 生效，总检察长称前 3 个月不执法）及纽约州 RAISE Act 陆续生效。
+   * 为何暂标 Watch：虽具强合规罚款压力（一级监管规则），但执法宽限期尚在且暂缺中小企业向独立小团队合规工具采购的真实预算证据。
+4. 既有重点 Watch 持续追踪
+   * Google 拟于 2027 年 1 月禁用未授权 AI Agent/浏览器脚本操作 DV360 与 Ad Manager 等 6 款平台（待最终政策文本及 2027-02-01 Workspace 规则）。
+   * Anthropic 假日额度翻倍促销结束节点（2027-01-03 16:00 PT） 与 OpenAI 自助微调停服倒计时（2027-01-14）。
+   * Anthropic 云市场渠道费（2026 H1 招股书回顾），待新财报拆解独立抽成率。
+B. Ignore（已排除）
+1. 加州 SB 122 软件与 SaaS 销售/使用税生效（2027-01-01 生效）
+   * 事实摘要：据 EisnerAmper（2026-12-16）与 SalesTaxColorado（2026-12-15），加州自 2027-01-01 起对预写软件、下载软件及合格云端 SaaS 征收销售与使用税（SB 122）。
+   * 排除原因：税务合规自动化市场由 Stripe Tax、Avalara、Anrok 等既有巨头高度主导，新入局 3–5 人小团队缺乏差异化收费入口。
+3. 五项准入闸门核验结论
+* 一层金钱证据：2027-01-01 生效节点集中，已核验 Google Gemini Flash 翻倍与 Data Cloud Agents $3/$20 正式计费、多州 AI 法案及加州 SaaS 销售税。
+* 非单一新闻 / 结构性变化 / 持续性 / 小团队可承接：前述两项云厂调价属既有促销/试用期结束、税务节点被巨头垄断、AI 合规法尚缺小团队真实采购实证，均未同时满足五项闸门，维持 NO_SIGNAL 判定。

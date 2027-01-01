@@ -3132,6 +3132,21 @@
       "source_status": "present"
     },
     {
+      "id": "1Q-Y9-zTDlXnjYj6M3og9jsHa0ylstvyj",
+      "title": "Friction-Signals-20270101.md",
+      "folder_path": [
+        "Signals",
+        "Friction"
+      ],
+      "mime_type": "text/plain",
+      "export_mime_type": null,
+      "modified_at": "2027-01-01T01:38:26.567Z",
+      "drive_url": "https://drive.google.com/file/d/1Q-Y9-zTDlXnjYj6M3og9jsHa0ylstvyj/view?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Friction--19xzpPp8hAY_jNuu9U3qlA5MM1YyUY0eo/Friction-Signals-20270101.md--1Q-Y9-zTDlXnjYj6M3og9jsHa0ylstvyj",
+      "sha256": "9a05e094dc249088593b80eaad41476a0c61c60f3250b086015a6cd14a49a5cd",
+      "source_status": "present"
+    },
+    {
       "id": "1Q-cZTmaFKTvPEzqftclB7ezSd60tz2Zizc6HgJnhm2k",
       "title": "Research-IBF-20261110-DentalSensors-Win11-CoreIsolation-DriverLockout.md",
       "folder_path": [
@@ -7027,6 +7042,21 @@
       "source_status": "present"
     },
     {
+      "id": "1wAAL9L5Rx3YZI69Ts3PvKdz9xAew8lIQPlQSLw70Igo",
+      "title": "Business-20270101-no-signal.md",
+      "folder_path": [
+        "Signals",
+        "Business"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2027-01-01T01:47:22.415Z",
+      "drive_url": "https://docs.google.com/document/d/1wAAL9L5Rx3YZI69Ts3PvKdz9xAew8lIQPlQSLw70Igo/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Signals--1jmiVWIV4GlBELnXXwIvtzvkv2i6dxtVI/Business--1gnnz_m54M2TzWzKcHcsOHW-cqGdi9Hpg/Business-20270101-no-signal.md--1wAAL9L5Rx3YZI69Ts3PvKdz9xAew8lIQPlQSLw70Igo.txt",
+      "sha256": "743f37602cb3aec2002e5601a22fd591a6780cfc33f61b9f9fcda5176f3a865c",
+      "source_status": "present"
+    },
+    {
       "id": "1wMvc8rsLTx5_ZO-soy7j4Hsu34SO89X2flbWEicZBb0",
       "title": "Research-Friction-20261027-payment-recovery.md",
       "folder_path": [
@@ -7442,5 +7472,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2026-12-31T12:32:59.552535+00:00"
+  "last_changed_at": "2027-01-01T03:32:56.349332+00:00"
 }
