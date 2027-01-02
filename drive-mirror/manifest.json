@@ -2088,6 +2088,20 @@
       "source_status": "present"
     },
     {
+      "id": "1FGv6-8OAmRmNADTSDORnfiEza3DuosiaIsuQFp6lO9g",
+      "title": "Friction-2027-01-02-Stripe-Entitlement-Sync-Failed-Payment.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2027-01-02T09:55:29.075Z",
+      "drive_url": "https://docs.google.com/document/d/1FGv6-8OAmRmNADTSDORnfiEza3DuosiaIsuQFp6lO9g/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Friction-2027-01-02-Stripe-Entitlement-Sync-Failed-Payment.m--1FGv6-8OAmRmNADTSDORnfiEza3DuosiaIsuQFp6lO9g.txt",
+      "sha256": "9ccc4fe8aec6f96c4dfb44e573f23585666cbd72344a8b300f5edea80f5be78d",
+      "source_status": "present"
+    },
+    {
       "id": "1FIihmV8AHxI5jDNz6mwK8n5EVGLBcvCVYzdbkp03oqs",
       "title": "Execution-Receipt-20261211.md",
       "folder_path": [
@@ -6199,6 +6213,20 @@
       "source_status": "present"
     },
     {
+      "id": "1mVwFzISrfs2A_Rct9rD9VkoZKSgCDL7DTAMuGgmIy98",
+      "title": "Execution-Receipt-20270102.md",
+      "folder_path": [
+        "Research"
+      ],
+      "mime_type": "application/vnd.google-apps.document",
+      "export_mime_type": "text/plain",
+      "modified_at": "2027-01-02T09:55:08.846Z",
+      "drive_url": "https://docs.google.com/document/d/1mVwFzISrfs2A_Rct9rD9VkoZKSgCDL7DTAMuGgmIy98/edit?usp=drivesdk",
+      "path": "drive-mirror/files/Research--1IlWYoT6-nq8I12vaOzULgo8uiatyi7q9/Execution-Receipt-20270102.md--1mVwFzISrfs2A_Rct9rD9VkoZKSgCDL7DTAMuGgmIy98.txt",
+      "sha256": "24575a2a19c87d12504c33f828960c229b9fb20a6c796b38dc90ce99ae8c4b49",
+      "source_status": "present"
+    },
+    {
       "id": "1maji_ecFSf8ANVy2POpW9gIDaGSqVArP",
       "title": "Research-Friction-20261014-B2B-QuoteToCash-ManualCollections.md",
       "folder_path": [
@@ -7628,5 +7656,5 @@
       "source_status": "present"
     }
   ],
-  "last_changed_at": "2027-01-02T03:30:35.313216+00:00"
+  "last_changed_at": "2027-01-02T12:30:58.148148+00:00"
 }
